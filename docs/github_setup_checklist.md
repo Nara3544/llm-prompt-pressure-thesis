@@ -10,18 +10,43 @@
 
 - GitHub connector: 利用可能
 - GitHub account: `Nara3544`
-- Local `git`: 未検出
+- Repository: `Nara3544/llm-prompt-pressure-thesis`
+- Repository URL: `https://github.com/Nara3544/llm-prompt-pressure-thesis`
+- Visibility: private
+- Branch: `main`
+- Initial commit: `b39134ed63c70dd1411fffcce12948b773d52f18`
+- Local `git`: PowerShell の PATH では未検出
 - Local `gh`: 未検出
-- GitHub Desktop: ユーザー環境にはインストール済みとのこと。ただし Codex の PowerShell からは実行ファイル未検出
+- GitHub Desktop: インストール済み
+- GitHub Desktop bundled Git: 利用可能
 - `.gitignore`: 作成済み
 - `.gitattributes`: 作成済み
 - `README.md`: 作成済み
+- Codex Git helper: `scripts/git_desktop.cmd`
+- PowerShell helper: `scripts/00_git_desktop.ps1`（実行ポリシーで止まる環境では使わない）
+
+## Codex から Git を使う方法
+
+Codex の PowerShell では通常の `git` が PATH に入っていないため、GitHub Desktop に同梱されている Git を補助スクリプト経由で使う。PowerShell の実行ポリシーに影響されにくい `scripts/git_desktop.cmd` を通常の入口にする。
+
+```powershell
+.\scripts\git_desktop.cmd --version
+.\scripts\git_desktop.cmd status --short
+```
+
+通常の Git コマンドは、先頭の `git` をこのスクリプトに置き換えて実行する。
+
+```powershell
+.\scripts\git_desktop.cmd add docs/research_log.md
+.\scripts\git_desktop.cmd commit -m "Record setup change"
+.\scripts\git_desktop.cmd push
+```
 
 ## 手順
 
-### 1. Git for Windows をインストール
+### 1. Git for Windows をインストールする場合
 
-Git for Windows をインストールする。インストール後、新しい PowerShell で以下が通ることを確認する。
+GitHub Desktop 付属 Git で運用できるため必須ではない。ただし、通常の PowerShell から `git` を直接使いたい場合は Git for Windows をインストールする。インストール後、新しい PowerShell で以下が通ることを確認する。
 
 ```powershell
 git --version
@@ -38,7 +63,11 @@ gh auth status
 
 ### 3. GitHub に private repository を作成
 
-推奨名:
+作成済み:
+
+- `llm-prompt-pressure-thesis`
+
+候補として検討した名前:
 
 - `llm-prompt-pressure-thesis`
 - `dialogic-stabilization-llm-study`
@@ -65,11 +94,10 @@ GitHub Desktop で進める場合:
 
 ### 4. ローカル Git 初期化
 
-Git が使えるようになった後、このフォルダで以下を実行する。
+完了済み。今後状態確認をする場合は以下を実行する。
 
 ```powershell
-git init
-git status
+.\scripts\00_git_desktop.ps1 status --short
 ```
 
 `.git` フォルダが空のように見える場合は、初期化で正常な Git 管理状態にする。
@@ -98,33 +126,21 @@ git status
 
 ### 6. 初回 commit
 
-```powershell
-git add .gitignore .gitattributes README.md AGENTS.md docs scripts data neutral_type_pitch_onepager.md neutral_type_pitch_onepager.html
-git status
-git commit -m "Initial research repository setup"
-```
+完了済み。初回 commit は `b39134ed63c70dd1411fffcce12948b773d52f18`。
 
 `outputs/` は最初から全部 add しない。必要な図表や summary だけ後で選んで追加する。
 
 ### 7. GitHub remote を追加して push
 
-GitHub で作った private repository の URL を使う。
+完了済み。remote は以下。
 
 ```powershell
-git remote add origin https://github.com/Nara3544/<repo-name>.git
-git branch -M main
-git push -u origin main
+origin https://github.com/Nara3544/llm-prompt-pressure-thesis.git
 ```
 
 ### 8. 研究ログ更新
 
-初回 push が終わったら、`docs/research_log.md` の `SETUP-0002` に以下を追記する。
-
-- Git for Windows version
-- GitHub Desktop または GitHub CLI version
-- remote repository URL
-- first commit hash
-- push 完了時刻
+`docs/research_log.md` の `SETUP-0002` に GitHub Desktop セットアップ完了と補助スクリプト導入を記録する。
 
 ## 注意
 

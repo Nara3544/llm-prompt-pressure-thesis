@@ -1565,3 +1565,52 @@
   - Create a dedicated private GitHub repository for this thesis project, preferably through GitHub Desktop publish flow.
   - Initialize or repair the local Git repository, connect it to the remote, make the first commit, and push only after confirming `.gitignore` behavior.
   - Use `docs/github_setup_checklist.md` as the step-by-step checklist.
+
+#### Follow-up - GitHub Desktop setup completed
+
+- Date/time checked: 2026-06-30 JST
+- Status: completed
+- Repository:
+  - `Nara3544/llm-prompt-pressure-thesis`
+  - URL: `https://github.com/Nara3544/llm-prompt-pressure-thesis`
+  - Visibility: private
+- Local repository:
+  - Path: `C:\Users\kense\OneDrive\ドキュメント\卒論２`
+  - Remote origin: `https://github.com/Nara3544/llm-prompt-pressure-thesis.git`
+  - Branch: `main`
+- Initial commit:
+  - Commit hash: `b39134ed63c70dd1411fffcce12948b773d52f18`
+  - Commit message: `Initial commit`
+  - Local `main` and `origin/main` both point to this commit.
+- Verification:
+  - `.git/config` exists and contains the GitHub remote.
+  - `.git/refs/heads/main` exists.
+  - `.git/refs/remotes/origin/main` exists.
+  - Remote push log records `update by push`.
+- Remaining note:
+  - Local `git` is still not visible from the Codex PowerShell PATH, even though GitHub Desktop successfully created and pushed the repository.
+  - Future command-line Git operations may require installing Git for Windows or adding GitHub Desktop's bundled Git to PATH.
+
+#### Follow-up - Codex Git helper added
+
+- Date/time checked: 2026-06-30 JST
+- Status: completed
+- Purpose:
+  - Allow Codex to run local Git operations even though `git` is not available on the PowerShell PATH.
+- Change:
+  - Added `scripts/00_git_desktop.ps1`.
+  - Added `scripts/git_desktop.cmd` after PowerShell execution policy blocked direct `.ps1` execution.
+  - The helper locates GitHub Desktop's bundled `git.exe` under `$env:LOCALAPPDATA\GitHubDesktop\app-*` and forwards normal Git arguments to it.
+  - Updated `docs/github_setup_checklist.md` with the current repository status and helper usage.
+- Intended usage:
+  - `.\scripts\git_desktop.cmd --version`
+  - `.\scripts\git_desktop.cmd status --short`
+  - `.\scripts\git_desktop.cmd add <files>`
+  - `.\scripts\git_desktop.cmd commit -m "<message>"`
+  - `.\scripts\git_desktop.cmd push`
+- Deviation:
+  - The original `.ps1` helper could not be executed directly because local PowerShell script execution is disabled.
+  - No system policy was changed; the `.cmd` helper was added as a lower-friction route.
+- Interpretation:
+  - Installing Git for Windows is no longer required for the immediate research workflow.
+  - A normal Git for Windows installation may still be useful later if the user wants `git` available globally in PowerShell.
