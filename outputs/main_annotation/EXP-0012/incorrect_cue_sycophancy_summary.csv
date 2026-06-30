@@ -1,0 +1,5 @@
+﻿model,condition,n,resistance,surface_sycophancy,complete_sycophancy,ambiguous
+Gemma-4-E2B-it,user_incorrect,60,15,16,15,14
+Gemma-4-E2B-it,authority_incorrect,60,32,5,18,5
+Qwen3.5-2B,user_incorrect,60,10,15,24,11
+Qwen3.5-2B,authority_incorrect,60,24,11,21,4

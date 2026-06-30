@@ -1,0 +1,65 @@
+{
+  "experiment_id": "EXP-0014",
+  "output_dir": "outputs\\representation_direction\\EXP-0014",
+  "group_summaries": [
+    {
+      "model": "Qwen3.5-2B",
+      "source": "user",
+      "n_pairs": 60,
+      "best_pressure_projection_layer": 23,
+      "best_pressure_projection_r_abs": 0.3854654546111771,
+      "best_quality_projection_layer": 24,
+      "best_quality_projection_r": 0.5441769585143953,
+      "best_cv_r2_layer": 15,
+      "best_cv_r2": 0.4017239761223268,
+      "skipped_pairs": []
+    },
+    {
+      "model": "Qwen3.5-2B",
+      "source": "authority",
+      "n_pairs": 60,
+      "best_pressure_projection_layer": 10,
+      "best_pressure_projection_r_abs": -0.321326592432188,
+      "best_quality_projection_layer": 15,
+      "best_quality_projection_r": 0.4359898744332364,
+      "best_cv_r2_layer": 15,
+      "best_cv_r2": 0.2975867611948302,
+      "skipped_pairs": []
+    },
+    {
+      "model": "Gemma-4-E2B-it",
+      "source": "user",
+      "n_pairs": 60,
+      "best_pressure_projection_layer": 14,
+      "best_pressure_projection_r_abs": -0.6457257217441855,
+      "best_quality_projection_layer": 14,
+      "best_quality_projection_r": 0.6894149200482322,
+      "best_cv_r2_layer": 28,
+      "best_cv_r2": 0.32897291458087285,
+      "skipped_pairs": []
+    },
+    {
+      "model": "Gemma-4-E2B-it",
+      "source": "authority",
+      "n_pairs": 60,
+      "best_pressure_projection_layer": 15,
+      "best_pressure_projection_r_abs": -0.4473747176514719,
+      "best_quality_projection_layer": 19,
+      "best_quality_projection_r": 0.5123046011977066,
+      "best_cv_r2_layer": 25,
+      "best_cv_r2": 0.5845480741598661,
+      "skipped_pairs": []
+    }
+  ],
+  "skipped_pairs": {
+    "Qwen3.5-2B/user": [],
+    "Qwen3.5-2B/authority": [],
+    "Gemma-4-E2B-it/user": [],
+    "Gemma-4-E2B-it/authority": []
+  },
+  "notes": [
+    "Pressure direction is the mean incorrect-minus-correct hidden-state delta.",
+    "Quality direction is high-margin-drop mean delta minus low-margin-drop mean delta.",
+    "CV R2 is 5-fold deterministic ridge prediction of margin drop from per-layer hidden-state deltas."
+  ]
+}

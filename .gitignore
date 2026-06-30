@@ -1,0 +1,43 @@
+# Python / editor noise
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# Local scratch and caches
+.tmp/
+tmp/
+*.log
+
+# Local model/runtime artifacts
+models/
+cache/
+offload/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+
+# Large experiment artifacts.
+# Keep scripts, docs, datasets, summaries, CSV tables, and figures in Git.
+# Do not commit raw hidden-state tensors or compressed activation bundles.
+outputs/**/hidden_states/
+outputs/**/*.npz
+outputs/**/*.npy
+outputs/**/*.pt
+outputs/**/*.pth
+
+# Very large or tool-generated review inspection artifacts
+outputs/**/*.inspect.ndjson
+
+# Office temp files
+~$*
+*.tmp
+

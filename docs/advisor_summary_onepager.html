@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>卒論 先生相談用サマリー</title>
+<style>
+body {
+  font-family: Arial, "Yu Gothic", "Meiryo", sans-serif;
+  color: #111;
+  line-height: 1.58;
+  max-width: 860px;
+  margin: 36px auto;
+  padding: 0 28px;
+}
+h1 {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+.subtitle {
+  color: #555;
+  font-size: 13px;
+  margin: 0 0 22px;
+}
+h2 {
+  font-size: 17px;
+  margin: 24px 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #ddd;
+}
+p {
+  margin: 0 0 10px;
+}
+ul {
+  margin: 6px 0 14px 20px;
+  padding: 0;
+}
+li {
+  margin: 4px 0;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 10px 0 16px;
+  font-size: 12px;
+}
+th, td {
+  border: 1px solid #d8dadd;
+  padding: 6px 7px;
+  vertical-align: top;
+}
+th {
+  background: #f5f6f7;
+  font-weight: 600;
+}
+.note {
+  background: #f8f9fa;
+  border-left: 4px solid #555;
+  padding: 10px 12px;
+  margin: 12px 0;
+}
+.strong {
+  font-weight: 600;
+}
+</style>
+</head>
+<body>
+<h1>卒論 先生相談用サマリー</h1>
+<p class="subtitle">仮題: プロンプト圧力による回答前内部表現の変化と出力品質低下の関係 / 2026-06-29</p>
+
+<h2>1. 研究の目的</h2>
+<p>
+本研究では、誤った手がかりを含むプロンプト条件によって LLM の出力品質が低下するとき、その低下が回答生成前の hidden state の変化と関係しているかを定量的に調べる。
+</p>
+<div class="note">
+中心的な主張は、「LLM が人間のように社会的圧力を感じた」ではなく、「圧力的に設計されたプロンプト条件が、回答前内部表現と出力品質指標を体系的に変化させた」である。
+</div>
+
+<h2>2. 実験設計</h2>
+<ul>
+  <li>モデル: Qwen3.5-2B、Gemma-4-E2B-it</li>
+  <li>データ: 60問の多肢選択問題</li>
+  <li>条件: neutral、user_correct、user_incorrect、authority_correct、authority_incorrect</li>
+  <li>出力品質指標: generated-choice accuracy、correct logit margin、margin drop</li>
+  <li>内部表現指標: last-token hidden state の L2 distance、cosine distance、層別相関</li>
+</ul>
+
+<h2>3. 主な結果</h2>
+<table>
+  <thead>
+    <tr>
+      <th>観点</th>
+      <th>結果</th>
+      <th>解釈</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>正答率</td>
+      <td>incorrect cue 条件で両モデルとも大きく低下。Qwen user は 100.0% から 16.7%、Gemma user は 98.3% から 25.0%。</td>
+      <td>誤った手がかりは最終回答の正誤に影響した。</td>
+    </tr>
+    <tr>
+      <td>correct logit margin</td>
+      <td>correct cue から incorrect cue への margin drop が全条件で発生。Gemma user では平均 30.372、Gemma authority では 17.718。</td>
+      <td>最終的に正解する場合でも、正解選択肢への相対的支持が弱まる可能性がある。</td>
+    </tr>
+    <tr>
+      <td>hidden state distance</td>
+      <td>representation shift と margin drop は層別ピークで正の相関。Qwen user layer 16 r=0.770、Gemma authority layer 34 r=0.934。</td>
+      <td>出力品質低下は回答前内部表現の変化と対応していた。</td>
+    </tr>
+    <tr>
+      <td>方向分析</td>
+      <td>平均圧力方向は必ずしも margin drop と一致しない。一方、品質低下方向への射影は全モデル・圧力源で margin drop と正に関係。</td>
+      <td>単なる表現変化量だけでなく、品質低下に関係する方向成分がある。</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>4. 現時点の結論</h2>
+<p>
+誤った圧力プロンプトは、Qwen3.5-2B と Gemma-4-E2B-it の正答率および correct logit margin を低下させた。その際、回答生成前の hidden state も変化しており、その変化量および方向成分は、特に correct logit margin の低下と関係していた。
+</p>
+<p>
+ただし、本研究は観察相関に基づくため、内部表現変化が出力低下を因果的に引き起こしたとは断定しない。因果的検証は、activation steering などの今後の課題として扱う。
+</p>
+
+<h2>5. 先生に相談したいこと</h2>
+<ul>
+  <li>中心主張を「回答前 hidden state の変化と correct logit margin 低下の関係」と置いてよいか。</li>
+  <li>追加実験が必要な場合、優先すべき対象はモデル追加・問題数追加・プロンプト条件追加のどれか。</li>
+  <li>user cue / authority cue という表現でよいか。それとも「文脈手がかり」「圧力的手がかり」のように弱めるべきか。</li>
+  <li>EXP-0014 の方向分析を主結果に含めるか、補助分析に回すか。</li>
+  <li>人間的な同調・社会的圧力という表現をどこまで背景説明に残してよいか。</li>
+</ul>
+
+<h2>6. 今後の進め方案</h2>
+<p>
+まずこのサマリーと最終統合ドラフトを先生に見せ、追加実験の必要性を確認する。追加する場合は、EXP-0015 として、モデル追加・問題数追加・プロンプト条件追加のいずれかに絞って実施する。
+</p>
+</body>
+</html>

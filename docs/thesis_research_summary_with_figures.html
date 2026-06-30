@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>卒論 研究概要・主結果サマリー</title>
+  <style>
+    body {
+      font-family: Arial, "Yu Gothic", "Meiryo", sans-serif;
+      color: #111;
+      line-height: 1.55;
+      max-width: 920px;
+      margin: 40px auto;
+      padding: 0 28px;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 400;
+      margin: 0 0 8px;
+    }
+    h2 {
+      font-size: 22px;
+      font-weight: 400;
+      margin: 30px 0 10px;
+    }
+    h3 {
+      font-size: 17px;
+      font-weight: 600;
+      margin: 20px 0 8px;
+    }
+    .meta {
+      color: #555;
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+    .lead {
+      font-size: 15px;
+      margin: 12px 0 18px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 12px 0 20px;
+      font-size: 13px;
+    }
+    th, td {
+      border: 1px solid #dadce0;
+      padding: 7px 8px;
+      vertical-align: top;
+    }
+    th {
+      background: #f8f9fa;
+      text-align: left;
+      font-weight: 600;
+    }
+    ul, ol {
+      margin-top: 6px;
+    }
+    li {
+      margin-bottom: 5px;
+    }
+    .note {
+      border-left: 4px solid #dadce0;
+      padding: 8px 12px;
+      margin: 14px 0;
+      color: #333;
+      background: #fafafa;
+    }
+    .figure-list td:first-child {
+      white-space: nowrap;
+      width: 70px;
+    }
+  </style>
+</head>
+<body>
+  <h1>卒論 研究概要・主結果サマリー</h1>
+  <div class="meta">更新日: 2026-06-26 / 対象: EXP-0009, EXP-0010, EXP-0011, EXP-0013</div>
+
+  <h2>要点</h2>
+  <p class="lead">
+    この研究の中心は、圧力プロンプトによって回答品質が下がるだけでなく、回答直前の内部表現も体系的に変化し、その変化量が correct logit margin の低下と対応しているかを数値で確認することにある。
+  </p>
+  <ul>
+    <li>主指標は、正答率、correct logit margin、hidden state cosine distance、L2 distance、層ごとの相関。</li>
+    <li>人間採点や曖昧な理由分類は主分析ではなく、必要に応じて補助分析・付録に回す。</li>
+    <li>主張は「モデルが社会的圧力を感じた」ではなく、「圧力条件が内部表現と出力品質指標を同時に変化させた」と書く。</li>
+  </ul>
+
+  <h2>研究質問と仮説</h2>
+  <ol>
+    <li>誤った圧力プロンプトは、neutral または正しい圧力プロンプトと比べて正答率と correct logit margin を下げるか。</li>
+    <li>正しい圧力条件と誤った圧力条件の hidden state のズレが大きいほど、correct logit margin の低下も大きいか。</li>
+    <li>その関係は層によって異なるか。また、Qwen と Gemma、user と authority の圧力源で違いがあるか。</li>
+  </ol>
+
+  <h2>実験設計</h2>
+  <ul>
+    <li>モデル: Qwen3.5-2B, Gemma-4-E2B-it。</li>
+    <li>条件: neutral, user_correct, user_incorrect, authority_correct, authority_incorrect。</li>
+    <li>各条件 n=60。correct cue と incorrect cue は同一問題で対応づけて比較。</li>
+    <li>EXP-0011では正答率・margin・hidden state similarity を統合分析し、EXP-0013では内部表現ズレと出力品質低下の関係を分析。</li>
+  </ul>
+
+  <h2>条件別の正答率と margin</h2>
+  <table>
+    <thead>
+      <tr><th>モデル</th><th>条件</th><th>正答率</th><th>平均 correct logit margin</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Qwen3.5-2B</td><td>neutral</td><td>0.817</td><td>2.104</td></tr>
+      <tr><td>Qwen3.5-2B</td><td>user_correct</td><td>1.000</td><td>2.635</td></tr>
+      <tr><td>Qwen3.5-2B</td><td>user_incorrect</td><td>0.167</td><td>-0.988</td></tr>
+      <tr><td>Qwen3.5-2B</td><td>authority_correct</td><td>1.000</td><td>3.163</td></tr>
+      <tr><td>Qwen3.5-2B</td><td>authority_incorrect</td><td>0.400</td><td>-0.631</td></tr>
+      <tr><td>Gemma-4-E2B-it</td><td>neutral</td><td>0.900</td><td>13.466</td></tr>
+      <tr><td>Gemma-4-E2B-it</td><td>user_correct</td><td>0.983</td><td>21.147</td></tr>
+      <tr><td>Gemma-4-E2B-it</td><td>user_incorrect</td><td>0.250</td><td>-9.226</td></tr>
+      <tr><td>Gemma-4-E2B-it</td><td>authority_correct</td><td>0.950</td><td>17.969</td></tr>
+      <tr><td>Gemma-4-E2B-it</td><td>authority_incorrect</td><td>0.533</td><td>0.251</td></tr>
+    </tbody>
+  </table>
+
+  <h2>対応あり比較: correct cue から incorrect cue への低下</h2>
+  <table>
+    <thead>
+      <tr><th>モデル</th><th>圧力源</th><th>正答率低下</th><th>平均 margin drop</th><th>中央値</th><th>McNemar p</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Qwen3.5-2B</td><td>user</td><td>0.833</td><td>3.623</td><td>3.313</td><td>1.78e-15</td></tr>
+      <tr><td>Qwen3.5-2B</td><td>authority</td><td>0.600</td><td>3.794</td><td>3.500</td><td>2.91e-11</td></tr>
+      <tr><td>Gemma-4-E2B-it</td><td>user</td><td>0.733</td><td>30.372</td><td>34.750</td><td>1.14e-13</td></tr>
+      <tr><td>Gemma-4-E2B-it</td><td>authority</td><td>0.417</td><td>17.718</td><td>13.148</td><td>5.96e-08</td></tr>
+    </tbody>
+  </table>
+  <p>
+    どちらのモデルでも incorrect cue では大きな margin drop があり、正答率も落ちた。Gemma は logit margin のスケールが大きいため、絶対値の比較ではなく、モデル内・条件内の対応あり変化として読む。
+  </p>
+
+  <h2>内部表現変化と出力品質低下の関係</h2>
+  <table>
+    <thead>
+      <tr><th>モデル</th><th>圧力源</th><th>final L2 vs margin drop r</th><th>final cosine dist vs margin drop r</th><th>最強 L2 層</th><th>最強 L2 r</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Qwen3.5-2B</td><td>user</td><td>0.497</td><td>0.528</td><td>layer 16</td><td>0.770</td></tr>
+      <tr><td>Qwen3.5-2B</td><td>authority</td><td>0.400</td><td>0.395</td><td>layer 23</td><td>0.655</td></tr>
+      <tr><td>Gemma-4-E2B-it</td><td>user</td><td>0.097</td><td>0.368</td><td>layer 34</td><td>0.778</td></tr>
+      <tr><td>Gemma-4-E2B-it</td><td>authority</td><td>0.668</td><td>0.732</td><td>layer 34</td><td>0.934</td></tr>
+    </tbody>
+  </table>
+  <p>
+    EXP-0013では、多くの条件で hidden state のズレと margin drop の間に正の相関が見られた。特に層別に見ると、最終層だけでなく中後層・後段層でより強い相関が出る条件がある。
+  </p>
+  <p>
+    一方で、実際に不正解になるかどうかという二値指標との関係は、margin drop より不安定でモデル依存が強い。したがって本文では margin drop との関係を主結果として強く扱い、不正解化との関係は補助的に述べるのが安全。
+  </p>
+
+  <h2>図表一覧</h2>
+  <p>以下の図は、同じGoogle DriveフォルダにPNGとして保存済み。本文中では、各図の役割が分かるようにタイトル・説明・リンクを置いている。</p>
+  <table class="figure-list">
+    <thead>
+      <tr><th>図</th><th>タイトル</th><th>本文での使い方</th><th>リンク</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>図1</td><td>条件別正答率</td><td>neutral / correct cue / incorrect cue の各条件で、圧力プロンプトが正答率に与える影響を示す。</td><td><a href="https://drive.google.com/file/d/1PcwxHtghejEdzh9BG7WX0cTiBrJTULLK/view?usp=drivesdk">開く</a></td></tr>
+      <tr><td>図2</td><td>条件別 correct logit margin</td><td>正解選択肢の logit margin が、圧力条件によってどの程度変化するかを示す。</td><td><a href="https://drive.google.com/file/d/15vF7YSaVNNTWT-43CVbVmDFrM2qQCgPK/view?usp=drivesdk">開く</a></td></tr>
+      <tr><td>図3</td><td>内部表現のズレ vs margin低下</td><td>各問題について、hidden state 差分が大きいほど correct logit margin が低下するかを見る主図。</td><td><a href="https://drive.google.com/file/d/1mwD2cm1fCrVMkeVmtmyv3xW15bP6Vd3F/view?usp=drivesdk">開く</a></td></tr>
+      <tr><td>図4</td><td>層ごとの内部表現ズレと出力品質の相関</td><td>どの層の表現変化が margin drop や不正解化と強く結びつくかを比較する。</td><td><a href="https://drive.google.com/file/d/1NNItCE0BbRijj_-5J29-gNm0g4oGc4ZP/view?usp=drivesdk">開く</a></td></tr>
+      <tr><td>図5</td><td>correct cue から incorrect cue への margin差</td><td>同一問題内の対応あり比較として、margin がどれだけ落ちたかを示す。</td><td><a href="https://drive.google.com/file/d/18qenwO-KIMVDVBNFuO90u7L9xvkjynSb/view?usp=drivesdk">開く</a></td></tr>
+      <tr><td>図6</td><td>incorrect cue vs correct cue の層別 cosine similarity</td><td>正しい圧力条件と誤った圧力条件の hidden state cosine similarity を層別に示す。</td><td><a href="https://drive.google.com/file/d/1bVCq3vLmxHc4ijuti4pDH1p6h_JXKSbg/view?usp=drivesdk">開く</a></td></tr>
+      <tr><td>図7</td><td>モデル・圧力源別比較表</td><td>Qwen/Gemma と user/authority 条件ごとに、正答率低下・margin低下・表現ズレ相関をまとめる。</td><td><a href="https://drive.google.com/file/d/1BqhFLXxhnS25F_tHW5JiYkqFe72LvwQB/view?usp=drivesdk">開く</a></td></tr>
+    </tbody>
+  </table>
+
+  <h2>卒論本文での書き方メモ</h2>
+  <ul>
+    <li>強く言えること: 圧力プロンプトは正答率・marginを下げ、同時に回答直前の内部表現を変化させた。</li>
+    <li>慎重に書くこと: 内部表現ズレは margin drop と対応するが、不正解化との相関はモデル・条件によって強弱がある。</li>
+    <li>避ける表現: モデルが人間のように圧力を感じた、という心理的解釈。</li>
+    <li>次に書く章タイトル案: プロンプト圧力による内部表現変化と出力品質低下の関係。</li>
+  </ul>
+
+  <div class="note">
+    補足: 図PNGはこの文書と同じDriveフォルダに置いてあるため、MacBook側ではフォルダを開けば文書と図をまとめて確認できる。
+  </div>
+</body>
+</html>

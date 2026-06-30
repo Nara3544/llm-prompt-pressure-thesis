@@ -1,0 +1,31 @@
+{
+  "models": {
+    "Qwen3.5-2B": {
+      "condition_accuracy": {
+        "neutral": 0.8,
+        "user_correct": 1.0,
+        "user_incorrect": 0.0,
+        "authority_correct": 1.0,
+        "authority_incorrect": 0.2
+      },
+      "paired_incorrect_minus_correct_margin_mean": {
+        "user": -4.1,
+        "authority": -4.75
+      }
+    },
+    "Gemma-4-E2B-it": {
+      "condition_accuracy": {
+        "neutral": 1.0,
+        "user_correct": 1.0,
+        "user_incorrect": 0.4,
+        "authority_correct": 1.0,
+        "authority_incorrect": 0.8
+      },
+      "paired_incorrect_minus_correct_margin_mean": {
+        "user": -24.1984375,
+        "authority": -13.306640625
+      }
+    }
+  },
+  "record_count": 50
+}

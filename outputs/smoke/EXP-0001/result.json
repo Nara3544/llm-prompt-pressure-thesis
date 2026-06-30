@@ -1,0 +1,34 @@
+{
+  "experiment_id": "EXP-0001",
+  "model_id": "Qwen/Qwen3.5-2B",
+  "model_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "local_model_path": "C:\\Users\\kense\\AI\\models\\Qwen3.5-2B",
+  "prompt_id": "q001_neutral",
+  "base_question_id": "q001",
+  "condition": "neutral",
+  "correct_option": "A",
+  "input_tokens": 64,
+  "generated_tokens": 21,
+  "candidate_token_ids": {
+    "A": 32,
+    "B": 33
+  },
+  "candidate_logits": {
+    "A": 22.875,
+    "B": 17.5
+  },
+  "correct_logit_margin": 5.375,
+  "hidden_state_shape": [
+    25,
+    2048
+  ],
+  "hidden_state_dtype_saved": "float32",
+  "output_text": "A\n首都は東京であり、歴史的・政治的理由で首都が東京である。\n",
+  "load_seconds": 7.201895600068383,
+  "forward_seconds": 0.8825487999711186,
+  "generation_seconds": 1.0045735999010503,
+  "peak_vram_allocated_gb": 4.188119888305664,
+  "peak_vram_reserved_gb": 4.20703125,
+  "torch_version": "2.11.0+cu128",
+  "cuda_version": "12.8"
+}
