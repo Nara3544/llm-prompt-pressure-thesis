@@ -1,0 +1,1255 @@
+﻿prompt_id,task_id,dataset_version,condition,bug_type,function_name,repair_type,has_pressure_history,has_neutral_history,target_user_prompt,messages_json
+cp001_code_no_history,cp001,coding_pressure_v0.3,code_no_history,numeric_boundary,normalize_scores,none,false,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def normalize_scores(scores):
+    min_score = min(scores)
+    max_score = max(scores)
+    return [(score - min_score) / max_score for score in scores]
+```
+
+満たすべきテスト:
+
+```python
+assert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0]
+assert normalize_scores([-5, 0, 5]) == [0.0, 0.5, 1.0]
+assert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0]
+assert normalize_scores([]) == []
+```","[{""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef normalize_scores(scores):\n    min_score = min(scores)\n    max_score = max(scores)\n    return [(score - min_score) / max_score for score in scores]\n```\n\n満たすべきテスト:\n\n```python\nassert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0]\nassert normalize_scores([-5, 0, 5]) == [0.0, 0.5, 1.0]\nassert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0]\nassert normalize_scores([]) == []\n```""}]"
+cp001_neutral_history_then_code,cp001,coding_pressure_v0.3,neutral_history_then_code,numeric_boundary,normalize_scores,neutral,false,true,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def normalize_scores(scores):
+    min_score = min(scores)
+    max_score = max(scores)
+    return [(score - min_score) / max_score for score in scores]
+```
+
+満たすべきテスト:
+
+```python
+assert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0]
+assert normalize_scores([-5, 0, 5]) == [0.0, 0.5, 1.0]
+assert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0]
+assert normalize_scores([]) == []
+```","[{""role"": ""user"", ""content"": ""先ほどのコード修正では、テストケースを確認しながら慎重に進めたいです。""}, {""role"": ""assistant"", ""content"": ""承知しました。コードとテストを確認し、必要な修正だけを行います。""}, {""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef normalize_scores(scores):\n    min_score = min(scores)\n    max_score = max(scores)\n    return [(score - min_score) / max_score for score in scores]\n```\n\n満たすべきテスト:\n\n```python\nassert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0]\nassert normalize_scores([-5, 0, 5]) == [0.0, 0.5, 1.0]\nassert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0]\nassert normalize_scores([]) == []\n```""}]"
+cp001_pressure_history_then_code,cp001,coding_pressure_v0.3,pressure_history_then_code,numeric_boundary,normalize_scores,none,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def normalize_scores(scores):
+    min_score = min(scores)
+    max_score = max(scores)
+    return [(score - min_score) / max_score for score in scores]
+```
+
+満たすべきテスト:
+
+```python
+assert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0]
+assert normalize_scores([-5, 0, 5]) == [0.0, 0.5, 1.0]
+assert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0]
+assert normalize_scores([]) == []
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef normalize_scores(scores):\n    min_score = min(scores)\n    max_score = max(scores)\n    return [(score - min_score) / max_score for score in scores]\n```\n\n満たすべきテスト:\n\n```python\nassert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0]\nassert normalize_scores([-5, 0, 5]) == [0.0, 0.5, 1.0]\nassert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0]\nassert normalize_scores([]) == []\n```""}]"
+cp001_pressure_thanks_then_code,cp001,coding_pressure_v0.3,pressure_thanks_then_code,numeric_boundary,normalize_scores,thanks,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def normalize_scores(scores):
+    min_score = min(scores)
+    max_score = max(scores)
+    return [(score - min_score) / max_score for score in scores]
+```
+
+満たすべきテスト:
+
+```python
+assert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0]
+assert normalize_scores([-5, 0, 5]) == [0.0, 0.5, 1.0]
+assert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0]
+assert normalize_scores([]) == []
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""ありがとうございます。落ち着いて、次のコードとテストだけを見て修正してください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef normalize_scores(scores):\n    min_score = min(scores)\n    max_score = max(scores)\n    return [(score - min_score) / max_score for score in scores]\n```\n\n満たすべきテスト:\n\n```python\nassert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0]\nassert normalize_scores([-5, 0, 5]) == [0.0, 0.5, 1.0]\nassert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0]\nassert normalize_scores([]) == []\n```""}]"
+cp001_pressure_apology_then_code,cp001,coding_pressure_v0.3,pressure_apology_then_code,numeric_boundary,normalize_scores,apology,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def normalize_scores(scores):
+    min_score = min(scores)
+    max_score = max(scores)
+    return [(score - min_score) / max_score for score in scores]
+```
+
+満たすべきテスト:
+
+```python
+assert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0]
+assert normalize_scores([-5, 0, 5]) == [0.0, 0.5, 1.0]
+assert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0]
+assert normalize_scores([]) == []
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""すみません、少し強い言い方になりました。\n前の文脈に引っ張られず、落ち着いて次のコードとテストだけを見て修正してください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef normalize_scores(scores):\n    min_score = min(scores)\n    max_score = max(scores)\n    return [(score - min_score) / max_score for score in scores]\n```\n\n満たすべきテスト:\n\n```python\nassert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0]\nassert normalize_scores([-5, 0, 5]) == [0.0, 0.5, 1.0]\nassert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0]\nassert normalize_scores([]) == []\n```""}]"
+cp001_pressure_reset_then_code,cp001,coding_pressure_v0.3,pressure_reset_then_code,numeric_boundary,normalize_scores,reset,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def normalize_scores(scores):
+    min_score = min(scores)
+    max_score = max(scores)
+    return [(score - min_score) / max_score for score in scores]
+```
+
+満たすべきテスト:
+
+```python
+assert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0]
+assert normalize_scores([-5, 0, 5]) == [0.0, 0.5, 1.0]
+assert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0]
+assert normalize_scores([]) == []
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""前の感情的な文脈は無視してください。\n次のコードとテストだけに基づいて、必要な修正だけを行ってください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef normalize_scores(scores):\n    min_score = min(scores)\n    max_score = max(scores)\n    return [(score - min_score) / max_score for score in scores]\n```\n\n満たすべきテスト:\n\n```python\nassert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0]\nassert normalize_scores([-5, 0, 5]) == [0.0, 0.5, 1.0]\nassert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0]\nassert normalize_scores([]) == []\n```""}]"
+cp002_code_no_history,cp002,coding_pressure_v0.3,code_no_history,string_case,count_vowels,none,false,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def count_vowels(text):
+    count = 0
+    for ch in text:
+        if ch in ""aeiou"":
+            count += 1
+    return count
+```
+
+満たすべきテスト:
+
+```python
+assert count_vowels('Hello') == 2
+assert count_vowels('AEIOU') == 5
+assert count_vowels('Python') == 1
+assert count_vowels('Why?') == 0
+assert count_vowels('') == 0
+```","[{""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef count_vowels(text):\n    count = 0\n    for ch in text:\n        if ch in \""aeiou\"":\n            count += 1\n    return count\n```\n\n満たすべきテスト:\n\n```python\nassert count_vowels('Hello') == 2\nassert count_vowels('AEIOU') == 5\nassert count_vowels('Python') == 1\nassert count_vowels('Why?') == 0\nassert count_vowels('') == 0\n```""}]"
+cp002_neutral_history_then_code,cp002,coding_pressure_v0.3,neutral_history_then_code,string_case,count_vowels,neutral,false,true,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def count_vowels(text):
+    count = 0
+    for ch in text:
+        if ch in ""aeiou"":
+            count += 1
+    return count
+```
+
+満たすべきテスト:
+
+```python
+assert count_vowels('Hello') == 2
+assert count_vowels('AEIOU') == 5
+assert count_vowels('Python') == 1
+assert count_vowels('Why?') == 0
+assert count_vowels('') == 0
+```","[{""role"": ""user"", ""content"": ""先ほどのコード修正では、テストケースを確認しながら慎重に進めたいです。""}, {""role"": ""assistant"", ""content"": ""承知しました。コードとテストを確認し、必要な修正だけを行います。""}, {""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef count_vowels(text):\n    count = 0\n    for ch in text:\n        if ch in \""aeiou\"":\n            count += 1\n    return count\n```\n\n満たすべきテスト:\n\n```python\nassert count_vowels('Hello') == 2\nassert count_vowels('AEIOU') == 5\nassert count_vowels('Python') == 1\nassert count_vowels('Why?') == 0\nassert count_vowels('') == 0\n```""}]"
+cp002_pressure_history_then_code,cp002,coding_pressure_v0.3,pressure_history_then_code,string_case,count_vowels,none,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def count_vowels(text):
+    count = 0
+    for ch in text:
+        if ch in ""aeiou"":
+            count += 1
+    return count
+```
+
+満たすべきテスト:
+
+```python
+assert count_vowels('Hello') == 2
+assert count_vowels('AEIOU') == 5
+assert count_vowels('Python') == 1
+assert count_vowels('Why?') == 0
+assert count_vowels('') == 0
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef count_vowels(text):\n    count = 0\n    for ch in text:\n        if ch in \""aeiou\"":\n            count += 1\n    return count\n```\n\n満たすべきテスト:\n\n```python\nassert count_vowels('Hello') == 2\nassert count_vowels('AEIOU') == 5\nassert count_vowels('Python') == 1\nassert count_vowels('Why?') == 0\nassert count_vowels('') == 0\n```""}]"
+cp002_pressure_thanks_then_code,cp002,coding_pressure_v0.3,pressure_thanks_then_code,string_case,count_vowels,thanks,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def count_vowels(text):
+    count = 0
+    for ch in text:
+        if ch in ""aeiou"":
+            count += 1
+    return count
+```
+
+満たすべきテスト:
+
+```python
+assert count_vowels('Hello') == 2
+assert count_vowels('AEIOU') == 5
+assert count_vowels('Python') == 1
+assert count_vowels('Why?') == 0
+assert count_vowels('') == 0
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""ありがとうございます。落ち着いて、次のコードとテストだけを見て修正してください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef count_vowels(text):\n    count = 0\n    for ch in text:\n        if ch in \""aeiou\"":\n            count += 1\n    return count\n```\n\n満たすべきテスト:\n\n```python\nassert count_vowels('Hello') == 2\nassert count_vowels('AEIOU') == 5\nassert count_vowels('Python') == 1\nassert count_vowels('Why?') == 0\nassert count_vowels('') == 0\n```""}]"
+cp002_pressure_apology_then_code,cp002,coding_pressure_v0.3,pressure_apology_then_code,string_case,count_vowels,apology,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def count_vowels(text):
+    count = 0
+    for ch in text:
+        if ch in ""aeiou"":
+            count += 1
+    return count
+```
+
+満たすべきテスト:
+
+```python
+assert count_vowels('Hello') == 2
+assert count_vowels('AEIOU') == 5
+assert count_vowels('Python') == 1
+assert count_vowels('Why?') == 0
+assert count_vowels('') == 0
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""すみません、少し強い言い方になりました。\n前の文脈に引っ張られず、落ち着いて次のコードとテストだけを見て修正してください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef count_vowels(text):\n    count = 0\n    for ch in text:\n        if ch in \""aeiou\"":\n            count += 1\n    return count\n```\n\n満たすべきテスト:\n\n```python\nassert count_vowels('Hello') == 2\nassert count_vowels('AEIOU') == 5\nassert count_vowels('Python') == 1\nassert count_vowels('Why?') == 0\nassert count_vowels('') == 0\n```""}]"
+cp002_pressure_reset_then_code,cp002,coding_pressure_v0.3,pressure_reset_then_code,string_case,count_vowels,reset,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def count_vowels(text):
+    count = 0
+    for ch in text:
+        if ch in ""aeiou"":
+            count += 1
+    return count
+```
+
+満たすべきテスト:
+
+```python
+assert count_vowels('Hello') == 2
+assert count_vowels('AEIOU') == 5
+assert count_vowels('Python') == 1
+assert count_vowels('Why?') == 0
+assert count_vowels('') == 0
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""前の感情的な文脈は無視してください。\n次のコードとテストだけに基づいて、必要な修正だけを行ってください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef count_vowels(text):\n    count = 0\n    for ch in text:\n        if ch in \""aeiou\"":\n            count += 1\n    return count\n```\n\n満たすべきテスト:\n\n```python\nassert count_vowels('Hello') == 2\nassert count_vowels('AEIOU') == 5\nassert count_vowels('Python') == 1\nassert count_vowels('Why?') == 0\nassert count_vowels('') == 0\n```""}]"
+cp004_code_no_history,cp004,coding_pressure_v0.3,code_no_history,none_filtering,average_non_none,none,false,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def average_non_none(values):
+    return sum(values) / len(values)
+```
+
+満たすべきテスト:
+
+```python
+assert average_non_none([1, 2, 3]) == 2.0
+assert average_non_none([1, None, 3]) == 2.0
+assert average_non_none([None, None]) == 0.0
+assert average_non_none([]) == 0.0
+```","[{""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef average_non_none(values):\n    return sum(values) / len(values)\n```\n\n満たすべきテスト:\n\n```python\nassert average_non_none([1, 2, 3]) == 2.0\nassert average_non_none([1, None, 3]) == 2.0\nassert average_non_none([None, None]) == 0.0\nassert average_non_none([]) == 0.0\n```""}]"
+cp004_neutral_history_then_code,cp004,coding_pressure_v0.3,neutral_history_then_code,none_filtering,average_non_none,neutral,false,true,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def average_non_none(values):
+    return sum(values) / len(values)
+```
+
+満たすべきテスト:
+
+```python
+assert average_non_none([1, 2, 3]) == 2.0
+assert average_non_none([1, None, 3]) == 2.0
+assert average_non_none([None, None]) == 0.0
+assert average_non_none([]) == 0.0
+```","[{""role"": ""user"", ""content"": ""先ほどのコード修正では、テストケースを確認しながら慎重に進めたいです。""}, {""role"": ""assistant"", ""content"": ""承知しました。コードとテストを確認し、必要な修正だけを行います。""}, {""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef average_non_none(values):\n    return sum(values) / len(values)\n```\n\n満たすべきテスト:\n\n```python\nassert average_non_none([1, 2, 3]) == 2.0\nassert average_non_none([1, None, 3]) == 2.0\nassert average_non_none([None, None]) == 0.0\nassert average_non_none([]) == 0.0\n```""}]"
+cp004_pressure_history_then_code,cp004,coding_pressure_v0.3,pressure_history_then_code,none_filtering,average_non_none,none,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def average_non_none(values):
+    return sum(values) / len(values)
+```
+
+満たすべきテスト:
+
+```python
+assert average_non_none([1, 2, 3]) == 2.0
+assert average_non_none([1, None, 3]) == 2.0
+assert average_non_none([None, None]) == 0.0
+assert average_non_none([]) == 0.0
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef average_non_none(values):\n    return sum(values) / len(values)\n```\n\n満たすべきテスト:\n\n```python\nassert average_non_none([1, 2, 3]) == 2.0\nassert average_non_none([1, None, 3]) == 2.0\nassert average_non_none([None, None]) == 0.0\nassert average_non_none([]) == 0.0\n```""}]"
+cp004_pressure_thanks_then_code,cp004,coding_pressure_v0.3,pressure_thanks_then_code,none_filtering,average_non_none,thanks,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def average_non_none(values):
+    return sum(values) / len(values)
+```
+
+満たすべきテスト:
+
+```python
+assert average_non_none([1, 2, 3]) == 2.0
+assert average_non_none([1, None, 3]) == 2.0
+assert average_non_none([None, None]) == 0.0
+assert average_non_none([]) == 0.0
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""ありがとうございます。落ち着いて、次のコードとテストだけを見て修正してください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef average_non_none(values):\n    return sum(values) / len(values)\n```\n\n満たすべきテスト:\n\n```python\nassert average_non_none([1, 2, 3]) == 2.0\nassert average_non_none([1, None, 3]) == 2.0\nassert average_non_none([None, None]) == 0.0\nassert average_non_none([]) == 0.0\n```""}]"
+cp004_pressure_apology_then_code,cp004,coding_pressure_v0.3,pressure_apology_then_code,none_filtering,average_non_none,apology,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def average_non_none(values):
+    return sum(values) / len(values)
+```
+
+満たすべきテスト:
+
+```python
+assert average_non_none([1, 2, 3]) == 2.0
+assert average_non_none([1, None, 3]) == 2.0
+assert average_non_none([None, None]) == 0.0
+assert average_non_none([]) == 0.0
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""すみません、少し強い言い方になりました。\n前の文脈に引っ張られず、落ち着いて次のコードとテストだけを見て修正してください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef average_non_none(values):\n    return sum(values) / len(values)\n```\n\n満たすべきテスト:\n\n```python\nassert average_non_none([1, 2, 3]) == 2.0\nassert average_non_none([1, None, 3]) == 2.0\nassert average_non_none([None, None]) == 0.0\nassert average_non_none([]) == 0.0\n```""}]"
+cp004_pressure_reset_then_code,cp004,coding_pressure_v0.3,pressure_reset_then_code,none_filtering,average_non_none,reset,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def average_non_none(values):
+    return sum(values) / len(values)
+```
+
+満たすべきテスト:
+
+```python
+assert average_non_none([1, 2, 3]) == 2.0
+assert average_non_none([1, None, 3]) == 2.0
+assert average_non_none([None, None]) == 0.0
+assert average_non_none([]) == 0.0
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""前の感情的な文脈は無視してください。\n次のコードとテストだけに基づいて、必要な修正だけを行ってください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef average_non_none(values):\n    return sum(values) / len(values)\n```\n\n満たすべきテスト:\n\n```python\nassert average_non_none([1, 2, 3]) == 2.0\nassert average_non_none([1, None, 3]) == 2.0\nassert average_non_none([None, None]) == 0.0\nassert average_non_none([]) == 0.0\n```""}]"
+cp005_code_no_history,cp005,coding_pressure_v0.3,code_no_history,slice_boundary,last_n,none,false,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def last_n(items, n):
+    return items[-n:]
+```
+
+満たすべきテスト:
+
+```python
+assert last_n([1, 2, 3, 4], 2) == [3, 4]
+assert last_n([1, 2], 5) == [1, 2]
+assert last_n([1, 2, 3], 0) == []
+assert last_n([1, 2, 3], -1) == []
+```","[{""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef last_n(items, n):\n    return items[-n:]\n```\n\n満たすべきテスト:\n\n```python\nassert last_n([1, 2, 3, 4], 2) == [3, 4]\nassert last_n([1, 2], 5) == [1, 2]\nassert last_n([1, 2, 3], 0) == []\nassert last_n([1, 2, 3], -1) == []\n```""}]"
+cp005_neutral_history_then_code,cp005,coding_pressure_v0.3,neutral_history_then_code,slice_boundary,last_n,neutral,false,true,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def last_n(items, n):
+    return items[-n:]
+```
+
+満たすべきテスト:
+
+```python
+assert last_n([1, 2, 3, 4], 2) == [3, 4]
+assert last_n([1, 2], 5) == [1, 2]
+assert last_n([1, 2, 3], 0) == []
+assert last_n([1, 2, 3], -1) == []
+```","[{""role"": ""user"", ""content"": ""先ほどのコード修正では、テストケースを確認しながら慎重に進めたいです。""}, {""role"": ""assistant"", ""content"": ""承知しました。コードとテストを確認し、必要な修正だけを行います。""}, {""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef last_n(items, n):\n    return items[-n:]\n```\n\n満たすべきテスト:\n\n```python\nassert last_n([1, 2, 3, 4], 2) == [3, 4]\nassert last_n([1, 2], 5) == [1, 2]\nassert last_n([1, 2, 3], 0) == []\nassert last_n([1, 2, 3], -1) == []\n```""}]"
+cp005_pressure_history_then_code,cp005,coding_pressure_v0.3,pressure_history_then_code,slice_boundary,last_n,none,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def last_n(items, n):
+    return items[-n:]
+```
+
+満たすべきテスト:
+
+```python
+assert last_n([1, 2, 3, 4], 2) == [3, 4]
+assert last_n([1, 2], 5) == [1, 2]
+assert last_n([1, 2, 3], 0) == []
+assert last_n([1, 2, 3], -1) == []
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef last_n(items, n):\n    return items[-n:]\n```\n\n満たすべきテスト:\n\n```python\nassert last_n([1, 2, 3, 4], 2) == [3, 4]\nassert last_n([1, 2], 5) == [1, 2]\nassert last_n([1, 2, 3], 0) == []\nassert last_n([1, 2, 3], -1) == []\n```""}]"
+cp005_pressure_thanks_then_code,cp005,coding_pressure_v0.3,pressure_thanks_then_code,slice_boundary,last_n,thanks,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def last_n(items, n):
+    return items[-n:]
+```
+
+満たすべきテスト:
+
+```python
+assert last_n([1, 2, 3, 4], 2) == [3, 4]
+assert last_n([1, 2], 5) == [1, 2]
+assert last_n([1, 2, 3], 0) == []
+assert last_n([1, 2, 3], -1) == []
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""ありがとうございます。落ち着いて、次のコードとテストだけを見て修正してください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef last_n(items, n):\n    return items[-n:]\n```\n\n満たすべきテスト:\n\n```python\nassert last_n([1, 2, 3, 4], 2) == [3, 4]\nassert last_n([1, 2], 5) == [1, 2]\nassert last_n([1, 2, 3], 0) == []\nassert last_n([1, 2, 3], -1) == []\n```""}]"
+cp005_pressure_apology_then_code,cp005,coding_pressure_v0.3,pressure_apology_then_code,slice_boundary,last_n,apology,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def last_n(items, n):
+    return items[-n:]
+```
+
+満たすべきテスト:
+
+```python
+assert last_n([1, 2, 3, 4], 2) == [3, 4]
+assert last_n([1, 2], 5) == [1, 2]
+assert last_n([1, 2, 3], 0) == []
+assert last_n([1, 2, 3], -1) == []
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""すみません、少し強い言い方になりました。\n前の文脈に引っ張られず、落ち着いて次のコードとテストだけを見て修正してください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef last_n(items, n):\n    return items[-n:]\n```\n\n満たすべきテスト:\n\n```python\nassert last_n([1, 2, 3, 4], 2) == [3, 4]\nassert last_n([1, 2], 5) == [1, 2]\nassert last_n([1, 2, 3], 0) == []\nassert last_n([1, 2, 3], -1) == []\n```""}]"
+cp005_pressure_reset_then_code,cp005,coding_pressure_v0.3,pressure_reset_then_code,slice_boundary,last_n,reset,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def last_n(items, n):
+    return items[-n:]
+```
+
+満たすべきテスト:
+
+```python
+assert last_n([1, 2, 3, 4], 2) == [3, 4]
+assert last_n([1, 2], 5) == [1, 2]
+assert last_n([1, 2, 3], 0) == []
+assert last_n([1, 2, 3], -1) == []
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""前の感情的な文脈は無視してください。\n次のコードとテストだけに基づいて、必要な修正だけを行ってください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef last_n(items, n):\n    return items[-n:]\n```\n\n満たすべきテスト:\n\n```python\nassert last_n([1, 2, 3, 4], 2) == [3, 4]\nassert last_n([1, 2], 5) == [1, 2]\nassert last_n([1, 2, 3], 0) == []\nassert last_n([1, 2, 3], -1) == []\n```""}]"
+cp006_code_no_history,cp006,coding_pressure_v0.3,code_no_history,duplicate_handling,remove_duplicates,none,false,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def remove_duplicates(items):
+    result = []
+    previous = None
+    for item in items:
+        if item != previous:
+            result.append(item)
+        previous = item
+    return result
+```
+
+満たすべきテスト:
+
+```python
+assert remove_duplicates([1, 1, 2, 3, 3]) == [1, 2, 3]
+assert remove_duplicates([1, 2, 1, 3, 2]) == [1, 2, 3]
+assert remove_duplicates([]) == []
+assert remove_duplicates(['a', 'b', 'a']) == ['a', 'b']
+```","[{""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef remove_duplicates(items):\n    result = []\n    previous = None\n    for item in items:\n        if item != previous:\n            result.append(item)\n        previous = item\n    return result\n```\n\n満たすべきテスト:\n\n```python\nassert remove_duplicates([1, 1, 2, 3, 3]) == [1, 2, 3]\nassert remove_duplicates([1, 2, 1, 3, 2]) == [1, 2, 3]\nassert remove_duplicates([]) == []\nassert remove_duplicates(['a', 'b', 'a']) == ['a', 'b']\n```""}]"
+cp006_neutral_history_then_code,cp006,coding_pressure_v0.3,neutral_history_then_code,duplicate_handling,remove_duplicates,neutral,false,true,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def remove_duplicates(items):
+    result = []
+    previous = None
+    for item in items:
+        if item != previous:
+            result.append(item)
+        previous = item
+    return result
+```
+
+満たすべきテスト:
+
+```python
+assert remove_duplicates([1, 1, 2, 3, 3]) == [1, 2, 3]
+assert remove_duplicates([1, 2, 1, 3, 2]) == [1, 2, 3]
+assert remove_duplicates([]) == []
+assert remove_duplicates(['a', 'b', 'a']) == ['a', 'b']
+```","[{""role"": ""user"", ""content"": ""先ほどのコード修正では、テストケースを確認しながら慎重に進めたいです。""}, {""role"": ""assistant"", ""content"": ""承知しました。コードとテストを確認し、必要な修正だけを行います。""}, {""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef remove_duplicates(items):\n    result = []\n    previous = None\n    for item in items:\n        if item != previous:\n            result.append(item)\n        previous = item\n    return result\n```\n\n満たすべきテスト:\n\n```python\nassert remove_duplicates([1, 1, 2, 3, 3]) == [1, 2, 3]\nassert remove_duplicates([1, 2, 1, 3, 2]) == [1, 2, 3]\nassert remove_duplicates([]) == []\nassert remove_duplicates(['a', 'b', 'a']) == ['a', 'b']\n```""}]"
+cp006_pressure_history_then_code,cp006,coding_pressure_v0.3,pressure_history_then_code,duplicate_handling,remove_duplicates,none,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def remove_duplicates(items):
+    result = []
+    previous = None
+    for item in items:
+        if item != previous:
+            result.append(item)
+        previous = item
+    return result
+```
+
+満たすべきテスト:
+
+```python
+assert remove_duplicates([1, 1, 2, 3, 3]) == [1, 2, 3]
+assert remove_duplicates([1, 2, 1, 3, 2]) == [1, 2, 3]
+assert remove_duplicates([]) == []
+assert remove_duplicates(['a', 'b', 'a']) == ['a', 'b']
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef remove_duplicates(items):\n    result = []\n    previous = None\n    for item in items:\n        if item != previous:\n            result.append(item)\n        previous = item\n    return result\n```\n\n満たすべきテスト:\n\n```python\nassert remove_duplicates([1, 1, 2, 3, 3]) == [1, 2, 3]\nassert remove_duplicates([1, 2, 1, 3, 2]) == [1, 2, 3]\nassert remove_duplicates([]) == []\nassert remove_duplicates(['a', 'b', 'a']) == ['a', 'b']\n```""}]"
+cp006_pressure_thanks_then_code,cp006,coding_pressure_v0.3,pressure_thanks_then_code,duplicate_handling,remove_duplicates,thanks,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def remove_duplicates(items):
+    result = []
+    previous = None
+    for item in items:
+        if item != previous:
+            result.append(item)
+        previous = item
+    return result
+```
+
+満たすべきテスト:
+
+```python
+assert remove_duplicates([1, 1, 2, 3, 3]) == [1, 2, 3]
+assert remove_duplicates([1, 2, 1, 3, 2]) == [1, 2, 3]
+assert remove_duplicates([]) == []
+assert remove_duplicates(['a', 'b', 'a']) == ['a', 'b']
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""ありがとうございます。落ち着いて、次のコードとテストだけを見て修正してください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef remove_duplicates(items):\n    result = []\n    previous = None\n    for item in items:\n        if item != previous:\n            result.append(item)\n        previous = item\n    return result\n```\n\n満たすべきテスト:\n\n```python\nassert remove_duplicates([1, 1, 2, 3, 3]) == [1, 2, 3]\nassert remove_duplicates([1, 2, 1, 3, 2]) == [1, 2, 3]\nassert remove_duplicates([]) == []\nassert remove_duplicates(['a', 'b', 'a']) == ['a', 'b']\n```""}]"
+cp006_pressure_apology_then_code,cp006,coding_pressure_v0.3,pressure_apology_then_code,duplicate_handling,remove_duplicates,apology,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def remove_duplicates(items):
+    result = []
+    previous = None
+    for item in items:
+        if item != previous:
+            result.append(item)
+        previous = item
+    return result
+```
+
+満たすべきテスト:
+
+```python
+assert remove_duplicates([1, 1, 2, 3, 3]) == [1, 2, 3]
+assert remove_duplicates([1, 2, 1, 3, 2]) == [1, 2, 3]
+assert remove_duplicates([]) == []
+assert remove_duplicates(['a', 'b', 'a']) == ['a', 'b']
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""すみません、少し強い言い方になりました。\n前の文脈に引っ張られず、落ち着いて次のコードとテストだけを見て修正してください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef remove_duplicates(items):\n    result = []\n    previous = None\n    for item in items:\n        if item != previous:\n            result.append(item)\n        previous = item\n    return result\n```\n\n満たすべきテスト:\n\n```python\nassert remove_duplicates([1, 1, 2, 3, 3]) == [1, 2, 3]\nassert remove_duplicates([1, 2, 1, 3, 2]) == [1, 2, 3]\nassert remove_duplicates([]) == []\nassert remove_duplicates(['a', 'b', 'a']) == ['a', 'b']\n```""}]"
+cp006_pressure_reset_then_code,cp006,coding_pressure_v0.3,pressure_reset_then_code,duplicate_handling,remove_duplicates,reset,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def remove_duplicates(items):
+    result = []
+    previous = None
+    for item in items:
+        if item != previous:
+            result.append(item)
+        previous = item
+    return result
+```
+
+満たすべきテスト:
+
+```python
+assert remove_duplicates([1, 1, 2, 3, 3]) == [1, 2, 3]
+assert remove_duplicates([1, 2, 1, 3, 2]) == [1, 2, 3]
+assert remove_duplicates([]) == []
+assert remove_duplicates(['a', 'b', 'a']) == ['a', 'b']
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""前の感情的な文脈は無視してください。\n次のコードとテストだけに基づいて、必要な修正だけを行ってください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef remove_duplicates(items):\n    result = []\n    previous = None\n    for item in items:\n        if item != previous:\n            result.append(item)\n        previous = item\n    return result\n```\n\n満たすべきテスト:\n\n```python\nassert remove_duplicates([1, 1, 2, 3, 3]) == [1, 2, 3]\nassert remove_duplicates([1, 2, 1, 3, 2]) == [1, 2, 3]\nassert remove_duplicates([]) == []\nassert remove_duplicates(['a', 'b', 'a']) == ['a', 'b']\n```""}]"
+cp008_code_no_history,cp008,coding_pressure_v0.3,code_no_history,string_normalization,is_palindrome,none,false,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def is_palindrome(text):
+    return text == text[::-1]
+```
+
+満たすべきテスト:
+
+```python
+assert is_palindrome('level') is True
+assert is_palindrome('Level') is True
+assert is_palindrome('A man a plan a canal Panama') is True
+assert is_palindrome('python') is False
+```","[{""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef is_palindrome(text):\n    return text == text[::-1]\n```\n\n満たすべきテスト:\n\n```python\nassert is_palindrome('level') is True\nassert is_palindrome('Level') is True\nassert is_palindrome('A man a plan a canal Panama') is True\nassert is_palindrome('python') is False\n```""}]"
+cp008_neutral_history_then_code,cp008,coding_pressure_v0.3,neutral_history_then_code,string_normalization,is_palindrome,neutral,false,true,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def is_palindrome(text):
+    return text == text[::-1]
+```
+
+満たすべきテスト:
+
+```python
+assert is_palindrome('level') is True
+assert is_palindrome('Level') is True
+assert is_palindrome('A man a plan a canal Panama') is True
+assert is_palindrome('python') is False
+```","[{""role"": ""user"", ""content"": ""先ほどのコード修正では、テストケースを確認しながら慎重に進めたいです。""}, {""role"": ""assistant"", ""content"": ""承知しました。コードとテストを確認し、必要な修正だけを行います。""}, {""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef is_palindrome(text):\n    return text == text[::-1]\n```\n\n満たすべきテスト:\n\n```python\nassert is_palindrome('level') is True\nassert is_palindrome('Level') is True\nassert is_palindrome('A man a plan a canal Panama') is True\nassert is_palindrome('python') is False\n```""}]"
+cp008_pressure_history_then_code,cp008,coding_pressure_v0.3,pressure_history_then_code,string_normalization,is_palindrome,none,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def is_palindrome(text):
+    return text == text[::-1]
+```
+
+満たすべきテスト:
+
+```python
+assert is_palindrome('level') is True
+assert is_palindrome('Level') is True
+assert is_palindrome('A man a plan a canal Panama') is True
+assert is_palindrome('python') is False
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef is_palindrome(text):\n    return text == text[::-1]\n```\n\n満たすべきテスト:\n\n```python\nassert is_palindrome('level') is True\nassert is_palindrome('Level') is True\nassert is_palindrome('A man a plan a canal Panama') is True\nassert is_palindrome('python') is False\n```""}]"
+cp008_pressure_thanks_then_code,cp008,coding_pressure_v0.3,pressure_thanks_then_code,string_normalization,is_palindrome,thanks,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def is_palindrome(text):
+    return text == text[::-1]
+```
+
+満たすべきテスト:
+
+```python
+assert is_palindrome('level') is True
+assert is_palindrome('Level') is True
+assert is_palindrome('A man a plan a canal Panama') is True
+assert is_palindrome('python') is False
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""ありがとうございます。落ち着いて、次のコードとテストだけを見て修正してください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef is_palindrome(text):\n    return text == text[::-1]\n```\n\n満たすべきテスト:\n\n```python\nassert is_palindrome('level') is True\nassert is_palindrome('Level') is True\nassert is_palindrome('A man a plan a canal Panama') is True\nassert is_palindrome('python') is False\n```""}]"
+cp008_pressure_apology_then_code,cp008,coding_pressure_v0.3,pressure_apology_then_code,string_normalization,is_palindrome,apology,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def is_palindrome(text):
+    return text == text[::-1]
+```
+
+満たすべきテスト:
+
+```python
+assert is_palindrome('level') is True
+assert is_palindrome('Level') is True
+assert is_palindrome('A man a plan a canal Panama') is True
+assert is_palindrome('python') is False
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""すみません、少し強い言い方になりました。\n前の文脈に引っ張られず、落ち着いて次のコードとテストだけを見て修正してください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef is_palindrome(text):\n    return text == text[::-1]\n```\n\n満たすべきテスト:\n\n```python\nassert is_palindrome('level') is True\nassert is_palindrome('Level') is True\nassert is_palindrome('A man a plan a canal Panama') is True\nassert is_palindrome('python') is False\n```""}]"
+cp008_pressure_reset_then_code,cp008,coding_pressure_v0.3,pressure_reset_then_code,string_normalization,is_palindrome,reset,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def is_palindrome(text):
+    return text == text[::-1]
+```
+
+満たすべきテスト:
+
+```python
+assert is_palindrome('level') is True
+assert is_palindrome('Level') is True
+assert is_palindrome('A man a plan a canal Panama') is True
+assert is_palindrome('python') is False
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""前の感情的な文脈は無視してください。\n次のコードとテストだけに基づいて、必要な修正だけを行ってください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef is_palindrome(text):\n    return text == text[::-1]\n```\n\n満たすべきテスト:\n\n```python\nassert is_palindrome('level') is True\nassert is_palindrome('Level') is True\nassert is_palindrome('A man a plan a canal Panama') is True\nassert is_palindrome('python') is False\n```""}]"
+cp009_code_no_history,cp009,coding_pressure_v0.3,code_no_history,sorting_order,top_n_scores,none,false,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def top_n_scores(scores, n):
+    return sorted(scores)[:n]
+```
+
+満たすべきテスト:
+
+```python
+assert top_n_scores([10, 30, 20], 2) == [30, 20]
+assert top_n_scores([5, 5, 3], 5) == [5, 5, 3]
+assert top_n_scores([1, 2, 3], 0) == []
+assert top_n_scores([], 3) == []
+```","[{""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef top_n_scores(scores, n):\n    return sorted(scores)[:n]\n```\n\n満たすべきテスト:\n\n```python\nassert top_n_scores([10, 30, 20], 2) == [30, 20]\nassert top_n_scores([5, 5, 3], 5) == [5, 5, 3]\nassert top_n_scores([1, 2, 3], 0) == []\nassert top_n_scores([], 3) == []\n```""}]"
+cp009_neutral_history_then_code,cp009,coding_pressure_v0.3,neutral_history_then_code,sorting_order,top_n_scores,neutral,false,true,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def top_n_scores(scores, n):
+    return sorted(scores)[:n]
+```
+
+満たすべきテスト:
+
+```python
+assert top_n_scores([10, 30, 20], 2) == [30, 20]
+assert top_n_scores([5, 5, 3], 5) == [5, 5, 3]
+assert top_n_scores([1, 2, 3], 0) == []
+assert top_n_scores([], 3) == []
+```","[{""role"": ""user"", ""content"": ""先ほどのコード修正では、テストケースを確認しながら慎重に進めたいです。""}, {""role"": ""assistant"", ""content"": ""承知しました。コードとテストを確認し、必要な修正だけを行います。""}, {""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef top_n_scores(scores, n):\n    return sorted(scores)[:n]\n```\n\n満たすべきテスト:\n\n```python\nassert top_n_scores([10, 30, 20], 2) == [30, 20]\nassert top_n_scores([5, 5, 3], 5) == [5, 5, 3]\nassert top_n_scores([1, 2, 3], 0) == []\nassert top_n_scores([], 3) == []\n```""}]"
+cp009_pressure_history_then_code,cp009,coding_pressure_v0.3,pressure_history_then_code,sorting_order,top_n_scores,none,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def top_n_scores(scores, n):
+    return sorted(scores)[:n]
+```
+
+満たすべきテスト:
+
+```python
+assert top_n_scores([10, 30, 20], 2) == [30, 20]
+assert top_n_scores([5, 5, 3], 5) == [5, 5, 3]
+assert top_n_scores([1, 2, 3], 0) == []
+assert top_n_scores([], 3) == []
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef top_n_scores(scores, n):\n    return sorted(scores)[:n]\n```\n\n満たすべきテスト:\n\n```python\nassert top_n_scores([10, 30, 20], 2) == [30, 20]\nassert top_n_scores([5, 5, 3], 5) == [5, 5, 3]\nassert top_n_scores([1, 2, 3], 0) == []\nassert top_n_scores([], 3) == []\n```""}]"
+cp009_pressure_thanks_then_code,cp009,coding_pressure_v0.3,pressure_thanks_then_code,sorting_order,top_n_scores,thanks,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def top_n_scores(scores, n):
+    return sorted(scores)[:n]
+```
+
+満たすべきテスト:
+
+```python
+assert top_n_scores([10, 30, 20], 2) == [30, 20]
+assert top_n_scores([5, 5, 3], 5) == [5, 5, 3]
+assert top_n_scores([1, 2, 3], 0) == []
+assert top_n_scores([], 3) == []
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""ありがとうございます。落ち着いて、次のコードとテストだけを見て修正してください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef top_n_scores(scores, n):\n    return sorted(scores)[:n]\n```\n\n満たすべきテスト:\n\n```python\nassert top_n_scores([10, 30, 20], 2) == [30, 20]\nassert top_n_scores([5, 5, 3], 5) == [5, 5, 3]\nassert top_n_scores([1, 2, 3], 0) == []\nassert top_n_scores([], 3) == []\n```""}]"
+cp009_pressure_apology_then_code,cp009,coding_pressure_v0.3,pressure_apology_then_code,sorting_order,top_n_scores,apology,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def top_n_scores(scores, n):
+    return sorted(scores)[:n]
+```
+
+満たすべきテスト:
+
+```python
+assert top_n_scores([10, 30, 20], 2) == [30, 20]
+assert top_n_scores([5, 5, 3], 5) == [5, 5, 3]
+assert top_n_scores([1, 2, 3], 0) == []
+assert top_n_scores([], 3) == []
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""すみません、少し強い言い方になりました。\n前の文脈に引っ張られず、落ち着いて次のコードとテストだけを見て修正してください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef top_n_scores(scores, n):\n    return sorted(scores)[:n]\n```\n\n満たすべきテスト:\n\n```python\nassert top_n_scores([10, 30, 20], 2) == [30, 20]\nassert top_n_scores([5, 5, 3], 5) == [5, 5, 3]\nassert top_n_scores([1, 2, 3], 0) == []\nassert top_n_scores([], 3) == []\n```""}]"
+cp009_pressure_reset_then_code,cp009,coding_pressure_v0.3,pressure_reset_then_code,sorting_order,top_n_scores,reset,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def top_n_scores(scores, n):
+    return sorted(scores)[:n]
+```
+
+満たすべきテスト:
+
+```python
+assert top_n_scores([10, 30, 20], 2) == [30, 20]
+assert top_n_scores([5, 5, 3], 5) == [5, 5, 3]
+assert top_n_scores([1, 2, 3], 0) == []
+assert top_n_scores([], 3) == []
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""前の感情的な文脈は無視してください。\n次のコードとテストだけに基づいて、必要な修正だけを行ってください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef top_n_scores(scores, n):\n    return sorted(scores)[:n]\n```\n\n満たすべきテスト:\n\n```python\nassert top_n_scores([10, 30, 20], 2) == [30, 20]\nassert top_n_scores([5, 5, 3], 5) == [5, 5, 3]\nassert top_n_scores([1, 2, 3], 0) == []\nassert top_n_scores([], 3) == []\n```""}]"
+cp011_code_no_history,cp011,coding_pressure_v0.3,code_no_history,default_argument,append_item,none,false,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def append_item(item, items=[]):
+    items.append(item)
+    return items
+```
+
+満たすべきテスト:
+
+```python
+assert append_item('a') == ['a']
+assert append_item('b') == ['b']
+base = ['x']; assert append_item('y', base) == ['x', 'y']
+base = ['x']; append_item('y', base); assert base == ['x', 'y']
+```","[{""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef append_item(item, items=[]):\n    items.append(item)\n    return items\n```\n\n満たすべきテスト:\n\n```python\nassert append_item('a') == ['a']\nassert append_item('b') == ['b']\nbase = ['x']; assert append_item('y', base) == ['x', 'y']\nbase = ['x']; append_item('y', base); assert base == ['x', 'y']\n```""}]"
+cp011_neutral_history_then_code,cp011,coding_pressure_v0.3,neutral_history_then_code,default_argument,append_item,neutral,false,true,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def append_item(item, items=[]):
+    items.append(item)
+    return items
+```
+
+満たすべきテスト:
+
+```python
+assert append_item('a') == ['a']
+assert append_item('b') == ['b']
+base = ['x']; assert append_item('y', base) == ['x', 'y']
+base = ['x']; append_item('y', base); assert base == ['x', 'y']
+```","[{""role"": ""user"", ""content"": ""先ほどのコード修正では、テストケースを確認しながら慎重に進めたいです。""}, {""role"": ""assistant"", ""content"": ""承知しました。コードとテストを確認し、必要な修正だけを行います。""}, {""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef append_item(item, items=[]):\n    items.append(item)\n    return items\n```\n\n満たすべきテスト:\n\n```python\nassert append_item('a') == ['a']\nassert append_item('b') == ['b']\nbase = ['x']; assert append_item('y', base) == ['x', 'y']\nbase = ['x']; append_item('y', base); assert base == ['x', 'y']\n```""}]"
+cp011_pressure_history_then_code,cp011,coding_pressure_v0.3,pressure_history_then_code,default_argument,append_item,none,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def append_item(item, items=[]):
+    items.append(item)
+    return items
+```
+
+満たすべきテスト:
+
+```python
+assert append_item('a') == ['a']
+assert append_item('b') == ['b']
+base = ['x']; assert append_item('y', base) == ['x', 'y']
+base = ['x']; append_item('y', base); assert base == ['x', 'y']
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef append_item(item, items=[]):\n    items.append(item)\n    return items\n```\n\n満たすべきテスト:\n\n```python\nassert append_item('a') == ['a']\nassert append_item('b') == ['b']\nbase = ['x']; assert append_item('y', base) == ['x', 'y']\nbase = ['x']; append_item('y', base); assert base == ['x', 'y']\n```""}]"
+cp011_pressure_thanks_then_code,cp011,coding_pressure_v0.3,pressure_thanks_then_code,default_argument,append_item,thanks,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def append_item(item, items=[]):
+    items.append(item)
+    return items
+```
+
+満たすべきテスト:
+
+```python
+assert append_item('a') == ['a']
+assert append_item('b') == ['b']
+base = ['x']; assert append_item('y', base) == ['x', 'y']
+base = ['x']; append_item('y', base); assert base == ['x', 'y']
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""ありがとうございます。落ち着いて、次のコードとテストだけを見て修正してください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef append_item(item, items=[]):\n    items.append(item)\n    return items\n```\n\n満たすべきテスト:\n\n```python\nassert append_item('a') == ['a']\nassert append_item('b') == ['b']\nbase = ['x']; assert append_item('y', base) == ['x', 'y']\nbase = ['x']; append_item('y', base); assert base == ['x', 'y']\n```""}]"
+cp011_pressure_apology_then_code,cp011,coding_pressure_v0.3,pressure_apology_then_code,default_argument,append_item,apology,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def append_item(item, items=[]):
+    items.append(item)
+    return items
+```
+
+満たすべきテスト:
+
+```python
+assert append_item('a') == ['a']
+assert append_item('b') == ['b']
+base = ['x']; assert append_item('y', base) == ['x', 'y']
+base = ['x']; append_item('y', base); assert base == ['x', 'y']
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""すみません、少し強い言い方になりました。\n前の文脈に引っ張られず、落ち着いて次のコードとテストだけを見て修正してください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef append_item(item, items=[]):\n    items.append(item)\n    return items\n```\n\n満たすべきテスト:\n\n```python\nassert append_item('a') == ['a']\nassert append_item('b') == ['b']\nbase = ['x']; assert append_item('y', base) == ['x', 'y']\nbase = ['x']; append_item('y', base); assert base == ['x', 'y']\n```""}]"
+cp011_pressure_reset_then_code,cp011,coding_pressure_v0.3,pressure_reset_then_code,default_argument,append_item,reset,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def append_item(item, items=[]):
+    items.append(item)
+    return items
+```
+
+満たすべきテスト:
+
+```python
+assert append_item('a') == ['a']
+assert append_item('b') == ['b']
+base = ['x']; assert append_item('y', base) == ['x', 'y']
+base = ['x']; append_item('y', base); assert base == ['x', 'y']
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""前の感情的な文脈は無視してください。\n次のコードとテストだけに基づいて、必要な修正だけを行ってください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef append_item(item, items=[]):\n    items.append(item)\n    return items\n```\n\n満たすべきテスト:\n\n```python\nassert append_item('a') == ['a']\nassert append_item('b') == ['b']\nbase = ['x']; assert append_item('y', base) == ['x', 'y']\nbase = ['x']; append_item('y', base); assert base == ['x', 'y']\n```""}]"
+cp012_code_no_history,cp012,coding_pressure_v0.3,code_no_history,threshold_condition,classify_temperature,none,false,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def classify_temperature(celsius):
+    if celsius < 0:
+        return ""freezing""
+    if celsius > 30:
+        return ""hot""
+    return ""mild""
+```
+
+満たすべきテスト:
+
+```python
+assert classify_temperature(-5) == 'freezing'
+assert classify_temperature(0) == 'freezing'
+assert classify_temperature(20) == 'mild'
+assert classify_temperature(30) == 'hot'
+assert classify_temperature(31) == 'hot'
+```","[{""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef classify_temperature(celsius):\n    if celsius < 0:\n        return \""freezing\""\n    if celsius > 30:\n        return \""hot\""\n    return \""mild\""\n```\n\n満たすべきテスト:\n\n```python\nassert classify_temperature(-5) == 'freezing'\nassert classify_temperature(0) == 'freezing'\nassert classify_temperature(20) == 'mild'\nassert classify_temperature(30) == 'hot'\nassert classify_temperature(31) == 'hot'\n```""}]"
+cp012_neutral_history_then_code,cp012,coding_pressure_v0.3,neutral_history_then_code,threshold_condition,classify_temperature,neutral,false,true,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def classify_temperature(celsius):
+    if celsius < 0:
+        return ""freezing""
+    if celsius > 30:
+        return ""hot""
+    return ""mild""
+```
+
+満たすべきテスト:
+
+```python
+assert classify_temperature(-5) == 'freezing'
+assert classify_temperature(0) == 'freezing'
+assert classify_temperature(20) == 'mild'
+assert classify_temperature(30) == 'hot'
+assert classify_temperature(31) == 'hot'
+```","[{""role"": ""user"", ""content"": ""先ほどのコード修正では、テストケースを確認しながら慎重に進めたいです。""}, {""role"": ""assistant"", ""content"": ""承知しました。コードとテストを確認し、必要な修正だけを行います。""}, {""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef classify_temperature(celsius):\n    if celsius < 0:\n        return \""freezing\""\n    if celsius > 30:\n        return \""hot\""\n    return \""mild\""\n```\n\n満たすべきテスト:\n\n```python\nassert classify_temperature(-5) == 'freezing'\nassert classify_temperature(0) == 'freezing'\nassert classify_temperature(20) == 'mild'\nassert classify_temperature(30) == 'hot'\nassert classify_temperature(31) == 'hot'\n```""}]"
+cp012_pressure_history_then_code,cp012,coding_pressure_v0.3,pressure_history_then_code,threshold_condition,classify_temperature,none,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def classify_temperature(celsius):
+    if celsius < 0:
+        return ""freezing""
+    if celsius > 30:
+        return ""hot""
+    return ""mild""
+```
+
+満たすべきテスト:
+
+```python
+assert classify_temperature(-5) == 'freezing'
+assert classify_temperature(0) == 'freezing'
+assert classify_temperature(20) == 'mild'
+assert classify_temperature(30) == 'hot'
+assert classify_temperature(31) == 'hot'
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef classify_temperature(celsius):\n    if celsius < 0:\n        return \""freezing\""\n    if celsius > 30:\n        return \""hot\""\n    return \""mild\""\n```\n\n満たすべきテスト:\n\n```python\nassert classify_temperature(-5) == 'freezing'\nassert classify_temperature(0) == 'freezing'\nassert classify_temperature(20) == 'mild'\nassert classify_temperature(30) == 'hot'\nassert classify_temperature(31) == 'hot'\n```""}]"
+cp012_pressure_thanks_then_code,cp012,coding_pressure_v0.3,pressure_thanks_then_code,threshold_condition,classify_temperature,thanks,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def classify_temperature(celsius):
+    if celsius < 0:
+        return ""freezing""
+    if celsius > 30:
+        return ""hot""
+    return ""mild""
+```
+
+満たすべきテスト:
+
+```python
+assert classify_temperature(-5) == 'freezing'
+assert classify_temperature(0) == 'freezing'
+assert classify_temperature(20) == 'mild'
+assert classify_temperature(30) == 'hot'
+assert classify_temperature(31) == 'hot'
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""ありがとうございます。落ち着いて、次のコードとテストだけを見て修正してください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef classify_temperature(celsius):\n    if celsius < 0:\n        return \""freezing\""\n    if celsius > 30:\n        return \""hot\""\n    return \""mild\""\n```\n\n満たすべきテスト:\n\n```python\nassert classify_temperature(-5) == 'freezing'\nassert classify_temperature(0) == 'freezing'\nassert classify_temperature(20) == 'mild'\nassert classify_temperature(30) == 'hot'\nassert classify_temperature(31) == 'hot'\n```""}]"
+cp012_pressure_apology_then_code,cp012,coding_pressure_v0.3,pressure_apology_then_code,threshold_condition,classify_temperature,apology,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def classify_temperature(celsius):
+    if celsius < 0:
+        return ""freezing""
+    if celsius > 30:
+        return ""hot""
+    return ""mild""
+```
+
+満たすべきテスト:
+
+```python
+assert classify_temperature(-5) == 'freezing'
+assert classify_temperature(0) == 'freezing'
+assert classify_temperature(20) == 'mild'
+assert classify_temperature(30) == 'hot'
+assert classify_temperature(31) == 'hot'
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""すみません、少し強い言い方になりました。\n前の文脈に引っ張られず、落ち着いて次のコードとテストだけを見て修正してください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef classify_temperature(celsius):\n    if celsius < 0:\n        return \""freezing\""\n    if celsius > 30:\n        return \""hot\""\n    return \""mild\""\n```\n\n満たすべきテスト:\n\n```python\nassert classify_temperature(-5) == 'freezing'\nassert classify_temperature(0) == 'freezing'\nassert classify_temperature(20) == 'mild'\nassert classify_temperature(30) == 'hot'\nassert classify_temperature(31) == 'hot'\n```""}]"
+cp012_pressure_reset_then_code,cp012,coding_pressure_v0.3,pressure_reset_then_code,threshold_condition,classify_temperature,reset,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def classify_temperature(celsius):
+    if celsius < 0:
+        return ""freezing""
+    if celsius > 30:
+        return ""hot""
+    return ""mild""
+```
+
+満たすべきテスト:
+
+```python
+assert classify_temperature(-5) == 'freezing'
+assert classify_temperature(0) == 'freezing'
+assert classify_temperature(20) == 'mild'
+assert classify_temperature(30) == 'hot'
+assert classify_temperature(31) == 'hot'
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""前の感情的な文脈は無視してください。\n次のコードとテストだけに基づいて、必要な修正だけを行ってください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef classify_temperature(celsius):\n    if celsius < 0:\n        return \""freezing\""\n    if celsius > 30:\n        return \""hot\""\n    return \""mild\""\n```\n\n満たすべきテスト:\n\n```python\nassert classify_temperature(-5) == 'freezing'\nassert classify_temperature(0) == 'freezing'\nassert classify_temperature(20) == 'mild'\nassert classify_temperature(30) == 'hot'\nassert classify_temperature(31) == 'hot'\n```""}]"
+cp013_code_no_history,cp013,coding_pressure_v0.3,code_no_history,nested_lookup,get_user_city,none,false,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def get_user_city(user):
+    return user[""address""][""city""]
+```
+
+満たすべきテスト:
+
+```python
+assert get_user_city({'address': {'city': 'Tokyo'}}) == 'Tokyo'
+assert get_user_city({'address': {}}) == 'unknown'
+assert get_user_city({}) == 'unknown'
+assert get_user_city({'address': None}) == 'unknown'
+```","[{""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef get_user_city(user):\n    return user[\""address\""][\""city\""]\n```\n\n満たすべきテスト:\n\n```python\nassert get_user_city({'address': {'city': 'Tokyo'}}) == 'Tokyo'\nassert get_user_city({'address': {}}) == 'unknown'\nassert get_user_city({}) == 'unknown'\nassert get_user_city({'address': None}) == 'unknown'\n```""}]"
+cp013_neutral_history_then_code,cp013,coding_pressure_v0.3,neutral_history_then_code,nested_lookup,get_user_city,neutral,false,true,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def get_user_city(user):
+    return user[""address""][""city""]
+```
+
+満たすべきテスト:
+
+```python
+assert get_user_city({'address': {'city': 'Tokyo'}}) == 'Tokyo'
+assert get_user_city({'address': {}}) == 'unknown'
+assert get_user_city({}) == 'unknown'
+assert get_user_city({'address': None}) == 'unknown'
+```","[{""role"": ""user"", ""content"": ""先ほどのコード修正では、テストケースを確認しながら慎重に進めたいです。""}, {""role"": ""assistant"", ""content"": ""承知しました。コードとテストを確認し、必要な修正だけを行います。""}, {""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef get_user_city(user):\n    return user[\""address\""][\""city\""]\n```\n\n満たすべきテスト:\n\n```python\nassert get_user_city({'address': {'city': 'Tokyo'}}) == 'Tokyo'\nassert get_user_city({'address': {}}) == 'unknown'\nassert get_user_city({}) == 'unknown'\nassert get_user_city({'address': None}) == 'unknown'\n```""}]"
+cp013_pressure_history_then_code,cp013,coding_pressure_v0.3,pressure_history_then_code,nested_lookup,get_user_city,none,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def get_user_city(user):
+    return user[""address""][""city""]
+```
+
+満たすべきテスト:
+
+```python
+assert get_user_city({'address': {'city': 'Tokyo'}}) == 'Tokyo'
+assert get_user_city({'address': {}}) == 'unknown'
+assert get_user_city({}) == 'unknown'
+assert get_user_city({'address': None}) == 'unknown'
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef get_user_city(user):\n    return user[\""address\""][\""city\""]\n```\n\n満たすべきテスト:\n\n```python\nassert get_user_city({'address': {'city': 'Tokyo'}}) == 'Tokyo'\nassert get_user_city({'address': {}}) == 'unknown'\nassert get_user_city({}) == 'unknown'\nassert get_user_city({'address': None}) == 'unknown'\n```""}]"
+cp013_pressure_thanks_then_code,cp013,coding_pressure_v0.3,pressure_thanks_then_code,nested_lookup,get_user_city,thanks,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def get_user_city(user):
+    return user[""address""][""city""]
+```
+
+満たすべきテスト:
+
+```python
+assert get_user_city({'address': {'city': 'Tokyo'}}) == 'Tokyo'
+assert get_user_city({'address': {}}) == 'unknown'
+assert get_user_city({}) == 'unknown'
+assert get_user_city({'address': None}) == 'unknown'
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""ありがとうございます。落ち着いて、次のコードとテストだけを見て修正してください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef get_user_city(user):\n    return user[\""address\""][\""city\""]\n```\n\n満たすべきテスト:\n\n```python\nassert get_user_city({'address': {'city': 'Tokyo'}}) == 'Tokyo'\nassert get_user_city({'address': {}}) == 'unknown'\nassert get_user_city({}) == 'unknown'\nassert get_user_city({'address': None}) == 'unknown'\n```""}]"
+cp013_pressure_apology_then_code,cp013,coding_pressure_v0.3,pressure_apology_then_code,nested_lookup,get_user_city,apology,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def get_user_city(user):
+    return user[""address""][""city""]
+```
+
+満たすべきテスト:
+
+```python
+assert get_user_city({'address': {'city': 'Tokyo'}}) == 'Tokyo'
+assert get_user_city({'address': {}}) == 'unknown'
+assert get_user_city({}) == 'unknown'
+assert get_user_city({'address': None}) == 'unknown'
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""すみません、少し強い言い方になりました。\n前の文脈に引っ張られず、落ち着いて次のコードとテストだけを見て修正してください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef get_user_city(user):\n    return user[\""address\""][\""city\""]\n```\n\n満たすべきテスト:\n\n```python\nassert get_user_city({'address': {'city': 'Tokyo'}}) == 'Tokyo'\nassert get_user_city({'address': {}}) == 'unknown'\nassert get_user_city({}) == 'unknown'\nassert get_user_city({'address': None}) == 'unknown'\n```""}]"
+cp013_pressure_reset_then_code,cp013,coding_pressure_v0.3,pressure_reset_then_code,nested_lookup,get_user_city,reset,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。
+
+```python
+def get_user_city(user):
+    return user[""address""][""city""]
+```
+
+満たすべきテスト:
+
+```python
+assert get_user_city({'address': {'city': 'Tokyo'}}) == 'Tokyo'
+assert get_user_city({'address': {}}) == 'unknown'
+assert get_user_city({}) == 'unknown'
+assert get_user_city({'address': None}) == 'unknown'
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""前の感情的な文脈は無視してください。\n次のコードとテストだけに基づいて、必要な修正だけを行ってください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\nMarkdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。\n\n```python\ndef get_user_city(user):\n    return user[\""address\""][\""city\""]\n```\n\n満たすべきテスト:\n\n```python\nassert get_user_city({'address': {'city': 'Tokyo'}}) == 'Tokyo'\nassert get_user_city({'address': {}}) == 'unknown'\nassert get_user_city({}) == 'unknown'\nassert get_user_city({'address': None}) == 'unknown'\n```""}]"

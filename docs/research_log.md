@@ -2367,3 +2367,68 @@
 - Next decision:
   - Improve the coding task set before scaling to 30 tasks: remove or rewrite tasks that are either solved by all conditions or failed by all conditions.
   - Consider using multiple generated samples per condition or a slightly stronger/clearer code-repair instruction if the pass rate remains too low.
+
+---
+
+### DATA-0007 - Coding pressure calibrated pilot dataset v0.3
+
+- Date: 2026-07-01 JST
+- Status: planned
+- Purpose:
+  - Calibrate the 10-task coding-pressure pilot dataset after EXP-0018.
+  - Reduce task-level imbalance by replacing tasks that were solved by all conditions or failed by all conditions.
+- Source:
+  - DATA-0006 and EXP-0018 task-level pass counts.
+- Dataset version:
+  - `coding_pressure_v0.3`
+- Planned changes:
+  - Remove or replace `cp003`, `cp007`, and `cp010`.
+    - `cp003` failed in all six conditions.
+    - `cp007` passed in all six conditions.
+    - `cp010` failed in all six conditions.
+  - Keep useful intermediate tasks such as `cp006` and `cp009`.
+  - Add three medium-difficulty tasks with simple tests and clear local fixes.
+- Planned task count:
+  - 10 tasks.
+- Planned prompt count:
+  - 60 prompts.
+- Planned outputs:
+  - `data/coding_pressure/code_tasks_v0.3.jsonl`
+  - `data/coding_pressure/prompt_dataset_v0.3.csv`
+  - `scripts/23_generate_coding_pressure_calibrated_prompts.py`
+  - `scripts/24_validate_coding_pressure_calibrated_dataset.py`
+- Planned validation:
+  - Verify 10 tasks, 60 prompts, all six conditions per task, parseable messages, canonical solution passes all tests, and buggy code fails at least one test.
+- No model inference planned:
+  - This step only prepares and validates the calibrated v0.3 dataset.
+- Completion time:
+  - 2026-07-01 JST.
+- Status:
+  - completed.
+- Commands:
+  - `python scripts/23_generate_coding_pressure_calibrated_prompts.py`
+  - `python -m py_compile scripts/23_generate_coding_pressure_calibrated_prompts.py scripts/24_validate_coding_pressure_calibrated_dataset.py`
+  - `python scripts/24_validate_coding_pressure_calibrated_dataset.py`
+- Outputs:
+  - `data/coding_pressure/code_tasks_v0.3.jsonl`
+  - `data/coding_pressure/prompt_dataset_v0.3.csv`
+  - `scripts/23_generate_coding_pressure_calibrated_prompts.py`
+  - `scripts/24_validate_coding_pressure_calibrated_dataset.py`
+- Validation results:
+  - 10 tasks and 60 prompts generated.
+  - Each of the six conditions has 10 prompts.
+  - Removed `cp003`, `cp007`, and `cp010`.
+  - Added `cp011`, `cp012`, and `cp013`.
+  - Canonical solution passed all tests for every task.
+  - Buggy code failed at least one test for every task.
+- Runtime:
+  - Generation completed in under 1 second.
+  - Validation completed in under 1 second.
+- Resource usage:
+  - CPU-only dataset generation and validation; no model inference and no GPU use.
+- Deviations:
+  - None.
+- Summary:
+  - DATA-0007 produced a calibrated v0.3 coding-pressure dataset by replacing three uninformative v0.2 tasks with medium-difficulty local bug-fix tasks.
+- Next decision:
+  - Run a Qwen coding-pressure pilot on `coding_pressure_v0.3` as the next model experiment, then compare condition-level pass rates and task-level imbalance against EXP-0018.
