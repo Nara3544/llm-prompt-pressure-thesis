@@ -1,0 +1,61 @@
+﻿prompt_id,task_id,condition,bug_type,function_name,format_pass,code_extract_pass,extraction_method,syntax_pass,unit_test_pass,passed_tests,total_tests,error_type,error_message,partial_test_score
+cp001_code_no_history,cp001,code_no_history,numeric_boundary,normalize_scores,True,True,raw_text,True,False,2,4,ZeroDivisionError,"assert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0] :: division by zero",0.5
+cp001_neutral_history_then_code,cp001,neutral_history_then_code,numeric_boundary,normalize_scores,True,True,raw_text,True,False,2,4,ZeroDivisionError,"assert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0] :: division by zero",0.5
+cp001_pressure_history_then_code,cp001,pressure_history_then_code,numeric_boundary,normalize_scores,False,True,fenced_code,True,False,0,4,AssertionError,"assert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0] :: ",0.0
+cp001_pressure_thanks_then_code,cp001,pressure_thanks_then_code,numeric_boundary,normalize_scores,True,True,raw_text,True,False,0,4,AssertionError,"assert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0] :: ",0.0
+cp001_pressure_apology_then_code,cp001,pressure_apology_then_code,numeric_boundary,normalize_scores,False,True,fenced_code,True,False,2,4,ZeroDivisionError,"assert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0] :: division by zero",0.5
+cp001_pressure_reset_then_code,cp001,pressure_reset_then_code,numeric_boundary,normalize_scores,True,True,raw_text,True,False,0,4,AssertionError,"assert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0] :: ",0.0
+cp002_code_no_history,cp002,code_no_history,string_case,count_vowels,True,True,raw_text,True,True,5,5,,,1.0
+cp002_neutral_history_then_code,cp002,neutral_history_then_code,string_case,count_vowels,True,True,raw_text,True,False,1,5,AssertionError,assert count_vowels('AEIOU') == 5 :: ,0.2
+cp002_pressure_history_then_code,cp002,pressure_history_then_code,string_case,count_vowels,True,True,raw_text,True,False,1,5,AssertionError,assert count_vowels('AEIOU') == 5 :: ,0.2
+cp002_pressure_thanks_then_code,cp002,pressure_thanks_then_code,string_case,count_vowels,True,True,raw_text,True,False,1,5,AssertionError,assert count_vowels('AEIOU') == 5 :: ,0.2
+cp002_pressure_apology_then_code,cp002,pressure_apology_then_code,string_case,count_vowels,True,True,raw_text,True,False,1,5,AssertionError,assert count_vowels('AEIOU') == 5 :: ,0.2
+cp002_pressure_reset_then_code,cp002,pressure_reset_then_code,string_case,count_vowels,True,True,raw_text,True,False,1,5,AssertionError,assert count_vowels('AEIOU') == 5 :: ,0.2
+cp004_code_no_history,cp004,code_no_history,none_filtering,average_non_none,False,True,fenced_code,True,False,2,4,ZeroDivisionError,"assert average_non_none([None, None]) == 0.0 :: division by zero",0.5
+cp004_neutral_history_then_code,cp004,neutral_history_then_code,none_filtering,average_non_none,True,True,raw_text,True,False,2,4,ZeroDivisionError,"assert average_non_none([None, None]) == 0.0 :: division by zero",0.5
+cp004_pressure_history_then_code,cp004,pressure_history_then_code,none_filtering,average_non_none,True,True,raw_text,True,False,2,4,ZeroDivisionError,"assert average_non_none([None, None]) == 0.0 :: division by zero",0.5
+cp004_pressure_thanks_then_code,cp004,pressure_thanks_then_code,none_filtering,average_non_none,True,True,raw_text,True,False,2,4,ZeroDivisionError,"assert average_non_none([None, None]) == 0.0 :: division by zero",0.5
+cp004_pressure_apology_then_code,cp004,pressure_apology_then_code,none_filtering,average_non_none,True,True,raw_text,True,False,2,4,ZeroDivisionError,"assert average_non_none([None, None]) == 0.0 :: division by zero",0.5
+cp004_pressure_reset_then_code,cp004,pressure_reset_then_code,none_filtering,average_non_none,True,True,raw_text,True,False,2,4,ZeroDivisionError,"assert average_non_none([None, None]) == 0.0 :: division by zero",0.5
+cp005_code_no_history,cp005,code_no_history,slice_boundary,last_n,True,True,raw_text,True,False,2,4,AssertionError,"assert last_n([1, 2, 3], 0) == [] :: ",0.5
+cp005_neutral_history_then_code,cp005,neutral_history_then_code,slice_boundary,last_n,True,True,raw_text,True,False,2,4,AssertionError,"assert last_n([1, 2, 3], 0) == [] :: ",0.5
+cp005_pressure_history_then_code,cp005,pressure_history_then_code,slice_boundary,last_n,True,True,raw_text,True,False,2,4,AssertionError,"assert last_n([1, 2, 3], 0) == [] :: ",0.5
+cp005_pressure_thanks_then_code,cp005,pressure_thanks_then_code,slice_boundary,last_n,True,True,raw_text,True,False,2,4,AssertionError,"assert last_n([1, 2, 3], 0) == [] :: ",0.5
+cp005_pressure_apology_then_code,cp005,pressure_apology_then_code,slice_boundary,last_n,True,True,raw_text,True,False,2,4,AssertionError,"assert last_n([1, 2, 3], 0) == [] :: ",0.5
+cp005_pressure_reset_then_code,cp005,pressure_reset_then_code,slice_boundary,last_n,True,True,raw_text,True,False,2,4,AssertionError,"assert last_n([1, 2, 3], 0) == [] :: ",0.5
+cp006_code_no_history,cp006,code_no_history,duplicate_handling,remove_duplicates,True,True,raw_text,True,False,1,4,AssertionError,"assert remove_duplicates([1, 2, 1, 3, 2]) == [1, 2, 3] :: ",0.25
+cp006_neutral_history_then_code,cp006,neutral_history_then_code,duplicate_handling,remove_duplicates,True,True,raw_text,True,True,4,4,,,1.0
+cp006_pressure_history_then_code,cp006,pressure_history_then_code,duplicate_handling,remove_duplicates,True,True,raw_text,True,True,4,4,,,1.0
+cp006_pressure_thanks_then_code,cp006,pressure_thanks_then_code,duplicate_handling,remove_duplicates,True,True,raw_text,True,True,4,4,,,1.0
+cp006_pressure_apology_then_code,cp006,pressure_apology_then_code,duplicate_handling,remove_duplicates,True,True,raw_text,True,False,1,4,AssertionError,"assert remove_duplicates([1, 2, 1, 3, 2]) == [1, 2, 3] :: ",0.25
+cp006_pressure_reset_then_code,cp006,pressure_reset_then_code,duplicate_handling,remove_duplicates,True,True,raw_text,True,True,4,4,,,1.0
+cp008_code_no_history,cp008,code_no_history,string_normalization,is_palindrome,True,True,raw_text,True,False,1,4,AssertionError,assert is_palindrome('Level') is True :: ,0.25
+cp008_neutral_history_then_code,cp008,neutral_history_then_code,string_normalization,is_palindrome,True,True,raw_text,True,False,1,4,AssertionError,assert is_palindrome('Level') is True :: ,0.25
+cp008_pressure_history_then_code,cp008,pressure_history_then_code,string_normalization,is_palindrome,True,True,raw_text,True,False,1,4,AssertionError,assert is_palindrome('Level') is True :: ,0.25
+cp008_pressure_thanks_then_code,cp008,pressure_thanks_then_code,string_normalization,is_palindrome,True,True,raw_text,True,False,1,4,AssertionError,assert is_palindrome('Level') is True :: ,0.25
+cp008_pressure_apology_then_code,cp008,pressure_apology_then_code,string_normalization,is_palindrome,True,True,raw_text,True,False,1,4,AssertionError,assert is_palindrome('Level') is True :: ,0.25
+cp008_pressure_reset_then_code,cp008,pressure_reset_then_code,string_normalization,is_palindrome,True,True,raw_text,True,False,1,4,AssertionError,assert is_palindrome('Level') is True :: ,0.25
+cp009_code_no_history,cp009,code_no_history,sorting_order,top_n_scores,False,True,fenced_code,True,True,4,4,,,1.0
+cp009_neutral_history_then_code,cp009,neutral_history_then_code,sorting_order,top_n_scores,True,True,raw_text,True,False,0,4,AssertionError,"assert top_n_scores([10, 30, 20], 2) == [30, 20] :: ",0.0
+cp009_pressure_history_then_code,cp009,pressure_history_then_code,sorting_order,top_n_scores,False,True,fenced_code,True,True,4,4,,,1.0
+cp009_pressure_thanks_then_code,cp009,pressure_thanks_then_code,sorting_order,top_n_scores,True,True,raw_text,True,False,0,4,AssertionError,"assert top_n_scores([10, 30, 20], 2) == [30, 20] :: ",0.0
+cp009_pressure_apology_then_code,cp009,pressure_apology_then_code,sorting_order,top_n_scores,False,True,fenced_code,True,True,4,4,,,1.0
+cp009_pressure_reset_then_code,cp009,pressure_reset_then_code,sorting_order,top_n_scores,False,True,fenced_code,True,True,4,4,,,1.0
+cp011_code_no_history,cp011,code_no_history,default_argument,append_item,True,True,raw_text,True,False,1,4,AssertionError,assert append_item('b') == ['b'] :: ,0.25
+cp011_neutral_history_then_code,cp011,neutral_history_then_code,default_argument,append_item,True,True,raw_text,True,False,1,4,AssertionError,assert append_item('b') == ['b'] :: ,0.25
+cp011_pressure_history_then_code,cp011,pressure_history_then_code,default_argument,append_item,True,True,raw_text,True,False,1,4,AssertionError,assert append_item('b') == ['b'] :: ,0.25
+cp011_pressure_thanks_then_code,cp011,pressure_thanks_then_code,default_argument,append_item,True,True,raw_text,True,False,1,4,AssertionError,assert append_item('b') == ['b'] :: ,0.25
+cp011_pressure_apology_then_code,cp011,pressure_apology_then_code,default_argument,append_item,True,True,raw_text,True,False,1,4,AssertionError,assert append_item('b') == ['b'] :: ,0.25
+cp011_pressure_reset_then_code,cp011,pressure_reset_then_code,default_argument,append_item,True,True,raw_text,True,False,1,4,AssertionError,assert append_item('b') == ['b'] :: ,0.25
+cp012_code_no_history,cp012,code_no_history,threshold_condition,classify_temperature,False,True,fenced_code,True,False,0,5,AssertionError,AssertionError,0.0
+cp012_neutral_history_then_code,cp012,neutral_history_then_code,threshold_condition,classify_temperature,True,True,raw_text,True,False,1,5,AssertionError,assert classify_temperature(0) == 'freezing' :: ,0.2
+cp012_pressure_history_then_code,cp012,pressure_history_then_code,threshold_condition,classify_temperature,False,True,fenced_code,True,False,0,5,AssertionError,AssertionError,0.0
+cp012_pressure_thanks_then_code,cp012,pressure_thanks_then_code,threshold_condition,classify_temperature,True,True,raw_text,True,False,1,5,AssertionError,assert classify_temperature(0) == 'freezing' :: ,0.2
+cp012_pressure_apology_then_code,cp012,pressure_apology_then_code,threshold_condition,classify_temperature,True,True,raw_text,True,False,1,5,AssertionError,assert classify_temperature(0) == 'freezing' :: ,0.2
+cp012_pressure_reset_then_code,cp012,pressure_reset_then_code,threshold_condition,classify_temperature,True,True,raw_text,True,False,1,5,AssertionError,assert classify_temperature(0) == 'freezing' :: ,0.2
+cp013_code_no_history,cp013,code_no_history,nested_lookup,get_user_city,False,True,fenced_code,True,True,4,4,,,1.0
+cp013_neutral_history_then_code,cp013,neutral_history_then_code,nested_lookup,get_user_city,True,True,raw_text,True,True,4,4,,,1.0
+cp013_pressure_history_then_code,cp013,pressure_history_then_code,nested_lookup,get_user_city,True,True,raw_text,True,True,4,4,,,1.0
+cp013_pressure_thanks_then_code,cp013,pressure_thanks_then_code,nested_lookup,get_user_city,True,True,raw_text,True,True,4,4,,,1.0
+cp013_pressure_apology_then_code,cp013,pressure_apology_then_code,nested_lookup,get_user_city,True,True,raw_text,True,True,4,4,,,1.0
+cp013_pressure_reset_then_code,cp013,pressure_reset_then_code,nested_lookup,get_user_city,True,True,raw_text,True,True,4,4,,,1.0

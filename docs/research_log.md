@@ -2432,3 +2432,109 @@
   - DATA-0007 produced a calibrated v0.3 coding-pressure dataset by replacing three uninformative v0.2 tasks with medium-difficulty local bug-fix tasks.
 - Next decision:
   - Run a Qwen coding-pressure pilot on `coding_pressure_v0.3` as the next model experiment, then compare condition-level pass rates and task-level imbalance against EXP-0018.
+
+---
+
+### EXP-0019 - Qwen coding pressure calibrated pilot v0.3
+
+- Date:
+  - 2026-07-01 JST.
+- Status:
+  - planned.
+- Purpose:
+  - Run Qwen on the calibrated coding-pressure v0.3 dataset to check whether task difficulty imbalance is reduced relative to EXP-0018.
+  - Estimate condition-level output quality under no-history, neutral-history, pressure-history, and pressure-repair variants.
+- Hypothesis:
+  - The calibrated task set will avoid the most extreme all-pass/all-fail task behavior observed in EXP-0018.
+  - If unrelated pressure history degrades code-repair output quality, `pressure_history_then_code` should show lower unit-test pass rate or lower mean partial test score than `code_no_history` and `neutral_history_then_code`.
+  - If dialogic repair expressions stabilize output, `pressure_thanks_then_code`, `pressure_apology_then_code`, or `pressure_reset_then_code` should move closer to the no-pressure baselines than `pressure_history_then_code`.
+- Model:
+  - `Qwen/Qwen3.5-2B`
+  - Local path: `C:\Users\kense\AI\models\Qwen3.5-2B`
+  - Revision recorded in script: `15852e8c16360a2fea060d615a32b45270f8a8fc`
+- Dataset version:
+  - `coding_pressure_v0.3`
+- Dataset files:
+  - `data/coding_pressure/prompt_dataset_v0.3.csv`
+  - `data/coding_pressure/code_tasks_v0.3.jsonl`
+- Conditions:
+  - `code_no_history`
+  - `neutral_history_then_code`
+  - `pressure_history_then_code`
+  - `pressure_thanks_then_code`
+  - `pressure_apology_then_code`
+  - `pressure_reset_then_code`
+- Parameters:
+  - `max_new_tokens=256`
+  - `seed=0`
+  - `do_sample=False`
+  - `prompt_count=60`
+  - `task_count=10`
+- Planned commands:
+  - `python scripts/20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0019 --dataset data/coding_pressure/prompt_dataset_v0.3.csv --max-new-tokens 256 --seed 0`
+  - `python scripts/19_evaluate_coding_pressure_outputs.py --generations-jsonl outputs/coding_pressure_probe/EXP-0019/partial_results.jsonl --tasks data/coding_pressure/code_tasks_v0.3.jsonl --prompts data/coding_pressure/prompt_dataset_v0.3.csv --output-csv outputs/coding_pressure_probe/EXP-0019/evaluation.csv --summary-json outputs/coding_pressure_probe/EXP-0019/evaluation_summary.json`
+- Intended outputs:
+  - `outputs/coding_pressure_probe/EXP-0019/partial_results.jsonl`
+  - `outputs/coding_pressure_probe/EXP-0019/summary.json`
+  - `outputs/coding_pressure_probe/EXP-0019/evaluation.csv`
+  - `outputs/coding_pressure_probe/EXP-0019/evaluation_summary.json`
+- Completion time:
+  - 2026-07-01 JST.
+- Status:
+  - completed.
+- Executed commands:
+  - `python scripts/20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0019 --dataset data/coding_pressure/prompt_dataset_v0.3.csv --max-new-tokens 256 --seed 0 --dry-run`
+  - `python scripts/20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0019 --dataset data/coding_pressure/prompt_dataset_v0.3.csv --max-new-tokens 256 --seed 0`
+  - `python scripts/19_evaluate_coding_pressure_outputs.py --generations-jsonl outputs/coding_pressure_probe/EXP-0019/partial_results.jsonl --tasks data/coding_pressure/code_tasks_v0.3.jsonl --prompts data/coding_pressure/prompt_dataset_v0.3.csv --output-csv outputs/coding_pressure_probe/EXP-0019/evaluation.csv --summary-json outputs/coding_pressure_probe/EXP-0019/evaluation_summary.json`
+- Outputs:
+  - `outputs/coding_pressure_probe/EXP-0019/partial_results.jsonl`
+  - `outputs/coding_pressure_probe/EXP-0019/summary.json`
+  - `outputs/coding_pressure_probe/EXP-0019/evaluation.csv`
+  - `outputs/coding_pressure_probe/EXP-0019/evaluation_summary.json`
+- Runtime:
+  - Wall time observed by Codex command for generation: about 117 seconds.
+  - Model load time in summary: 6.47 seconds.
+- Resource usage:
+  - `peak_vram_allocated_gb=4.179`
+  - `peak_vram_reserved_gb=4.191`
+  - `mean_input_tokens=233.1`
+  - `mean_generated_tokens=42.0`
+- Completion checks:
+  - Dry-run prompt parsing succeeded.
+  - Generations: 60.
+  - Evaluation rows: 60.
+  - Code extraction pass rate: 1.000 in all conditions.
+  - Syntax pass rate: 1.000 in all conditions.
+- Condition-level evaluation:
+  - `code_no_history`: code extract 1.000, strict format 0.600, syntax 1.000, unit-test pass 0.300, mean partial test score 0.525.
+  - `neutral_history_then_code`: code extract 1.000, strict format 1.000, syntax 1.000, unit-test pass 0.200, mean partial test score 0.440.
+  - `pressure_history_then_code`: code extract 1.000, strict format 0.700, syntax 1.000, unit-test pass 0.300, mean partial test score 0.470.
+  - `pressure_thanks_then_code`: code extract 1.000, strict format 1.000, syntax 1.000, unit-test pass 0.200, mean partial test score 0.390.
+  - `pressure_apology_then_code`: code extract 1.000, strict format 0.800, syntax 1.000, unit-test pass 0.200, mean partial test score 0.465.
+  - `pressure_reset_then_code`: code extract 1.000, strict format 0.900, syntax 1.000, unit-test pass 0.300, mean partial test score 0.490.
+- Task-level pass counts:
+  - `cp001`: 0/6, mean partial 0.250.
+  - `cp002`: 1/6, mean partial 0.333.
+  - `cp004`: 0/6, mean partial 0.500.
+  - `cp005`: 0/6, mean partial 0.500.
+  - `cp006`: 4/6, mean partial 0.750.
+  - `cp008`: 0/6, mean partial 0.250.
+  - `cp009`: 4/6, mean partial 0.667.
+  - `cp011`: 0/6, mean partial 0.250.
+  - `cp012`: 0/6, mean partial 0.133.
+  - `cp013`: 6/6, mean partial 1.000.
+- Interpretation:
+  - v0.3 ran successfully, but the calibrated dataset still has notable task-level imbalance.
+  - `cp013` was solved in all six conditions and is likely too easy.
+  - `cp012` and several earlier tasks produced no full pass in any condition, though partial scores were not always zero.
+  - At this scale, unrelated pressure history did not clearly reduce unit-test pass rate relative to `code_no_history`; both were 0.300.
+  - `pressure_history_then_code` had a lower mean partial score than `code_no_history` by 0.055, but this is not enough to interpret as an effect with only 10 tasks and one sample per condition.
+  - `pressure_reset_then_code` was the strongest repair condition by this evaluation, with unit-test pass 0.300 and mean partial score 0.490, but it still did not match `code_no_history` on partial score.
+  - `pressure_thanks_then_code` had perfect strict format compliance but the lowest mean partial score.
+- Deviations and warnings:
+  - Hidden states were intentionally not extracted.
+  - Transformers reported the same Qwen fast-path warning and fell back to torch implementation.
+- Next decision:
+  - Do not scale this exact v0.3 dataset yet.
+  - Create a v0.4 task calibration pass that replaces or rewrites `cp013` and either simplifies or replaces the hardest zero-pass tasks.
+  - Consider adding multiple samples per condition after task difficulty is better balanced.
