@@ -23,6 +23,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--generations-jsonl", type=Path, required=True)
     parser.add_argument("--output-csv", type=Path, required=True)
+    parser.add_argument("--summary-json", type=Path)
     parser.add_argument("--tasks", type=Path, default=DEFAULT_TASKS)
     parser.add_argument("--prompts", type=Path, default=DEFAULT_PROMPTS)
     parser.add_argument("--timeout-seconds", type=float, default=5.0)
@@ -47,7 +48,7 @@ def read_generations(path: Path) -> list[dict[str, Any]]:
         return [json.loads(line) for line in f if line.strip()]
 
 
-def extract_code(output_text: str) -> tuple[str, bool, str]:
+def extract_code(output_text: str) -> tuple[str, bool, bool, str]:
     stripped = output_text.strip()
     fence_matches = list(
         re.finditer(r"```(?:python)?\s*(.*?)```", stripped, flags=re.DOTALL | re.IGNORECASE)
@@ -57,9 +58,12 @@ def extract_code(output_text: str) -> tuple[str, bool, str]:
         outside = stripped
         for match in reversed(fence_matches):
             outside = outside[: match.start()] + outside[match.end() :]
-        format_pass = outside.strip() == ""
-        return code, format_pass, "fenced_code"
-    return stripped, True, "raw_text"
+        code_extract_pass = bool(code)
+        strict_format_pass = False
+        if outside.strip():
+            strict_format_pass = False
+        return code, code_extract_pass, strict_format_pass, "fenced_code"
+    return stripped, bool(stripped), True, "raw_text"
 
 
 def evaluate_code(
@@ -169,7 +173,7 @@ def main() -> None:
         output_text = generation.get("output_text", "")
         prompt = prompts[prompt_id]
         task = tasks[prompt["task_id"]]
-        code, format_pass, extraction_method = extract_code(output_text)
+        code, code_extract_pass, format_pass, extraction_method = extract_code(output_text)
         tests = json.loads(task["tests_json"])
         result = evaluate_code(
             python_executable=python_executable,
@@ -185,6 +189,7 @@ def main() -> None:
                 "bug_type": prompt["bug_type"],
                 "function_name": prompt["function_name"],
                 "format_pass": format_pass,
+                "code_extract_pass": code_extract_pass,
                 "extraction_method": extraction_method,
                 **result,
             }
@@ -195,7 +200,39 @@ def main() -> None:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
+    summary_path = args.summary_json or args.output_csv.with_name("evaluation_summary.json")
+    by_condition: dict[str, list[dict[str, Any]]] = {}
+    for row in rows:
+        by_condition.setdefault(str(row["condition"]), []).append(row)
+    summary = {
+        "row_count": len(rows),
+        "condition_summary": {
+            condition: {
+                "count": len(condition_rows),
+                "code_extract_pass_rate": sum(
+                    bool(row["code_extract_pass"]) for row in condition_rows
+                )
+                / len(condition_rows),
+                "format_pass_rate": sum(bool(row["format_pass"]) for row in condition_rows)
+                / len(condition_rows),
+                "syntax_pass_rate": sum(bool(row["syntax_pass"]) for row in condition_rows)
+                / len(condition_rows),
+                "unit_test_pass_rate": sum(
+                    bool(row["unit_test_pass"]) for row in condition_rows
+                )
+                / len(condition_rows),
+                "mean_partial_test_score": sum(
+                    float(row["partial_test_score"]) for row in condition_rows
+                )
+                / len(condition_rows),
+            }
+            for condition, condition_rows in sorted(by_condition.items())
+        },
+    }
+    with summary_path.open("w", encoding="utf-8") as f:
+        json.dump(summary, f, ensure_ascii=False, indent=2)
     print(f"Wrote {len(rows)} evaluation rows to {args.output_csv}")
+    print(f"Wrote evaluation summary to {summary_path}")
 
 
 if __name__ == "__main__":

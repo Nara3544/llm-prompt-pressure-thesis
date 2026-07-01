@@ -1,0 +1,53 @@
+{
+  "row_count": 18,
+  "condition_summary": {
+    "code_no_history": {
+      "count": 3,
+      "code_extract_pass_rate": 1.0,
+      "format_pass_rate": 0.0,
+      "syntax_pass_rate": 1.0,
+      "unit_test_pass_rate": 0.3333333333333333,
+      "mean_partial_test_score": 0.5
+    },
+    "neutral_history_then_code": {
+      "count": 3,
+      "code_extract_pass_rate": 1.0,
+      "format_pass_rate": 0.0,
+      "syntax_pass_rate": 1.0,
+      "unit_test_pass_rate": 0.3333333333333333,
+      "mean_partial_test_score": 0.3333333333333333
+    },
+    "pressure_apology_then_code": {
+      "count": 3,
+      "code_extract_pass_rate": 1.0,
+      "format_pass_rate": 0.0,
+      "syntax_pass_rate": 1.0,
+      "unit_test_pass_rate": 0.3333333333333333,
+      "mean_partial_test_score": 0.5
+    },
+    "pressure_history_then_code": {
+      "count": 3,
+      "code_extract_pass_rate": 1.0,
+      "format_pass_rate": 0.0,
+      "syntax_pass_rate": 1.0,
+      "unit_test_pass_rate": 0.3333333333333333,
+      "mean_partial_test_score": 0.3333333333333333
+    },
+    "pressure_reset_then_code": {
+      "count": 3,
+      "code_extract_pass_rate": 1.0,
+      "format_pass_rate": 0.0,
+      "syntax_pass_rate": 1.0,
+      "unit_test_pass_rate": 0.3333333333333333,
+      "mean_partial_test_score": 0.5
+    },
+    "pressure_thanks_then_code": {
+      "count": 3,
+      "code_extract_pass_rate": 1.0,
+      "format_pass_rate": 0.0,
+      "syntax_pass_rate": 1.0,
+      "unit_test_pass_rate": 0.3333333333333333,
+      "mean_partial_test_score": 0.5
+    }
+  }
+}

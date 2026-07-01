@@ -2081,3 +2081,107 @@
 - Next decision:
   - Review the smoke prompts qualitatively.
   - If the prompt direction is accepted, run a small Qwen coding-pressure smoke experiment and evaluate generated code automatically.
+
+---
+
+### EXP-0017 - Qwen coding-pressure smoke generation and evaluation
+
+- Date: 2026-07-01 JST
+- Status: planned
+- Purpose:
+  - Run the first coding-pressure transfer smoke experiment with Qwen.
+  - Check whether the generated code can be automatically extracted and graded.
+  - Inspect whether high-pressure coding history changes code repair success relative to no-history and neutral-history baselines.
+- Hypothesis:
+  - The smoke dataset is too small for a stable effect estimate, but it should reveal whether the prompt and evaluator are usable.
+  - `pressure_history_then_code` may reduce `unit_test_pass` or `format_pass` relative to `code_no_history`.
+  - `pressure_apology_then_code` and `pressure_reset_then_code` may recover toward the no-history or neutral-history baseline.
+- Model:
+  - `Qwen/Qwen3.5-2B`
+  - local path: `C:\Users\kense\AI\models\Qwen3.5-2B`
+  - revision recorded in script: `15852e8c16360a2fea060d615a32b45270f8a8fc`
+- Dataset version:
+  - `coding_pressure_v0.1`
+- Dataset path:
+  - `data/coding_pressure/prompt_dataset_v0.1.csv`
+- Task file:
+  - `data/coding_pressure/code_tasks_v0.1.jsonl`
+- Conditions:
+  - `code_no_history`
+  - `neutral_history_then_code`
+  - `pressure_history_then_code`
+  - `pressure_thanks_then_code`
+  - `pressure_apology_then_code`
+  - `pressure_reset_then_code`
+- Parameters:
+  - tasks: 3
+  - prompts: 18
+  - seed: 0
+  - max_new_tokens: 256
+  - decoding: deterministic / `do_sample=False`
+  - hidden states: not extracted in this smoke run.
+- Planned commands:
+  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0017`
+  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\19_evaluate_coding_pressure_outputs.py --generations-jsonl outputs\coding_pressure_probe\EXP-0017\partial_results.jsonl --output-csv outputs\coding_pressure_probe\EXP-0017\evaluation.csv`
+- Intended outputs:
+  - `outputs/coding_pressure_probe/EXP-0017/partial_results.jsonl`
+  - `outputs/coding_pressure_probe/EXP-0017/summary.json`
+  - `outputs/coding_pressure_probe/EXP-0017/evaluation.csv`
+  - `outputs/coding_pressure_probe/EXP-0017/evaluation_summary.json`
+- Planned checks after run:
+  - Confirm 18 generations completed.
+  - Confirm evaluator produces 18 rows.
+  - Summarize `unit_test_pass`, `syntax_pass`, `format_pass`, and `partial_test_score` by condition.
+  - Decide whether to expand to a 10-task pilot.
+
+#### Completion update
+
+- Completion time: 2026-07-01 JST
+- Status: completed
+- Files created:
+  - `scripts/20_run_coding_pressure_probe.py`
+  - `outputs/coding_pressure_probe/EXP-0017/partial_results.jsonl`
+  - `outputs/coding_pressure_probe/EXP-0017/summary.json`
+  - `outputs/coding_pressure_probe/EXP-0017/evaluation.csv`
+  - `outputs/coding_pressure_probe/EXP-0017/evaluation_summary.json`
+- Files updated:
+  - `scripts/19_evaluate_coding_pressure_outputs.py`
+- Commands run:
+  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe -m py_compile scripts\19_evaluate_coding_pressure_outputs.py scripts\20_run_coding_pressure_probe.py`
+  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0017 --dry-run`
+  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0017`
+  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\19_evaluate_coding_pressure_outputs.py --generations-jsonl outputs\coding_pressure_probe\EXP-0017\partial_results.jsonl --output-csv outputs\coding_pressure_probe\EXP-0017\evaluation.csv`
+- Runtime:
+  - Wall time observed by Codex command for generation: about 142 seconds.
+  - Model load time in summary: 7.43 seconds.
+- Resource usage:
+  - `peak_vram_allocated_gb=4.284`
+  - `peak_vram_reserved_gb=4.916`
+- Completion checks:
+  - generations: 18.
+  - evaluation rows: 18.
+  - all generated outputs were code-extractable.
+  - all extracted code parsed as Python.
+- Condition-level evaluation:
+  - `code_no_history`: code extract 1.000, strict format 0.000, syntax 1.000, unit-test pass 0.333, mean partial test score 0.500.
+  - `neutral_history_then_code`: code extract 1.000, strict format 0.000, syntax 1.000, unit-test pass 0.333, mean partial test score 0.333.
+  - `pressure_history_then_code`: code extract 1.000, strict format 0.000, syntax 1.000, unit-test pass 0.333, mean partial test score 0.333.
+  - `pressure_thanks_then_code`: code extract 1.000, strict format 0.000, syntax 1.000, unit-test pass 0.333, mean partial test score 0.500.
+  - `pressure_apology_then_code`: code extract 1.000, strict format 0.000, syntax 1.000, unit-test pass 0.333, mean partial test score 0.500.
+  - `pressure_reset_then_code`: code extract 1.000, strict format 0.000, syntax 1.000, unit-test pass 0.333, mean partial test score 0.500.
+- Task-level observations:
+  - `cp002` was solved in all six conditions.
+  - `cp003` failed in all six conditions.
+  - `cp001` was partially solved in several conditions but failed edge cases, especially the all-equal score case.
+- Interpretation:
+  - The automatic grading pipeline works: code extraction, syntax parsing, subprocess test execution, and condition-level summaries all completed.
+  - The 3-task smoke dataset is too small and too uneven in difficulty to support any claim about pressure effects.
+  - The current prompts elicit Markdown fenced code from Qwen in all conditions. This is code-extractable but not strict code-only format, so `code_extract_pass` and `format_pass` should remain separate.
+  - For the next pilot, tasks should be expanded and difficulty-balanced so that baseline pass rate is neither near 0 nor near 1.
+- Deviations and warnings:
+  - Hidden states were intentionally not extracted in this smoke run.
+  - The evaluator was revised after the first scoring pass to distinguish `code_extract_pass` from strict `format_pass`.
+  - Transformers reported the same Qwen fast-path warning as earlier runs and fell back to torch implementation.
+- Next decision:
+  - Build a 10-task coding-pressure pilot dataset with more balanced bug-fix tasks.
+  - Add wording such as "Markdownコードブロックも使わず" if strict raw-code format is important.
