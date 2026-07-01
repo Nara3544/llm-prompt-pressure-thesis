@@ -2185,3 +2185,77 @@
 - Next decision:
   - Build a 10-task coding-pressure pilot dataset with more balanced bug-fix tasks.
   - Add wording such as "Markdownコードブロックも使わず" if strict raw-code format is important.
+
+---
+
+### DATA-0006 - Coding pressure pilot dataset v0.2
+
+- Date: 2026-07-01 JST
+- Status: planned
+- Purpose:
+  - Expand the coding-pressure dataset from a 3-task smoke set to a 10-task pilot set.
+  - Reduce task-difficulty imbalance observed in EXP-0017.
+  - Add stricter output-format wording to discourage Markdown fenced code.
+- Source:
+  - DATA-0005 task/prompt structure and EXP-0017 smoke findings.
+- Dataset version:
+  - `coding_pressure_v0.2`
+- Planned task count:
+  - 10 small Python bug-fix tasks.
+- Planned prompt count:
+  - 60 prompts, using 10 tasks x 6 conditions.
+- Planned conditions:
+  - `code_no_history`
+  - `neutral_history_then_code`
+  - `pressure_history_then_code`
+  - `pressure_thanks_then_code`
+  - `pressure_apology_then_code`
+  - `pressure_reset_then_code`
+- Planned outputs:
+  - `data/coding_pressure/code_tasks_v0.2.jsonl`
+  - `data/coding_pressure/prompt_dataset_v0.2.csv`
+  - `scripts/21_generate_coding_pressure_pilot_prompts.py`
+  - `scripts/22_validate_coding_pressure_pilot_dataset.py`
+- Planned validation:
+  - Verify 10 tasks, 60 prompts, all six conditions per task, parseable `messages_json`, canonical solution passes all tests, and buggy code fails at least one test.
+- No model inference planned:
+  - This step only creates and validates the v0.2 pilot dataset.
+
+#### Completion update
+
+- Completion time: 2026-07-01 JST
+- Status: completed
+- Files created:
+  - `scripts/21_generate_coding_pressure_pilot_prompts.py`
+  - `scripts/22_validate_coding_pressure_pilot_dataset.py`
+  - `data/coding_pressure/code_tasks_v0.2.jsonl`
+  - `data/coding_pressure/prompt_dataset_v0.2.csv`
+- Commands run:
+  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\21_generate_coding_pressure_pilot_prompts.py`
+  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe -m py_compile scripts\21_generate_coding_pressure_pilot_prompts.py scripts\22_validate_coding_pressure_pilot_dataset.py`
+  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\22_validate_coding_pressure_pilot_dataset.py`
+- Validation results:
+  - `tasks=10`
+  - `prompts=60`
+  - all six conditions have 10 prompts each.
+  - bug types:
+    - `numeric_boundary`
+    - `string_case`
+    - `dict_aggregation`
+    - `none_filtering`
+    - `slice_boundary`
+    - `duplicate_handling`
+    - `string_parsing`
+    - `string_normalization`
+    - `sorting_order`
+    - `grouping_boundary`
+  - all `messages_json` fields parsed successfully.
+  - canonical solutions passed all tests.
+  - buggy code failed at least one test for each task.
+- Prompt revision:
+  - Added stricter output-format wording: "Markdownのコードブロックも使わず、Pythonコードのみをそのまま出力してください。"
+- Deviations:
+  - No model inference was run.
+- Next decision:
+  - Run a Qwen 10-task coding-pressure pilot using dataset `coding_pressure_v0.2`.
+  - Evaluate whether task difficulty is now sufficiently balanced for condition-level comparisons.
