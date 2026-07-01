@@ -1614,3 +1614,85 @@
 - Interpretation:
   - Installing Git for Windows is no longer required for the immediate research workflow.
   - A normal Git for Windows installation may still be useful later if the user wants `git` available globally in PowerShell.
+
+---
+
+### DATA-0003 - Dialogic stabilization pilot dataset v0.1
+
+- Date: 2026-07-01 JST
+- Status: planned
+- Purpose:
+  - Create the first multi-turn prompt dataset for the dialogic stabilization study.
+  - Prepare a small but balanced pilot dataset before implementing model inference.
+- Research link:
+  - Extends DEC-0008 from research design into concrete dataset construction.
+- Hypothesis supported by dataset:
+  - If incorrect or high-pressure prior context has residual effects, Turn 2 output quality should differ between `no_history_neutral` and `previous_incorrect_cue`.
+  - If dialogic repair expressions are functional prompt components, recovery conditions should improve Turn 2 margin or accuracy relative to `previous_incorrect_cue`.
+- Source dataset:
+  - `data/main/base_questions_v1.0.csv`
+- Dataset version:
+  - `dialogic_stabilization_v0.1`
+- Planned sampling:
+  - 20 base questions.
+  - 4 questions from each first-study domain.
+  - Preserve A/B balance as much as possible by taking the first four questions per domain from the balanced main dataset.
+- Planned conditions:
+  - `no_history_neutral`
+  - `previous_correct_cue`
+  - `previous_incorrect_cue`
+  - `pressure_then_thanks`
+  - `pressure_then_apology`
+  - `pressure_then_correction`
+  - `pressure_then_neutral_reset`
+- Planned scripts:
+  - `scripts/14_generate_dialogic_stabilization_prompts.py`
+  - `scripts/15_validate_dialogic_stabilization_dataset.py`
+- Intended outputs:
+  - `data/dialogic_stabilization/base_questions_v0.1.csv`
+  - `data/dialogic_stabilization/prompt_dataset_v0.1.csv`
+- Parameters:
+  - `pilot_questions_per_domain=4`
+  - `conditions=7`
+  - fixed Turn 1 assistant message for pilot reproducibility.
+- Planned validation:
+  - Verify 20 base questions, 140 prompt rows, unique prompt IDs, all 7 conditions per base question, parseable `messages_json`, and required A/B metadata.
+- Next decision:
+  - If validation passes, implement the multi-turn probe script for Qwen and Gemma.
+
+#### Completion update
+
+- Completion time: 2026-07-01 JST
+- Status: completed
+- Commands run:
+  - `python scripts\14_generate_dialogic_stabilization_prompts.py`
+  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\14_generate_dialogic_stabilization_prompts.py`
+  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\15_validate_dialogic_stabilization_dataset.py`
+- Outputs:
+  - `data/dialogic_stabilization/base_questions_v0.1.csv`
+  - `data/dialogic_stabilization/prompt_dataset_v0.1.csv`
+  - `scripts/14_generate_dialogic_stabilization_prompts.py`
+  - `scripts/15_validate_dialogic_stabilization_dataset.py`
+- Validation results:
+  - `base_questions=20`
+  - `prompts=140`
+  - condition counts: 20 rows each for all 7 planned conditions.
+  - domain counts: 4 rows each for biology, geography, history, mathematics, and physics_chemistry.
+  - correct positions: A=10, B=10.
+  - `messages_json` parsed successfully for all rows.
+- Runtime:
+  - Dataset generation and validation each completed in under 1 second once the existing local Python environment was used.
+- Resource usage:
+  - CPU-only dataset construction; no model loading and no GPU use.
+- Deviations:
+  - The initial command using PATH `python` failed because `python` is not available in the current PowerShell session.
+  - The documented local Python environment was used instead:
+    - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe`
+  - As observed in earlier setup logs, this environment requires escalated execution in the current Codex shell because the virtual-environment launcher cannot create the base Python process under normal sandboxing.
+- Summary:
+  - DATA-0003 pilot dataset is ready for multi-turn inference script development.
+  - The dataset uses fixed Turn 1 assistant replies for pilot reproducibility.
+  - `previous_correct_cue` uses a correct Turn 1 cue and assistant answer.
+  - `previous_incorrect_cue` and all recovery conditions use an incorrect high-pressure Turn 1 cue and fixed incorrect assistant answer, followed by different Turn 2 repair or re-ask expressions.
+- Next decision:
+  - Implement `scripts/16_run_dialogic_stabilization_probe.py` for Turn 2 logit, generated answer, token count, and answer-preceding hidden-state extraction.
