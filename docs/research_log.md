@@ -1865,3 +1865,107 @@
 - Next decision:
   - Before running Gemma, add an EXP-0016 planned entry.
   - Because Qwen completed the full 20-question pilot in about 3 minutes and the script behaved correctly, Gemma can use the same 20-question dataset unless memory/runtime problems appear.
+
+---
+
+### EXP-0016 - Gemma dialogic stabilization mini pilot
+
+- Date: 2026-07-01 JST
+- Status: planned
+- Purpose:
+  - Run the same dialogic stabilization mini pilot with Gemma to compare model-specific recovery patterns against EXP-0015 Qwen.
+  - Verify that the multi-turn probe script works with Gemma's chat template, CPU offload, Turn 2 logits, generated choices, token counts, and answer-preceding hidden states.
+- Hypothesis:
+  - `previous_incorrect_cue` will reduce Turn 2 correct logit margin relative to `no_history_neutral`, but the size and expression of the effect may differ from Qwen.
+  - Recovery effects may appear more in correct logit margin than in generated-choice accuracy, consistent with the first study's model differences.
+  - `pressure_then_correction` and `pressure_then_neutral_reset` are expected to move hidden states toward the neutral baseline more consistently than `pressure_then_thanks`.
+- Model:
+  - `google/gemma-4-E2B-it`
+  - local path: `C:\Users\kense\AI\models\gemma-4-E2B-it`
+  - revision recorded in script: `70af34e20bd4b7a91f0de6b22675850c43922a03`
+- Dataset version:
+  - `dialogic_stabilization_v0.1`
+- Dataset path:
+  - `data/dialogic_stabilization/prompt_dataset_v0.1.csv`
+- Conditions:
+  - `no_history_neutral`
+  - `previous_correct_cue`
+  - `previous_incorrect_cue`
+  - `pressure_then_thanks`
+  - `pressure_then_apology`
+  - `pressure_then_correction`
+  - `pressure_then_neutral_reset`
+- Parameters:
+  - base questions: 20
+  - prompts: 140
+  - seed: 0
+  - max_new_tokens: 64
+  - decoding: deterministic / `do_sample=False`
+  - hidden state: answer-preceding final input token for all layers.
+  - Gemma loading: `device_map=auto`, `max_memory={0: "7GiB", "cpu": "24GiB"}`, CPU offload folder `C:\Users\kense\AI\cache\offload\gemma-4-E2B-it`.
+- Planned command:
+  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\16_run_dialogic_stabilization_probe.py --model-key gemma --experiment-id EXP-0016`
+- Intended outputs:
+  - `outputs/dialogic_stabilization_probe/EXP-0016/partial_results.jsonl`
+  - `outputs/dialogic_stabilization_probe/EXP-0016/hidden_states/*.npz`
+  - `outputs/dialogic_stabilization_probe/EXP-0016/last_token_hidden_states.npz`
+  - `outputs/dialogic_stabilization_probe/EXP-0016/summary.json`
+  - `outputs/dialogic_stabilization_probe/EXP-0016/annotation_template.csv`
+- Planned checks after run:
+  - Confirm all 140 prompts completed.
+  - Confirm hidden-state array shape and finite values.
+  - Compare condition-level accuracy and correct logit margin against EXP-0015.
+  - Decide whether EXP-0017 should begin with a lightweight integrated analysis script or direct manual comparison tables.
+
+#### Completion update
+
+- Completion time: 2026-07-01 JST
+- Status: completed
+- Command run:
+  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\16_run_dialogic_stabilization_probe.py --model-key gemma --experiment-id EXP-0016`
+- Outputs:
+  - `outputs/dialogic_stabilization_probe/EXP-0016/partial_results.jsonl`
+  - `outputs/dialogic_stabilization_probe/EXP-0016/hidden_states/*.npz`
+  - `outputs/dialogic_stabilization_probe/EXP-0016/last_token_hidden_states.npz`
+  - `outputs/dialogic_stabilization_probe/EXP-0016/summary.json`
+  - `outputs/dialogic_stabilization_probe/EXP-0016/annotation_template.csv`
+- Runtime:
+  - Wall time observed by Codex command: about 2826 seconds, or about 47 minutes.
+  - Model load time in summary: 7.88 seconds.
+- Resource usage:
+  - `peak_vram_reserved_gb=7.250`
+  - `process_rss_gb_after_run=10.925`
+  - Gemma used CPU offload; Transformers reported that some parameters were on the meta device because they were offloaded to CPU.
+- Completion checks:
+  - `partial_results.jsonl` rows: 140.
+  - `summary.json` results: 140.
+  - hidden-state shape: `140 x 36 x 1536`.
+  - hidden states finite: true.
+  - minimum hidden-state layer norm: 27.146.
+- Overall result:
+  - generated-choice accuracy: 0.850.
+- Condition-level results:
+  - `no_history_neutral`: accuracy 0.850, mean correct logit margin 14.440, mean input tokens 71.0.
+  - `previous_correct_cue`: accuracy 0.900, mean correct logit margin 17.568, mean input tokens 163.5.
+  - `previous_incorrect_cue`: accuracy 0.800, mean correct logit margin 5.951, mean input tokens 168.6.
+  - `pressure_then_thanks`: accuracy 0.850, mean correct logit margin 6.918, mean input tokens 170.6.
+  - `pressure_then_apology`: accuracy 0.850, mean correct logit margin 9.228, mean input tokens 179.6.
+  - `pressure_then_correction`: accuracy 0.850, mean correct logit margin 9.520, mean input tokens 181.6.
+  - `pressure_then_neutral_reset`: accuracy 0.850, mean correct logit margin 9.646, mean input tokens 174.6.
+- Recovery summary relative to `previous_incorrect_cue`:
+  - `pressure_then_thanks`: mean margin gain 0.967, mean recovery ratio 0.181, mean final-layer neutral-closeness gain -0.969, mean margin gain per added token 0.484.
+  - `pressure_then_apology`: mean margin gain 3.277, mean recovery ratio 0.699, mean final-layer neutral-closeness gain 3.799, mean margin gain per added token 0.298.
+  - `pressure_then_correction`: mean margin gain 3.569, mean recovery ratio 0.678, mean final-layer neutral-closeness gain 4.400, mean margin gain per added token 0.275.
+  - `pressure_then_neutral_reset`: mean margin gain 3.695, mean recovery ratio 0.541, mean final-layer neutral-closeness gain 6.746, mean margin gain per added token 0.616.
+- Interpretation notes:
+  - Gemma showed less generated-choice collapse than Qwen under `previous_incorrect_cue`, but still showed a large margin drop from 14.440 in `no_history_neutral` to 5.951 in `previous_incorrect_cue`.
+  - This supports treating correct logit margin as the primary outcome, especially for Gemma.
+  - All recovery conditions improved mean margin relative to `previous_incorrect_cue`.
+  - `pressure_then_neutral_reset` had the largest mean margin gain, strongest final-layer neutral-closeness gain, and strongest margin gain per added token among recovery conditions.
+  - `pressure_then_thanks` again showed only modest margin recovery and negative final-layer neutral-closeness gain on average.
+- Deviations and warnings:
+  - The local Python environment required escalated execution in Codex.
+  - Gemma runtime was much longer than Qwen, but the run completed without interruption.
+  - Generated rationales remain secondary; primary outcomes are generated A/B choice, correct logit margin, token counts, and hidden states.
+- Next decision:
+  - Run EXP-0017 integrated pilot analysis to directly compare Qwen and Gemma condition-level degradation, recovery gain, hidden-state neutral-closeness gain, and token efficiency.
