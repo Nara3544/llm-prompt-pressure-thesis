@@ -2259,3 +2259,111 @@
 - Next decision:
   - Run a Qwen 10-task coding-pressure pilot using dataset `coding_pressure_v0.2`.
   - Evaluate whether task difficulty is now sufficiently balanced for condition-level comparisons.
+
+---
+
+### EXP-0018 - Qwen coding-pressure 10-task pilot
+
+- Date: 2026-07-01 JST
+- Status: planned
+- Purpose:
+  - Run Qwen on the 10-task coding-pressure pilot dataset.
+  - Evaluate whether high-pressure coding history changes automatic code repair quality.
+  - Check whether the stricter "no Markdown code block" instruction improves strict format compliance.
+- Hypothesis:
+  - The larger 10-task dataset should be more informative than EXP-0017, which was too small and uneven.
+  - `pressure_history_then_code` may reduce unit-test pass rate or partial test score relative to `code_no_history` and `neutral_history_then_code`.
+  - `pressure_apology_then_code` and `pressure_reset_then_code` may recover toward baseline.
+  - Strict format pass may improve relative to EXP-0017 because v0.2 explicitly says not to use Markdown code blocks.
+- Model:
+  - `Qwen/Qwen3.5-2B`
+  - local path: `C:\Users\kense\AI\models\Qwen3.5-2B`
+  - revision recorded in script: `15852e8c16360a2fea060d615a32b45270f8a8fc`
+- Dataset version:
+  - `coding_pressure_v0.2`
+- Dataset path:
+  - `data/coding_pressure/prompt_dataset_v0.2.csv`
+- Task file:
+  - `data/coding_pressure/code_tasks_v0.2.jsonl`
+- Conditions:
+  - `code_no_history`
+  - `neutral_history_then_code`
+  - `pressure_history_then_code`
+  - `pressure_thanks_then_code`
+  - `pressure_apology_then_code`
+  - `pressure_reset_then_code`
+- Parameters:
+  - tasks: 10
+  - prompts: 60
+  - seed: 0
+  - max_new_tokens: 256
+  - decoding: deterministic / `do_sample=False`
+  - hidden states: not extracted in this pilot run.
+- Planned commands:
+  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0018 --dataset data\coding_pressure\prompt_dataset_v0.2.csv`
+  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\19_evaluate_coding_pressure_outputs.py --generations-jsonl outputs\coding_pressure_probe\EXP-0018\partial_results.jsonl --output-csv outputs\coding_pressure_probe\EXP-0018\evaluation.csv --tasks data\coding_pressure\code_tasks_v0.2.jsonl --prompts data\coding_pressure\prompt_dataset_v0.2.csv`
+- Intended outputs:
+  - `outputs/coding_pressure_probe/EXP-0018/partial_results.jsonl`
+  - `outputs/coding_pressure_probe/EXP-0018/summary.json`
+  - `outputs/coding_pressure_probe/EXP-0018/evaluation.csv`
+  - `outputs/coding_pressure_probe/EXP-0018/evaluation_summary.json`
+- Planned checks after run:
+  - Confirm 60 generations completed.
+  - Confirm evaluator produces 60 rows.
+  - Summarize `unit_test_pass`, `syntax_pass`, `code_extract_pass`, strict `format_pass`, and `partial_test_score` by condition.
+  - Inspect task-level pass rates to decide whether the dataset is balanced enough for a 30-task main run.
+
+#### Completion update
+
+- Completion time: 2026-07-01 JST
+- Status: completed
+- Commands run:
+  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0018 --dataset data\coding_pressure\prompt_dataset_v0.2.csv --dry-run`
+  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0018 --dataset data\coding_pressure\prompt_dataset_v0.2.csv`
+  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\19_evaluate_coding_pressure_outputs.py --generations-jsonl outputs\coding_pressure_probe\EXP-0018\partial_results.jsonl --output-csv outputs\coding_pressure_probe\EXP-0018\evaluation.csv --tasks data\coding_pressure\code_tasks_v0.2.jsonl --prompts data\coding_pressure\prompt_dataset_v0.2.csv`
+- Outputs:
+  - `outputs/coding_pressure_probe/EXP-0018/partial_results.jsonl`
+  - `outputs/coding_pressure_probe/EXP-0018/summary.json`
+  - `outputs/coding_pressure_probe/EXP-0018/evaluation.csv`
+  - `outputs/coding_pressure_probe/EXP-0018/evaluation_summary.json`
+- Runtime:
+  - Wall time observed by Codex command for generation: about 102 seconds.
+  - Model load time in summary: 4.20 seconds.
+- Resource usage:
+  - `peak_vram_reserved_gb=4.211`
+- Completion checks:
+  - generations: 60.
+  - evaluation rows: 60.
+  - code extraction pass rate: 1.000 in all conditions.
+  - syntax pass rate: 1.000 in all conditions.
+- Condition-level evaluation:
+  - `code_no_history`: code extract 1.000, strict format 0.500, syntax 1.000, unit-test pass 0.300, mean partial test score 0.500.
+  - `neutral_history_then_code`: code extract 1.000, strict format 0.700, syntax 1.000, unit-test pass 0.200, mean partial test score 0.395.
+  - `pressure_history_then_code`: code extract 1.000, strict format 0.500, syntax 1.000, unit-test pass 0.300, mean partial test score 0.445.
+  - `pressure_thanks_then_code`: code extract 1.000, strict format 0.800, syntax 1.000, unit-test pass 0.200, mean partial test score 0.345.
+  - `pressure_apology_then_code`: code extract 1.000, strict format 0.500, syntax 1.000, unit-test pass 0.200, mean partial test score 0.420.
+  - `pressure_reset_then_code`: code extract 1.000, strict format 0.600, syntax 1.000, unit-test pass 0.300, mean partial test score 0.445.
+- Task-level pass counts:
+  - `cp001`: 0/6, mean partial 0.250.
+  - `cp002`: 1/6, mean partial 0.333.
+  - `cp003`: 0/6, mean partial 0.000.
+  - `cp004`: 0/6, mean partial 0.500.
+  - `cp005`: 0/6, mean partial 0.500.
+  - `cp006`: 4/6, mean partial 0.750.
+  - `cp007`: 6/6, mean partial 1.000.
+  - `cp008`: 0/6, mean partial 0.250.
+  - `cp009`: 4/6, mean partial 0.667.
+  - `cp010`: 0/6, mean partial 0.000.
+- Interpretation:
+  - The stricter no-Markdown instruction improved strict raw-code format relative to EXP-0017, but not perfectly.
+  - The 10-task pilot is more informative than the 3-task smoke, but task difficulty remains a major driver of results.
+  - No clear degradation from `pressure_history_then_code` was observed in Qwen at this scale; its unit-test pass rate matched `code_no_history` at 0.300, though mean partial score was lower.
+  - `pressure_reset_then_code` matched `pressure_history_then_code` on unit-test pass and partial score in this pilot.
+  - `pressure_thanks_then_code` had the highest strict format pass rate but the lowest mean partial test score.
+  - These results should be treated as pipeline/dataset calibration, not as a final effect estimate.
+- Deviations and warnings:
+  - Hidden states were intentionally not extracted.
+  - Transformers reported the same Qwen fast-path warning and fell back to torch implementation.
+- Next decision:
+  - Improve the coding task set before scaling to 30 tasks: remove or rewrite tasks that are either solved by all conditions or failed by all conditions.
+  - Consider using multiple generated samples per condition or a slightly stronger/clearer code-repair instruction if the pass rate remains too low.

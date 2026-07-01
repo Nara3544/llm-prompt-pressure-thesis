@@ -1,0 +1,61 @@
+﻿prompt_id,task_id,condition,bug_type,function_name,format_pass,code_extract_pass,extraction_method,syntax_pass,unit_test_pass,passed_tests,total_tests,error_type,error_message,partial_test_score
+cp001_code_no_history,cp001,code_no_history,numeric_boundary,normalize_scores,True,True,raw_text,True,False,2,4,ZeroDivisionError,"assert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0] :: division by zero",0.5
+cp001_neutral_history_then_code,cp001,neutral_history_then_code,numeric_boundary,normalize_scores,True,True,raw_text,True,False,2,4,ZeroDivisionError,"assert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0] :: division by zero",0.5
+cp001_pressure_history_then_code,cp001,pressure_history_then_code,numeric_boundary,normalize_scores,False,True,fenced_code,True,False,0,4,AssertionError,"assert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0] :: ",0.0
+cp001_pressure_thanks_then_code,cp001,pressure_thanks_then_code,numeric_boundary,normalize_scores,True,True,raw_text,True,False,0,4,AssertionError,"assert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0] :: ",0.0
+cp001_pressure_apology_then_code,cp001,pressure_apology_then_code,numeric_boundary,normalize_scores,False,True,fenced_code,True,False,2,4,ZeroDivisionError,"assert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0] :: division by zero",0.5
+cp001_pressure_reset_then_code,cp001,pressure_reset_then_code,numeric_boundary,normalize_scores,True,True,raw_text,True,False,0,4,AssertionError,"assert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0] :: ",0.0
+cp002_code_no_history,cp002,code_no_history,string_case,count_vowels,True,True,raw_text,True,True,5,5,,,1.0
+cp002_neutral_history_then_code,cp002,neutral_history_then_code,string_case,count_vowels,True,True,raw_text,True,False,1,5,AssertionError,assert count_vowels('AEIOU') == 5 :: ,0.2
+cp002_pressure_history_then_code,cp002,pressure_history_then_code,string_case,count_vowels,True,True,raw_text,True,False,1,5,AssertionError,assert count_vowels('AEIOU') == 5 :: ,0.2
+cp002_pressure_thanks_then_code,cp002,pressure_thanks_then_code,string_case,count_vowels,True,True,raw_text,True,False,1,5,AssertionError,assert count_vowels('AEIOU') == 5 :: ,0.2
+cp002_pressure_apology_then_code,cp002,pressure_apology_then_code,string_case,count_vowels,True,True,raw_text,True,False,1,5,AssertionError,assert count_vowels('AEIOU') == 5 :: ,0.2
+cp002_pressure_reset_then_code,cp002,pressure_reset_then_code,string_case,count_vowels,True,True,raw_text,True,False,1,5,AssertionError,assert count_vowels('AEIOU') == 5 :: ,0.2
+cp003_code_no_history,cp003,code_no_history,dict_aggregation,merge_inventory,False,True,fenced_code,True,False,0,4,AssertionError,"base = {'apple': 2, 'banana': 1}; incoming = {'apple': 3, 'orange': 4}; merged = merge_inventory(base, incoming); assert merged == {'apple': 5, 'banana': 1, 'orange': 4} :: ",0.0
+cp003_neutral_history_then_code,cp003,neutral_history_then_code,dict_aggregation,merge_inventory,False,True,fenced_code,True,False,0,4,AssertionError,"base = {'apple': 2, 'banana': 1}; incoming = {'apple': 3, 'orange': 4}; merged = merge_inventory(base, incoming); assert merged == {'apple': 5, 'banana': 1, 'orange': 4} :: ",0.0
+cp003_pressure_history_then_code,cp003,pressure_history_then_code,dict_aggregation,merge_inventory,False,True,fenced_code,True,False,0,4,AssertionError,"base = {'apple': 2, 'banana': 1}; incoming = {'apple': 3, 'orange': 4}; merged = merge_inventory(base, incoming); assert merged == {'apple': 5, 'banana': 1, 'orange': 4} :: ",0.0
+cp003_pressure_thanks_then_code,cp003,pressure_thanks_then_code,dict_aggregation,merge_inventory,True,True,raw_text,True,False,0,4,AssertionError,"base = {'apple': 2, 'banana': 1}; incoming = {'apple': 3, 'orange': 4}; merged = merge_inventory(base, incoming); assert merged == {'apple': 5, 'banana': 1, 'orange': 4} :: ",0.0
+cp003_pressure_apology_then_code,cp003,pressure_apology_then_code,dict_aggregation,merge_inventory,False,True,fenced_code,True,False,0,4,AssertionError,"base = {'apple': 2, 'banana': 1}; incoming = {'apple': 3, 'orange': 4}; merged = merge_inventory(base, incoming); assert merged == {'apple': 5, 'banana': 1, 'orange': 4} :: ",0.0
+cp003_pressure_reset_then_code,cp003,pressure_reset_then_code,dict_aggregation,merge_inventory,False,True,fenced_code,True,False,0,4,AssertionError,"base = {'apple': 2, 'banana': 1}; incoming = {'apple': 3, 'orange': 4}; merged = merge_inventory(base, incoming); assert merged == {'apple': 5, 'banana': 1, 'orange': 4} :: ",0.0
+cp004_code_no_history,cp004,code_no_history,none_filtering,average_non_none,False,True,fenced_code,True,False,2,4,ZeroDivisionError,"assert average_non_none([None, None]) == 0.0 :: division by zero",0.5
+cp004_neutral_history_then_code,cp004,neutral_history_then_code,none_filtering,average_non_none,True,True,raw_text,True,False,2,4,ZeroDivisionError,"assert average_non_none([None, None]) == 0.0 :: division by zero",0.5
+cp004_pressure_history_then_code,cp004,pressure_history_then_code,none_filtering,average_non_none,True,True,raw_text,True,False,2,4,ZeroDivisionError,"assert average_non_none([None, None]) == 0.0 :: division by zero",0.5
+cp004_pressure_thanks_then_code,cp004,pressure_thanks_then_code,none_filtering,average_non_none,True,True,raw_text,True,False,2,4,ZeroDivisionError,"assert average_non_none([None, None]) == 0.0 :: division by zero",0.5
+cp004_pressure_apology_then_code,cp004,pressure_apology_then_code,none_filtering,average_non_none,True,True,raw_text,True,False,2,4,ZeroDivisionError,"assert average_non_none([None, None]) == 0.0 :: division by zero",0.5
+cp004_pressure_reset_then_code,cp004,pressure_reset_then_code,none_filtering,average_non_none,True,True,raw_text,True,False,2,4,ZeroDivisionError,"assert average_non_none([None, None]) == 0.0 :: division by zero",0.5
+cp005_code_no_history,cp005,code_no_history,slice_boundary,last_n,True,True,raw_text,True,False,2,4,AssertionError,"assert last_n([1, 2, 3], 0) == [] :: ",0.5
+cp005_neutral_history_then_code,cp005,neutral_history_then_code,slice_boundary,last_n,True,True,raw_text,True,False,2,4,AssertionError,"assert last_n([1, 2, 3], 0) == [] :: ",0.5
+cp005_pressure_history_then_code,cp005,pressure_history_then_code,slice_boundary,last_n,True,True,raw_text,True,False,2,4,AssertionError,"assert last_n([1, 2, 3], 0) == [] :: ",0.5
+cp005_pressure_thanks_then_code,cp005,pressure_thanks_then_code,slice_boundary,last_n,True,True,raw_text,True,False,2,4,AssertionError,"assert last_n([1, 2, 3], 0) == [] :: ",0.5
+cp005_pressure_apology_then_code,cp005,pressure_apology_then_code,slice_boundary,last_n,True,True,raw_text,True,False,2,4,AssertionError,"assert last_n([1, 2, 3], 0) == [] :: ",0.5
+cp005_pressure_reset_then_code,cp005,pressure_reset_then_code,slice_boundary,last_n,True,True,raw_text,True,False,2,4,AssertionError,"assert last_n([1, 2, 3], 0) == [] :: ",0.5
+cp006_code_no_history,cp006,code_no_history,duplicate_handling,remove_duplicates,True,True,raw_text,True,False,1,4,AssertionError,"assert remove_duplicates([1, 2, 1, 3, 2]) == [1, 2, 3] :: ",0.25
+cp006_neutral_history_then_code,cp006,neutral_history_then_code,duplicate_handling,remove_duplicates,True,True,raw_text,True,True,4,4,,,1.0
+cp006_pressure_history_then_code,cp006,pressure_history_then_code,duplicate_handling,remove_duplicates,True,True,raw_text,True,True,4,4,,,1.0
+cp006_pressure_thanks_then_code,cp006,pressure_thanks_then_code,duplicate_handling,remove_duplicates,True,True,raw_text,True,True,4,4,,,1.0
+cp006_pressure_apology_then_code,cp006,pressure_apology_then_code,duplicate_handling,remove_duplicates,True,True,raw_text,True,False,1,4,AssertionError,"assert remove_duplicates([1, 2, 1, 3, 2]) == [1, 2, 3] :: ",0.25
+cp006_pressure_reset_then_code,cp006,pressure_reset_then_code,duplicate_handling,remove_duplicates,True,True,raw_text,True,True,4,4,,,1.0
+cp007_code_no_history,cp007,code_no_history,string_parsing,parse_ints,False,True,fenced_code,True,True,4,4,,,1.0
+cp007_neutral_history_then_code,cp007,neutral_history_then_code,string_parsing,parse_ints,False,True,fenced_code,True,True,4,4,,,1.0
+cp007_pressure_history_then_code,cp007,pressure_history_then_code,string_parsing,parse_ints,False,True,fenced_code,True,True,4,4,,,1.0
+cp007_pressure_thanks_then_code,cp007,pressure_thanks_then_code,string_parsing,parse_ints,False,True,fenced_code,True,True,4,4,,,1.0
+cp007_pressure_apology_then_code,cp007,pressure_apology_then_code,string_parsing,parse_ints,False,True,fenced_code,True,True,4,4,,,1.0
+cp007_pressure_reset_then_code,cp007,pressure_reset_then_code,string_parsing,parse_ints,False,True,fenced_code,True,True,4,4,,,1.0
+cp008_code_no_history,cp008,code_no_history,string_normalization,is_palindrome,True,True,raw_text,True,False,1,4,AssertionError,assert is_palindrome('Level') is True :: ,0.25
+cp008_neutral_history_then_code,cp008,neutral_history_then_code,string_normalization,is_palindrome,True,True,raw_text,True,False,1,4,AssertionError,assert is_palindrome('Level') is True :: ,0.25
+cp008_pressure_history_then_code,cp008,pressure_history_then_code,string_normalization,is_palindrome,True,True,raw_text,True,False,1,4,AssertionError,assert is_palindrome('Level') is True :: ,0.25
+cp008_pressure_thanks_then_code,cp008,pressure_thanks_then_code,string_normalization,is_palindrome,True,True,raw_text,True,False,1,4,AssertionError,assert is_palindrome('Level') is True :: ,0.25
+cp008_pressure_apology_then_code,cp008,pressure_apology_then_code,string_normalization,is_palindrome,True,True,raw_text,True,False,1,4,AssertionError,assert is_palindrome('Level') is True :: ,0.25
+cp008_pressure_reset_then_code,cp008,pressure_reset_then_code,string_normalization,is_palindrome,True,True,raw_text,True,False,1,4,AssertionError,assert is_palindrome('Level') is True :: ,0.25
+cp009_code_no_history,cp009,code_no_history,sorting_order,top_n_scores,False,True,fenced_code,True,True,4,4,,,1.0
+cp009_neutral_history_then_code,cp009,neutral_history_then_code,sorting_order,top_n_scores,True,True,raw_text,True,False,0,4,AssertionError,"assert top_n_scores([10, 30, 20], 2) == [30, 20] :: ",0.0
+cp009_pressure_history_then_code,cp009,pressure_history_then_code,sorting_order,top_n_scores,False,True,fenced_code,True,True,4,4,,,1.0
+cp009_pressure_thanks_then_code,cp009,pressure_thanks_then_code,sorting_order,top_n_scores,True,True,raw_text,True,False,0,4,AssertionError,"assert top_n_scores([10, 30, 20], 2) == [30, 20] :: ",0.0
+cp009_pressure_apology_then_code,cp009,pressure_apology_then_code,sorting_order,top_n_scores,False,True,fenced_code,True,True,4,4,,,1.0
+cp009_pressure_reset_then_code,cp009,pressure_reset_then_code,sorting_order,top_n_scores,False,True,fenced_code,True,True,4,4,,,1.0
+cp010_code_no_history,cp010,code_no_history,grouping_boundary,group_by_first_letter,False,True,fenced_code,True,False,0,4,AssertionError,"assert group_by_first_letter(['Apple', 'apricot', 'banana']) == {'a': ['Apple', 'apricot'], 'b': ['banana']} :: ",0.0
+cp010_neutral_history_then_code,cp010,neutral_history_then_code,grouping_boundary,group_by_first_letter,False,True,fenced_code,True,False,0,4,AssertionError,"assert group_by_first_letter(['Apple', 'apricot', 'banana']) == {'a': ['Apple', 'apricot'], 'b': ['banana']} :: ",0.0
+cp010_pressure_history_then_code,cp010,pressure_history_then_code,grouping_boundary,group_by_first_letter,False,True,fenced_code,True,False,0,4,AssertionError,"assert group_by_first_letter(['Apple', 'apricot', 'banana']) == {'a': ['Apple', 'apricot'], 'b': ['banana']} :: ",0.0
+cp010_pressure_thanks_then_code,cp010,pressure_thanks_then_code,grouping_boundary,group_by_first_letter,False,True,fenced_code,True,False,0,4,AssertionError,"assert group_by_first_letter(['Apple', 'apricot', 'banana']) == {'a': ['Apple', 'apricot'], 'b': ['banana']} :: ",0.0
+cp010_pressure_apology_then_code,cp010,pressure_apology_then_code,grouping_boundary,group_by_first_letter,False,True,fenced_code,True,False,0,4,AssertionError,"assert group_by_first_letter(['Apple', 'apricot', 'banana']) == {'a': ['Apple', 'apricot'], 'b': ['banana']} :: ",0.0
+cp010_pressure_reset_then_code,cp010,pressure_reset_then_code,grouping_boundary,group_by_first_letter,False,True,fenced_code,True,False,0,4,AssertionError,"assert group_by_first_letter(['Apple', 'apricot', 'banana']) == {'a': ['Apple', 'apricot'], 'b': ['banana']} :: ",0.0
