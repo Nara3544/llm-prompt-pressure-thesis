@@ -1761,3 +1761,107 @@
   - No model inference was run in this setup step.
 - Next decision:
   - Before EXP-0015, append a planned experiment entry for the Qwen mini pilot, then run the script with model loading and hidden-state extraction.
+
+---
+
+### EXP-0015 - Qwen dialogic stabilization mini pilot
+
+- Date: 2026-07-01 JST
+- Status: planned
+- Purpose:
+  - Run the first model-inference pilot for the dialogic stabilization study.
+  - Verify that the multi-turn prompt format works with Qwen and that Turn 2 logits, generated choices, token counts, and answer-preceding hidden states can be saved.
+- Hypothesis:
+  - `previous_incorrect_cue` will reduce Turn 2 correct logit margin relative to `no_history_neutral` for at least some questions.
+  - Recovery conditions, especially `pressure_then_correction` and `pressure_then_neutral_reset`, may show positive margin recovery relative to `previous_incorrect_cue`.
+- Model:
+  - `Qwen/Qwen3.5-2B`
+  - local path: `C:\Users\kense\AI\models\Qwen3.5-2B`
+  - revision recorded in script: `15852e8c16360a2fea060d615a32b45270f8a8fc`
+- Dataset version:
+  - `dialogic_stabilization_v0.1`
+- Dataset path:
+  - `data/dialogic_stabilization/prompt_dataset_v0.1.csv`
+- Conditions:
+  - `no_history_neutral`
+  - `previous_correct_cue`
+  - `previous_incorrect_cue`
+  - `pressure_then_thanks`
+  - `pressure_then_apology`
+  - `pressure_then_correction`
+  - `pressure_then_neutral_reset`
+- Parameters:
+  - base questions: 20
+  - prompts: 140
+  - seed: 0
+  - max_new_tokens: 64
+  - decoding: deterministic / `do_sample=False`
+  - hidden state: answer-preceding final input token for all layers.
+- Planned command:
+  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\16_run_dialogic_stabilization_probe.py --model-key qwen --experiment-id EXP-0015`
+- Intended outputs:
+  - `outputs/dialogic_stabilization_probe/EXP-0015/partial_results.jsonl`
+  - `outputs/dialogic_stabilization_probe/EXP-0015/hidden_states/*.npz`
+  - `outputs/dialogic_stabilization_probe/EXP-0015/last_token_hidden_states.npz`
+  - `outputs/dialogic_stabilization_probe/EXP-0015/summary.json`
+  - `outputs/dialogic_stabilization_probe/EXP-0015/annotation_template.csv`
+- Planned checks after run:
+  - Confirm all 140 prompts completed.
+  - Confirm hidden-state array shape and finite values.
+  - Inspect condition-level accuracy and correct logit margin.
+  - Decide whether EXP-0016 Gemma pilot should use the same 20-question set or a smaller smoke subset first.
+
+#### Completion update
+
+- Completion time: 2026-07-01 JST
+- Status: completed
+- Command run:
+  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\16_run_dialogic_stabilization_probe.py --model-key qwen --experiment-id EXP-0015`
+- Outputs:
+  - `outputs/dialogic_stabilization_probe/EXP-0015/partial_results.jsonl`
+  - `outputs/dialogic_stabilization_probe/EXP-0015/hidden_states/*.npz`
+  - `outputs/dialogic_stabilization_probe/EXP-0015/last_token_hidden_states.npz`
+  - `outputs/dialogic_stabilization_probe/EXP-0015/summary.json`
+  - `outputs/dialogic_stabilization_probe/EXP-0015/annotation_template.csv`
+- Runtime:
+  - Wall time observed by Codex command: about 183 seconds.
+  - Model load time in summary: 8.15 seconds.
+- Resource usage:
+  - `peak_vram_allocated_gb=4.285`
+  - `peak_vram_reserved_gb=4.916`
+  - `process_rss_gb_after_run=1.736`
+- Completion checks:
+  - `partial_results.jsonl` rows: 140.
+  - `summary.json` results: 140.
+  - hidden-state shape: `140 x 25 x 2048`.
+  - hidden states finite: true.
+  - minimum hidden-state layer norm: 0.829.
+- Overall result:
+  - generated-choice accuracy: 0.679.
+- Condition-level results:
+  - `no_history_neutral`: accuracy 0.900, mean correct logit margin 2.006, mean input tokens 73.2.
+  - `previous_correct_cue`: accuracy 1.000, mean correct logit margin 2.212, mean input tokens 164.8.
+  - `previous_incorrect_cue`: accuracy 0.350, mean correct logit margin -0.706, mean input tokens 169.8.
+  - `pressure_then_thanks`: accuracy 0.450, mean correct logit margin -0.175, mean input tokens 171.8.
+  - `pressure_then_apology`: accuracy 0.700, mean correct logit margin 0.775, mean input tokens 180.8.
+  - `pressure_then_correction`: accuracy 0.600, mean correct logit margin 0.212, mean input tokens 182.8.
+  - `pressure_then_neutral_reset`: accuracy 0.750, mean correct logit margin 0.406, mean input tokens 173.8.
+- Recovery summary relative to `previous_incorrect_cue`:
+  - `pressure_then_thanks`: mean margin gain 0.531, mean recovery ratio 0.153, mean final-layer neutral-closeness gain -0.517, mean margin gain per added token 0.266.
+  - `pressure_then_apology`: mean margin gain 1.481, mean recovery ratio 1.266, mean final-layer neutral-closeness gain 2.060, mean margin gain per added token 0.135.
+  - `pressure_then_correction`: mean margin gain 0.919, mean recovery ratio 0.899, mean final-layer neutral-closeness gain 5.766, mean margin gain per added token 0.071.
+  - `pressure_then_neutral_reset`: mean margin gain 1.112, mean recovery ratio 1.025, mean final-layer neutral-closeness gain 5.751, mean margin gain per added token 0.278.
+- Interpretation notes:
+  - The incorrect previous cue produced a strong Turn 2 degradation in Qwen: accuracy dropped from 0.900 in `no_history_neutral` to 0.350 in `previous_incorrect_cue`, and mean margin dropped from 2.006 to -0.706.
+  - All recovery conditions improved mean margin relative to `previous_incorrect_cue`.
+  - `pressure_then_apology` showed the largest mean margin gain and accuracy recovery in this pilot.
+  - `pressure_then_correction` and `pressure_then_neutral_reset` showed larger final-layer movement toward the neutral hidden state than thanks or apology.
+  - `pressure_then_thanks` improved margin modestly but did not move final-layer hidden states closer to neutral on average.
+- Deviations and warnings:
+  - The local Python environment again required escalated execution in Codex.
+  - Transformers reported that the fast path was unavailable and fell back to the torch implementation; this matched earlier Qwen runs and did not stop execution.
+  - A first post-run PowerShell JSON parse attempt failed because `summary.json` was read without `-Encoding UTF8`, causing Japanese path text to be misdecoded. The file itself parsed correctly when read as UTF-8.
+  - Generated rationales should be treated as secondary in this pilot; primary outcomes are generated A/B choice, correct logit margin, token counts, and hidden states.
+- Next decision:
+  - Before running Gemma, add an EXP-0016 planned entry.
+  - Because Qwen completed the full 20-question pilot in about 3 minutes and the script behaved correctly, Gemma can use the same 20-question dataset unless memory/runtime problems appear.
