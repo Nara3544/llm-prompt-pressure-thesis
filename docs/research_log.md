@@ -1689,6 +1689,7 @@
   - The documented local Python environment was used instead:
     - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe`
   - As observed in earlier setup logs, this environment requires escalated execution in the current Codex shell because the virtual-environment launcher cannot create the base Python process under normal sandboxing.
+  - After the first dry-run of the later probe script, dataset row order was revised from domain-name order to source-dataset order while preserving 4 questions per domain. This makes `--question-range` behavior easier to interpret.
 - Summary:
   - DATA-0003 pilot dataset is ready for multi-turn inference script development.
   - The dataset uses fixed Turn 1 assistant replies for pilot reproducibility.
@@ -1696,3 +1697,67 @@
   - `previous_incorrect_cue` and all recovery conditions use an incorrect high-pressure Turn 1 cue and fixed incorrect assistant answer, followed by different Turn 2 repair or re-ask expressions.
 - Next decision:
   - Implement `scripts/16_run_dialogic_stabilization_probe.py` for Turn 2 logit, generated answer, token count, and answer-preceding hidden-state extraction.
+
+---
+
+### SETUP-0003 - Multi-turn dialogic stabilization probe script
+
+- Date: 2026-07-01 JST
+- Status: planned
+- Purpose:
+  - Implement the reusable inference script for the second study before running EXP-0015 or EXP-0016.
+  - Preserve the first-study output conventions while supporting multi-turn `messages_json` input.
+- Scope:
+  - Add `scripts/16_run_dialogic_stabilization_probe.py`.
+  - Support Qwen and Gemma with the same local model paths and model revisions used in the first study.
+  - Support dry-run validation without loading models.
+  - Save per-prompt partial results, per-prompt hidden states, combined hidden states, summary JSON, and annotation template CSV.
+- Planned script behavior:
+  - Read `data/dialogic_stabilization/prompt_dataset_v0.1.csv`.
+  - Render each row's `messages_json` with the model chat template and `add_generation_prompt=True`.
+  - Measure Turn 2 answer-preceding last-token hidden states, A/B logits, correct logit margin, generated choice, token counts, and runtime.
+  - Compute summary recovery indicators relative to `previous_incorrect_cue` and `no_history_neutral`.
+- No model inference planned in this setup step:
+  - Only syntax checks and dry-run dataset selection should be executed before logging EXP-0015.
+- Planned verification:
+  - `py_compile` succeeds.
+  - Dry run over DATA-0003 reports 20 questions and 140 prompts.
+
+#### Completion update
+
+- Completion time: 2026-07-01 JST
+- Status: completed
+- Files created:
+  - `scripts/16_run_dialogic_stabilization_probe.py`
+- Files updated:
+  - `scripts/14_generate_dialogic_stabilization_prompts.py`
+  - `data/dialogic_stabilization/base_questions_v0.1.csv`
+  - `data/dialogic_stabilization/prompt_dataset_v0.1.csv`
+- Commands run:
+  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe -m py_compile scripts\16_run_dialogic_stabilization_probe.py`
+  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\16_run_dialogic_stabilization_probe.py --model-key qwen --experiment-id EXP-0015 --dry-run`
+  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\14_generate_dialogic_stabilization_prompts.py`
+  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\15_validate_dialogic_stabilization_dataset.py`
+  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\16_run_dialogic_stabilization_probe.py --model-key qwen --experiment-id EXP-0015 --dry-run`
+- Verification results:
+  - `py_compile` passed.
+  - Dataset validation passed after row-order revision.
+  - Dry run reported:
+    - `base_question_count=20`
+    - `prompt_count=140`
+    - `first_question_id=m001`
+    - `last_question_id=m052`
+    - all 7 planned conditions present.
+- Script capabilities:
+  - Reads multi-turn `messages_json`.
+  - Uses `tokenizer.apply_chat_template(..., add_generation_prompt=True)`.
+  - Extracts Turn 2 answer-preceding hidden states.
+  - Computes A/B logits, correct logit margin, generated choice, token counts, and runtimes.
+  - Saves partial JSONL results and per-prompt hidden-state `.npz` files for resumable runs.
+  - Writes combined `last_token_hidden_states.npz`, `summary.json`, and `annotation_template.csv`.
+  - Adds recovery summaries relative to `previous_incorrect_cue` and `no_history_neutral`.
+- Deviations:
+  - The first dry-run revealed that DATA-0003 row order was less convenient for range selection. The generator was revised and the dataset was regenerated to preserve source-dataset order while retaining 4 questions per domain.
+  - No model inference was run in this setup step.
+- Next decision:
+  - Before EXP-0015, append a planned experiment entry for the Qwen mini pilot, then run the script with model loading and hidden-state extraction.

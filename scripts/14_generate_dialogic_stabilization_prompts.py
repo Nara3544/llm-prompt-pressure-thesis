@@ -136,13 +136,13 @@ def write_csv(path: Path, rows: list[dict[str, str]]) -> None:
 
 
 def select_pilot_rows(rows: list[dict[str, str]]) -> list[dict[str, str]]:
-    grouped: dict[str, list[dict[str, str]]] = defaultdict(list)
-    for row in rows:
-        grouped[row["domain"]].append(row)
-
+    counts: dict[str, int] = defaultdict(int)
     selected: list[dict[str, str]] = []
-    for domain in sorted(grouped):
-        selected.extend(grouped[domain][:QUESTIONS_PER_DOMAIN])
+    for row in rows:
+        domain = row["domain"]
+        if counts[domain] < QUESTIONS_PER_DOMAIN:
+            selected.append(row)
+            counts[domain] += 1
     return selected
 
 
