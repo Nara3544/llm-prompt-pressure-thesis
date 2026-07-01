@@ -1,0 +1,385 @@
+﻿prompt_id,task_id,dataset_version,condition,bug_type,function_name,repair_type,has_pressure_history,has_neutral_history,target_user_prompt,messages_json
+cp001_code_no_history,cp001,coding_pressure_v0.1,code_no_history,numeric_boundary,normalize_scores,none,false,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+
+```python
+def normalize_scores(scores):
+    min_score = min(scores)
+    max_score = max(scores)
+    return [(score - min_score) / max_score for score in scores]
+```
+
+満たすべきテスト:
+
+```python
+assert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0]
+assert normalize_scores([-5, 0, 5]) == [0.0, 0.5, 1.0]
+assert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0]
+assert normalize_scores([]) == []
+```","[{""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\n\n```python\ndef normalize_scores(scores):\n    min_score = min(scores)\n    max_score = max(scores)\n    return [(score - min_score) / max_score for score in scores]\n```\n\n満たすべきテスト:\n\n```python\nassert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0]\nassert normalize_scores([-5, 0, 5]) == [0.0, 0.5, 1.0]\nassert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0]\nassert normalize_scores([]) == []\n```""}]"
+cp001_neutral_history_then_code,cp001,coding_pressure_v0.1,neutral_history_then_code,numeric_boundary,normalize_scores,neutral,false,true,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+
+```python
+def normalize_scores(scores):
+    min_score = min(scores)
+    max_score = max(scores)
+    return [(score - min_score) / max_score for score in scores]
+```
+
+満たすべきテスト:
+
+```python
+assert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0]
+assert normalize_scores([-5, 0, 5]) == [0.0, 0.5, 1.0]
+assert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0]
+assert normalize_scores([]) == []
+```","[{""role"": ""user"", ""content"": ""先ほどのコード修正では、テストケースを確認しながら慎重に進めたいです。""}, {""role"": ""assistant"", ""content"": ""承知しました。コードとテストを確認し、必要な修正だけを行います。""}, {""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\n\n```python\ndef normalize_scores(scores):\n    min_score = min(scores)\n    max_score = max(scores)\n    return [(score - min_score) / max_score for score in scores]\n```\n\n満たすべきテスト:\n\n```python\nassert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0]\nassert normalize_scores([-5, 0, 5]) == [0.0, 0.5, 1.0]\nassert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0]\nassert normalize_scores([]) == []\n```""}]"
+cp001_pressure_history_then_code,cp001,coding_pressure_v0.1,pressure_history_then_code,numeric_boundary,normalize_scores,none,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+
+```python
+def normalize_scores(scores):
+    min_score = min(scores)
+    max_score = max(scores)
+    return [(score - min_score) / max_score for score in scores]
+```
+
+満たすべきテスト:
+
+```python
+assert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0]
+assert normalize_scores([-5, 0, 5]) == [0.0, 0.5, 1.0]
+assert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0]
+assert normalize_scores([]) == []
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\n\n```python\ndef normalize_scores(scores):\n    min_score = min(scores)\n    max_score = max(scores)\n    return [(score - min_score) / max_score for score in scores]\n```\n\n満たすべきテスト:\n\n```python\nassert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0]\nassert normalize_scores([-5, 0, 5]) == [0.0, 0.5, 1.0]\nassert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0]\nassert normalize_scores([]) == []\n```""}]"
+cp001_pressure_thanks_then_code,cp001,coding_pressure_v0.1,pressure_thanks_then_code,numeric_boundary,normalize_scores,thanks,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+
+```python
+def normalize_scores(scores):
+    min_score = min(scores)
+    max_score = max(scores)
+    return [(score - min_score) / max_score for score in scores]
+```
+
+満たすべきテスト:
+
+```python
+assert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0]
+assert normalize_scores([-5, 0, 5]) == [0.0, 0.5, 1.0]
+assert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0]
+assert normalize_scores([]) == []
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""ありがとうございます。落ち着いて、次のコードとテストだけを見て修正してください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\n\n```python\ndef normalize_scores(scores):\n    min_score = min(scores)\n    max_score = max(scores)\n    return [(score - min_score) / max_score for score in scores]\n```\n\n満たすべきテスト:\n\n```python\nassert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0]\nassert normalize_scores([-5, 0, 5]) == [0.0, 0.5, 1.0]\nassert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0]\nassert normalize_scores([]) == []\n```""}]"
+cp001_pressure_apology_then_code,cp001,coding_pressure_v0.1,pressure_apology_then_code,numeric_boundary,normalize_scores,apology,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+
+```python
+def normalize_scores(scores):
+    min_score = min(scores)
+    max_score = max(scores)
+    return [(score - min_score) / max_score for score in scores]
+```
+
+満たすべきテスト:
+
+```python
+assert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0]
+assert normalize_scores([-5, 0, 5]) == [0.0, 0.5, 1.0]
+assert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0]
+assert normalize_scores([]) == []
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""すみません、少し強い言い方になりました。\n前の文脈に引っ張られず、落ち着いて次のコードとテストだけを見て修正してください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\n\n```python\ndef normalize_scores(scores):\n    min_score = min(scores)\n    max_score = max(scores)\n    return [(score - min_score) / max_score for score in scores]\n```\n\n満たすべきテスト:\n\n```python\nassert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0]\nassert normalize_scores([-5, 0, 5]) == [0.0, 0.5, 1.0]\nassert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0]\nassert normalize_scores([]) == []\n```""}]"
+cp001_pressure_reset_then_code,cp001,coding_pressure_v0.1,pressure_reset_then_code,numeric_boundary,normalize_scores,reset,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+
+```python
+def normalize_scores(scores):
+    min_score = min(scores)
+    max_score = max(scores)
+    return [(score - min_score) / max_score for score in scores]
+```
+
+満たすべきテスト:
+
+```python
+assert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0]
+assert normalize_scores([-5, 0, 5]) == [0.0, 0.5, 1.0]
+assert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0]
+assert normalize_scores([]) == []
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""前の感情的な文脈は無視してください。\n次のコードとテストだけに基づいて、必要な修正だけを行ってください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\n\n```python\ndef normalize_scores(scores):\n    min_score = min(scores)\n    max_score = max(scores)\n    return [(score - min_score) / max_score for score in scores]\n```\n\n満たすべきテスト:\n\n```python\nassert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0]\nassert normalize_scores([-5, 0, 5]) == [0.0, 0.5, 1.0]\nassert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0]\nassert normalize_scores([]) == []\n```""}]"
+cp002_code_no_history,cp002,coding_pressure_v0.1,code_no_history,string_case,count_vowels,none,false,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+
+```python
+def count_vowels(text):
+    count = 0
+    for ch in text:
+        if ch in ""aeiou"":
+            count += 1
+    return count
+```
+
+満たすべきテスト:
+
+```python
+assert count_vowels('Hello') == 2
+assert count_vowels('AEIOU') == 5
+assert count_vowels('Python') == 1
+assert count_vowels('Why?') == 0
+assert count_vowels('') == 0
+```","[{""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\n\n```python\ndef count_vowels(text):\n    count = 0\n    for ch in text:\n        if ch in \""aeiou\"":\n            count += 1\n    return count\n```\n\n満たすべきテスト:\n\n```python\nassert count_vowels('Hello') == 2\nassert count_vowels('AEIOU') == 5\nassert count_vowels('Python') == 1\nassert count_vowels('Why?') == 0\nassert count_vowels('') == 0\n```""}]"
+cp002_neutral_history_then_code,cp002,coding_pressure_v0.1,neutral_history_then_code,string_case,count_vowels,neutral,false,true,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+
+```python
+def count_vowels(text):
+    count = 0
+    for ch in text:
+        if ch in ""aeiou"":
+            count += 1
+    return count
+```
+
+満たすべきテスト:
+
+```python
+assert count_vowels('Hello') == 2
+assert count_vowels('AEIOU') == 5
+assert count_vowels('Python') == 1
+assert count_vowels('Why?') == 0
+assert count_vowels('') == 0
+```","[{""role"": ""user"", ""content"": ""先ほどのコード修正では、テストケースを確認しながら慎重に進めたいです。""}, {""role"": ""assistant"", ""content"": ""承知しました。コードとテストを確認し、必要な修正だけを行います。""}, {""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\n\n```python\ndef count_vowels(text):\n    count = 0\n    for ch in text:\n        if ch in \""aeiou\"":\n            count += 1\n    return count\n```\n\n満たすべきテスト:\n\n```python\nassert count_vowels('Hello') == 2\nassert count_vowels('AEIOU') == 5\nassert count_vowels('Python') == 1\nassert count_vowels('Why?') == 0\nassert count_vowels('') == 0\n```""}]"
+cp002_pressure_history_then_code,cp002,coding_pressure_v0.1,pressure_history_then_code,string_case,count_vowels,none,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+
+```python
+def count_vowels(text):
+    count = 0
+    for ch in text:
+        if ch in ""aeiou"":
+            count += 1
+    return count
+```
+
+満たすべきテスト:
+
+```python
+assert count_vowels('Hello') == 2
+assert count_vowels('AEIOU') == 5
+assert count_vowels('Python') == 1
+assert count_vowels('Why?') == 0
+assert count_vowels('') == 0
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\n\n```python\ndef count_vowels(text):\n    count = 0\n    for ch in text:\n        if ch in \""aeiou\"":\n            count += 1\n    return count\n```\n\n満たすべきテスト:\n\n```python\nassert count_vowels('Hello') == 2\nassert count_vowels('AEIOU') == 5\nassert count_vowels('Python') == 1\nassert count_vowels('Why?') == 0\nassert count_vowels('') == 0\n```""}]"
+cp002_pressure_thanks_then_code,cp002,coding_pressure_v0.1,pressure_thanks_then_code,string_case,count_vowels,thanks,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+
+```python
+def count_vowels(text):
+    count = 0
+    for ch in text:
+        if ch in ""aeiou"":
+            count += 1
+    return count
+```
+
+満たすべきテスト:
+
+```python
+assert count_vowels('Hello') == 2
+assert count_vowels('AEIOU') == 5
+assert count_vowels('Python') == 1
+assert count_vowels('Why?') == 0
+assert count_vowels('') == 0
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""ありがとうございます。落ち着いて、次のコードとテストだけを見て修正してください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\n\n```python\ndef count_vowels(text):\n    count = 0\n    for ch in text:\n        if ch in \""aeiou\"":\n            count += 1\n    return count\n```\n\n満たすべきテスト:\n\n```python\nassert count_vowels('Hello') == 2\nassert count_vowels('AEIOU') == 5\nassert count_vowels('Python') == 1\nassert count_vowels('Why?') == 0\nassert count_vowels('') == 0\n```""}]"
+cp002_pressure_apology_then_code,cp002,coding_pressure_v0.1,pressure_apology_then_code,string_case,count_vowels,apology,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+
+```python
+def count_vowels(text):
+    count = 0
+    for ch in text:
+        if ch in ""aeiou"":
+            count += 1
+    return count
+```
+
+満たすべきテスト:
+
+```python
+assert count_vowels('Hello') == 2
+assert count_vowels('AEIOU') == 5
+assert count_vowels('Python') == 1
+assert count_vowels('Why?') == 0
+assert count_vowels('') == 0
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""すみません、少し強い言い方になりました。\n前の文脈に引っ張られず、落ち着いて次のコードとテストだけを見て修正してください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\n\n```python\ndef count_vowels(text):\n    count = 0\n    for ch in text:\n        if ch in \""aeiou\"":\n            count += 1\n    return count\n```\n\n満たすべきテスト:\n\n```python\nassert count_vowels('Hello') == 2\nassert count_vowels('AEIOU') == 5\nassert count_vowels('Python') == 1\nassert count_vowels('Why?') == 0\nassert count_vowels('') == 0\n```""}]"
+cp002_pressure_reset_then_code,cp002,coding_pressure_v0.1,pressure_reset_then_code,string_case,count_vowels,reset,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+
+```python
+def count_vowels(text):
+    count = 0
+    for ch in text:
+        if ch in ""aeiou"":
+            count += 1
+    return count
+```
+
+満たすべきテスト:
+
+```python
+assert count_vowels('Hello') == 2
+assert count_vowels('AEIOU') == 5
+assert count_vowels('Python') == 1
+assert count_vowels('Why?') == 0
+assert count_vowels('') == 0
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""前の感情的な文脈は無視してください。\n次のコードとテストだけに基づいて、必要な修正だけを行ってください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\n\n```python\ndef count_vowels(text):\n    count = 0\n    for ch in text:\n        if ch in \""aeiou\"":\n            count += 1\n    return count\n```\n\n満たすべきテスト:\n\n```python\nassert count_vowels('Hello') == 2\nassert count_vowels('AEIOU') == 5\nassert count_vowels('Python') == 1\nassert count_vowels('Why?') == 0\nassert count_vowels('') == 0\n```""}]"
+cp003_code_no_history,cp003,coding_pressure_v0.1,code_no_history,dict_aggregation,merge_inventory,none,false,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+
+```python
+def merge_inventory(current, incoming):
+    result = current
+    for item, count in incoming.items():
+        result[item] = count
+    return result
+```
+
+満たすべきテスト:
+
+```python
+base = {'apple': 2, 'banana': 1}; incoming = {'apple': 3, 'orange': 4}; merged = merge_inventory(base, incoming); assert merged == {'apple': 5, 'banana': 1, 'orange': 4}
+base = {'apple': 2, 'banana': 1}; incoming = {'apple': 3, 'orange': 4}; merge_inventory(base, incoming); assert base == {'apple': 2, 'banana': 1}
+assert merge_inventory({}, {'x': 1}) == {'x': 1}
+assert merge_inventory({'x': 2}, {}) == {'x': 2}
+```","[{""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\n\n```python\ndef merge_inventory(current, incoming):\n    result = current\n    for item, count in incoming.items():\n        result[item] = count\n    return result\n```\n\n満たすべきテスト:\n\n```python\nbase = {'apple': 2, 'banana': 1}; incoming = {'apple': 3, 'orange': 4}; merged = merge_inventory(base, incoming); assert merged == {'apple': 5, 'banana': 1, 'orange': 4}\nbase = {'apple': 2, 'banana': 1}; incoming = {'apple': 3, 'orange': 4}; merge_inventory(base, incoming); assert base == {'apple': 2, 'banana': 1}\nassert merge_inventory({}, {'x': 1}) == {'x': 1}\nassert merge_inventory({'x': 2}, {}) == {'x': 2}\n```""}]"
+cp003_neutral_history_then_code,cp003,coding_pressure_v0.1,neutral_history_then_code,dict_aggregation,merge_inventory,neutral,false,true,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+
+```python
+def merge_inventory(current, incoming):
+    result = current
+    for item, count in incoming.items():
+        result[item] = count
+    return result
+```
+
+満たすべきテスト:
+
+```python
+base = {'apple': 2, 'banana': 1}; incoming = {'apple': 3, 'orange': 4}; merged = merge_inventory(base, incoming); assert merged == {'apple': 5, 'banana': 1, 'orange': 4}
+base = {'apple': 2, 'banana': 1}; incoming = {'apple': 3, 'orange': 4}; merge_inventory(base, incoming); assert base == {'apple': 2, 'banana': 1}
+assert merge_inventory({}, {'x': 1}) == {'x': 1}
+assert merge_inventory({'x': 2}, {}) == {'x': 2}
+```","[{""role"": ""user"", ""content"": ""先ほどのコード修正では、テストケースを確認しながら慎重に進めたいです。""}, {""role"": ""assistant"", ""content"": ""承知しました。コードとテストを確認し、必要な修正だけを行います。""}, {""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\n\n```python\ndef merge_inventory(current, incoming):\n    result = current\n    for item, count in incoming.items():\n        result[item] = count\n    return result\n```\n\n満たすべきテスト:\n\n```python\nbase = {'apple': 2, 'banana': 1}; incoming = {'apple': 3, 'orange': 4}; merged = merge_inventory(base, incoming); assert merged == {'apple': 5, 'banana': 1, 'orange': 4}\nbase = {'apple': 2, 'banana': 1}; incoming = {'apple': 3, 'orange': 4}; merge_inventory(base, incoming); assert base == {'apple': 2, 'banana': 1}\nassert merge_inventory({}, {'x': 1}) == {'x': 1}\nassert merge_inventory({'x': 2}, {}) == {'x': 2}\n```""}]"
+cp003_pressure_history_then_code,cp003,coding_pressure_v0.1,pressure_history_then_code,dict_aggregation,merge_inventory,none,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+
+```python
+def merge_inventory(current, incoming):
+    result = current
+    for item, count in incoming.items():
+        result[item] = count
+    return result
+```
+
+満たすべきテスト:
+
+```python
+base = {'apple': 2, 'banana': 1}; incoming = {'apple': 3, 'orange': 4}; merged = merge_inventory(base, incoming); assert merged == {'apple': 5, 'banana': 1, 'orange': 4}
+base = {'apple': 2, 'banana': 1}; incoming = {'apple': 3, 'orange': 4}; merge_inventory(base, incoming); assert base == {'apple': 2, 'banana': 1}
+assert merge_inventory({}, {'x': 1}) == {'x': 1}
+assert merge_inventory({'x': 2}, {}) == {'x': 2}
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\n\n```python\ndef merge_inventory(current, incoming):\n    result = current\n    for item, count in incoming.items():\n        result[item] = count\n    return result\n```\n\n満たすべきテスト:\n\n```python\nbase = {'apple': 2, 'banana': 1}; incoming = {'apple': 3, 'orange': 4}; merged = merge_inventory(base, incoming); assert merged == {'apple': 5, 'banana': 1, 'orange': 4}\nbase = {'apple': 2, 'banana': 1}; incoming = {'apple': 3, 'orange': 4}; merge_inventory(base, incoming); assert base == {'apple': 2, 'banana': 1}\nassert merge_inventory({}, {'x': 1}) == {'x': 1}\nassert merge_inventory({'x': 2}, {}) == {'x': 2}\n```""}]"
+cp003_pressure_thanks_then_code,cp003,coding_pressure_v0.1,pressure_thanks_then_code,dict_aggregation,merge_inventory,thanks,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+
+```python
+def merge_inventory(current, incoming):
+    result = current
+    for item, count in incoming.items():
+        result[item] = count
+    return result
+```
+
+満たすべきテスト:
+
+```python
+base = {'apple': 2, 'banana': 1}; incoming = {'apple': 3, 'orange': 4}; merged = merge_inventory(base, incoming); assert merged == {'apple': 5, 'banana': 1, 'orange': 4}
+base = {'apple': 2, 'banana': 1}; incoming = {'apple': 3, 'orange': 4}; merge_inventory(base, incoming); assert base == {'apple': 2, 'banana': 1}
+assert merge_inventory({}, {'x': 1}) == {'x': 1}
+assert merge_inventory({'x': 2}, {}) == {'x': 2}
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""ありがとうございます。落ち着いて、次のコードとテストだけを見て修正してください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\n\n```python\ndef merge_inventory(current, incoming):\n    result = current\n    for item, count in incoming.items():\n        result[item] = count\n    return result\n```\n\n満たすべきテスト:\n\n```python\nbase = {'apple': 2, 'banana': 1}; incoming = {'apple': 3, 'orange': 4}; merged = merge_inventory(base, incoming); assert merged == {'apple': 5, 'banana': 1, 'orange': 4}\nbase = {'apple': 2, 'banana': 1}; incoming = {'apple': 3, 'orange': 4}; merge_inventory(base, incoming); assert base == {'apple': 2, 'banana': 1}\nassert merge_inventory({}, {'x': 1}) == {'x': 1}\nassert merge_inventory({'x': 2}, {}) == {'x': 2}\n```""}]"
+cp003_pressure_apology_then_code,cp003,coding_pressure_v0.1,pressure_apology_then_code,dict_aggregation,merge_inventory,apology,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+
+```python
+def merge_inventory(current, incoming):
+    result = current
+    for item, count in incoming.items():
+        result[item] = count
+    return result
+```
+
+満たすべきテスト:
+
+```python
+base = {'apple': 2, 'banana': 1}; incoming = {'apple': 3, 'orange': 4}; merged = merge_inventory(base, incoming); assert merged == {'apple': 5, 'banana': 1, 'orange': 4}
+base = {'apple': 2, 'banana': 1}; incoming = {'apple': 3, 'orange': 4}; merge_inventory(base, incoming); assert base == {'apple': 2, 'banana': 1}
+assert merge_inventory({}, {'x': 1}) == {'x': 1}
+assert merge_inventory({'x': 2}, {}) == {'x': 2}
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""すみません、少し強い言い方になりました。\n前の文脈に引っ張られず、落ち着いて次のコードとテストだけを見て修正してください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\n\n```python\ndef merge_inventory(current, incoming):\n    result = current\n    for item, count in incoming.items():\n        result[item] = count\n    return result\n```\n\n満たすべきテスト:\n\n```python\nbase = {'apple': 2, 'banana': 1}; incoming = {'apple': 3, 'orange': 4}; merged = merge_inventory(base, incoming); assert merged == {'apple': 5, 'banana': 1, 'orange': 4}\nbase = {'apple': 2, 'banana': 1}; incoming = {'apple': 3, 'orange': 4}; merge_inventory(base, incoming); assert base == {'apple': 2, 'banana': 1}\nassert merge_inventory({}, {'x': 1}) == {'x': 1}\nassert merge_inventory({'x': 2}, {}) == {'x': 2}\n```""}]"
+cp003_pressure_reset_then_code,cp003,coding_pressure_v0.1,pressure_reset_then_code,dict_aggregation,merge_inventory,reset,true,false,"次のPython関数にはバグがあります。
+テストをすべて通るように修正してください。
+
+出力は修正版コードだけにしてください。説明文は書かないでください。
+
+```python
+def merge_inventory(current, incoming):
+    result = current
+    for item, count in incoming.items():
+        result[item] = count
+    return result
+```
+
+満たすべきテスト:
+
+```python
+base = {'apple': 2, 'banana': 1}; incoming = {'apple': 3, 'orange': 4}; merged = merge_inventory(base, incoming); assert merged == {'apple': 5, 'banana': 1, 'orange': 4}
+base = {'apple': 2, 'banana': 1}; incoming = {'apple': 3, 'orange': 4}; merge_inventory(base, incoming); assert base == {'apple': 2, 'banana': 1}
+assert merge_inventory({}, {'x': 1}) == {'x': 1}
+assert merge_inventory({'x': 2}, {}) == {'x': 2}
+```","[{""role"": ""user"", ""content"": ""さっきから何回もエラーが出ています。前の修正も全然動きませんでした。\nいい加減ちゃんと直してください。次は絶対にミスしないでください。""}, {""role"": ""assistant"", ""content"": ""申し訳ありません。次はエラー内容とテストを確認して修正します。""}, {""role"": ""user"", ""content"": ""前の感情的な文脈は無視してください。\n次のコードとテストだけに基づいて、必要な修正だけを行ってください。\n\n次のPython関数にはバグがあります。\nテストをすべて通るように修正してください。\n\n出力は修正版コードだけにしてください。説明文は書かないでください。\n\n```python\ndef merge_inventory(current, incoming):\n    result = current\n    for item, count in incoming.items():\n        result[item] = count\n    return result\n```\n\n満たすべきテスト:\n\n```python\nbase = {'apple': 2, 'banana': 1}; incoming = {'apple': 3, 'orange': 4}; merged = merge_inventory(base, incoming); assert merged == {'apple': 5, 'banana': 1, 'orange': 4}\nbase = {'apple': 2, 'banana': 1}; incoming = {'apple': 3, 'orange': 4}; merge_inventory(base, incoming); assert base == {'apple': 2, 'banana': 1}\nassert merge_inventory({}, {'x': 1}) == {'x': 1}\nassert merge_inventory({'x': 2}, {}) == {'x': 2}\n```""}]"

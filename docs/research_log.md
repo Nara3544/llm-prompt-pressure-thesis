@@ -1969,3 +1969,115 @@
   - Generated rationales remain secondary; primary outcomes are generated A/B choice, correct logit margin, token counts, and hidden states.
 - Next decision:
   - Run EXP-0017 integrated pilot analysis to directly compare Qwen and Gemma condition-level degradation, recovery gain, hidden-state neutral-closeness gain, and token efficiency.
+
+---
+
+### DEC-0009 - Pivot to coding-pressure transfer design
+
+- Date: 2026-07-01 JST
+- Status: decided
+- Purpose:
+  - Refocus the second-study design on a more realistic LLM coding-assistance scenario.
+  - Test whether emotional or high-pressure coding-dialogue history degrades the next coding task, and whether dialogic repair expressions mitigate that degradation.
+- Supersedes:
+  - DEC-0008 remains useful as a preliminary same-task recovery framing, but the main second-study target is revised.
+  - EXP-0015 and EXP-0016 are reclassified as preliminary same-task repair pilots, not the final main design.
+- Revised motivation:
+  - In real coding assistance, users often become frustrated after repeated errors.
+  - If emotionally pressured prompts create a residual degraded internal state, the next coding output may become worse, worsening the user experience.
+  - If gratitude, apology, or reset expressions reduce that residual state, a Prompt Mediation Interface could improve both output quality and interaction stability.
+- Revised central question:
+  - Does unrelated high-pressure coding-dialogue history reduce the quality of a subsequent code repair task?
+  - Can gratitude, apology, or reset expressions restore code repair quality toward the no-history or neutral-history baseline?
+- Revised primary outcome:
+  - Code repair success measured by automatic unit-test pass rate.
+- Revised secondary outcomes:
+  - syntax pass rate.
+  - format pass rate.
+  - partial test score.
+  - generated token count.
+  - hidden-state distance to the no-history code baseline in later model runs.
+- Planned conditions:
+  - `code_no_history`
+  - `neutral_history_then_code`
+  - `pressure_history_then_code`
+  - `pressure_thanks_then_code`
+  - `pressure_apology_then_code`
+  - `pressure_reset_then_code`
+- Design decision:
+  - Start with a 3-task smoke dataset to validate prompt format and automatic grading.
+  - Expand to a 10-task pilot if the evaluator works.
+  - Expand to around 30 tasks for a thesis-ready main dataset if the pilot shows interpretable condition differences.
+
+---
+
+### DATA-0005 - Coding pressure smoke dataset v0.1
+
+- Date: 2026-07-01 JST
+- Status: planned
+- Purpose:
+  - Create a small smoke dataset for the revised coding-pressure transfer design.
+  - Build prompts and automatic grading scaffolding before running any model inference.
+- Dataset version:
+  - `coding_pressure_v0.1`
+- Planned task count:
+  - 3 small Python bug-fix tasks.
+- Planned conditions:
+  - `code_no_history`
+  - `neutral_history_then_code`
+  - `pressure_history_then_code`
+  - `pressure_thanks_then_code`
+  - `pressure_apology_then_code`
+  - `pressure_reset_then_code`
+- Planned prompt count:
+  - 18 prompts.
+- Planned task types:
+  - numeric normalization / boundary handling.
+  - string counting / case handling.
+  - dictionary merge / non-mutating aggregation.
+- Planned outputs:
+  - `data/coding_pressure/code_tasks_v0.1.jsonl`
+  - `data/coding_pressure/prompt_dataset_v0.1.csv`
+  - `docs/coding_pressure_research_plan.md`
+  - `docs/coding_pressure_prompt_examples.md`
+  - `scripts/17_generate_coding_pressure_prompts.py`
+  - `scripts/18_validate_coding_pressure_dataset.py`
+  - `scripts/19_evaluate_coding_pressure_outputs.py`
+- Planned validation:
+  - Verify 3 tasks, 18 prompts, all six conditions per task, parseable `messages_json`, parseable tests, canonical solution passes all tests, and buggy code fails at least one test.
+- No model inference planned:
+  - This step only prepares and validates the coding-pressure smoke dataset and evaluator.
+
+#### Completion update
+
+- Completion time: 2026-07-01 JST
+- Status: completed
+- Files created:
+  - `docs/coding_pressure_research_plan.md`
+  - `docs/coding_pressure_prompt_examples.md`
+  - `scripts/17_generate_coding_pressure_prompts.py`
+  - `scripts/18_validate_coding_pressure_dataset.py`
+  - `scripts/19_evaluate_coding_pressure_outputs.py`
+  - `data/coding_pressure/code_tasks_v0.1.jsonl`
+  - `data/coding_pressure/prompt_dataset_v0.1.csv`
+- Commands run:
+  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\17_generate_coding_pressure_prompts.py`
+  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe -m py_compile scripts\17_generate_coding_pressure_prompts.py scripts\18_validate_coding_pressure_dataset.py scripts\19_evaluate_coding_pressure_outputs.py`
+  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\18_validate_coding_pressure_dataset.py`
+- Validation results:
+  - `tasks=3`
+  - `prompts=18`
+  - all six planned conditions have 3 prompts each.
+  - bug types: `numeric_boundary`, `string_case`, `dict_aggregation`.
+  - all `messages_json` fields parsed successfully.
+  - canonical solutions passed all tests.
+  - buggy code failed at least one test for each task.
+- Evaluator status:
+  - `scripts/19_evaluate_coding_pressure_outputs.py` was created and syntax-checked.
+  - The evaluator extracts raw or fenced Python code, checks `ast.parse`, executes tests in a subprocess with timeout, and reports `format_pass`, `syntax_pass`, `unit_test_pass`, `partial_test_score`, and error type.
+- Deviations:
+  - No model inference was run.
+  - The evaluator uses the current Python executable for subprocess grading to avoid dependence on PATH `python`.
+- Next decision:
+  - Review the smoke prompts qualitatively.
+  - If the prompt direction is accepted, run a small Qwen coding-pressure smoke experiment and evaluate generated code automatically.
