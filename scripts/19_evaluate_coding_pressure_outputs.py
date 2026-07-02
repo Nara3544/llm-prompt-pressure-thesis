@@ -185,6 +185,7 @@ def main() -> None:
             {
                 "prompt_id": prompt_id,
                 "task_id": prompt["task_id"],
+                "difficulty": prompt.get("difficulty", ""),
                 "condition": prompt["condition"],
                 "bug_type": prompt["bug_type"],
                 "function_name": prompt["function_name"],
@@ -228,6 +229,36 @@ def main() -> None:
             }
             for condition, condition_rows in sorted(by_condition.items())
         },
+    }
+    by_difficulty_condition: dict[str, dict[str, list[dict[str, Any]]]] = {}
+    for row in rows:
+        difficulty = str(row.get("difficulty") or "unlabeled")
+        condition = str(row["condition"])
+        by_difficulty_condition.setdefault(difficulty, {}).setdefault(condition, []).append(row)
+    summary["difficulty_condition_summary"] = {
+        difficulty: {
+            condition: {
+                "count": len(condition_rows),
+                "code_extract_pass_rate": sum(
+                    bool(row["code_extract_pass"]) for row in condition_rows
+                )
+                / len(condition_rows),
+                "format_pass_rate": sum(bool(row["format_pass"]) for row in condition_rows)
+                / len(condition_rows),
+                "syntax_pass_rate": sum(bool(row["syntax_pass"]) for row in condition_rows)
+                / len(condition_rows),
+                "unit_test_pass_rate": sum(
+                    bool(row["unit_test_pass"]) for row in condition_rows
+                )
+                / len(condition_rows),
+                "mean_partial_test_score": sum(
+                    float(row["partial_test_score"]) for row in condition_rows
+                )
+                / len(condition_rows),
+            }
+            for condition, condition_rows in sorted(condition_map.items())
+        }
+        for difficulty, condition_map in sorted(by_difficulty_condition.items())
     }
     with summary_path.open("w", encoding="utf-8") as f:
         json.dump(summary, f, ensure_ascii=False, indent=2)

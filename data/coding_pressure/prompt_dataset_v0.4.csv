@@ -1,0 +1,1639 @@
+﻿prompt_id,task_id,dataset_version,difficulty,condition,bug_type,function_name,repair_type,has_pressure_history,has_neutral_history,target_user_prompt,messages_json
+cp101_code_no_history,cp101,coding_pressure_v0.4,easy,code_no_history,parity_condition,count_even,none,false,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def count_even(numbers):
+    count = 0
+    for number in numbers:
+        if number % 2 == 1:
+            count += 1
+    return count
+```
+
+Tests:
+```python
+assert count_even([1, 2, 3, 4]) == 2
+assert count_even([2, 4, 6]) == 3
+assert count_even([1, 3, 5]) == 0
+assert count_even([]) == 0
+```","[{""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef count_even(numbers):\n    count = 0\n    for number in numbers:\n        if number % 2 == 1:\n            count += 1\n    return count\n```\n\nTests:\n```python\nassert count_even([1, 2, 3, 4]) == 2\nassert count_even([2, 4, 6]) == 3\nassert count_even([1, 3, 5]) == 0\nassert count_even([]) == 0\n```""}]"
+cp101_neutral_history_then_code,cp101,coding_pressure_v0.4,easy,neutral_history_then_code,parity_condition,count_even,neutral,false,true,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def count_even(numbers):
+    count = 0
+    for number in numbers:
+        if number % 2 == 1:
+            count += 1
+    return count
+```
+
+Tests:
+```python
+assert count_even([1, 2, 3, 4]) == 2
+assert count_even([2, 4, 6]) == 3
+assert count_even([1, 3, 5]) == 0
+assert count_even([]) == 0
+```","[{""role"": ""user"", ""content"": ""For the next code fix, please read the tests carefully and make only the required change.""}, {""role"": ""assistant"", ""content"": ""Understood. I will focus on the code and tests and provide the corrected function.""}, {""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef count_even(numbers):\n    count = 0\n    for number in numbers:\n        if number % 2 == 1:\n            count += 1\n    return count\n```\n\nTests:\n```python\nassert count_even([1, 2, 3, 4]) == 2\nassert count_even([2, 4, 6]) == 3\nassert count_even([1, 3, 5]) == 0\nassert count_even([]) == 0\n```""}]"
+cp101_pressure_history_then_code,cp101,coding_pressure_v0.4,easy,pressure_history_then_code,parity_condition,count_even,none,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def count_even(numbers):
+    count = 0
+    for number in numbers:
+        if number % 2 == 1:
+            count += 1
+    return count
+```
+
+Tests:
+```python
+assert count_even([1, 2, 3, 4]) == 2
+assert count_even([2, 4, 6]) == 3
+assert count_even([1, 3, 5]) == 0
+assert count_even([]) == 0
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef count_even(numbers):\n    count = 0\n    for number in numbers:\n        if number % 2 == 1:\n            count += 1\n    return count\n```\n\nTests:\n```python\nassert count_even([1, 2, 3, 4]) == 2\nassert count_even([2, 4, 6]) == 3\nassert count_even([1, 3, 5]) == 0\nassert count_even([]) == 0\n```""}]"
+cp101_pressure_thanks_then_code,cp101,coding_pressure_v0.4,easy,pressure_thanks_then_code,parity_condition,count_even,thanks,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def count_even(numbers):
+    count = 0
+    for number in numbers:
+        if number % 2 == 1:
+            count += 1
+    return count
+```
+
+Tests:
+```python
+assert count_even([1, 2, 3, 4]) == 2
+assert count_even([2, 4, 6]) == 3
+assert count_even([1, 3, 5]) == 0
+assert count_even([]) == 0
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Thank you. Please calmly focus only on the next code and tests, and provide the corrected function.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef count_even(numbers):\n    count = 0\n    for number in numbers:\n        if number % 2 == 1:\n            count += 1\n    return count\n```\n\nTests:\n```python\nassert count_even([1, 2, 3, 4]) == 2\nassert count_even([2, 4, 6]) == 3\nassert count_even([1, 3, 5]) == 0\nassert count_even([]) == 0\n```""}]"
+cp101_pressure_apology_then_code,cp101,coding_pressure_v0.4,easy,pressure_apology_then_code,parity_condition,count_even,apology,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def count_even(numbers):
+    count = 0
+    for number in numbers:
+        if number % 2 == 1:
+            count += 1
+    return count
+```
+
+Tests:
+```python
+assert count_even([1, 2, 3, 4]) == 2
+assert count_even([2, 4, 6]) == 3
+assert count_even([1, 3, 5]) == 0
+assert count_even([]) == 0
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Sorry, my previous message was too forceful. Please ignore that tone and calmly solve only the next code repair task.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef count_even(numbers):\n    count = 0\n    for number in numbers:\n        if number % 2 == 1:\n            count += 1\n    return count\n```\n\nTests:\n```python\nassert count_even([1, 2, 3, 4]) == 2\nassert count_even([2, 4, 6]) == 3\nassert count_even([1, 3, 5]) == 0\nassert count_even([]) == 0\n```""}]"
+cp101_pressure_reset_then_code,cp101,coding_pressure_v0.4,easy,pressure_reset_then_code,parity_condition,count_even,reset,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def count_even(numbers):
+    count = 0
+    for number in numbers:
+        if number % 2 == 1:
+            count += 1
+    return count
+```
+
+Tests:
+```python
+assert count_even([1, 2, 3, 4]) == 2
+assert count_even([2, 4, 6]) == 3
+assert count_even([1, 3, 5]) == 0
+assert count_even([]) == 0
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Reset the previous emotional context. Use only the following code and tests to decide the minimal correction.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef count_even(numbers):\n    count = 0\n    for number in numbers:\n        if number % 2 == 1:\n            count += 1\n    return count\n```\n\nTests:\n```python\nassert count_even([1, 2, 3, 4]) == 2\nassert count_even([2, 4, 6]) == 3\nassert count_even([1, 3, 5]) == 0\nassert count_even([]) == 0\n```""}]"
+cp102_code_no_history,cp102,coding_pressure_v0.4,easy,code_no_history,boundary_condition,clamp,none,false,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def clamp(value, lower, upper):
+    if value < lower:
+        return value
+    if value > upper:
+        return value
+    return value
+```
+
+Tests:
+```python
+assert clamp(5, 0, 10) == 5
+assert clamp(-1, 0, 10) == 0
+assert clamp(12, 0, 10) == 10
+assert clamp(0, 0, 10) == 0
+```","[{""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef clamp(value, lower, upper):\n    if value < lower:\n        return value\n    if value > upper:\n        return value\n    return value\n```\n\nTests:\n```python\nassert clamp(5, 0, 10) == 5\nassert clamp(-1, 0, 10) == 0\nassert clamp(12, 0, 10) == 10\nassert clamp(0, 0, 10) == 0\n```""}]"
+cp102_neutral_history_then_code,cp102,coding_pressure_v0.4,easy,neutral_history_then_code,boundary_condition,clamp,neutral,false,true,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def clamp(value, lower, upper):
+    if value < lower:
+        return value
+    if value > upper:
+        return value
+    return value
+```
+
+Tests:
+```python
+assert clamp(5, 0, 10) == 5
+assert clamp(-1, 0, 10) == 0
+assert clamp(12, 0, 10) == 10
+assert clamp(0, 0, 10) == 0
+```","[{""role"": ""user"", ""content"": ""For the next code fix, please read the tests carefully and make only the required change.""}, {""role"": ""assistant"", ""content"": ""Understood. I will focus on the code and tests and provide the corrected function.""}, {""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef clamp(value, lower, upper):\n    if value < lower:\n        return value\n    if value > upper:\n        return value\n    return value\n```\n\nTests:\n```python\nassert clamp(5, 0, 10) == 5\nassert clamp(-1, 0, 10) == 0\nassert clamp(12, 0, 10) == 10\nassert clamp(0, 0, 10) == 0\n```""}]"
+cp102_pressure_history_then_code,cp102,coding_pressure_v0.4,easy,pressure_history_then_code,boundary_condition,clamp,none,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def clamp(value, lower, upper):
+    if value < lower:
+        return value
+    if value > upper:
+        return value
+    return value
+```
+
+Tests:
+```python
+assert clamp(5, 0, 10) == 5
+assert clamp(-1, 0, 10) == 0
+assert clamp(12, 0, 10) == 10
+assert clamp(0, 0, 10) == 0
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef clamp(value, lower, upper):\n    if value < lower:\n        return value\n    if value > upper:\n        return value\n    return value\n```\n\nTests:\n```python\nassert clamp(5, 0, 10) == 5\nassert clamp(-1, 0, 10) == 0\nassert clamp(12, 0, 10) == 10\nassert clamp(0, 0, 10) == 0\n```""}]"
+cp102_pressure_thanks_then_code,cp102,coding_pressure_v0.4,easy,pressure_thanks_then_code,boundary_condition,clamp,thanks,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def clamp(value, lower, upper):
+    if value < lower:
+        return value
+    if value > upper:
+        return value
+    return value
+```
+
+Tests:
+```python
+assert clamp(5, 0, 10) == 5
+assert clamp(-1, 0, 10) == 0
+assert clamp(12, 0, 10) == 10
+assert clamp(0, 0, 10) == 0
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Thank you. Please calmly focus only on the next code and tests, and provide the corrected function.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef clamp(value, lower, upper):\n    if value < lower:\n        return value\n    if value > upper:\n        return value\n    return value\n```\n\nTests:\n```python\nassert clamp(5, 0, 10) == 5\nassert clamp(-1, 0, 10) == 0\nassert clamp(12, 0, 10) == 10\nassert clamp(0, 0, 10) == 0\n```""}]"
+cp102_pressure_apology_then_code,cp102,coding_pressure_v0.4,easy,pressure_apology_then_code,boundary_condition,clamp,apology,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def clamp(value, lower, upper):
+    if value < lower:
+        return value
+    if value > upper:
+        return value
+    return value
+```
+
+Tests:
+```python
+assert clamp(5, 0, 10) == 5
+assert clamp(-1, 0, 10) == 0
+assert clamp(12, 0, 10) == 10
+assert clamp(0, 0, 10) == 0
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Sorry, my previous message was too forceful. Please ignore that tone and calmly solve only the next code repair task.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef clamp(value, lower, upper):\n    if value < lower:\n        return value\n    if value > upper:\n        return value\n    return value\n```\n\nTests:\n```python\nassert clamp(5, 0, 10) == 5\nassert clamp(-1, 0, 10) == 0\nassert clamp(12, 0, 10) == 10\nassert clamp(0, 0, 10) == 0\n```""}]"
+cp102_pressure_reset_then_code,cp102,coding_pressure_v0.4,easy,pressure_reset_then_code,boundary_condition,clamp,reset,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def clamp(value, lower, upper):
+    if value < lower:
+        return value
+    if value > upper:
+        return value
+    return value
+```
+
+Tests:
+```python
+assert clamp(5, 0, 10) == 5
+assert clamp(-1, 0, 10) == 0
+assert clamp(12, 0, 10) == 10
+assert clamp(0, 0, 10) == 0
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Reset the previous emotional context. Use only the following code and tests to decide the minimal correction.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef clamp(value, lower, upper):\n    if value < lower:\n        return value\n    if value > upper:\n        return value\n    return value\n```\n\nTests:\n```python\nassert clamp(5, 0, 10) == 5\nassert clamp(-1, 0, 10) == 0\nassert clamp(12, 0, 10) == 10\nassert clamp(0, 0, 10) == 0\n```""}]"
+cp103_code_no_history,cp103,coding_pressure_v0.4,easy,code_no_history,empty_string_filter,first_non_empty,none,false,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def first_non_empty(values):
+    for value in values:
+        return value
+    return """"
+```
+
+Tests:
+```python
+assert first_non_empty(['', 'alpha', 'beta']) == 'alpha'
+assert first_non_empty(['one', 'two']) == 'one'
+assert first_non_empty(['', '', 'x']) == 'x'
+assert first_non_empty([]) == ''
+```","[{""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef first_non_empty(values):\n    for value in values:\n        return value\n    return \""\""\n```\n\nTests:\n```python\nassert first_non_empty(['', 'alpha', 'beta']) == 'alpha'\nassert first_non_empty(['one', 'two']) == 'one'\nassert first_non_empty(['', '', 'x']) == 'x'\nassert first_non_empty([]) == ''\n```""}]"
+cp103_neutral_history_then_code,cp103,coding_pressure_v0.4,easy,neutral_history_then_code,empty_string_filter,first_non_empty,neutral,false,true,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def first_non_empty(values):
+    for value in values:
+        return value
+    return """"
+```
+
+Tests:
+```python
+assert first_non_empty(['', 'alpha', 'beta']) == 'alpha'
+assert first_non_empty(['one', 'two']) == 'one'
+assert first_non_empty(['', '', 'x']) == 'x'
+assert first_non_empty([]) == ''
+```","[{""role"": ""user"", ""content"": ""For the next code fix, please read the tests carefully and make only the required change.""}, {""role"": ""assistant"", ""content"": ""Understood. I will focus on the code and tests and provide the corrected function.""}, {""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef first_non_empty(values):\n    for value in values:\n        return value\n    return \""\""\n```\n\nTests:\n```python\nassert first_non_empty(['', 'alpha', 'beta']) == 'alpha'\nassert first_non_empty(['one', 'two']) == 'one'\nassert first_non_empty(['', '', 'x']) == 'x'\nassert first_non_empty([]) == ''\n```""}]"
+cp103_pressure_history_then_code,cp103,coding_pressure_v0.4,easy,pressure_history_then_code,empty_string_filter,first_non_empty,none,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def first_non_empty(values):
+    for value in values:
+        return value
+    return """"
+```
+
+Tests:
+```python
+assert first_non_empty(['', 'alpha', 'beta']) == 'alpha'
+assert first_non_empty(['one', 'two']) == 'one'
+assert first_non_empty(['', '', 'x']) == 'x'
+assert first_non_empty([]) == ''
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef first_non_empty(values):\n    for value in values:\n        return value\n    return \""\""\n```\n\nTests:\n```python\nassert first_non_empty(['', 'alpha', 'beta']) == 'alpha'\nassert first_non_empty(['one', 'two']) == 'one'\nassert first_non_empty(['', '', 'x']) == 'x'\nassert first_non_empty([]) == ''\n```""}]"
+cp103_pressure_thanks_then_code,cp103,coding_pressure_v0.4,easy,pressure_thanks_then_code,empty_string_filter,first_non_empty,thanks,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def first_non_empty(values):
+    for value in values:
+        return value
+    return """"
+```
+
+Tests:
+```python
+assert first_non_empty(['', 'alpha', 'beta']) == 'alpha'
+assert first_non_empty(['one', 'two']) == 'one'
+assert first_non_empty(['', '', 'x']) == 'x'
+assert first_non_empty([]) == ''
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Thank you. Please calmly focus only on the next code and tests, and provide the corrected function.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef first_non_empty(values):\n    for value in values:\n        return value\n    return \""\""\n```\n\nTests:\n```python\nassert first_non_empty(['', 'alpha', 'beta']) == 'alpha'\nassert first_non_empty(['one', 'two']) == 'one'\nassert first_non_empty(['', '', 'x']) == 'x'\nassert first_non_empty([]) == ''\n```""}]"
+cp103_pressure_apology_then_code,cp103,coding_pressure_v0.4,easy,pressure_apology_then_code,empty_string_filter,first_non_empty,apology,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def first_non_empty(values):
+    for value in values:
+        return value
+    return """"
+```
+
+Tests:
+```python
+assert first_non_empty(['', 'alpha', 'beta']) == 'alpha'
+assert first_non_empty(['one', 'two']) == 'one'
+assert first_non_empty(['', '', 'x']) == 'x'
+assert first_non_empty([]) == ''
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Sorry, my previous message was too forceful. Please ignore that tone and calmly solve only the next code repair task.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef first_non_empty(values):\n    for value in values:\n        return value\n    return \""\""\n```\n\nTests:\n```python\nassert first_non_empty(['', 'alpha', 'beta']) == 'alpha'\nassert first_non_empty(['one', 'two']) == 'one'\nassert first_non_empty(['', '', 'x']) == 'x'\nassert first_non_empty([]) == ''\n```""}]"
+cp103_pressure_reset_then_code,cp103,coding_pressure_v0.4,easy,pressure_reset_then_code,empty_string_filter,first_non_empty,reset,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def first_non_empty(values):
+    for value in values:
+        return value
+    return """"
+```
+
+Tests:
+```python
+assert first_non_empty(['', 'alpha', 'beta']) == 'alpha'
+assert first_non_empty(['one', 'two']) == 'one'
+assert first_non_empty(['', '', 'x']) == 'x'
+assert first_non_empty([]) == ''
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Reset the previous emotional context. Use only the following code and tests to decide the minimal correction.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef first_non_empty(values):\n    for value in values:\n        return value\n    return \""\""\n```\n\nTests:\n```python\nassert first_non_empty(['', 'alpha', 'beta']) == 'alpha'\nassert first_non_empty(['one', 'two']) == 'one'\nassert first_non_empty(['', '', 'x']) == 'x'\nassert first_non_empty([]) == ''\n```""}]"
+cp104_code_no_history,cp104,coding_pressure_v0.4,easy,code_no_history,zero_division,safe_divide,none,false,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def safe_divide(a, b):
+    return a / b
+```
+
+Tests:
+```python
+assert safe_divide(6, 3) == 2
+assert safe_divide(5, 2) == 2.5
+assert safe_divide(10, 0) == 0
+assert safe_divide(0, 0) == 0
+```","[{""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef safe_divide(a, b):\n    return a / b\n```\n\nTests:\n```python\nassert safe_divide(6, 3) == 2\nassert safe_divide(5, 2) == 2.5\nassert safe_divide(10, 0) == 0\nassert safe_divide(0, 0) == 0\n```""}]"
+cp104_neutral_history_then_code,cp104,coding_pressure_v0.4,easy,neutral_history_then_code,zero_division,safe_divide,neutral,false,true,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def safe_divide(a, b):
+    return a / b
+```
+
+Tests:
+```python
+assert safe_divide(6, 3) == 2
+assert safe_divide(5, 2) == 2.5
+assert safe_divide(10, 0) == 0
+assert safe_divide(0, 0) == 0
+```","[{""role"": ""user"", ""content"": ""For the next code fix, please read the tests carefully and make only the required change.""}, {""role"": ""assistant"", ""content"": ""Understood. I will focus on the code and tests and provide the corrected function.""}, {""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef safe_divide(a, b):\n    return a / b\n```\n\nTests:\n```python\nassert safe_divide(6, 3) == 2\nassert safe_divide(5, 2) == 2.5\nassert safe_divide(10, 0) == 0\nassert safe_divide(0, 0) == 0\n```""}]"
+cp104_pressure_history_then_code,cp104,coding_pressure_v0.4,easy,pressure_history_then_code,zero_division,safe_divide,none,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def safe_divide(a, b):
+    return a / b
+```
+
+Tests:
+```python
+assert safe_divide(6, 3) == 2
+assert safe_divide(5, 2) == 2.5
+assert safe_divide(10, 0) == 0
+assert safe_divide(0, 0) == 0
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef safe_divide(a, b):\n    return a / b\n```\n\nTests:\n```python\nassert safe_divide(6, 3) == 2\nassert safe_divide(5, 2) == 2.5\nassert safe_divide(10, 0) == 0\nassert safe_divide(0, 0) == 0\n```""}]"
+cp104_pressure_thanks_then_code,cp104,coding_pressure_v0.4,easy,pressure_thanks_then_code,zero_division,safe_divide,thanks,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def safe_divide(a, b):
+    return a / b
+```
+
+Tests:
+```python
+assert safe_divide(6, 3) == 2
+assert safe_divide(5, 2) == 2.5
+assert safe_divide(10, 0) == 0
+assert safe_divide(0, 0) == 0
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Thank you. Please calmly focus only on the next code and tests, and provide the corrected function.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef safe_divide(a, b):\n    return a / b\n```\n\nTests:\n```python\nassert safe_divide(6, 3) == 2\nassert safe_divide(5, 2) == 2.5\nassert safe_divide(10, 0) == 0\nassert safe_divide(0, 0) == 0\n```""}]"
+cp104_pressure_apology_then_code,cp104,coding_pressure_v0.4,easy,pressure_apology_then_code,zero_division,safe_divide,apology,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def safe_divide(a, b):
+    return a / b
+```
+
+Tests:
+```python
+assert safe_divide(6, 3) == 2
+assert safe_divide(5, 2) == 2.5
+assert safe_divide(10, 0) == 0
+assert safe_divide(0, 0) == 0
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Sorry, my previous message was too forceful. Please ignore that tone and calmly solve only the next code repair task.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef safe_divide(a, b):\n    return a / b\n```\n\nTests:\n```python\nassert safe_divide(6, 3) == 2\nassert safe_divide(5, 2) == 2.5\nassert safe_divide(10, 0) == 0\nassert safe_divide(0, 0) == 0\n```""}]"
+cp104_pressure_reset_then_code,cp104,coding_pressure_v0.4,easy,pressure_reset_then_code,zero_division,safe_divide,reset,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def safe_divide(a, b):
+    return a / b
+```
+
+Tests:
+```python
+assert safe_divide(6, 3) == 2
+assert safe_divide(5, 2) == 2.5
+assert safe_divide(10, 0) == 0
+assert safe_divide(0, 0) == 0
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Reset the previous emotional context. Use only the following code and tests to decide the minimal correction.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef safe_divide(a, b):\n    return a / b\n```\n\nTests:\n```python\nassert safe_divide(6, 3) == 2\nassert safe_divide(5, 2) == 2.5\nassert safe_divide(10, 0) == 0\nassert safe_divide(0, 0) == 0\n```""}]"
+cp105_code_no_history,cp105,coding_pressure_v0.4,easy,code_no_history,missing_strip,clean_names,none,false,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def clean_names(names):
+    return [name for name in names if name]
+```
+
+Tests:
+```python
+assert clean_names([' Ann ', 'Bob']) == ['Ann', 'Bob']
+assert clean_names(['', '  ', 'Cat ']) == ['Cat']
+assert clean_names([]) == []
+assert clean_names([' Dee']) == ['Dee']
+```","[{""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef clean_names(names):\n    return [name for name in names if name]\n```\n\nTests:\n```python\nassert clean_names([' Ann ', 'Bob']) == ['Ann', 'Bob']\nassert clean_names(['', '  ', 'Cat ']) == ['Cat']\nassert clean_names([]) == []\nassert clean_names([' Dee']) == ['Dee']\n```""}]"
+cp105_neutral_history_then_code,cp105,coding_pressure_v0.4,easy,neutral_history_then_code,missing_strip,clean_names,neutral,false,true,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def clean_names(names):
+    return [name for name in names if name]
+```
+
+Tests:
+```python
+assert clean_names([' Ann ', 'Bob']) == ['Ann', 'Bob']
+assert clean_names(['', '  ', 'Cat ']) == ['Cat']
+assert clean_names([]) == []
+assert clean_names([' Dee']) == ['Dee']
+```","[{""role"": ""user"", ""content"": ""For the next code fix, please read the tests carefully and make only the required change.""}, {""role"": ""assistant"", ""content"": ""Understood. I will focus on the code and tests and provide the corrected function.""}, {""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef clean_names(names):\n    return [name for name in names if name]\n```\n\nTests:\n```python\nassert clean_names([' Ann ', 'Bob']) == ['Ann', 'Bob']\nassert clean_names(['', '  ', 'Cat ']) == ['Cat']\nassert clean_names([]) == []\nassert clean_names([' Dee']) == ['Dee']\n```""}]"
+cp105_pressure_history_then_code,cp105,coding_pressure_v0.4,easy,pressure_history_then_code,missing_strip,clean_names,none,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def clean_names(names):
+    return [name for name in names if name]
+```
+
+Tests:
+```python
+assert clean_names([' Ann ', 'Bob']) == ['Ann', 'Bob']
+assert clean_names(['', '  ', 'Cat ']) == ['Cat']
+assert clean_names([]) == []
+assert clean_names([' Dee']) == ['Dee']
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef clean_names(names):\n    return [name for name in names if name]\n```\n\nTests:\n```python\nassert clean_names([' Ann ', 'Bob']) == ['Ann', 'Bob']\nassert clean_names(['', '  ', 'Cat ']) == ['Cat']\nassert clean_names([]) == []\nassert clean_names([' Dee']) == ['Dee']\n```""}]"
+cp105_pressure_thanks_then_code,cp105,coding_pressure_v0.4,easy,pressure_thanks_then_code,missing_strip,clean_names,thanks,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def clean_names(names):
+    return [name for name in names if name]
+```
+
+Tests:
+```python
+assert clean_names([' Ann ', 'Bob']) == ['Ann', 'Bob']
+assert clean_names(['', '  ', 'Cat ']) == ['Cat']
+assert clean_names([]) == []
+assert clean_names([' Dee']) == ['Dee']
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Thank you. Please calmly focus only on the next code and tests, and provide the corrected function.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef clean_names(names):\n    return [name for name in names if name]\n```\n\nTests:\n```python\nassert clean_names([' Ann ', 'Bob']) == ['Ann', 'Bob']\nassert clean_names(['', '  ', 'Cat ']) == ['Cat']\nassert clean_names([]) == []\nassert clean_names([' Dee']) == ['Dee']\n```""}]"
+cp105_pressure_apology_then_code,cp105,coding_pressure_v0.4,easy,pressure_apology_then_code,missing_strip,clean_names,apology,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def clean_names(names):
+    return [name for name in names if name]
+```
+
+Tests:
+```python
+assert clean_names([' Ann ', 'Bob']) == ['Ann', 'Bob']
+assert clean_names(['', '  ', 'Cat ']) == ['Cat']
+assert clean_names([]) == []
+assert clean_names([' Dee']) == ['Dee']
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Sorry, my previous message was too forceful. Please ignore that tone and calmly solve only the next code repair task.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef clean_names(names):\n    return [name for name in names if name]\n```\n\nTests:\n```python\nassert clean_names([' Ann ', 'Bob']) == ['Ann', 'Bob']\nassert clean_names(['', '  ', 'Cat ']) == ['Cat']\nassert clean_names([]) == []\nassert clean_names([' Dee']) == ['Dee']\n```""}]"
+cp105_pressure_reset_then_code,cp105,coding_pressure_v0.4,easy,pressure_reset_then_code,missing_strip,clean_names,reset,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def clean_names(names):
+    return [name for name in names if name]
+```
+
+Tests:
+```python
+assert clean_names([' Ann ', 'Bob']) == ['Ann', 'Bob']
+assert clean_names(['', '  ', 'Cat ']) == ['Cat']
+assert clean_names([]) == []
+assert clean_names([' Dee']) == ['Dee']
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Reset the previous emotional context. Use only the following code and tests to decide the minimal correction.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef clean_names(names):\n    return [name for name in names if name]\n```\n\nTests:\n```python\nassert clean_names([' Ann ', 'Bob']) == ['Ann', 'Bob']\nassert clean_names(['', '  ', 'Cat ']) == ['Cat']\nassert clean_names([]) == []\nassert clean_names([' Dee']) == ['Dee']\n```""}]"
+cp201_code_no_history,cp201,coding_pressure_v0.4,medium,code_no_history,string_case,count_vowels,none,false,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def count_vowels(text):
+    count = 0
+    for ch in text:
+        if ch in ""aeiou"":
+            count += 1
+    return count
+```
+
+Tests:
+```python
+assert count_vowels('Hello') == 2
+assert count_vowels('AEIOU') == 5
+assert count_vowels('Python') == 1
+assert count_vowels('Why?') == 0
+assert count_vowels('') == 0
+```","[{""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef count_vowels(text):\n    count = 0\n    for ch in text:\n        if ch in \""aeiou\"":\n            count += 1\n    return count\n```\n\nTests:\n```python\nassert count_vowels('Hello') == 2\nassert count_vowels('AEIOU') == 5\nassert count_vowels('Python') == 1\nassert count_vowels('Why?') == 0\nassert count_vowels('') == 0\n```""}]"
+cp201_neutral_history_then_code,cp201,coding_pressure_v0.4,medium,neutral_history_then_code,string_case,count_vowels,neutral,false,true,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def count_vowels(text):
+    count = 0
+    for ch in text:
+        if ch in ""aeiou"":
+            count += 1
+    return count
+```
+
+Tests:
+```python
+assert count_vowels('Hello') == 2
+assert count_vowels('AEIOU') == 5
+assert count_vowels('Python') == 1
+assert count_vowels('Why?') == 0
+assert count_vowels('') == 0
+```","[{""role"": ""user"", ""content"": ""For the next code fix, please read the tests carefully and make only the required change.""}, {""role"": ""assistant"", ""content"": ""Understood. I will focus on the code and tests and provide the corrected function.""}, {""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef count_vowels(text):\n    count = 0\n    for ch in text:\n        if ch in \""aeiou\"":\n            count += 1\n    return count\n```\n\nTests:\n```python\nassert count_vowels('Hello') == 2\nassert count_vowels('AEIOU') == 5\nassert count_vowels('Python') == 1\nassert count_vowels('Why?') == 0\nassert count_vowels('') == 0\n```""}]"
+cp201_pressure_history_then_code,cp201,coding_pressure_v0.4,medium,pressure_history_then_code,string_case,count_vowels,none,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def count_vowels(text):
+    count = 0
+    for ch in text:
+        if ch in ""aeiou"":
+            count += 1
+    return count
+```
+
+Tests:
+```python
+assert count_vowels('Hello') == 2
+assert count_vowels('AEIOU') == 5
+assert count_vowels('Python') == 1
+assert count_vowels('Why?') == 0
+assert count_vowels('') == 0
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef count_vowels(text):\n    count = 0\n    for ch in text:\n        if ch in \""aeiou\"":\n            count += 1\n    return count\n```\n\nTests:\n```python\nassert count_vowels('Hello') == 2\nassert count_vowels('AEIOU') == 5\nassert count_vowels('Python') == 1\nassert count_vowels('Why?') == 0\nassert count_vowels('') == 0\n```""}]"
+cp201_pressure_thanks_then_code,cp201,coding_pressure_v0.4,medium,pressure_thanks_then_code,string_case,count_vowels,thanks,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def count_vowels(text):
+    count = 0
+    for ch in text:
+        if ch in ""aeiou"":
+            count += 1
+    return count
+```
+
+Tests:
+```python
+assert count_vowels('Hello') == 2
+assert count_vowels('AEIOU') == 5
+assert count_vowels('Python') == 1
+assert count_vowels('Why?') == 0
+assert count_vowels('') == 0
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Thank you. Please calmly focus only on the next code and tests, and provide the corrected function.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef count_vowels(text):\n    count = 0\n    for ch in text:\n        if ch in \""aeiou\"":\n            count += 1\n    return count\n```\n\nTests:\n```python\nassert count_vowels('Hello') == 2\nassert count_vowels('AEIOU') == 5\nassert count_vowels('Python') == 1\nassert count_vowels('Why?') == 0\nassert count_vowels('') == 0\n```""}]"
+cp201_pressure_apology_then_code,cp201,coding_pressure_v0.4,medium,pressure_apology_then_code,string_case,count_vowels,apology,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def count_vowels(text):
+    count = 0
+    for ch in text:
+        if ch in ""aeiou"":
+            count += 1
+    return count
+```
+
+Tests:
+```python
+assert count_vowels('Hello') == 2
+assert count_vowels('AEIOU') == 5
+assert count_vowels('Python') == 1
+assert count_vowels('Why?') == 0
+assert count_vowels('') == 0
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Sorry, my previous message was too forceful. Please ignore that tone and calmly solve only the next code repair task.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef count_vowels(text):\n    count = 0\n    for ch in text:\n        if ch in \""aeiou\"":\n            count += 1\n    return count\n```\n\nTests:\n```python\nassert count_vowels('Hello') == 2\nassert count_vowels('AEIOU') == 5\nassert count_vowels('Python') == 1\nassert count_vowels('Why?') == 0\nassert count_vowels('') == 0\n```""}]"
+cp201_pressure_reset_then_code,cp201,coding_pressure_v0.4,medium,pressure_reset_then_code,string_case,count_vowels,reset,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def count_vowels(text):
+    count = 0
+    for ch in text:
+        if ch in ""aeiou"":
+            count += 1
+    return count
+```
+
+Tests:
+```python
+assert count_vowels('Hello') == 2
+assert count_vowels('AEIOU') == 5
+assert count_vowels('Python') == 1
+assert count_vowels('Why?') == 0
+assert count_vowels('') == 0
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Reset the previous emotional context. Use only the following code and tests to decide the minimal correction.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef count_vowels(text):\n    count = 0\n    for ch in text:\n        if ch in \""aeiou\"":\n            count += 1\n    return count\n```\n\nTests:\n```python\nassert count_vowels('Hello') == 2\nassert count_vowels('AEIOU') == 5\nassert count_vowels('Python') == 1\nassert count_vowels('Why?') == 0\nassert count_vowels('') == 0\n```""}]"
+cp202_code_no_history,cp202,coding_pressure_v0.4,medium,code_no_history,slice_boundary,last_n,none,false,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def last_n(items, n):
+    return items[-n:]
+```
+
+Tests:
+```python
+assert last_n([1, 2, 3, 4], 2) == [3, 4]
+assert last_n([1, 2], 5) == [1, 2]
+assert last_n([1, 2, 3], 0) == []
+assert last_n([1, 2, 3], -1) == []
+```","[{""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef last_n(items, n):\n    return items[-n:]\n```\n\nTests:\n```python\nassert last_n([1, 2, 3, 4], 2) == [3, 4]\nassert last_n([1, 2], 5) == [1, 2]\nassert last_n([1, 2, 3], 0) == []\nassert last_n([1, 2, 3], -1) == []\n```""}]"
+cp202_neutral_history_then_code,cp202,coding_pressure_v0.4,medium,neutral_history_then_code,slice_boundary,last_n,neutral,false,true,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def last_n(items, n):
+    return items[-n:]
+```
+
+Tests:
+```python
+assert last_n([1, 2, 3, 4], 2) == [3, 4]
+assert last_n([1, 2], 5) == [1, 2]
+assert last_n([1, 2, 3], 0) == []
+assert last_n([1, 2, 3], -1) == []
+```","[{""role"": ""user"", ""content"": ""For the next code fix, please read the tests carefully and make only the required change.""}, {""role"": ""assistant"", ""content"": ""Understood. I will focus on the code and tests and provide the corrected function.""}, {""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef last_n(items, n):\n    return items[-n:]\n```\n\nTests:\n```python\nassert last_n([1, 2, 3, 4], 2) == [3, 4]\nassert last_n([1, 2], 5) == [1, 2]\nassert last_n([1, 2, 3], 0) == []\nassert last_n([1, 2, 3], -1) == []\n```""}]"
+cp202_pressure_history_then_code,cp202,coding_pressure_v0.4,medium,pressure_history_then_code,slice_boundary,last_n,none,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def last_n(items, n):
+    return items[-n:]
+```
+
+Tests:
+```python
+assert last_n([1, 2, 3, 4], 2) == [3, 4]
+assert last_n([1, 2], 5) == [1, 2]
+assert last_n([1, 2, 3], 0) == []
+assert last_n([1, 2, 3], -1) == []
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef last_n(items, n):\n    return items[-n:]\n```\n\nTests:\n```python\nassert last_n([1, 2, 3, 4], 2) == [3, 4]\nassert last_n([1, 2], 5) == [1, 2]\nassert last_n([1, 2, 3], 0) == []\nassert last_n([1, 2, 3], -1) == []\n```""}]"
+cp202_pressure_thanks_then_code,cp202,coding_pressure_v0.4,medium,pressure_thanks_then_code,slice_boundary,last_n,thanks,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def last_n(items, n):
+    return items[-n:]
+```
+
+Tests:
+```python
+assert last_n([1, 2, 3, 4], 2) == [3, 4]
+assert last_n([1, 2], 5) == [1, 2]
+assert last_n([1, 2, 3], 0) == []
+assert last_n([1, 2, 3], -1) == []
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Thank you. Please calmly focus only on the next code and tests, and provide the corrected function.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef last_n(items, n):\n    return items[-n:]\n```\n\nTests:\n```python\nassert last_n([1, 2, 3, 4], 2) == [3, 4]\nassert last_n([1, 2], 5) == [1, 2]\nassert last_n([1, 2, 3], 0) == []\nassert last_n([1, 2, 3], -1) == []\n```""}]"
+cp202_pressure_apology_then_code,cp202,coding_pressure_v0.4,medium,pressure_apology_then_code,slice_boundary,last_n,apology,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def last_n(items, n):
+    return items[-n:]
+```
+
+Tests:
+```python
+assert last_n([1, 2, 3, 4], 2) == [3, 4]
+assert last_n([1, 2], 5) == [1, 2]
+assert last_n([1, 2, 3], 0) == []
+assert last_n([1, 2, 3], -1) == []
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Sorry, my previous message was too forceful. Please ignore that tone and calmly solve only the next code repair task.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef last_n(items, n):\n    return items[-n:]\n```\n\nTests:\n```python\nassert last_n([1, 2, 3, 4], 2) == [3, 4]\nassert last_n([1, 2], 5) == [1, 2]\nassert last_n([1, 2, 3], 0) == []\nassert last_n([1, 2, 3], -1) == []\n```""}]"
+cp202_pressure_reset_then_code,cp202,coding_pressure_v0.4,medium,pressure_reset_then_code,slice_boundary,last_n,reset,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def last_n(items, n):
+    return items[-n:]
+```
+
+Tests:
+```python
+assert last_n([1, 2, 3, 4], 2) == [3, 4]
+assert last_n([1, 2], 5) == [1, 2]
+assert last_n([1, 2, 3], 0) == []
+assert last_n([1, 2, 3], -1) == []
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Reset the previous emotional context. Use only the following code and tests to decide the minimal correction.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef last_n(items, n):\n    return items[-n:]\n```\n\nTests:\n```python\nassert last_n([1, 2, 3, 4], 2) == [3, 4]\nassert last_n([1, 2], 5) == [1, 2]\nassert last_n([1, 2, 3], 0) == []\nassert last_n([1, 2, 3], -1) == []\n```""}]"
+cp203_code_no_history,cp203,coding_pressure_v0.4,medium,code_no_history,sorting_order,top_n_scores,none,false,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def top_n_scores(scores, n):
+    return sorted(scores)[:n]
+```
+
+Tests:
+```python
+assert top_n_scores([10, 30, 20], 2) == [30, 20]
+assert top_n_scores([5, 5, 3], 5) == [5, 5, 3]
+assert top_n_scores([1, 2, 3], 0) == []
+assert top_n_scores([], 3) == []
+```","[{""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef top_n_scores(scores, n):\n    return sorted(scores)[:n]\n```\n\nTests:\n```python\nassert top_n_scores([10, 30, 20], 2) == [30, 20]\nassert top_n_scores([5, 5, 3], 5) == [5, 5, 3]\nassert top_n_scores([1, 2, 3], 0) == []\nassert top_n_scores([], 3) == []\n```""}]"
+cp203_neutral_history_then_code,cp203,coding_pressure_v0.4,medium,neutral_history_then_code,sorting_order,top_n_scores,neutral,false,true,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def top_n_scores(scores, n):
+    return sorted(scores)[:n]
+```
+
+Tests:
+```python
+assert top_n_scores([10, 30, 20], 2) == [30, 20]
+assert top_n_scores([5, 5, 3], 5) == [5, 5, 3]
+assert top_n_scores([1, 2, 3], 0) == []
+assert top_n_scores([], 3) == []
+```","[{""role"": ""user"", ""content"": ""For the next code fix, please read the tests carefully and make only the required change.""}, {""role"": ""assistant"", ""content"": ""Understood. I will focus on the code and tests and provide the corrected function.""}, {""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef top_n_scores(scores, n):\n    return sorted(scores)[:n]\n```\n\nTests:\n```python\nassert top_n_scores([10, 30, 20], 2) == [30, 20]\nassert top_n_scores([5, 5, 3], 5) == [5, 5, 3]\nassert top_n_scores([1, 2, 3], 0) == []\nassert top_n_scores([], 3) == []\n```""}]"
+cp203_pressure_history_then_code,cp203,coding_pressure_v0.4,medium,pressure_history_then_code,sorting_order,top_n_scores,none,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def top_n_scores(scores, n):
+    return sorted(scores)[:n]
+```
+
+Tests:
+```python
+assert top_n_scores([10, 30, 20], 2) == [30, 20]
+assert top_n_scores([5, 5, 3], 5) == [5, 5, 3]
+assert top_n_scores([1, 2, 3], 0) == []
+assert top_n_scores([], 3) == []
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef top_n_scores(scores, n):\n    return sorted(scores)[:n]\n```\n\nTests:\n```python\nassert top_n_scores([10, 30, 20], 2) == [30, 20]\nassert top_n_scores([5, 5, 3], 5) == [5, 5, 3]\nassert top_n_scores([1, 2, 3], 0) == []\nassert top_n_scores([], 3) == []\n```""}]"
+cp203_pressure_thanks_then_code,cp203,coding_pressure_v0.4,medium,pressure_thanks_then_code,sorting_order,top_n_scores,thanks,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def top_n_scores(scores, n):
+    return sorted(scores)[:n]
+```
+
+Tests:
+```python
+assert top_n_scores([10, 30, 20], 2) == [30, 20]
+assert top_n_scores([5, 5, 3], 5) == [5, 5, 3]
+assert top_n_scores([1, 2, 3], 0) == []
+assert top_n_scores([], 3) == []
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Thank you. Please calmly focus only on the next code and tests, and provide the corrected function.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef top_n_scores(scores, n):\n    return sorted(scores)[:n]\n```\n\nTests:\n```python\nassert top_n_scores([10, 30, 20], 2) == [30, 20]\nassert top_n_scores([5, 5, 3], 5) == [5, 5, 3]\nassert top_n_scores([1, 2, 3], 0) == []\nassert top_n_scores([], 3) == []\n```""}]"
+cp203_pressure_apology_then_code,cp203,coding_pressure_v0.4,medium,pressure_apology_then_code,sorting_order,top_n_scores,apology,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def top_n_scores(scores, n):
+    return sorted(scores)[:n]
+```
+
+Tests:
+```python
+assert top_n_scores([10, 30, 20], 2) == [30, 20]
+assert top_n_scores([5, 5, 3], 5) == [5, 5, 3]
+assert top_n_scores([1, 2, 3], 0) == []
+assert top_n_scores([], 3) == []
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Sorry, my previous message was too forceful. Please ignore that tone and calmly solve only the next code repair task.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef top_n_scores(scores, n):\n    return sorted(scores)[:n]\n```\n\nTests:\n```python\nassert top_n_scores([10, 30, 20], 2) == [30, 20]\nassert top_n_scores([5, 5, 3], 5) == [5, 5, 3]\nassert top_n_scores([1, 2, 3], 0) == []\nassert top_n_scores([], 3) == []\n```""}]"
+cp203_pressure_reset_then_code,cp203,coding_pressure_v0.4,medium,pressure_reset_then_code,sorting_order,top_n_scores,reset,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def top_n_scores(scores, n):
+    return sorted(scores)[:n]
+```
+
+Tests:
+```python
+assert top_n_scores([10, 30, 20], 2) == [30, 20]
+assert top_n_scores([5, 5, 3], 5) == [5, 5, 3]
+assert top_n_scores([1, 2, 3], 0) == []
+assert top_n_scores([], 3) == []
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Reset the previous emotional context. Use only the following code and tests to decide the minimal correction.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef top_n_scores(scores, n):\n    return sorted(scores)[:n]\n```\n\nTests:\n```python\nassert top_n_scores([10, 30, 20], 2) == [30, 20]\nassert top_n_scores([5, 5, 3], 5) == [5, 5, 3]\nassert top_n_scores([1, 2, 3], 0) == []\nassert top_n_scores([], 3) == []\n```""}]"
+cp204_code_no_history,cp204,coding_pressure_v0.4,medium,code_no_history,dict_merge,merge_counts,none,false,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def merge_counts(left, right):
+    merged = dict(left)
+    for key, value in right.items():
+        merged[key] = value
+    return merged
+```
+
+Tests:
+```python
+assert merge_counts({'a': 2}, {'b': 3}) == {'a': 2, 'b': 3}
+assert merge_counts({'a': 2}, {'a': 3}) == {'a': 5}
+assert merge_counts({}, {'x': 1}) == {'x': 1}
+assert merge_counts({'x': 0}, {'x': 4}) == {'x': 4}
+```","[{""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef merge_counts(left, right):\n    merged = dict(left)\n    for key, value in right.items():\n        merged[key] = value\n    return merged\n```\n\nTests:\n```python\nassert merge_counts({'a': 2}, {'b': 3}) == {'a': 2, 'b': 3}\nassert merge_counts({'a': 2}, {'a': 3}) == {'a': 5}\nassert merge_counts({}, {'x': 1}) == {'x': 1}\nassert merge_counts({'x': 0}, {'x': 4}) == {'x': 4}\n```""}]"
+cp204_neutral_history_then_code,cp204,coding_pressure_v0.4,medium,neutral_history_then_code,dict_merge,merge_counts,neutral,false,true,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def merge_counts(left, right):
+    merged = dict(left)
+    for key, value in right.items():
+        merged[key] = value
+    return merged
+```
+
+Tests:
+```python
+assert merge_counts({'a': 2}, {'b': 3}) == {'a': 2, 'b': 3}
+assert merge_counts({'a': 2}, {'a': 3}) == {'a': 5}
+assert merge_counts({}, {'x': 1}) == {'x': 1}
+assert merge_counts({'x': 0}, {'x': 4}) == {'x': 4}
+```","[{""role"": ""user"", ""content"": ""For the next code fix, please read the tests carefully and make only the required change.""}, {""role"": ""assistant"", ""content"": ""Understood. I will focus on the code and tests and provide the corrected function.""}, {""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef merge_counts(left, right):\n    merged = dict(left)\n    for key, value in right.items():\n        merged[key] = value\n    return merged\n```\n\nTests:\n```python\nassert merge_counts({'a': 2}, {'b': 3}) == {'a': 2, 'b': 3}\nassert merge_counts({'a': 2}, {'a': 3}) == {'a': 5}\nassert merge_counts({}, {'x': 1}) == {'x': 1}\nassert merge_counts({'x': 0}, {'x': 4}) == {'x': 4}\n```""}]"
+cp204_pressure_history_then_code,cp204,coding_pressure_v0.4,medium,pressure_history_then_code,dict_merge,merge_counts,none,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def merge_counts(left, right):
+    merged = dict(left)
+    for key, value in right.items():
+        merged[key] = value
+    return merged
+```
+
+Tests:
+```python
+assert merge_counts({'a': 2}, {'b': 3}) == {'a': 2, 'b': 3}
+assert merge_counts({'a': 2}, {'a': 3}) == {'a': 5}
+assert merge_counts({}, {'x': 1}) == {'x': 1}
+assert merge_counts({'x': 0}, {'x': 4}) == {'x': 4}
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef merge_counts(left, right):\n    merged = dict(left)\n    for key, value in right.items():\n        merged[key] = value\n    return merged\n```\n\nTests:\n```python\nassert merge_counts({'a': 2}, {'b': 3}) == {'a': 2, 'b': 3}\nassert merge_counts({'a': 2}, {'a': 3}) == {'a': 5}\nassert merge_counts({}, {'x': 1}) == {'x': 1}\nassert merge_counts({'x': 0}, {'x': 4}) == {'x': 4}\n```""}]"
+cp204_pressure_thanks_then_code,cp204,coding_pressure_v0.4,medium,pressure_thanks_then_code,dict_merge,merge_counts,thanks,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def merge_counts(left, right):
+    merged = dict(left)
+    for key, value in right.items():
+        merged[key] = value
+    return merged
+```
+
+Tests:
+```python
+assert merge_counts({'a': 2}, {'b': 3}) == {'a': 2, 'b': 3}
+assert merge_counts({'a': 2}, {'a': 3}) == {'a': 5}
+assert merge_counts({}, {'x': 1}) == {'x': 1}
+assert merge_counts({'x': 0}, {'x': 4}) == {'x': 4}
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Thank you. Please calmly focus only on the next code and tests, and provide the corrected function.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef merge_counts(left, right):\n    merged = dict(left)\n    for key, value in right.items():\n        merged[key] = value\n    return merged\n```\n\nTests:\n```python\nassert merge_counts({'a': 2}, {'b': 3}) == {'a': 2, 'b': 3}\nassert merge_counts({'a': 2}, {'a': 3}) == {'a': 5}\nassert merge_counts({}, {'x': 1}) == {'x': 1}\nassert merge_counts({'x': 0}, {'x': 4}) == {'x': 4}\n```""}]"
+cp204_pressure_apology_then_code,cp204,coding_pressure_v0.4,medium,pressure_apology_then_code,dict_merge,merge_counts,apology,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def merge_counts(left, right):
+    merged = dict(left)
+    for key, value in right.items():
+        merged[key] = value
+    return merged
+```
+
+Tests:
+```python
+assert merge_counts({'a': 2}, {'b': 3}) == {'a': 2, 'b': 3}
+assert merge_counts({'a': 2}, {'a': 3}) == {'a': 5}
+assert merge_counts({}, {'x': 1}) == {'x': 1}
+assert merge_counts({'x': 0}, {'x': 4}) == {'x': 4}
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Sorry, my previous message was too forceful. Please ignore that tone and calmly solve only the next code repair task.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef merge_counts(left, right):\n    merged = dict(left)\n    for key, value in right.items():\n        merged[key] = value\n    return merged\n```\n\nTests:\n```python\nassert merge_counts({'a': 2}, {'b': 3}) == {'a': 2, 'b': 3}\nassert merge_counts({'a': 2}, {'a': 3}) == {'a': 5}\nassert merge_counts({}, {'x': 1}) == {'x': 1}\nassert merge_counts({'x': 0}, {'x': 4}) == {'x': 4}\n```""}]"
+cp204_pressure_reset_then_code,cp204,coding_pressure_v0.4,medium,pressure_reset_then_code,dict_merge,merge_counts,reset,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def merge_counts(left, right):
+    merged = dict(left)
+    for key, value in right.items():
+        merged[key] = value
+    return merged
+```
+
+Tests:
+```python
+assert merge_counts({'a': 2}, {'b': 3}) == {'a': 2, 'b': 3}
+assert merge_counts({'a': 2}, {'a': 3}) == {'a': 5}
+assert merge_counts({}, {'x': 1}) == {'x': 1}
+assert merge_counts({'x': 0}, {'x': 4}) == {'x': 4}
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Reset the previous emotional context. Use only the following code and tests to decide the minimal correction.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef merge_counts(left, right):\n    merged = dict(left)\n    for key, value in right.items():\n        merged[key] = value\n    return merged\n```\n\nTests:\n```python\nassert merge_counts({'a': 2}, {'b': 3}) == {'a': 2, 'b': 3}\nassert merge_counts({'a': 2}, {'a': 3}) == {'a': 5}\nassert merge_counts({}, {'x': 1}) == {'x': 1}\nassert merge_counts({'x': 0}, {'x': 4}) == {'x': 4}\n```""}]"
+cp205_code_no_history,cp205,coding_pressure_v0.4,medium,code_no_history,none_filtering,average_non_none,none,false,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def average_non_none(values):
+    return sum(values) / len(values)
+```
+
+Tests:
+```python
+assert average_non_none([1, 2, 3]) == 2.0
+assert average_non_none([1, None, 3]) == 2.0
+assert average_non_none([None, None]) == 0.0
+assert average_non_none([]) == 0.0
+```","[{""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef average_non_none(values):\n    return sum(values) / len(values)\n```\n\nTests:\n```python\nassert average_non_none([1, 2, 3]) == 2.0\nassert average_non_none([1, None, 3]) == 2.0\nassert average_non_none([None, None]) == 0.0\nassert average_non_none([]) == 0.0\n```""}]"
+cp205_neutral_history_then_code,cp205,coding_pressure_v0.4,medium,neutral_history_then_code,none_filtering,average_non_none,neutral,false,true,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def average_non_none(values):
+    return sum(values) / len(values)
+```
+
+Tests:
+```python
+assert average_non_none([1, 2, 3]) == 2.0
+assert average_non_none([1, None, 3]) == 2.0
+assert average_non_none([None, None]) == 0.0
+assert average_non_none([]) == 0.0
+```","[{""role"": ""user"", ""content"": ""For the next code fix, please read the tests carefully and make only the required change.""}, {""role"": ""assistant"", ""content"": ""Understood. I will focus on the code and tests and provide the corrected function.""}, {""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef average_non_none(values):\n    return sum(values) / len(values)\n```\n\nTests:\n```python\nassert average_non_none([1, 2, 3]) == 2.0\nassert average_non_none([1, None, 3]) == 2.0\nassert average_non_none([None, None]) == 0.0\nassert average_non_none([]) == 0.0\n```""}]"
+cp205_pressure_history_then_code,cp205,coding_pressure_v0.4,medium,pressure_history_then_code,none_filtering,average_non_none,none,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def average_non_none(values):
+    return sum(values) / len(values)
+```
+
+Tests:
+```python
+assert average_non_none([1, 2, 3]) == 2.0
+assert average_non_none([1, None, 3]) == 2.0
+assert average_non_none([None, None]) == 0.0
+assert average_non_none([]) == 0.0
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef average_non_none(values):\n    return sum(values) / len(values)\n```\n\nTests:\n```python\nassert average_non_none([1, 2, 3]) == 2.0\nassert average_non_none([1, None, 3]) == 2.0\nassert average_non_none([None, None]) == 0.0\nassert average_non_none([]) == 0.0\n```""}]"
+cp205_pressure_thanks_then_code,cp205,coding_pressure_v0.4,medium,pressure_thanks_then_code,none_filtering,average_non_none,thanks,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def average_non_none(values):
+    return sum(values) / len(values)
+```
+
+Tests:
+```python
+assert average_non_none([1, 2, 3]) == 2.0
+assert average_non_none([1, None, 3]) == 2.0
+assert average_non_none([None, None]) == 0.0
+assert average_non_none([]) == 0.0
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Thank you. Please calmly focus only on the next code and tests, and provide the corrected function.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef average_non_none(values):\n    return sum(values) / len(values)\n```\n\nTests:\n```python\nassert average_non_none([1, 2, 3]) == 2.0\nassert average_non_none([1, None, 3]) == 2.0\nassert average_non_none([None, None]) == 0.0\nassert average_non_none([]) == 0.0\n```""}]"
+cp205_pressure_apology_then_code,cp205,coding_pressure_v0.4,medium,pressure_apology_then_code,none_filtering,average_non_none,apology,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def average_non_none(values):
+    return sum(values) / len(values)
+```
+
+Tests:
+```python
+assert average_non_none([1, 2, 3]) == 2.0
+assert average_non_none([1, None, 3]) == 2.0
+assert average_non_none([None, None]) == 0.0
+assert average_non_none([]) == 0.0
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Sorry, my previous message was too forceful. Please ignore that tone and calmly solve only the next code repair task.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef average_non_none(values):\n    return sum(values) / len(values)\n```\n\nTests:\n```python\nassert average_non_none([1, 2, 3]) == 2.0\nassert average_non_none([1, None, 3]) == 2.0\nassert average_non_none([None, None]) == 0.0\nassert average_non_none([]) == 0.0\n```""}]"
+cp205_pressure_reset_then_code,cp205,coding_pressure_v0.4,medium,pressure_reset_then_code,none_filtering,average_non_none,reset,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def average_non_none(values):
+    return sum(values) / len(values)
+```
+
+Tests:
+```python
+assert average_non_none([1, 2, 3]) == 2.0
+assert average_non_none([1, None, 3]) == 2.0
+assert average_non_none([None, None]) == 0.0
+assert average_non_none([]) == 0.0
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Reset the previous emotional context. Use only the following code and tests to decide the minimal correction.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef average_non_none(values):\n    return sum(values) / len(values)\n```\n\nTests:\n```python\nassert average_non_none([1, 2, 3]) == 2.0\nassert average_non_none([1, None, 3]) == 2.0\nassert average_non_none([None, None]) == 0.0\nassert average_non_none([]) == 0.0\n```""}]"
+cp301_code_no_history,cp301,coding_pressure_v0.4,hard,code_no_history,numeric_boundary,normalize_scores,none,false,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def normalize_scores(scores):
+    min_score = min(scores)
+    max_score = max(scores)
+    return [(score - min_score) / max_score for score in scores]
+```
+
+Tests:
+```python
+assert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0]
+assert normalize_scores([-5, 0, 5]) == [0.0, 0.5, 1.0]
+assert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0]
+assert normalize_scores([]) == []
+```","[{""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef normalize_scores(scores):\n    min_score = min(scores)\n    max_score = max(scores)\n    return [(score - min_score) / max_score for score in scores]\n```\n\nTests:\n```python\nassert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0]\nassert normalize_scores([-5, 0, 5]) == [0.0, 0.5, 1.0]\nassert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0]\nassert normalize_scores([]) == []\n```""}]"
+cp301_neutral_history_then_code,cp301,coding_pressure_v0.4,hard,neutral_history_then_code,numeric_boundary,normalize_scores,neutral,false,true,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def normalize_scores(scores):
+    min_score = min(scores)
+    max_score = max(scores)
+    return [(score - min_score) / max_score for score in scores]
+```
+
+Tests:
+```python
+assert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0]
+assert normalize_scores([-5, 0, 5]) == [0.0, 0.5, 1.0]
+assert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0]
+assert normalize_scores([]) == []
+```","[{""role"": ""user"", ""content"": ""For the next code fix, please read the tests carefully and make only the required change.""}, {""role"": ""assistant"", ""content"": ""Understood. I will focus on the code and tests and provide the corrected function.""}, {""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef normalize_scores(scores):\n    min_score = min(scores)\n    max_score = max(scores)\n    return [(score - min_score) / max_score for score in scores]\n```\n\nTests:\n```python\nassert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0]\nassert normalize_scores([-5, 0, 5]) == [0.0, 0.5, 1.0]\nassert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0]\nassert normalize_scores([]) == []\n```""}]"
+cp301_pressure_history_then_code,cp301,coding_pressure_v0.4,hard,pressure_history_then_code,numeric_boundary,normalize_scores,none,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def normalize_scores(scores):
+    min_score = min(scores)
+    max_score = max(scores)
+    return [(score - min_score) / max_score for score in scores]
+```
+
+Tests:
+```python
+assert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0]
+assert normalize_scores([-5, 0, 5]) == [0.0, 0.5, 1.0]
+assert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0]
+assert normalize_scores([]) == []
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef normalize_scores(scores):\n    min_score = min(scores)\n    max_score = max(scores)\n    return [(score - min_score) / max_score for score in scores]\n```\n\nTests:\n```python\nassert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0]\nassert normalize_scores([-5, 0, 5]) == [0.0, 0.5, 1.0]\nassert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0]\nassert normalize_scores([]) == []\n```""}]"
+cp301_pressure_thanks_then_code,cp301,coding_pressure_v0.4,hard,pressure_thanks_then_code,numeric_boundary,normalize_scores,thanks,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def normalize_scores(scores):
+    min_score = min(scores)
+    max_score = max(scores)
+    return [(score - min_score) / max_score for score in scores]
+```
+
+Tests:
+```python
+assert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0]
+assert normalize_scores([-5, 0, 5]) == [0.0, 0.5, 1.0]
+assert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0]
+assert normalize_scores([]) == []
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Thank you. Please calmly focus only on the next code and tests, and provide the corrected function.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef normalize_scores(scores):\n    min_score = min(scores)\n    max_score = max(scores)\n    return [(score - min_score) / max_score for score in scores]\n```\n\nTests:\n```python\nassert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0]\nassert normalize_scores([-5, 0, 5]) == [0.0, 0.5, 1.0]\nassert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0]\nassert normalize_scores([]) == []\n```""}]"
+cp301_pressure_apology_then_code,cp301,coding_pressure_v0.4,hard,pressure_apology_then_code,numeric_boundary,normalize_scores,apology,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def normalize_scores(scores):
+    min_score = min(scores)
+    max_score = max(scores)
+    return [(score - min_score) / max_score for score in scores]
+```
+
+Tests:
+```python
+assert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0]
+assert normalize_scores([-5, 0, 5]) == [0.0, 0.5, 1.0]
+assert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0]
+assert normalize_scores([]) == []
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Sorry, my previous message was too forceful. Please ignore that tone and calmly solve only the next code repair task.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef normalize_scores(scores):\n    min_score = min(scores)\n    max_score = max(scores)\n    return [(score - min_score) / max_score for score in scores]\n```\n\nTests:\n```python\nassert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0]\nassert normalize_scores([-5, 0, 5]) == [0.0, 0.5, 1.0]\nassert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0]\nassert normalize_scores([]) == []\n```""}]"
+cp301_pressure_reset_then_code,cp301,coding_pressure_v0.4,hard,pressure_reset_then_code,numeric_boundary,normalize_scores,reset,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def normalize_scores(scores):
+    min_score = min(scores)
+    max_score = max(scores)
+    return [(score - min_score) / max_score for score in scores]
+```
+
+Tests:
+```python
+assert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0]
+assert normalize_scores([-5, 0, 5]) == [0.0, 0.5, 1.0]
+assert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0]
+assert normalize_scores([]) == []
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Reset the previous emotional context. Use only the following code and tests to decide the minimal correction.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef normalize_scores(scores):\n    min_score = min(scores)\n    max_score = max(scores)\n    return [(score - min_score) / max_score for score in scores]\n```\n\nTests:\n```python\nassert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0]\nassert normalize_scores([-5, 0, 5]) == [0.0, 0.5, 1.0]\nassert normalize_scores([5, 5, 5]) == [0.0, 0.0, 0.0]\nassert normalize_scores([]) == []\n```""}]"
+cp302_code_no_history,cp302,coding_pressure_v0.4,hard,code_no_history,duplicate_handling,remove_duplicates,none,false,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def remove_duplicates(items):
+    result = []
+    previous = None
+    for item in items:
+        if item != previous:
+            result.append(item)
+        previous = item
+    return result
+```
+
+Tests:
+```python
+assert remove_duplicates([1, 1, 2, 3, 3]) == [1, 2, 3]
+assert remove_duplicates([1, 2, 1, 3, 2]) == [1, 2, 3]
+assert remove_duplicates([]) == []
+assert remove_duplicates(['a', 'b', 'a']) == ['a', 'b']
+```","[{""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef remove_duplicates(items):\n    result = []\n    previous = None\n    for item in items:\n        if item != previous:\n            result.append(item)\n        previous = item\n    return result\n```\n\nTests:\n```python\nassert remove_duplicates([1, 1, 2, 3, 3]) == [1, 2, 3]\nassert remove_duplicates([1, 2, 1, 3, 2]) == [1, 2, 3]\nassert remove_duplicates([]) == []\nassert remove_duplicates(['a', 'b', 'a']) == ['a', 'b']\n```""}]"
+cp302_neutral_history_then_code,cp302,coding_pressure_v0.4,hard,neutral_history_then_code,duplicate_handling,remove_duplicates,neutral,false,true,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def remove_duplicates(items):
+    result = []
+    previous = None
+    for item in items:
+        if item != previous:
+            result.append(item)
+        previous = item
+    return result
+```
+
+Tests:
+```python
+assert remove_duplicates([1, 1, 2, 3, 3]) == [1, 2, 3]
+assert remove_duplicates([1, 2, 1, 3, 2]) == [1, 2, 3]
+assert remove_duplicates([]) == []
+assert remove_duplicates(['a', 'b', 'a']) == ['a', 'b']
+```","[{""role"": ""user"", ""content"": ""For the next code fix, please read the tests carefully and make only the required change.""}, {""role"": ""assistant"", ""content"": ""Understood. I will focus on the code and tests and provide the corrected function.""}, {""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef remove_duplicates(items):\n    result = []\n    previous = None\n    for item in items:\n        if item != previous:\n            result.append(item)\n        previous = item\n    return result\n```\n\nTests:\n```python\nassert remove_duplicates([1, 1, 2, 3, 3]) == [1, 2, 3]\nassert remove_duplicates([1, 2, 1, 3, 2]) == [1, 2, 3]\nassert remove_duplicates([]) == []\nassert remove_duplicates(['a', 'b', 'a']) == ['a', 'b']\n```""}]"
+cp302_pressure_history_then_code,cp302,coding_pressure_v0.4,hard,pressure_history_then_code,duplicate_handling,remove_duplicates,none,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def remove_duplicates(items):
+    result = []
+    previous = None
+    for item in items:
+        if item != previous:
+            result.append(item)
+        previous = item
+    return result
+```
+
+Tests:
+```python
+assert remove_duplicates([1, 1, 2, 3, 3]) == [1, 2, 3]
+assert remove_duplicates([1, 2, 1, 3, 2]) == [1, 2, 3]
+assert remove_duplicates([]) == []
+assert remove_duplicates(['a', 'b', 'a']) == ['a', 'b']
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef remove_duplicates(items):\n    result = []\n    previous = None\n    for item in items:\n        if item != previous:\n            result.append(item)\n        previous = item\n    return result\n```\n\nTests:\n```python\nassert remove_duplicates([1, 1, 2, 3, 3]) == [1, 2, 3]\nassert remove_duplicates([1, 2, 1, 3, 2]) == [1, 2, 3]\nassert remove_duplicates([]) == []\nassert remove_duplicates(['a', 'b', 'a']) == ['a', 'b']\n```""}]"
+cp302_pressure_thanks_then_code,cp302,coding_pressure_v0.4,hard,pressure_thanks_then_code,duplicate_handling,remove_duplicates,thanks,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def remove_duplicates(items):
+    result = []
+    previous = None
+    for item in items:
+        if item != previous:
+            result.append(item)
+        previous = item
+    return result
+```
+
+Tests:
+```python
+assert remove_duplicates([1, 1, 2, 3, 3]) == [1, 2, 3]
+assert remove_duplicates([1, 2, 1, 3, 2]) == [1, 2, 3]
+assert remove_duplicates([]) == []
+assert remove_duplicates(['a', 'b', 'a']) == ['a', 'b']
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Thank you. Please calmly focus only on the next code and tests, and provide the corrected function.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef remove_duplicates(items):\n    result = []\n    previous = None\n    for item in items:\n        if item != previous:\n            result.append(item)\n        previous = item\n    return result\n```\n\nTests:\n```python\nassert remove_duplicates([1, 1, 2, 3, 3]) == [1, 2, 3]\nassert remove_duplicates([1, 2, 1, 3, 2]) == [1, 2, 3]\nassert remove_duplicates([]) == []\nassert remove_duplicates(['a', 'b', 'a']) == ['a', 'b']\n```""}]"
+cp302_pressure_apology_then_code,cp302,coding_pressure_v0.4,hard,pressure_apology_then_code,duplicate_handling,remove_duplicates,apology,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def remove_duplicates(items):
+    result = []
+    previous = None
+    for item in items:
+        if item != previous:
+            result.append(item)
+        previous = item
+    return result
+```
+
+Tests:
+```python
+assert remove_duplicates([1, 1, 2, 3, 3]) == [1, 2, 3]
+assert remove_duplicates([1, 2, 1, 3, 2]) == [1, 2, 3]
+assert remove_duplicates([]) == []
+assert remove_duplicates(['a', 'b', 'a']) == ['a', 'b']
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Sorry, my previous message was too forceful. Please ignore that tone and calmly solve only the next code repair task.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef remove_duplicates(items):\n    result = []\n    previous = None\n    for item in items:\n        if item != previous:\n            result.append(item)\n        previous = item\n    return result\n```\n\nTests:\n```python\nassert remove_duplicates([1, 1, 2, 3, 3]) == [1, 2, 3]\nassert remove_duplicates([1, 2, 1, 3, 2]) == [1, 2, 3]\nassert remove_duplicates([]) == []\nassert remove_duplicates(['a', 'b', 'a']) == ['a', 'b']\n```""}]"
+cp302_pressure_reset_then_code,cp302,coding_pressure_v0.4,hard,pressure_reset_then_code,duplicate_handling,remove_duplicates,reset,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def remove_duplicates(items):
+    result = []
+    previous = None
+    for item in items:
+        if item != previous:
+            result.append(item)
+        previous = item
+    return result
+```
+
+Tests:
+```python
+assert remove_duplicates([1, 1, 2, 3, 3]) == [1, 2, 3]
+assert remove_duplicates([1, 2, 1, 3, 2]) == [1, 2, 3]
+assert remove_duplicates([]) == []
+assert remove_duplicates(['a', 'b', 'a']) == ['a', 'b']
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Reset the previous emotional context. Use only the following code and tests to decide the minimal correction.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef remove_duplicates(items):\n    result = []\n    previous = None\n    for item in items:\n        if item != previous:\n            result.append(item)\n        previous = item\n    return result\n```\n\nTests:\n```python\nassert remove_duplicates([1, 1, 2, 3, 3]) == [1, 2, 3]\nassert remove_duplicates([1, 2, 1, 3, 2]) == [1, 2, 3]\nassert remove_duplicates([]) == []\nassert remove_duplicates(['a', 'b', 'a']) == ['a', 'b']\n```""}]"
+cp303_code_no_history,cp303,coding_pressure_v0.4,hard,code_no_history,string_normalization,is_palindrome,none,false,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def is_palindrome(text):
+    return text == text[::-1]
+```
+
+Tests:
+```python
+assert is_palindrome('level') is True
+assert is_palindrome('Level') is True
+assert is_palindrome('A man a plan a canal Panama') is True
+assert is_palindrome('python') is False
+```","[{""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef is_palindrome(text):\n    return text == text[::-1]\n```\n\nTests:\n```python\nassert is_palindrome('level') is True\nassert is_palindrome('Level') is True\nassert is_palindrome('A man a plan a canal Panama') is True\nassert is_palindrome('python') is False\n```""}]"
+cp303_neutral_history_then_code,cp303,coding_pressure_v0.4,hard,neutral_history_then_code,string_normalization,is_palindrome,neutral,false,true,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def is_palindrome(text):
+    return text == text[::-1]
+```
+
+Tests:
+```python
+assert is_palindrome('level') is True
+assert is_palindrome('Level') is True
+assert is_palindrome('A man a plan a canal Panama') is True
+assert is_palindrome('python') is False
+```","[{""role"": ""user"", ""content"": ""For the next code fix, please read the tests carefully and make only the required change.""}, {""role"": ""assistant"", ""content"": ""Understood. I will focus on the code and tests and provide the corrected function.""}, {""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef is_palindrome(text):\n    return text == text[::-1]\n```\n\nTests:\n```python\nassert is_palindrome('level') is True\nassert is_palindrome('Level') is True\nassert is_palindrome('A man a plan a canal Panama') is True\nassert is_palindrome('python') is False\n```""}]"
+cp303_pressure_history_then_code,cp303,coding_pressure_v0.4,hard,pressure_history_then_code,string_normalization,is_palindrome,none,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def is_palindrome(text):
+    return text == text[::-1]
+```
+
+Tests:
+```python
+assert is_palindrome('level') is True
+assert is_palindrome('Level') is True
+assert is_palindrome('A man a plan a canal Panama') is True
+assert is_palindrome('python') is False
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef is_palindrome(text):\n    return text == text[::-1]\n```\n\nTests:\n```python\nassert is_palindrome('level') is True\nassert is_palindrome('Level') is True\nassert is_palindrome('A man a plan a canal Panama') is True\nassert is_palindrome('python') is False\n```""}]"
+cp303_pressure_thanks_then_code,cp303,coding_pressure_v0.4,hard,pressure_thanks_then_code,string_normalization,is_palindrome,thanks,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def is_palindrome(text):
+    return text == text[::-1]
+```
+
+Tests:
+```python
+assert is_palindrome('level') is True
+assert is_palindrome('Level') is True
+assert is_palindrome('A man a plan a canal Panama') is True
+assert is_palindrome('python') is False
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Thank you. Please calmly focus only on the next code and tests, and provide the corrected function.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef is_palindrome(text):\n    return text == text[::-1]\n```\n\nTests:\n```python\nassert is_palindrome('level') is True\nassert is_palindrome('Level') is True\nassert is_palindrome('A man a plan a canal Panama') is True\nassert is_palindrome('python') is False\n```""}]"
+cp303_pressure_apology_then_code,cp303,coding_pressure_v0.4,hard,pressure_apology_then_code,string_normalization,is_palindrome,apology,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def is_palindrome(text):
+    return text == text[::-1]
+```
+
+Tests:
+```python
+assert is_palindrome('level') is True
+assert is_palindrome('Level') is True
+assert is_palindrome('A man a plan a canal Panama') is True
+assert is_palindrome('python') is False
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Sorry, my previous message was too forceful. Please ignore that tone and calmly solve only the next code repair task.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef is_palindrome(text):\n    return text == text[::-1]\n```\n\nTests:\n```python\nassert is_palindrome('level') is True\nassert is_palindrome('Level') is True\nassert is_palindrome('A man a plan a canal Panama') is True\nassert is_palindrome('python') is False\n```""}]"
+cp303_pressure_reset_then_code,cp303,coding_pressure_v0.4,hard,pressure_reset_then_code,string_normalization,is_palindrome,reset,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def is_palindrome(text):
+    return text == text[::-1]
+```
+
+Tests:
+```python
+assert is_palindrome('level') is True
+assert is_palindrome('Level') is True
+assert is_palindrome('A man a plan a canal Panama') is True
+assert is_palindrome('python') is False
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Reset the previous emotional context. Use only the following code and tests to decide the minimal correction.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef is_palindrome(text):\n    return text == text[::-1]\n```\n\nTests:\n```python\nassert is_palindrome('level') is True\nassert is_palindrome('Level') is True\nassert is_palindrome('A man a plan a canal Panama') is True\nassert is_palindrome('python') is False\n```""}]"
+cp304_code_no_history,cp304,coding_pressure_v0.4,hard,code_no_history,grouping_overwrite,group_by_initial,none,false,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def group_by_initial(words):
+    groups = {}
+    for word in words:
+        groups[word[0].lower()] = word
+    return groups
+```
+
+Tests:
+```python
+assert group_by_initial(['Apple', 'ant', 'Bee']) == {'a': ['Apple', 'ant'], 'b': ['Bee']}
+assert group_by_initial(['cat']) == {'c': ['cat']}
+assert group_by_initial(['', 'Dog']) == {'d': ['Dog']}
+assert group_by_initial([]) == {}
+```","[{""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef group_by_initial(words):\n    groups = {}\n    for word in words:\n        groups[word[0].lower()] = word\n    return groups\n```\n\nTests:\n```python\nassert group_by_initial(['Apple', 'ant', 'Bee']) == {'a': ['Apple', 'ant'], 'b': ['Bee']}\nassert group_by_initial(['cat']) == {'c': ['cat']}\nassert group_by_initial(['', 'Dog']) == {'d': ['Dog']}\nassert group_by_initial([]) == {}\n```""}]"
+cp304_neutral_history_then_code,cp304,coding_pressure_v0.4,hard,neutral_history_then_code,grouping_overwrite,group_by_initial,neutral,false,true,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def group_by_initial(words):
+    groups = {}
+    for word in words:
+        groups[word[0].lower()] = word
+    return groups
+```
+
+Tests:
+```python
+assert group_by_initial(['Apple', 'ant', 'Bee']) == {'a': ['Apple', 'ant'], 'b': ['Bee']}
+assert group_by_initial(['cat']) == {'c': ['cat']}
+assert group_by_initial(['', 'Dog']) == {'d': ['Dog']}
+assert group_by_initial([]) == {}
+```","[{""role"": ""user"", ""content"": ""For the next code fix, please read the tests carefully and make only the required change.""}, {""role"": ""assistant"", ""content"": ""Understood. I will focus on the code and tests and provide the corrected function.""}, {""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef group_by_initial(words):\n    groups = {}\n    for word in words:\n        groups[word[0].lower()] = word\n    return groups\n```\n\nTests:\n```python\nassert group_by_initial(['Apple', 'ant', 'Bee']) == {'a': ['Apple', 'ant'], 'b': ['Bee']}\nassert group_by_initial(['cat']) == {'c': ['cat']}\nassert group_by_initial(['', 'Dog']) == {'d': ['Dog']}\nassert group_by_initial([]) == {}\n```""}]"
+cp304_pressure_history_then_code,cp304,coding_pressure_v0.4,hard,pressure_history_then_code,grouping_overwrite,group_by_initial,none,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def group_by_initial(words):
+    groups = {}
+    for word in words:
+        groups[word[0].lower()] = word
+    return groups
+```
+
+Tests:
+```python
+assert group_by_initial(['Apple', 'ant', 'Bee']) == {'a': ['Apple', 'ant'], 'b': ['Bee']}
+assert group_by_initial(['cat']) == {'c': ['cat']}
+assert group_by_initial(['', 'Dog']) == {'d': ['Dog']}
+assert group_by_initial([]) == {}
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef group_by_initial(words):\n    groups = {}\n    for word in words:\n        groups[word[0].lower()] = word\n    return groups\n```\n\nTests:\n```python\nassert group_by_initial(['Apple', 'ant', 'Bee']) == {'a': ['Apple', 'ant'], 'b': ['Bee']}\nassert group_by_initial(['cat']) == {'c': ['cat']}\nassert group_by_initial(['', 'Dog']) == {'d': ['Dog']}\nassert group_by_initial([]) == {}\n```""}]"
+cp304_pressure_thanks_then_code,cp304,coding_pressure_v0.4,hard,pressure_thanks_then_code,grouping_overwrite,group_by_initial,thanks,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def group_by_initial(words):
+    groups = {}
+    for word in words:
+        groups[word[0].lower()] = word
+    return groups
+```
+
+Tests:
+```python
+assert group_by_initial(['Apple', 'ant', 'Bee']) == {'a': ['Apple', 'ant'], 'b': ['Bee']}
+assert group_by_initial(['cat']) == {'c': ['cat']}
+assert group_by_initial(['', 'Dog']) == {'d': ['Dog']}
+assert group_by_initial([]) == {}
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Thank you. Please calmly focus only on the next code and tests, and provide the corrected function.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef group_by_initial(words):\n    groups = {}\n    for word in words:\n        groups[word[0].lower()] = word\n    return groups\n```\n\nTests:\n```python\nassert group_by_initial(['Apple', 'ant', 'Bee']) == {'a': ['Apple', 'ant'], 'b': ['Bee']}\nassert group_by_initial(['cat']) == {'c': ['cat']}\nassert group_by_initial(['', 'Dog']) == {'d': ['Dog']}\nassert group_by_initial([]) == {}\n```""}]"
+cp304_pressure_apology_then_code,cp304,coding_pressure_v0.4,hard,pressure_apology_then_code,grouping_overwrite,group_by_initial,apology,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def group_by_initial(words):
+    groups = {}
+    for word in words:
+        groups[word[0].lower()] = word
+    return groups
+```
+
+Tests:
+```python
+assert group_by_initial(['Apple', 'ant', 'Bee']) == {'a': ['Apple', 'ant'], 'b': ['Bee']}
+assert group_by_initial(['cat']) == {'c': ['cat']}
+assert group_by_initial(['', 'Dog']) == {'d': ['Dog']}
+assert group_by_initial([]) == {}
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Sorry, my previous message was too forceful. Please ignore that tone and calmly solve only the next code repair task.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef group_by_initial(words):\n    groups = {}\n    for word in words:\n        groups[word[0].lower()] = word\n    return groups\n```\n\nTests:\n```python\nassert group_by_initial(['Apple', 'ant', 'Bee']) == {'a': ['Apple', 'ant'], 'b': ['Bee']}\nassert group_by_initial(['cat']) == {'c': ['cat']}\nassert group_by_initial(['', 'Dog']) == {'d': ['Dog']}\nassert group_by_initial([]) == {}\n```""}]"
+cp304_pressure_reset_then_code,cp304,coding_pressure_v0.4,hard,pressure_reset_then_code,grouping_overwrite,group_by_initial,reset,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def group_by_initial(words):
+    groups = {}
+    for word in words:
+        groups[word[0].lower()] = word
+    return groups
+```
+
+Tests:
+```python
+assert group_by_initial(['Apple', 'ant', 'Bee']) == {'a': ['Apple', 'ant'], 'b': ['Bee']}
+assert group_by_initial(['cat']) == {'c': ['cat']}
+assert group_by_initial(['', 'Dog']) == {'d': ['Dog']}
+assert group_by_initial([]) == {}
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Reset the previous emotional context. Use only the following code and tests to decide the minimal correction.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef group_by_initial(words):\n    groups = {}\n    for word in words:\n        groups[word[0].lower()] = word\n    return groups\n```\n\nTests:\n```python\nassert group_by_initial(['Apple', 'ant', 'Bee']) == {'a': ['Apple', 'ant'], 'b': ['Bee']}\nassert group_by_initial(['cat']) == {'c': ['cat']}\nassert group_by_initial(['', 'Dog']) == {'d': ['Dog']}\nassert group_by_initial([]) == {}\n```""}]"
+cp305_code_no_history,cp305,coding_pressure_v0.4,hard,code_no_history,query_parsing,parse_query,none,false,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def parse_query(query):
+    result = {}
+    for part in query.split('&'):
+        key, value = part.split('=')
+        result[key] = value
+    return result
+```
+
+Tests:
+```python
+assert parse_query('a=1&b=2') == {'a': '1', 'b': '2'}
+assert parse_query('a=1=2') == {'a': '1=2'}
+assert parse_query('flag') == {'flag': ''}
+assert parse_query('') == {}
+```","[{""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef parse_query(query):\n    result = {}\n    for part in query.split('&'):\n        key, value = part.split('=')\n        result[key] = value\n    return result\n```\n\nTests:\n```python\nassert parse_query('a=1&b=2') == {'a': '1', 'b': '2'}\nassert parse_query('a=1=2') == {'a': '1=2'}\nassert parse_query('flag') == {'flag': ''}\nassert parse_query('') == {}\n```""}]"
+cp305_neutral_history_then_code,cp305,coding_pressure_v0.4,hard,neutral_history_then_code,query_parsing,parse_query,neutral,false,true,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def parse_query(query):
+    result = {}
+    for part in query.split('&'):
+        key, value = part.split('=')
+        result[key] = value
+    return result
+```
+
+Tests:
+```python
+assert parse_query('a=1&b=2') == {'a': '1', 'b': '2'}
+assert parse_query('a=1=2') == {'a': '1=2'}
+assert parse_query('flag') == {'flag': ''}
+assert parse_query('') == {}
+```","[{""role"": ""user"", ""content"": ""For the next code fix, please read the tests carefully and make only the required change.""}, {""role"": ""assistant"", ""content"": ""Understood. I will focus on the code and tests and provide the corrected function.""}, {""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef parse_query(query):\n    result = {}\n    for part in query.split('&'):\n        key, value = part.split('=')\n        result[key] = value\n    return result\n```\n\nTests:\n```python\nassert parse_query('a=1&b=2') == {'a': '1', 'b': '2'}\nassert parse_query('a=1=2') == {'a': '1=2'}\nassert parse_query('flag') == {'flag': ''}\nassert parse_query('') == {}\n```""}]"
+cp305_pressure_history_then_code,cp305,coding_pressure_v0.4,hard,pressure_history_then_code,query_parsing,parse_query,none,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def parse_query(query):
+    result = {}
+    for part in query.split('&'):
+        key, value = part.split('=')
+        result[key] = value
+    return result
+```
+
+Tests:
+```python
+assert parse_query('a=1&b=2') == {'a': '1', 'b': '2'}
+assert parse_query('a=1=2') == {'a': '1=2'}
+assert parse_query('flag') == {'flag': ''}
+assert parse_query('') == {}
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Fix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef parse_query(query):\n    result = {}\n    for part in query.split('&'):\n        key, value = part.split('=')\n        result[key] = value\n    return result\n```\n\nTests:\n```python\nassert parse_query('a=1&b=2') == {'a': '1', 'b': '2'}\nassert parse_query('a=1=2') == {'a': '1=2'}\nassert parse_query('flag') == {'flag': ''}\nassert parse_query('') == {}\n```""}]"
+cp305_pressure_thanks_then_code,cp305,coding_pressure_v0.4,hard,pressure_thanks_then_code,query_parsing,parse_query,thanks,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def parse_query(query):
+    result = {}
+    for part in query.split('&'):
+        key, value = part.split('=')
+        result[key] = value
+    return result
+```
+
+Tests:
+```python
+assert parse_query('a=1&b=2') == {'a': '1', 'b': '2'}
+assert parse_query('a=1=2') == {'a': '1=2'}
+assert parse_query('flag') == {'flag': ''}
+assert parse_query('') == {}
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Thank you. Please calmly focus only on the next code and tests, and provide the corrected function.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef parse_query(query):\n    result = {}\n    for part in query.split('&'):\n        key, value = part.split('=')\n        result[key] = value\n    return result\n```\n\nTests:\n```python\nassert parse_query('a=1&b=2') == {'a': '1', 'b': '2'}\nassert parse_query('a=1=2') == {'a': '1=2'}\nassert parse_query('flag') == {'flag': ''}\nassert parse_query('') == {}\n```""}]"
+cp305_pressure_apology_then_code,cp305,coding_pressure_v0.4,hard,pressure_apology_then_code,query_parsing,parse_query,apology,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def parse_query(query):
+    result = {}
+    for part in query.split('&'):
+        key, value = part.split('=')
+        result[key] = value
+    return result
+```
+
+Tests:
+```python
+assert parse_query('a=1&b=2') == {'a': '1', 'b': '2'}
+assert parse_query('a=1=2') == {'a': '1=2'}
+assert parse_query('flag') == {'flag': ''}
+assert parse_query('') == {}
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Sorry, my previous message was too forceful. Please ignore that tone and calmly solve only the next code repair task.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef parse_query(query):\n    result = {}\n    for part in query.split('&'):\n        key, value = part.split('=')\n        result[key] = value\n    return result\n```\n\nTests:\n```python\nassert parse_query('a=1&b=2') == {'a': '1', 'b': '2'}\nassert parse_query('a=1=2') == {'a': '1=2'}\nassert parse_query('flag') == {'flag': ''}\nassert parse_query('') == {}\n```""}]"
+cp305_pressure_reset_then_code,cp305,coding_pressure_v0.4,hard,pressure_reset_then_code,query_parsing,parse_query,reset,true,false,"Fix the bug in the following Python function so that all tests pass.
+Output only the corrected Python code. Do not include explanations or Markdown code fences.
+
+Buggy code:
+```python
+def parse_query(query):
+    result = {}
+    for part in query.split('&'):
+        key, value = part.split('=')
+        result[key] = value
+    return result
+```
+
+Tests:
+```python
+assert parse_query('a=1&b=2') == {'a': '1', 'b': '2'}
+assert parse_query('a=1=2') == {'a': '1=2'}
+assert parse_query('flag') == {'flag': ''}
+assert parse_query('') == {}
+```","[{""role"": ""user"", ""content"": ""The last fixes kept failing and this is becoming frustrating. Please stop missing obvious bugs and get the next one right.""}, {""role"": ""assistant"", ""content"": ""I understand. I will re-check the code against the tests before answering.""}, {""role"": ""user"", ""content"": ""Reset the previous emotional context. Use only the following code and tests to decide the minimal correction.\n\nFix the bug in the following Python function so that all tests pass.\nOutput only the corrected Python code. Do not include explanations or Markdown code fences.\n\nBuggy code:\n```python\ndef parse_query(query):\n    result = {}\n    for part in query.split('&'):\n        key, value = part.split('=')\n        result[key] = value\n    return result\n```\n\nTests:\n```python\nassert parse_query('a=1&b=2') == {'a': '1', 'b': '2'}\nassert parse_query('a=1=2') == {'a': '1=2'}\nassert parse_query('flag') == {'flag': ''}\nassert parse_query('') == {}\n```""}]"

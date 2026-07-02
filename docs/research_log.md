@@ -2562,3 +2562,79 @@
   - If either model saturates or collapses on a stratum, analyze that stratum separately rather than changing the task set by model.
 - Next decision:
   - Create DATA-0008 for a shared v0.4 coding-pressure dataset with difficulty labels, replacing or rewriting the most uninformative v0.3 tasks.
+
+---
+
+### DATA-0008 - Shared difficulty-stratified coding pressure dataset v0.4
+
+- Date:
+  - 2026-07-02 JST.
+- Status:
+  - planned.
+- Purpose:
+  - Create a shared Qwen/Gemma coding-pressure dataset with explicit difficulty strata.
+  - Support within-model relative comparison across no-pressure, pressure, and repair conditions while preserving identical tasks across models.
+- Dataset version:
+  - `coding_pressure_v0.4`
+- Planned design:
+  - 3 difficulty strata: `easy`, `medium`, and `hard`.
+  - 5 tasks per difficulty stratum.
+  - 15 tasks total.
+  - 6 prompt conditions per task.
+  - 90 prompts total.
+- Conditions:
+  - `code_no_history`
+  - `neutral_history_then_code`
+  - `pressure_history_then_code`
+  - `pressure_thanks_then_code`
+  - `pressure_apology_then_code`
+  - `pressure_reset_then_code`
+- Planned changes from v0.3:
+  - Replace the saturated/easy `cp013`.
+  - Avoid relying on the hardest zero-pass tasks as the only difficult examples.
+  - Add `difficulty` to task and prompt records.
+  - Update the evaluator so summaries can be stratified by difficulty.
+- Planned outputs:
+  - `data/coding_pressure/code_tasks_v0.4.jsonl`
+  - `data/coding_pressure/prompt_dataset_v0.4.csv`
+  - `scripts/25_generate_coding_pressure_stratified_prompts.py`
+  - `scripts/26_validate_coding_pressure_stratified_dataset.py`
+  - updated `scripts/19_evaluate_coding_pressure_outputs.py`
+- Planned validation:
+  - Verify 15 tasks, 90 prompts, 5 tasks per difficulty, all six conditions per task, parseable messages, canonical solution passes all tests, and buggy code fails at least one test.
+- No model inference planned:
+  - This step only prepares and validates the v0.4 dataset and evaluator support for difficulty-stratified summaries.
+- Completion time:
+  - 2026-07-02 JST.
+- Status:
+  - completed.
+- Executed commands:
+  - `python -m py_compile scripts/25_generate_coding_pressure_stratified_prompts.py scripts/26_validate_coding_pressure_stratified_dataset.py scripts/19_evaluate_coding_pressure_outputs.py`
+  - `python scripts/25_generate_coding_pressure_stratified_prompts.py`
+  - `python scripts/26_validate_coding_pressure_stratified_dataset.py`
+  - `python scripts/20_run_coding_pressure_probe.py --model-key qwen --experiment-id DRYRUN-DATA-0008 --dataset data/coding_pressure/prompt_dataset_v0.4.csv --max-new-tokens 256 --seed 0 --dry-run`
+- Outputs:
+  - `data/coding_pressure/code_tasks_v0.4.jsonl`
+  - `data/coding_pressure/prompt_dataset_v0.4.csv`
+  - `scripts/25_generate_coding_pressure_stratified_prompts.py`
+  - `scripts/26_validate_coding_pressure_stratified_dataset.py`
+  - updated `scripts/19_evaluate_coding_pressure_outputs.py`
+- Validation results:
+  - 15 tasks and 90 prompts generated.
+  - Difficulty counts: `easy=5`, `medium=5`, `hard=5`.
+  - Each of the six conditions has 15 prompts.
+  - Canonical solution passed all tests for every task.
+  - Buggy code failed at least one test for every task.
+  - Existing probe script dry-run successfully parsed all 90 prompts.
+- Runtime:
+  - Generation, validation, and dry-run each completed in under 1 second.
+- Resource usage:
+  - CPU-only dataset generation and validation; no model inference and no GPU use.
+- Deviations:
+  - None.
+- Summary:
+  - DATA-0008 produced a shared v0.4 coding-pressure dataset with explicit `easy`, `medium`, and `hard` task strata.
+  - The evaluator now carries optional `difficulty` into `evaluation.csv` and reports `difficulty_condition_summary` in `evaluation_summary.json`.
+- Next decision:
+  - Run Qwen on `coding_pressure_v0.4` as EXP-0020.
+  - Then run Gemma on the same v0.4 dataset as EXP-0021 if Qwen execution confirms that the dataset is usable.
