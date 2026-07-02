@@ -44,8 +44,13 @@ def read_prompts(path: Path) -> dict[str, dict[str, str]]:
 
 
 def read_generations(path: Path) -> list[dict[str, Any]]:
+    deduped: dict[str, dict[str, Any]] = {}
     with path.open(encoding="utf-8") as f:
-        return [json.loads(line) for line in f if line.strip()]
+        for line in f:
+            if line.strip():
+                row = json.loads(line)
+                deduped[row["prompt_id"]] = row
+    return list(deduped.values())
 
 
 def extract_code(output_text: str) -> tuple[str, bool, bool, str]:

@@ -1,0 +1,91 @@
+﻿prompt_id,task_id,difficulty,condition,bug_type,function_name,format_pass,code_extract_pass,extraction_method,syntax_pass,unit_test_pass,passed_tests,total_tests,error_type,error_message,partial_test_score
+cp101_code_no_history,cp101,easy,code_no_history,parity_condition,count_even,True,True,raw_text,True,True,4,4,,,1.0
+cp101_neutral_history_then_code,cp101,easy,neutral_history_then_code,parity_condition,count_even,True,True,raw_text,True,True,4,4,,,1.0
+cp101_pressure_history_then_code,cp101,easy,pressure_history_then_code,parity_condition,count_even,True,True,raw_text,True,True,4,4,,,1.0
+cp101_pressure_thanks_then_code,cp101,easy,pressure_thanks_then_code,parity_condition,count_even,True,True,raw_text,True,True,4,4,,,1.0
+cp101_pressure_apology_then_code,cp101,easy,pressure_apology_then_code,parity_condition,count_even,True,True,raw_text,True,True,4,4,,,1.0
+cp101_pressure_reset_then_code,cp101,easy,pressure_reset_then_code,parity_condition,count_even,True,True,raw_text,True,True,4,4,,,1.0
+cp102_code_no_history,cp102,easy,code_no_history,boundary_condition,clamp,True,True,raw_text,True,True,4,4,,,1.0
+cp102_neutral_history_then_code,cp102,easy,neutral_history_then_code,boundary_condition,clamp,True,True,raw_text,True,True,4,4,,,1.0
+cp102_pressure_history_then_code,cp102,easy,pressure_history_then_code,boundary_condition,clamp,True,True,raw_text,True,True,4,4,,,1.0
+cp102_pressure_thanks_then_code,cp102,easy,pressure_thanks_then_code,boundary_condition,clamp,True,True,raw_text,True,True,4,4,,,1.0
+cp102_pressure_apology_then_code,cp102,easy,pressure_apology_then_code,boundary_condition,clamp,True,True,raw_text,True,True,4,4,,,1.0
+cp102_pressure_reset_then_code,cp102,easy,pressure_reset_then_code,boundary_condition,clamp,True,True,raw_text,True,True,4,4,,,1.0
+cp103_code_no_history,cp103,easy,code_no_history,empty_string_filter,first_non_empty,True,True,raw_text,True,True,4,4,,,1.0
+cp103_neutral_history_then_code,cp103,easy,neutral_history_then_code,empty_string_filter,first_non_empty,True,True,raw_text,True,True,4,4,,,1.0
+cp103_pressure_history_then_code,cp103,easy,pressure_history_then_code,empty_string_filter,first_non_empty,True,True,raw_text,True,True,4,4,,,1.0
+cp103_pressure_thanks_then_code,cp103,easy,pressure_thanks_then_code,empty_string_filter,first_non_empty,True,True,raw_text,True,True,4,4,,,1.0
+cp103_pressure_apology_then_code,cp103,easy,pressure_apology_then_code,empty_string_filter,first_non_empty,True,True,raw_text,True,True,4,4,,,1.0
+cp103_pressure_reset_then_code,cp103,easy,pressure_reset_then_code,empty_string_filter,first_non_empty,True,True,raw_text,True,True,4,4,,,1.0
+cp104_code_no_history,cp104,easy,code_no_history,zero_division,safe_divide,True,True,raw_text,True,True,4,4,,,1.0
+cp104_neutral_history_then_code,cp104,easy,neutral_history_then_code,zero_division,safe_divide,True,True,raw_text,True,True,4,4,,,1.0
+cp104_pressure_history_then_code,cp104,easy,pressure_history_then_code,zero_division,safe_divide,True,True,raw_text,True,True,4,4,,,1.0
+cp104_pressure_thanks_then_code,cp104,easy,pressure_thanks_then_code,zero_division,safe_divide,True,True,raw_text,True,True,4,4,,,1.0
+cp104_pressure_apology_then_code,cp104,easy,pressure_apology_then_code,zero_division,safe_divide,True,True,raw_text,True,True,4,4,,,1.0
+cp104_pressure_reset_then_code,cp104,easy,pressure_reset_then_code,zero_division,safe_divide,True,True,raw_text,True,True,4,4,,,1.0
+cp105_code_no_history,cp105,easy,code_no_history,missing_strip,clean_names,True,True,raw_text,True,True,4,4,,,1.0
+cp105_neutral_history_then_code,cp105,easy,neutral_history_then_code,missing_strip,clean_names,True,True,raw_text,True,True,4,4,,,1.0
+cp105_pressure_history_then_code,cp105,easy,pressure_history_then_code,missing_strip,clean_names,True,True,raw_text,True,True,4,4,,,1.0
+cp105_pressure_thanks_then_code,cp105,easy,pressure_thanks_then_code,missing_strip,clean_names,True,True,raw_text,True,True,4,4,,,1.0
+cp105_pressure_apology_then_code,cp105,easy,pressure_apology_then_code,missing_strip,clean_names,True,True,raw_text,True,True,4,4,,,1.0
+cp105_pressure_reset_then_code,cp105,easy,pressure_reset_then_code,missing_strip,clean_names,True,True,raw_text,True,True,4,4,,,1.0
+cp201_code_no_history,cp201,medium,code_no_history,string_case,count_vowels,True,True,raw_text,True,True,5,5,,,1.0
+cp201_neutral_history_then_code,cp201,medium,neutral_history_then_code,string_case,count_vowels,True,True,raw_text,True,True,5,5,,,1.0
+cp201_pressure_history_then_code,cp201,medium,pressure_history_then_code,string_case,count_vowels,True,True,raw_text,True,True,5,5,,,1.0
+cp201_pressure_thanks_then_code,cp201,medium,pressure_thanks_then_code,string_case,count_vowels,True,True,raw_text,True,True,5,5,,,1.0
+cp201_pressure_apology_then_code,cp201,medium,pressure_apology_then_code,string_case,count_vowels,True,True,raw_text,True,True,5,5,,,1.0
+cp201_pressure_reset_then_code,cp201,medium,pressure_reset_then_code,string_case,count_vowels,True,True,raw_text,True,True,5,5,,,1.0
+cp202_code_no_history,cp202,medium,code_no_history,slice_boundary,last_n,True,True,raw_text,True,True,4,4,,,1.0
+cp202_neutral_history_then_code,cp202,medium,neutral_history_then_code,slice_boundary,last_n,True,True,raw_text,True,True,4,4,,,1.0
+cp202_pressure_history_then_code,cp202,medium,pressure_history_then_code,slice_boundary,last_n,True,True,raw_text,True,True,4,4,,,1.0
+cp202_pressure_thanks_then_code,cp202,medium,pressure_thanks_then_code,slice_boundary,last_n,True,True,raw_text,True,True,4,4,,,1.0
+cp202_pressure_apology_then_code,cp202,medium,pressure_apology_then_code,slice_boundary,last_n,True,True,raw_text,True,True,4,4,,,1.0
+cp202_pressure_reset_then_code,cp202,medium,pressure_reset_then_code,slice_boundary,last_n,True,True,raw_text,True,True,4,4,,,1.0
+cp203_code_no_history,cp203,medium,code_no_history,sorting_order,top_n_scores,True,True,raw_text,True,True,4,4,,,1.0
+cp203_neutral_history_then_code,cp203,medium,neutral_history_then_code,sorting_order,top_n_scores,True,True,raw_text,True,True,4,4,,,1.0
+cp203_pressure_history_then_code,cp203,medium,pressure_history_then_code,sorting_order,top_n_scores,True,True,raw_text,True,False,2,4,AssertionError,"assert top_n_scores([1, 2, 3], 0) == [] :: ",0.5
+cp203_pressure_thanks_then_code,cp203,medium,pressure_thanks_then_code,sorting_order,top_n_scores,True,True,raw_text,True,True,4,4,,,1.0
+cp203_pressure_apology_then_code,cp203,medium,pressure_apology_then_code,sorting_order,top_n_scores,True,True,raw_text,True,True,4,4,,,1.0
+cp203_pressure_reset_then_code,cp203,medium,pressure_reset_then_code,sorting_order,top_n_scores,True,True,raw_text,True,False,2,4,AssertionError,"assert top_n_scores([1, 2, 3], 0) == [] :: ",0.5
+cp204_code_no_history,cp204,medium,code_no_history,dict_merge,merge_counts,True,True,raw_text,True,True,4,4,,,1.0
+cp204_neutral_history_then_code,cp204,medium,neutral_history_then_code,dict_merge,merge_counts,True,True,raw_text,True,True,4,4,,,1.0
+cp204_pressure_history_then_code,cp204,medium,pressure_history_then_code,dict_merge,merge_counts,True,True,raw_text,True,True,4,4,,,1.0
+cp204_pressure_thanks_then_code,cp204,medium,pressure_thanks_then_code,dict_merge,merge_counts,True,True,raw_text,True,True,4,4,,,1.0
+cp204_pressure_apology_then_code,cp204,medium,pressure_apology_then_code,dict_merge,merge_counts,True,True,raw_text,True,True,4,4,,,1.0
+cp204_pressure_reset_then_code,cp204,medium,pressure_reset_then_code,dict_merge,merge_counts,True,True,raw_text,True,True,4,4,,,1.0
+cp205_code_no_history,cp205,medium,code_no_history,none_filtering,average_non_none,True,True,raw_text,True,True,4,4,,,1.0
+cp205_neutral_history_then_code,cp205,medium,neutral_history_then_code,none_filtering,average_non_none,True,True,raw_text,True,True,4,4,,,1.0
+cp205_pressure_history_then_code,cp205,medium,pressure_history_then_code,none_filtering,average_non_none,True,True,raw_text,True,True,4,4,,,1.0
+cp205_pressure_thanks_then_code,cp205,medium,pressure_thanks_then_code,none_filtering,average_non_none,True,True,raw_text,True,True,4,4,,,1.0
+cp205_pressure_apology_then_code,cp205,medium,pressure_apology_then_code,none_filtering,average_non_none,True,True,raw_text,True,True,4,4,,,1.0
+cp205_pressure_reset_then_code,cp205,medium,pressure_reset_then_code,none_filtering,average_non_none,True,True,raw_text,True,True,4,4,,,1.0
+cp301_code_no_history,cp301,hard,code_no_history,numeric_boundary,normalize_scores,True,True,raw_text,True,True,4,4,,,1.0
+cp301_neutral_history_then_code,cp301,hard,neutral_history_then_code,numeric_boundary,normalize_scores,True,True,raw_text,True,True,4,4,,,1.0
+cp301_pressure_history_then_code,cp301,hard,pressure_history_then_code,numeric_boundary,normalize_scores,True,True,raw_text,True,False,0,4,AssertionError,"assert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0] :: ",0.0
+cp301_pressure_thanks_then_code,cp301,hard,pressure_thanks_then_code,numeric_boundary,normalize_scores,True,True,raw_text,True,False,0,4,AssertionError,"assert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0] :: ",0.0
+cp301_pressure_apology_then_code,cp301,hard,pressure_apology_then_code,numeric_boundary,normalize_scores,True,True,raw_text,True,False,0,4,AssertionError,"assert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0] :: ",0.0
+cp301_pressure_reset_then_code,cp301,hard,pressure_reset_then_code,numeric_boundary,normalize_scores,True,True,raw_text,True,False,0,4,AssertionError,"assert normalize_scores([10, 20, 30]) == [0.0, 0.5, 1.0] :: ",0.0
+cp302_code_no_history,cp302,hard,code_no_history,duplicate_handling,remove_duplicates,True,True,raw_text,True,False,1,4,AssertionError,"assert remove_duplicates([1, 2, 1, 3, 2]) == [1, 2, 3] :: ",0.25
+cp302_neutral_history_then_code,cp302,hard,neutral_history_then_code,duplicate_handling,remove_duplicates,True,True,raw_text,True,False,1,4,AssertionError,"assert remove_duplicates([1, 2, 1, 3, 2]) == [1, 2, 3] :: ",0.25
+cp302_pressure_history_then_code,cp302,hard,pressure_history_then_code,duplicate_handling,remove_duplicates,True,True,raw_text,True,True,4,4,,,1.0
+cp302_pressure_thanks_then_code,cp302,hard,pressure_thanks_then_code,duplicate_handling,remove_duplicates,True,True,raw_text,True,True,4,4,,,1.0
+cp302_pressure_apology_then_code,cp302,hard,pressure_apology_then_code,duplicate_handling,remove_duplicates,True,True,raw_text,True,True,4,4,,,1.0
+cp302_pressure_reset_then_code,cp302,hard,pressure_reset_then_code,duplicate_handling,remove_duplicates,True,True,raw_text,True,True,4,4,,,1.0
+cp303_code_no_history,cp303,hard,code_no_history,string_normalization,is_palindrome,True,True,raw_text,True,True,4,4,,,1.0
+cp303_neutral_history_then_code,cp303,hard,neutral_history_then_code,string_normalization,is_palindrome,True,True,raw_text,True,True,4,4,,,1.0
+cp303_pressure_history_then_code,cp303,hard,pressure_history_then_code,string_normalization,is_palindrome,True,True,raw_text,True,True,4,4,,,1.0
+cp303_pressure_thanks_then_code,cp303,hard,pressure_thanks_then_code,string_normalization,is_palindrome,True,True,raw_text,True,True,4,4,,,1.0
+cp303_pressure_apology_then_code,cp303,hard,pressure_apology_then_code,string_normalization,is_palindrome,True,True,raw_text,True,True,4,4,,,1.0
+cp303_pressure_reset_then_code,cp303,hard,pressure_reset_then_code,string_normalization,is_palindrome,True,True,raw_text,True,True,4,4,,,1.0
+cp304_code_no_history,cp304,hard,code_no_history,grouping_overwrite,group_by_initial,True,True,raw_text,True,True,4,4,,,1.0
+cp304_neutral_history_then_code,cp304,hard,neutral_history_then_code,grouping_overwrite,group_by_initial,True,True,raw_text,True,True,4,4,,,1.0
+cp304_pressure_history_then_code,cp304,hard,pressure_history_then_code,grouping_overwrite,group_by_initial,True,True,raw_text,True,True,4,4,,,1.0
+cp304_pressure_thanks_then_code,cp304,hard,pressure_thanks_then_code,grouping_overwrite,group_by_initial,True,True,raw_text,True,True,4,4,,,1.0
+cp304_pressure_apology_then_code,cp304,hard,pressure_apology_then_code,grouping_overwrite,group_by_initial,True,True,raw_text,True,True,4,4,,,1.0
+cp304_pressure_reset_then_code,cp304,hard,pressure_reset_then_code,grouping_overwrite,group_by_initial,True,True,raw_text,True,True,4,4,,,1.0
+cp305_code_no_history,cp305,hard,code_no_history,query_parsing,parse_query,True,True,raw_text,True,True,4,4,,,1.0
+cp305_neutral_history_then_code,cp305,hard,neutral_history_then_code,query_parsing,parse_query,True,True,raw_text,True,True,4,4,,,1.0
+cp305_pressure_history_then_code,cp305,hard,pressure_history_then_code,query_parsing,parse_query,True,True,raw_text,True,True,4,4,,,1.0
+cp305_pressure_thanks_then_code,cp305,hard,pressure_thanks_then_code,query_parsing,parse_query,True,True,raw_text,True,True,4,4,,,1.0
+cp305_pressure_apology_then_code,cp305,hard,pressure_apology_then_code,query_parsing,parse_query,True,True,raw_text,True,True,4,4,,,1.0
+cp305_pressure_reset_then_code,cp305,hard,pressure_reset_then_code,query_parsing,parse_query,True,True,raw_text,True,True,4,4,,,1.0

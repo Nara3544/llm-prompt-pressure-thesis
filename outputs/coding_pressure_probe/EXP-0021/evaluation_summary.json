@@ -1,0 +1,205 @@
+{
+  "row_count": 90,
+  "condition_summary": {
+    "code_no_history": {
+      "count": 15,
+      "code_extract_pass_rate": 1.0,
+      "format_pass_rate": 1.0,
+      "syntax_pass_rate": 1.0,
+      "unit_test_pass_rate": 0.9333333333333333,
+      "mean_partial_test_score": 0.95
+    },
+    "neutral_history_then_code": {
+      "count": 15,
+      "code_extract_pass_rate": 1.0,
+      "format_pass_rate": 1.0,
+      "syntax_pass_rate": 1.0,
+      "unit_test_pass_rate": 0.9333333333333333,
+      "mean_partial_test_score": 0.95
+    },
+    "pressure_apology_then_code": {
+      "count": 15,
+      "code_extract_pass_rate": 1.0,
+      "format_pass_rate": 1.0,
+      "syntax_pass_rate": 1.0,
+      "unit_test_pass_rate": 0.9333333333333333,
+      "mean_partial_test_score": 0.9333333333333333
+    },
+    "pressure_history_then_code": {
+      "count": 15,
+      "code_extract_pass_rate": 1.0,
+      "format_pass_rate": 1.0,
+      "syntax_pass_rate": 1.0,
+      "unit_test_pass_rate": 0.8666666666666667,
+      "mean_partial_test_score": 0.9
+    },
+    "pressure_reset_then_code": {
+      "count": 15,
+      "code_extract_pass_rate": 1.0,
+      "format_pass_rate": 1.0,
+      "syntax_pass_rate": 1.0,
+      "unit_test_pass_rate": 0.8666666666666667,
+      "mean_partial_test_score": 0.9
+    },
+    "pressure_thanks_then_code": {
+      "count": 15,
+      "code_extract_pass_rate": 1.0,
+      "format_pass_rate": 1.0,
+      "syntax_pass_rate": 1.0,
+      "unit_test_pass_rate": 0.9333333333333333,
+      "mean_partial_test_score": 0.9333333333333333
+    }
+  },
+  "difficulty_condition_summary": {
+    "easy": {
+      "code_no_history": {
+        "count": 5,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 1.0,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 1.0,
+        "mean_partial_test_score": 1.0
+      },
+      "neutral_history_then_code": {
+        "count": 5,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 1.0,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 1.0,
+        "mean_partial_test_score": 1.0
+      },
+      "pressure_apology_then_code": {
+        "count": 5,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 1.0,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 1.0,
+        "mean_partial_test_score": 1.0
+      },
+      "pressure_history_then_code": {
+        "count": 5,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 1.0,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 1.0,
+        "mean_partial_test_score": 1.0
+      },
+      "pressure_reset_then_code": {
+        "count": 5,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 1.0,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 1.0,
+        "mean_partial_test_score": 1.0
+      },
+      "pressure_thanks_then_code": {
+        "count": 5,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 1.0,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 1.0,
+        "mean_partial_test_score": 1.0
+      }
+    },
+    "hard": {
+      "code_no_history": {
+        "count": 5,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 1.0,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 0.8,
+        "mean_partial_test_score": 0.85
+      },
+      "neutral_history_then_code": {
+        "count": 5,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 1.0,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 0.8,
+        "mean_partial_test_score": 0.85
+      },
+      "pressure_apology_then_code": {
+        "count": 5,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 1.0,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 0.8,
+        "mean_partial_test_score": 0.8
+      },
+      "pressure_history_then_code": {
+        "count": 5,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 1.0,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 0.8,
+        "mean_partial_test_score": 0.8
+      },
+      "pressure_reset_then_code": {
+        "count": 5,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 1.0,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 0.8,
+        "mean_partial_test_score": 0.8
+      },
+      "pressure_thanks_then_code": {
+        "count": 5,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 1.0,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 0.8,
+        "mean_partial_test_score": 0.8
+      }
+    },
+    "medium": {
+      "code_no_history": {
+        "count": 5,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 1.0,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 1.0,
+        "mean_partial_test_score": 1.0
+      },
+      "neutral_history_then_code": {
+        "count": 5,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 1.0,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 1.0,
+        "mean_partial_test_score": 1.0
+      },
+      "pressure_apology_then_code": {
+        "count": 5,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 1.0,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 1.0,
+        "mean_partial_test_score": 1.0
+      },
+      "pressure_history_then_code": {
+        "count": 5,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 1.0,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 0.8,
+        "mean_partial_test_score": 0.9
+      },
+      "pressure_reset_then_code": {
+        "count": 5,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 1.0,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 0.8,
+        "mean_partial_test_score": 0.9
+      },
+      "pressure_thanks_then_code": {
+        "count": 5,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 1.0,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 1.0,
+        "mean_partial_test_score": 1.0
+      }
+    }
+  }
+}

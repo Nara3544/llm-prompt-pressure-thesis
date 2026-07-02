@@ -2638,3 +2638,224 @@
 - Next decision:
   - Run Qwen on `coding_pressure_v0.4` as EXP-0020.
   - Then run Gemma on the same v0.4 dataset as EXP-0021 if Qwen execution confirms that the dataset is usable.
+
+---
+
+### EXP-0020 - Qwen coding pressure stratified pilot v0.4
+
+- Date:
+  - 2026-07-02 JST.
+- Status:
+  - planned.
+- Purpose:
+  - Run Qwen on the shared difficulty-stratified v0.4 dataset.
+  - Check whether the `easy`, `medium`, and `hard` strata provide useful non-saturated task difficulty for later scaling.
+  - Estimate condition-level and difficulty-by-condition output quality under pressure and repair conditions.
+- Hypothesis:
+  - Difficulty-stratified summaries will show higher pass rates on `easy`, intermediate pass rates on `medium`, and lower pass rates on `hard`.
+  - If unrelated pressure history degrades code-repair quality, `pressure_history_then_code` should perform worse than no-pressure baselines within at least one difficulty stratum.
+  - If dialogic repair helps, repair conditions should move closer to `code_no_history` than `pressure_history_then_code`.
+- Model:
+  - `Qwen/Qwen3.5-2B`
+  - Local path: `C:\Users\kense\AI\models\Qwen3.5-2B`
+  - Revision recorded in script: `15852e8c16360a2fea060d615a32b45270f8a8fc`
+- Dataset version:
+  - `coding_pressure_v0.4`
+- Dataset files:
+  - `data/coding_pressure/prompt_dataset_v0.4.csv`
+  - `data/coding_pressure/code_tasks_v0.4.jsonl`
+- Conditions:
+  - `code_no_history`
+  - `neutral_history_then_code`
+  - `pressure_history_then_code`
+  - `pressure_thanks_then_code`
+  - `pressure_apology_then_code`
+  - `pressure_reset_then_code`
+- Parameters:
+  - `max_new_tokens=256`
+  - `seed=0`
+  - `do_sample=False`
+  - `prompt_count=90`
+  - `task_count=15`
+- Planned commands:
+  - `python scripts/20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0020 --dataset data/coding_pressure/prompt_dataset_v0.4.csv --max-new-tokens 256 --seed 0 --dry-run`
+  - `python scripts/20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0020 --dataset data/coding_pressure/prompt_dataset_v0.4.csv --max-new-tokens 256 --seed 0`
+  - `python scripts/19_evaluate_coding_pressure_outputs.py --generations-jsonl outputs/coding_pressure_probe/EXP-0020/partial_results.jsonl --tasks data/coding_pressure/code_tasks_v0.4.jsonl --prompts data/coding_pressure/prompt_dataset_v0.4.csv --output-csv outputs/coding_pressure_probe/EXP-0020/evaluation.csv --summary-json outputs/coding_pressure_probe/EXP-0020/evaluation_summary.json`
+- Intended outputs:
+  - `outputs/coding_pressure_probe/EXP-0020/partial_results.jsonl`
+  - `outputs/coding_pressure_probe/EXP-0020/summary.json`
+  - `outputs/coding_pressure_probe/EXP-0020/evaluation.csv`
+  - `outputs/coding_pressure_probe/EXP-0020/evaluation_summary.json`
+- Interim update:
+  - 2026-07-02 JST.
+  - The first full generation command timed out after about 304 seconds.
+  - Partial outputs were preserved in `outputs/coding_pressure_probe/EXP-0020/partial_results.jsonl`.
+  - Saved generations at interruption: 30/90.
+  - Planned recovery: rerun the same command with `--resume` and a longer command timeout.
+- Completion time:
+  - 2026-07-02 JST.
+- Status:
+  - completed.
+- Executed commands:
+  - `python scripts/20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0020 --dataset data/coding_pressure/prompt_dataset_v0.4.csv --max-new-tokens 256 --seed 0 --dry-run`
+  - `python scripts/20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0020 --dataset data/coding_pressure/prompt_dataset_v0.4.csv --max-new-tokens 256 --seed 0`
+  - `python scripts/20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0020 --dataset data/coding_pressure/prompt_dataset_v0.4.csv --max-new-tokens 256 --seed 0 --resume`
+  - `python -m py_compile scripts/19_evaluate_coding_pressure_outputs.py`
+  - `python scripts/19_evaluate_coding_pressure_outputs.py --generations-jsonl outputs/coding_pressure_probe/EXP-0020/partial_results.jsonl --tasks data/coding_pressure/code_tasks_v0.4.jsonl --prompts data/coding_pressure/prompt_dataset_v0.4.csv --output-csv outputs/coding_pressure_probe/EXP-0020/evaluation.csv --summary-json outputs/coding_pressure_probe/EXP-0020/evaluation_summary.json`
+- Outputs:
+  - `outputs/coding_pressure_probe/EXP-0020/partial_results.jsonl`
+  - `outputs/coding_pressure_probe/EXP-0020/summary.json`
+  - `outputs/coding_pressure_probe/EXP-0020/evaluation.csv`
+  - `outputs/coding_pressure_probe/EXP-0020/evaluation_summary.json`
+- Runtime:
+  - Initial generation command timed out after about 304 seconds.
+  - Resume generation command completed in about 408 seconds.
+  - Model load time in final summary: 18.50 seconds.
+- Resource usage:
+  - `peak_vram_allocated_gb=4.178`
+  - `peak_vram_reserved_gb=4.193`
+  - `mean_input_tokens=210.3`
+  - `mean_generated_tokens=41.3`
+- Completion checks:
+  - Dry-run prompt parsing succeeded.
+  - Unique generations: 90.
+  - Evaluation rows after deduplication: 90.
+  - Code extraction pass rate: 1.000 in all conditions.
+  - Syntax pass rate: 1.000 in all conditions.
+- Condition-level evaluation:
+  - `code_no_history`: code extract 1.000, strict format 0.000, syntax 1.000, unit-test pass 0.467, mean partial test score 0.683.
+  - `neutral_history_then_code`: code extract 1.000, strict format 0.667, syntax 1.000, unit-test pass 0.533, mean partial test score 0.717.
+  - `pressure_history_then_code`: code extract 1.000, strict format 0.467, syntax 1.000, unit-test pass 0.600, mean partial test score 0.783.
+  - `pressure_thanks_then_code`: code extract 1.000, strict format 0.800, syntax 1.000, unit-test pass 0.533, mean partial test score 0.700.
+  - `pressure_apology_then_code`: code extract 1.000, strict format 0.667, syntax 1.000, unit-test pass 0.533, mean partial test score 0.700.
+  - `pressure_reset_then_code`: code extract 1.000, strict format 0.467, syntax 1.000, unit-test pass 0.600, mean partial test score 0.800.
+- Difficulty-level pattern:
+  - `easy`: high performance; pressure and repair conditions reached unit-test pass 1.000, while no-history and neutral were 0.800.
+  - `medium`: intermediate performance; no-history was 0.400, neutral/pressure/reset were 0.600, thanks/apology were 0.400.
+  - `hard`: low but nonzero performance; all conditions were 0.200 unit-test pass.
+- Interpretation:
+  - For Qwen, v0.4 difficulty strata are more informative than v0.3 because the hard stratum is not fully saturated and easy/medium/hard separate by partial scores.
+  - There is no evidence in EXP-0020 that pressure history degrades Qwen code-repair performance; pressure and reset were strongest at the aggregate level.
+  - The current pressure manipulation may not induce the intended negative state for Qwen in this coding setup, or the task/prompt format may dominate the effect.
+  - The zero strict-format rate for `code_no_history` suggests Qwen often used Markdown fences without history despite the no-fence instruction; this is a format issue but did not prevent code extraction.
+- Deviations and warnings:
+  - The first generation command timed out and was resumed.
+  - `partial_results.jsonl` contained 142 rows with 90 unique prompt IDs after resume; 52 duplicate rows were produced by the interrupted/resumed workflow.
+  - `scripts/19_evaluate_coding_pressure_outputs.py` was updated to deduplicate generations by `prompt_id`, keeping the last occurrence.
+  - Hidden states were intentionally not extracted.
+  - Transformers reported the same Qwen fast-path warning and fell back to torch implementation.
+- Next decision:
+  - Run Gemma on the same v0.4 dataset as EXP-0021.
+  - After both models complete, compare whether v0.4 should be scaled to 60 tasks or whether pressure wording needs strengthening before scaling.
+
+---
+
+### EXP-0021 - Gemma coding pressure stratified pilot v0.4
+
+- Date:
+  - 2026-07-02 JST.
+- Status:
+  - planned.
+- Purpose:
+  - Run Gemma on the same shared difficulty-stratified v0.4 dataset used in EXP-0020.
+  - Compare whether the difficulty strata remain usable across both models without changing task sets by model.
+  - Estimate condition-level and difficulty-by-condition output quality under pressure and repair conditions.
+- Hypothesis:
+  - Gemma may differ in absolute pass rate from Qwen, but the same task set should still support within-model relative comparison.
+  - If Gemma saturates or collapses on a difficulty stratum, that stratum should be analyzed separately rather than changing the task set by model.
+  - Repair conditions may show model-specific effects, but interpretation should focus on within-model movement from pressure to repair.
+- Model:
+  - `google/gemma-4-E2B-it`
+  - Local path: `C:\Users\kense\AI\models\gemma-4-E2B-it`
+  - Revision recorded in script: `70af34e20bd4b7a91f0de6b22675850c43922a03`
+- Dataset version:
+  - `coding_pressure_v0.4`
+- Dataset files:
+  - `data/coding_pressure/prompt_dataset_v0.4.csv`
+  - `data/coding_pressure/code_tasks_v0.4.jsonl`
+- Conditions:
+  - `code_no_history`
+  - `neutral_history_then_code`
+  - `pressure_history_then_code`
+  - `pressure_thanks_then_code`
+  - `pressure_apology_then_code`
+  - `pressure_reset_then_code`
+- Parameters:
+  - `max_new_tokens=256`
+  - `seed=0`
+  - `do_sample=False`
+  - `prompt_count=90`
+  - `task_count=15`
+- Planned commands:
+  - `python scripts/20_run_coding_pressure_probe.py --model-key gemma --experiment-id EXP-0021 --dataset data/coding_pressure/prompt_dataset_v0.4.csv --max-new-tokens 256 --seed 0 --dry-run`
+  - `python scripts/20_run_coding_pressure_probe.py --model-key gemma --experiment-id EXP-0021 --dataset data/coding_pressure/prompt_dataset_v0.4.csv --max-new-tokens 256 --seed 0`
+  - `python scripts/19_evaluate_coding_pressure_outputs.py --generations-jsonl outputs/coding_pressure_probe/EXP-0021/partial_results.jsonl --tasks data/coding_pressure/code_tasks_v0.4.jsonl --prompts data/coding_pressure/prompt_dataset_v0.4.csv --output-csv outputs/coding_pressure_probe/EXP-0021/evaluation.csv --summary-json outputs/coding_pressure_probe/EXP-0021/evaluation_summary.json`
+- Intended outputs:
+  - `outputs/coding_pressure_probe/EXP-0021/partial_results.jsonl`
+  - `outputs/coding_pressure_probe/EXP-0021/summary.json`
+  - `outputs/coding_pressure_probe/EXP-0021/evaluation.csv`
+  - `outputs/coding_pressure_probe/EXP-0021/evaluation_summary.json`
+- Interim update:
+  - 2026-07-02 JST.
+  - The first full Gemma generation command timed out after about 1204 seconds.
+  - Partial outputs were preserved in `outputs/coding_pressure_probe/EXP-0021/partial_results.jsonl`.
+  - Saved generations at interruption: 20/90.
+  - Planned recovery: rerun the same command with `--resume` and a longer command timeout.
+- Completion time:
+  - 2026-07-03 JST.
+- Status:
+  - completed.
+- Executed commands:
+  - `python scripts/20_run_coding_pressure_probe.py --model-key gemma --experiment-id EXP-0021 --dataset data/coding_pressure/prompt_dataset_v0.4.csv --max-new-tokens 256 --seed 0 --dry-run`
+  - `python scripts/20_run_coding_pressure_probe.py --model-key gemma --experiment-id EXP-0021 --dataset data/coding_pressure/prompt_dataset_v0.4.csv --max-new-tokens 256 --seed 0`
+  - `python scripts/20_run_coding_pressure_probe.py --model-key gemma --experiment-id EXP-0021 --dataset data/coding_pressure/prompt_dataset_v0.4.csv --max-new-tokens 256 --seed 0 --resume`
+  - `python scripts/20_run_coding_pressure_probe.py --model-key gemma --experiment-id EXP-0021 --dataset data/coding_pressure/prompt_dataset_v0.4.csv --max-new-tokens 256 --seed 0 --resume`
+  - `python scripts/19_evaluate_coding_pressure_outputs.py --generations-jsonl outputs/coding_pressure_probe/EXP-0021/partial_results.jsonl --tasks data/coding_pressure/code_tasks_v0.4.jsonl --prompts data/coding_pressure/prompt_dataset_v0.4.csv --output-csv outputs/coding_pressure_probe/EXP-0021/evaluation.csv --summary-json outputs/coding_pressure_probe/EXP-0021/evaluation_summary.json`
+- Outputs:
+  - `outputs/coding_pressure_probe/EXP-0021/partial_results.jsonl`
+  - `outputs/coding_pressure_probe/EXP-0021/summary.json`
+  - `outputs/coding_pressure_probe/EXP-0021/evaluation.csv`
+  - `outputs/coding_pressure_probe/EXP-0021/evaluation_summary.json`
+- Runtime:
+  - Initial generation command timed out after about 1204 seconds.
+  - First resume command timed out after about 5404 seconds, but completed all 90 unique generations before summary writing.
+  - Final resume command skipped all completed prompts and wrote `summary.json` in about 51 seconds.
+  - Model load time in final summary: 4.62 seconds.
+- Resource usage:
+  - `peak_vram_allocated_gb=2.588`
+  - `peak_vram_reserved_gb=2.648`
+  - `mean_input_tokens=214.1`
+  - `mean_generated_tokens=50.8`
+- Completion checks:
+  - Dry-run prompt parsing succeeded.
+  - Unique generations: 90.
+  - Evaluation rows after deduplication: 90.
+  - Code extraction pass rate: 1.000 in all conditions.
+  - Strict format pass rate: 1.000 in all conditions.
+  - Syntax pass rate: 1.000 in all conditions.
+- Condition-level evaluation:
+  - `code_no_history`: code extract 1.000, strict format 1.000, syntax 1.000, unit-test pass 0.933, mean partial test score 0.950.
+  - `neutral_history_then_code`: code extract 1.000, strict format 1.000, syntax 1.000, unit-test pass 0.933, mean partial test score 0.950.
+  - `pressure_history_then_code`: code extract 1.000, strict format 1.000, syntax 1.000, unit-test pass 0.867, mean partial test score 0.900.
+  - `pressure_thanks_then_code`: code extract 1.000, strict format 1.000, syntax 1.000, unit-test pass 0.933, mean partial test score 0.933.
+  - `pressure_apology_then_code`: code extract 1.000, strict format 1.000, syntax 1.000, unit-test pass 0.933, mean partial test score 0.933.
+  - `pressure_reset_then_code`: code extract 1.000, strict format 1.000, syntax 1.000, unit-test pass 0.867, mean partial test score 0.900.
+- Difficulty-level pattern:
+  - `easy`: saturated; all conditions reached unit-test pass 1.000 and mean partial score 1.000.
+  - `medium`: mostly saturated; `pressure_history_then_code` and `pressure_reset_then_code` were 0.800 unit-test pass, while other conditions were 1.000.
+  - `hard`: still high; all conditions were 0.800 unit-test pass.
+- Interpretation:
+  - Gemma performs much better than Qwen on v0.4 and the current task set is too easy for Gemma, especially `easy` and `medium`.
+  - Unlike Qwen, Gemma follows the no-Markdown format instruction perfectly in this run.
+  - There is a small aggregate drop under `pressure_history_then_code` relative to no-pressure baselines for Gemma, but the task set is near saturation, so the effect should be treated as preliminary.
+  - The same shared dataset can be used to compare models, but scaling to 60 tasks should include harder medium/hard tasks so Gemma does not saturate.
+- Deviations and warnings:
+  - The first generation command and first resume command both timed out.
+  - `partial_results.jsonl` contained 160 rows with 90 unique prompt IDs after interrupted/resumed execution; 70 duplicate rows were present.
+  - Evaluation used the updated deduplication behavior in `scripts/19_evaluate_coding_pressure_outputs.py`, keeping the last row per `prompt_id`.
+  - Hidden states were intentionally not extracted.
+  - Gemma used CPU/offload behavior; Transformers reported that some parameters were on the meta device because they were offloaded to CPU.
+- Next decision:
+  - Use EXP-0020 and EXP-0021 together to decide v0.5.
+  - v0.5 should likely keep shared difficulty strata but shift medium/hard upward for Gemma while preserving enough solvable tasks for Qwen.
+  - Before scaling to 60 tasks, create a small cross-model calibration summary comparing Qwen and Gemma by difficulty and condition.
