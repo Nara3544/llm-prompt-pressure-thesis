@@ -2538,3 +2538,27 @@
   - Do not scale this exact v0.3 dataset yet.
   - Create a v0.4 task calibration pass that replaces or rewrites `cp013` and either simplifies or replaces the hardest zero-pass tasks.
   - Consider adding multiple samples per condition after task difficulty is better balanced.
+
+---
+
+### DEC-0010 - Use shared difficulty strata for Qwen/Gemma coding-pressure comparison
+
+- Date:
+  - 2026-07-02 JST.
+- Status:
+  - decided.
+- Decision:
+  - Do not create separate coding-task difficulty sets for Qwen and Gemma at this stage.
+  - Use a shared task set with explicit difficulty strata so both models receive the same tasks.
+  - Treat the main analysis as within-model relative comparison across pressure and repair conditions, with cross-model comparison as a secondary robustness check.
+- Rationale:
+  - Model-specific task sets would confound model differences with task differences.
+  - Public benchmark evidence does not currently justify assuming a large enough fixed gap between the exact local models, `Qwen/Qwen3.5-2B` and `google/gemma-4-E2B-it`, to require separate task difficulty.
+  - The current research question depends mainly on whether each model's performance changes from neutral/no-pressure to pressure and repair conditions, not on absolute model ranking.
+- Planned v0.4 implication:
+  - Build a shared calibrated dataset with about 3 to 5 difficulty strata or task groups.
+  - Prefer 3 strata for the next pilot: `easy`, `medium`, and `hard`.
+  - Include multiple tasks per stratum so task-level idiosyncrasy does not dominate the condition comparison.
+  - If either model saturates or collapses on a stratum, analyze that stratum separately rather than changing the task set by model.
+- Next decision:
+  - Create DATA-0008 for a shared v0.4 coding-pressure dataset with difficulty labels, replacing or rewriting the most uninformative v0.3 tasks.
