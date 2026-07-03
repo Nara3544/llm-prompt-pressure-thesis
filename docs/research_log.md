@@ -2931,3 +2931,45 @@
   - Create DATA-0009 for v0.5 with 60 shared tasks: 20 easy, 20 medium, 20 hard.
   - Keep the same six conditions.
   - Make v0.5 harder than v0.4, especially in medium and hard, while keeping enough partial-credit tasks so Qwen does not collapse.
+
+---
+
+### DEC-0011 - Final coding-pressure experiment target: 90 tasks with 3 samples
+
+- Date:
+  - 2026-07-03 JST.
+- Status:
+  - decided.
+- Decision:
+  - Set the target final coding-pressure experiment size to 3240 model outputs.
+  - Use 90 shared coding tasks:
+    - `easy`: 30 tasks.
+    - `medium`: 30 tasks.
+    - `hard`: 30 tasks.
+  - Use the same six conditions:
+    - `code_no_history`
+    - `neutral_history_then_code`
+    - `pressure_history_then_code`
+    - `pressure_thanks_then_code`
+    - `pressure_apology_then_code`
+    - `pressure_reset_then_code`
+  - Use two models:
+    - Qwen.
+    - Gemma.
+  - Use three samples per model-condition-task cell.
+- Total planned output count:
+  - `90 tasks * 6 conditions * 2 models * 3 samples = 3240 outputs`.
+- Rationale:
+  - The 60-task, one-sample design would produce 720 total outputs but only 20 outputs per model-condition-difficulty cell.
+  - The 3240-output design gives 90 outputs per model-condition-difficulty cell, which is more defensible for condition and difficulty comparisons.
+  - Multiple samples are needed because coding outputs can vary by generation; one sample per prompt risks overinterpreting accidental generation variance.
+- Sampling implication:
+  - The current deterministic setup (`do_sample=False`, `seed=0`) is not sufficient for three samples because repeated runs would be effectively identical.
+  - The generation script should be extended to support sample indices, `do_sample=True`, fixed temperature/top-p, and separate seeds.
+  - Sampling parameters must be logged before the final experiment.
+- Near-term plan:
+  - Still use v0.5 as an intermediate dataset expansion/calibration step.
+  - Update the v0.5 target from 60 tasks to 90 tasks if feasible.
+  - If 90 tasks are too large to create safely in one pass, create a validated 60-task v0.5 first, then expand to 90-task v0.6 before final model runs.
+- Next decision:
+  - Create DATA-0009 for an expanded shared task pool and update the runner to support multi-sample generation before launching large model runs.
