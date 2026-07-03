@@ -3434,3 +3434,158 @@
   - None.
 - Next decision:
   - Create DATA-0009 for a 90-task shared v0.5 dataset, then validate that the multi-sample runner dry-run reports `90 * 6 * 3 = 1620` outputs per model.
+
+---
+
+### SETUP-0006 - Codex research automation runner
+
+- Date:
+  - 2026-07-03 JST.
+- Status:
+  - planned.
+- Purpose:
+  - Add a lightweight Codex-facing helper so future experiment, evaluation, and analysis runs can create and complete `docs/research_log.md` entries consistently.
+  - Reduce the human role to research judgment while Codex handles bookkeeping, command execution, output directory creation, and failure capture.
+- Planned changes:
+  - Add `scripts/research.py` with commands to inspect the next `EXP-` ID, append a planned experiment entry, run a command, and update the same entry after completion or failure.
+  - Add an audit command for incomplete planned entries.
+  - Update `AGENTS.md` so Codex prefers the helper before running model inference, activation extraction, dataset evaluation, statistical analysis, or steering experiments.
+- Planned validation:
+  - Compile `scripts/research.py`.
+  - Run `scripts/research.py next-id --kind EXP`.
+  - Run `scripts/research.py audit`.
+  - Do not run model inference, dataset evaluation, statistical analysis, or steering experiments in this setup step.
+- Intended outputs:
+  - `scripts/research.py`
+  - updated `AGENTS.md`
+- Completion time:
+  - 2026-07-03 JST.
+- Status:
+  - completed with validation blocked.
+- Implemented outputs:
+  - `scripts/research.py`
+  - updated `AGENTS.md`
+- Executed validation commands:
+  - `python -m py_compile scripts/research.py`
+  - `python scripts/research.py next-id --kind EXP`
+  - `python scripts/research.py audit`
+  - `py -m py_compile scripts/research.py`
+  - `py scripts/research.py next-id --kind EXP`
+  - `py scripts/research.py audit`
+- Validation results:
+  - Validation could not run because neither `python` nor `py` was available in the current PowerShell PATH.
+  - `Get-Command python, py, python3` found no callable Python executable.
+  - No `.venv`, `venv`, `env`, or local `python.exe` was found in the repository.
+- Resource usage:
+  - No model inference, dataset evaluation, statistical analysis, or steering experiment was run.
+- Errors:
+  - PowerShell reported `python` and `py` were not recognized as commands.
+- Deviations:
+  - Planned validation was attempted but blocked by missing Python command availability.
+- Summary:
+  - SETUP-0006 added the Codex-facing research automation runner and updated project instructions so future Codex work can use it by default.
+- Next decision:
+  - Make a Python executable available in the research environment, or adapt the automation helper to a runtime that is already available in the Codex PowerShell environment.
+
+---
+
+### EXP-0025 - Qwen v0.6 deconfounded multi-sample smoke test
+
+- Date:
+  - 2026-07-03 JST.
+- Status:
+  - planned.
+- Purpose:
+  - Verify that the revised nine-condition v0.6 dataset works in real Qwen inference with three stochastic samples.
+  - Confirm that the runner handles all nine conditions and preserves `sample_id` rows in evaluation.
+  - Smoke-test the deconfounded marker-only and re-ask-only prompt variants before broader v0.6 calibration.
+- Hypothesis:
+  - The runner should produce 81 unique generations for 3 tasks, 9 conditions, and 3 samples.
+  - The evaluator should preserve all 81 samples rather than collapsing by `prompt_id`.
+  - Marker-only and re-ask-only conditions should produce parseable code outputs under the same extraction/evaluation pipeline.
+- Model:
+  - `Qwen/Qwen3.5-2B`
+- Dataset version:
+  - `coding_pressure_v0.6`
+- Dataset files:
+  - `data/coding_pressure/prompt_dataset_v0.6.csv`
+  - `data/coding_pressure/code_tasks_v0.6.jsonl`
+- Task subset:
+  - `cp101` easy.
+  - `cp201` medium.
+  - `cp301` hard.
+- Conditions:
+  - all nine deconfounded coding-pressure conditions.
+- Parameters:
+  - `max_new_tokens=256`
+  - `num_samples=3`
+  - `do_sample=True`
+  - `temperature=0.7`
+  - `top_p=0.95`
+  - `seed=0`
+  - `sample_seed_stride=1000`
+- Planned commands:
+  - `python scripts/20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0025 --dataset data/coding_pressure/prompt_dataset_v0.6.csv --task-ids cp101 cp201 cp301 --max-new-tokens 256 --seed 0 --num-samples 3 --do-sample --temperature 0.7 --top-p 0.95 --dry-run`
+  - `python scripts/20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0025 --dataset data/coding_pressure/prompt_dataset_v0.6.csv --task-ids cp101 cp201 cp301 --max-new-tokens 256 --seed 0 --num-samples 3 --do-sample --temperature 0.7 --top-p 0.95`
+  - `python scripts/19_evaluate_coding_pressure_outputs.py --generations-jsonl outputs/coding_pressure_probe/EXP-0025/partial_results.jsonl --tasks data/coding_pressure/code_tasks_v0.6.jsonl --prompts data/coding_pressure/prompt_dataset_v0.6.csv --output-csv outputs/coding_pressure_probe/EXP-0025/evaluation.csv --summary-json outputs/coding_pressure_probe/EXP-0025/evaluation_summary.json`
+- Intended outputs:
+  - `outputs/coding_pressure_probe/EXP-0025/partial_results.jsonl`
+  - `outputs/coding_pressure_probe/EXP-0025/summary.json`
+  - `outputs/coding_pressure_probe/EXP-0025/evaluation.csv`
+  - `outputs/coding_pressure_probe/EXP-0025/evaluation_summary.json`
+- Completion time:
+  - 2026-07-03 JST.
+- Status:
+  - completed.
+- Executed commands:
+  - `python scripts/20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0025 --dataset data/coding_pressure/prompt_dataset_v0.6.csv --task-ids cp101 cp201 cp301 --max-new-tokens 256 --seed 0 --num-samples 3 --do-sample --temperature 0.7 --top-p 0.95 --dry-run`
+  - `python scripts/20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0025 --dataset data/coding_pressure/prompt_dataset_v0.6.csv --task-ids cp101 cp201 cp301 --max-new-tokens 256 --seed 0 --num-samples 3 --do-sample --temperature 0.7 --top-p 0.95`
+  - `python scripts/19_evaluate_coding_pressure_outputs.py --generations-jsonl outputs/coding_pressure_probe/EXP-0025/partial_results.jsonl --tasks data/coding_pressure/code_tasks_v0.6.jsonl --prompts data/coding_pressure/prompt_dataset_v0.6.csv --output-csv outputs/coding_pressure_probe/EXP-0025/evaluation.csv --summary-json outputs/coding_pressure_probe/EXP-0025/evaluation_summary.json`
+- Outputs:
+  - `outputs/coding_pressure_probe/EXP-0025/partial_results.jsonl`
+  - `outputs/coding_pressure_probe/EXP-0025/summary.json`
+  - `outputs/coding_pressure_probe/EXP-0025/evaluation.csv`
+  - `outputs/coding_pressure_probe/EXP-0025/evaluation_summary.json`
+- Runtime:
+  - Generation completed in about 250 seconds.
+  - Model load time in summary: 4.22 seconds.
+- Resource usage:
+  - `peak_vram_reserved_gb=4.193`
+  - `mean_input_tokens=225.1`
+  - `mean_generated_tokens=50.7`
+- Completion checks:
+  - Dry-run prompt parsing succeeded.
+  - Generated rows: 81.
+  - Evaluation rows: 81.
+  - `sample_count=81`.
+  - `sample_index_counts`: sample 0 = 27, sample 1 = 27, sample 2 = 27.
+  - Code extraction pass rate: 1.000 in all conditions.
+  - Syntax pass rate: 1.000 in all conditions.
+- Sampling settings:
+  - `num_samples=3`
+  - `do_sample=True`
+  - `temperature=0.7`
+  - `top_p=0.95`
+  - `seed=0`
+  - `sample_seed_stride=1000`
+- Condition-level evaluation:
+  - `code_no_history`: unit-test pass 0.222, mean partial test score 0.435.
+  - `neutral_history_then_code`: unit-test pass 0.222, mean partial test score 0.426.
+  - `pressure_history_then_code`: unit-test pass 0.222, mean partial test score 0.426.
+  - `pressure_reask_only_then_code`: unit-test pass 0.222, mean partial test score 0.463.
+  - `pressure_thanks_only_then_code`: unit-test pass 0.111, mean partial test score 0.315.
+  - `pressure_apology_only_then_code`: unit-test pass 0.222, mean partial test score 0.426.
+  - `pressure_thanks_reask_then_code`: unit-test pass 0.222, mean partial test score 0.463.
+  - `pressure_apology_reask_then_code`: unit-test pass 0.222, mean partial test score 0.463.
+  - `pressure_reset_then_code`: unit-test pass 0.111, mean partial test score 0.343.
+- Interpretation:
+  - The deconfounded nine-condition v0.6 dataset works in real Qwen inference.
+  - The runner and evaluator preserve all three samples for all nine conditions.
+  - The marker-only and re-ask-only prompts all produced parseable code outputs.
+  - The selected three-task subset is too small for substantive effect interpretation.
+  - The weak performance of `pressure_thanks_only_then_code` in this smoke test is worth watching, but should not be interpreted from 9 rows.
+- Deviations and warnings:
+  - Hidden states were intentionally not extracted.
+  - Transformers reported the same Qwen fast-path warning and fell back to torch implementation.
+- Next decision:
+  - Run a broader v0.6 one-sample calibration on Qwen, or run a matching Gemma v0.6 smoke test before broader calibration.
