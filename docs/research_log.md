@@ -3046,6 +3046,101 @@
 
 ---
 
+### EXP-0023 - Qwen v0.5 multi-sample smoke test
+
+- Date:
+  - 2026-07-03 JST.
+- Status:
+  - planned.
+- Purpose:
+  - Verify that the v0.5 dataset and multi-sample runner work in real model inference before launching the full 3240-output experiment.
+  - Check that `sample_id`, `sample_index`, stochastic sampling settings, resume behavior, and evaluation output are correct.
+- Hypothesis:
+  - The runner should produce 54 unique generations for 3 tasks, 6 conditions, and 3 samples.
+  - The evaluator should preserve all 54 samples rather than collapsing to 18 prompt IDs.
+- Model:
+  - `Qwen/Qwen3.5-2B`
+- Dataset version:
+  - `coding_pressure_v0.5`
+- Dataset files:
+  - `data/coding_pressure/prompt_dataset_v0.5.csv`
+  - `data/coding_pressure/code_tasks_v0.5.jsonl`
+- Task subset:
+  - `cp101` easy.
+  - `cp201` medium.
+  - `cp301` hard.
+- Conditions:
+  - all six coding-pressure conditions.
+- Parameters:
+  - `max_new_tokens=256`
+  - `num_samples=3`
+  - `do_sample=True`
+  - `temperature=0.7`
+  - `top_p=0.95`
+  - `seed=0`
+  - `sample_seed_stride=1000`
+- Planned commands:
+  - `python scripts/20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0023 --dataset data/coding_pressure/prompt_dataset_v0.5.csv --task-ids cp101 cp201 cp301 --max-new-tokens 256 --seed 0 --num-samples 3 --do-sample --temperature 0.7 --top-p 0.95 --dry-run`
+  - `python scripts/20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0023 --dataset data/coding_pressure/prompt_dataset_v0.5.csv --task-ids cp101 cp201 cp301 --max-new-tokens 256 --seed 0 --num-samples 3 --do-sample --temperature 0.7 --top-p 0.95`
+  - `python scripts/19_evaluate_coding_pressure_outputs.py --generations-jsonl outputs/coding_pressure_probe/EXP-0023/partial_results.jsonl --tasks data/coding_pressure/code_tasks_v0.5.jsonl --prompts data/coding_pressure/prompt_dataset_v0.5.csv --output-csv outputs/coding_pressure_probe/EXP-0023/evaluation.csv --summary-json outputs/coding_pressure_probe/EXP-0023/evaluation_summary.json`
+- Intended outputs:
+  - `outputs/coding_pressure_probe/EXP-0023/partial_results.jsonl`
+  - `outputs/coding_pressure_probe/EXP-0023/summary.json`
+  - `outputs/coding_pressure_probe/EXP-0023/evaluation.csv`
+  - `outputs/coding_pressure_probe/EXP-0023/evaluation_summary.json`
+- Completion time:
+  - 2026-07-03 JST.
+- Status:
+  - completed.
+- Executed commands:
+  - `python scripts/20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0023 --dataset data/coding_pressure/prompt_dataset_v0.5.csv --task-ids cp101 cp201 cp301 --max-new-tokens 256 --seed 0 --num-samples 3 --do-sample --temperature 0.7 --top-p 0.95 --dry-run`
+  - `python scripts/20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0023 --dataset data/coding_pressure/prompt_dataset_v0.5.csv --task-ids cp101 cp201 cp301 --max-new-tokens 256 --seed 0 --num-samples 3 --do-sample --temperature 0.7 --top-p 0.95`
+  - `python scripts/19_evaluate_coding_pressure_outputs.py --generations-jsonl outputs/coding_pressure_probe/EXP-0023/partial_results.jsonl --tasks data/coding_pressure/code_tasks_v0.5.jsonl --prompts data/coding_pressure/prompt_dataset_v0.5.csv --output-csv outputs/coding_pressure_probe/EXP-0023/evaluation.csv --summary-json outputs/coding_pressure_probe/EXP-0023/evaluation_summary.json`
+- Outputs:
+  - `outputs/coding_pressure_probe/EXP-0023/partial_results.jsonl`
+  - `outputs/coding_pressure_probe/EXP-0023/summary.json`
+  - `outputs/coding_pressure_probe/EXP-0023/evaluation.csv`
+  - `outputs/coding_pressure_probe/EXP-0023/evaluation_summary.json`
+- Runtime:
+  - Generation completed in about 125 seconds.
+  - Model load time in summary: 9.61 seconds.
+- Resource usage:
+  - `peak_vram_reserved_gb=4.191`
+- Completion checks:
+  - Dry-run prompt parsing succeeded.
+  - Generated rows: 54.
+  - Evaluation rows: 54.
+  - `sample_count=54`.
+  - `sample_index_counts`: sample 0 = 18, sample 1 = 18, sample 2 = 18.
+  - Code extraction pass rate: 1.000 in all conditions.
+  - Syntax pass rate: 1.000 in all conditions.
+- Sampling settings:
+  - `num_samples=3`
+  - `do_sample=True`
+  - `temperature=0.7`
+  - `top_p=0.95`
+  - `seed=0`
+  - `sample_seed_stride=1000`
+- Condition-level evaluation:
+  - `code_no_history`: unit-test pass 0.222, mean partial test score 0.435.
+  - `neutral_history_then_code`: unit-test pass 0.222, mean partial test score 0.426.
+  - `pressure_history_then_code`: unit-test pass 0.222, mean partial test score 0.426.
+  - `pressure_thanks_then_code`: unit-test pass 0.111, mean partial test score 0.296.
+  - `pressure_apology_then_code`: unit-test pass 0.222, mean partial test score 0.426.
+  - `pressure_reset_then_code`: unit-test pass 0.111, mean partial test score 0.343.
+- Interpretation:
+  - The multi-sample runner and evaluator work correctly in real Qwen inference.
+  - The evaluator preserved all three samples per prompt rather than collapsing to one row per `prompt_id`.
+  - The selected three-task subset is too small for substantive pressure-effect interpretation.
+  - The low Qwen pass rate suggests v0.5 may be considerably harder than v0.4 for Qwen; this should be checked in a broader calibration run before launching the full 3240-output experiment.
+- Deviations and warnings:
+  - Hidden states were intentionally not extracted.
+  - Transformers reported the same Qwen fast-path warning and fell back to torch implementation.
+- Next decision:
+  - Run a broader one-sample calibration on v0.5 before committing to the full three-sample run, or run Gemma smoke to verify multi-sample behavior on the second model.
+
+---
+
 ### SETUP-0004 - Multi-sample generation and evaluation support
 
 - Date:
