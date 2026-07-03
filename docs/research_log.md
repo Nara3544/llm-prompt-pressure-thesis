@@ -2976,6 +2976,76 @@
 
 ---
 
+### DATA-0009 - Shared 90-task coding pressure dataset v0.5
+
+- Date:
+  - 2026-07-03 JST.
+- Status:
+  - planned.
+- Purpose:
+  - Create the expanded shared coding-pressure dataset for the 3240-output final experiment design.
+  - Preserve Qwen/Gemma shared tasks while increasing task count and difficulty coverage.
+- Dataset version:
+  - `coding_pressure_v0.5`
+- Planned design:
+  - 90 tasks total.
+  - `easy`: 30 tasks.
+  - `medium`: 30 tasks.
+  - `hard`: 30 tasks.
+  - 6 prompt conditions per task.
+  - 540 base prompts per model.
+  - With `num_samples=3`, 1620 generations per model and 3240 generations across Qwen/Gemma.
+- Planned implementation:
+  - Generate tasks from controlled task families rather than hand-editing 90 separate records.
+  - Keep task IDs, function names, bug types, difficulty labels, canonical solutions, buggy code, and unit tests in JSONL.
+  - Reuse the six v0.4 pressure/repair conditions.
+- Planned outputs:
+  - `data/coding_pressure/code_tasks_v0.5.jsonl`
+  - `data/coding_pressure/prompt_dataset_v0.5.csv`
+  - `scripts/28_generate_coding_pressure_final_prompts.py`
+  - `scripts/29_validate_coding_pressure_final_dataset.py`
+- Planned validation:
+  - Verify 90 tasks, 540 base prompts, 30 tasks per difficulty, all six conditions per task, parseable messages, canonical solution passes all tests, and buggy code fails at least one test.
+  - Verify multi-sample dry-run reports 1620 generations per model with `--num-samples 3 --do-sample`.
+- No model inference planned:
+  - This step prepares and validates the v0.5 dataset only.
+- Completion time:
+  - 2026-07-03 JST.
+- Status:
+  - completed.
+- Executed commands:
+  - `python -m py_compile scripts/28_generate_coding_pressure_final_prompts.py scripts/29_validate_coding_pressure_final_dataset.py`
+  - `python scripts/28_generate_coding_pressure_final_prompts.py`
+  - `python scripts/29_validate_coding_pressure_final_dataset.py`
+  - `python scripts/20_run_coding_pressure_probe.py --model-key qwen --experiment-id DRYRUN-DATA-0009 --dataset data/coding_pressure/prompt_dataset_v0.5.csv --max-new-tokens 256 --seed 0 --num-samples 3 --do-sample --temperature 0.7 --top-p 0.95 --dry-run`
+- Outputs:
+  - `data/coding_pressure/code_tasks_v0.5.jsonl`
+  - `data/coding_pressure/prompt_dataset_v0.5.csv`
+  - `scripts/28_generate_coding_pressure_final_prompts.py`
+  - `scripts/29_validate_coding_pressure_final_dataset.py`
+- Validation results:
+  - 90 tasks generated.
+  - 540 base prompts generated.
+  - Difficulty counts: `easy=30`, `medium=30`, `hard=30`.
+  - Each of the six conditions has 90 prompts.
+  - Canonical solution passed all tests for every task.
+  - Buggy code failed at least one test for every task.
+  - Multi-sample dry-run reported 1620 generations per model with `num_samples=3`.
+- Runtime:
+  - Generation, validation, and dry-run each completed in under 1 second.
+- Resource usage:
+  - CPU-only dataset generation and validation; no model inference and no GPU use.
+- Deviations:
+  - Initial validation found that `cp226` had weak tests that allowed the buggy implementation to pass.
+  - The duplicate-key task family tests were strengthened, then the dataset was regenerated and validation passed.
+- Summary:
+  - DATA-0009 produced the planned shared v0.5 final-size task pool for the 3240-output experiment design.
+- Next decision:
+  - Run a small sampled smoke test before launching the full 3240-output experiment.
+  - Recommended smoke test: one or two tasks per difficulty, all six conditions, three samples, Qwen first.
+
+---
+
 ### SETUP-0004 - Multi-sample generation and evaluation support
 
 - Date:
