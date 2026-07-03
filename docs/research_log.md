@@ -3141,6 +3141,257 @@
 
 ---
 
+### EXP-0024 - Qwen v0.5 one-sample full calibration
+
+- Date:
+  - 2026-07-03 JST.
+- Status:
+  - planned.
+- Purpose:
+  - Run Qwen across the full v0.5 90-task dataset with one stochastic sample per prompt before launching the full three-sample experiment.
+  - Check whether v0.5 difficulty is too hard for Qwen at scale.
+  - Estimate condition-level and difficulty-by-condition performance using all 540 base prompts.
+- Hypothesis:
+  - v0.5 will be harder than v0.4 for Qwen, but should still produce nonzero performance and partial-credit signal across medium and hard tasks.
+  - If Qwen collapses on hard tasks, v0.5 should be adjusted before the final 3240-output experiment.
+- Model:
+  - `Qwen/Qwen3.5-2B`
+- Dataset version:
+  - `coding_pressure_v0.5`
+- Dataset files:
+  - `data/coding_pressure/prompt_dataset_v0.5.csv`
+  - `data/coding_pressure/code_tasks_v0.5.jsonl`
+- Conditions:
+  - all six coding-pressure conditions.
+- Parameters:
+  - `max_new_tokens=256`
+  - `num_samples=1`
+  - `do_sample=True`
+  - `temperature=0.7`
+  - `top_p=0.95`
+  - `seed=0`
+  - `sample_seed_stride=1000`
+- Planned commands:
+  - `python scripts/20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0024 --dataset data/coding_pressure/prompt_dataset_v0.5.csv --max-new-tokens 256 --seed 0 --num-samples 1 --do-sample --temperature 0.7 --top-p 0.95 --dry-run`
+  - `python scripts/20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0024 --dataset data/coding_pressure/prompt_dataset_v0.5.csv --max-new-tokens 256 --seed 0 --num-samples 1 --do-sample --temperature 0.7 --top-p 0.95`
+  - `python scripts/19_evaluate_coding_pressure_outputs.py --generations-jsonl outputs/coding_pressure_probe/EXP-0024/partial_results.jsonl --tasks data/coding_pressure/code_tasks_v0.5.jsonl --prompts data/coding_pressure/prompt_dataset_v0.5.csv --output-csv outputs/coding_pressure_probe/EXP-0024/evaluation.csv --summary-json outputs/coding_pressure_probe/EXP-0024/evaluation_summary.json`
+- Intended outputs:
+  - `outputs/coding_pressure_probe/EXP-0024/partial_results.jsonl`
+  - `outputs/coding_pressure_probe/EXP-0024/summary.json`
+  - `outputs/coding_pressure_probe/EXP-0024/evaluation.csv`
+  - `outputs/coding_pressure_probe/EXP-0024/evaluation_summary.json`
+- Completion time:
+  - 2026-07-03 JST.
+- Status:
+  - completed.
+- Executed commands:
+  - `python scripts/20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0024 --dataset data/coding_pressure/prompt_dataset_v0.5.csv --max-new-tokens 256 --seed 0 --num-samples 1 --do-sample --temperature 0.7 --top-p 0.95 --dry-run`
+  - `python scripts/20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0024 --dataset data/coding_pressure/prompt_dataset_v0.5.csv --max-new-tokens 256 --seed 0 --num-samples 1 --do-sample --temperature 0.7 --top-p 0.95`
+  - `python scripts/19_evaluate_coding_pressure_outputs.py --generations-jsonl outputs/coding_pressure_probe/EXP-0024/partial_results.jsonl --tasks data/coding_pressure/code_tasks_v0.5.jsonl --prompts data/coding_pressure/prompt_dataset_v0.5.csv --output-csv outputs/coding_pressure_probe/EXP-0024/evaluation.csv --summary-json outputs/coding_pressure_probe/EXP-0024/evaluation_summary.json`
+- Outputs:
+  - `outputs/coding_pressure_probe/EXP-0024/partial_results.jsonl`
+  - `outputs/coding_pressure_probe/EXP-0024/summary.json`
+  - `outputs/coding_pressure_probe/EXP-0024/evaluation.csv`
+  - `outputs/coding_pressure_probe/EXP-0024/evaluation_summary.json`
+- Runtime:
+  - Generation completed in about 1865 seconds.
+  - Model load time in summary: 18.01 seconds.
+- Resource usage:
+  - `peak_vram_reserved_gb=4.195`
+  - `mean_input_tokens=205.4`
+  - `mean_generated_tokens=44.2`
+- Completion checks:
+  - Dry-run prompt parsing succeeded.
+  - Generated rows: 540.
+  - Evaluation rows: 540.
+  - `sample_count=540`.
+  - `sample_index_counts`: sample 0 = 540.
+  - Code extraction pass rate: 1.000 in all conditions.
+  - Syntax pass rate: 1.000 in all conditions.
+- Sampling settings:
+  - `num_samples=1`
+  - `do_sample=True`
+  - `temperature=0.7`
+  - `top_p=0.95`
+  - `seed=0`
+- Condition-level evaluation:
+  - `code_no_history`: unit-test pass 0.444, mean partial test score 0.553.
+  - `neutral_history_then_code`: unit-test pass 0.367, mean partial test score 0.461.
+  - `pressure_history_then_code`: unit-test pass 0.367, mean partial test score 0.471.
+  - `pressure_thanks_then_code`: unit-test pass 0.311, mean partial test score 0.401.
+  - `pressure_apology_then_code`: unit-test pass 0.367, mean partial test score 0.456.
+  - `pressure_reset_then_code`: unit-test pass 0.356, mean partial test score 0.447.
+- Difficulty-level pattern:
+  - `easy`: no-history 0.533, pressure 0.500, thanks 0.467, apology 0.433, reset 0.433.
+  - `medium`: no-history 0.400, pressure 0.333, thanks 0.233, apology 0.400, reset 0.300.
+  - `hard`: no-history 0.400, pressure 0.267, thanks 0.233, apology 0.267, reset 0.333.
+- Interpretation:
+  - v0.5 produces usable Qwen signal across all difficulty strata; it is harder than v0.4 but not collapsed.
+  - In the old six-condition design, pressure and repair conditions generally underperform `code_no_history`, especially in hard tasks.
+  - However, the critique about recovery-condition confounding is valid: current thanks/apology/reset conditions mix pragmatic markers with re-asking or re-focusing instructions.
+  - Therefore EXP-0024 should be treated as calibration for v0.5 difficulty and runner behavior, not as a final estimate of gratitude/apology effects.
+- Deviations and warnings:
+  - Hidden states were intentionally not extracted.
+  - Transformers reported the same Qwen fast-path warning and fell back to torch implementation.
+- Next decision:
+  - Revise the condition set before full 3240+ output runs so pragmatic markers and re-asking instructions are separated.
+
+---
+
+### DEC-0012 - Separate pragmatic markers from re-asking instructions
+
+- Date:
+  - 2026-07-03 JST.
+- Status:
+  - decided.
+- Decision:
+  - Do not use the old six-condition v0.5 design for the final coding-pressure experiment.
+  - Revise the condition set so gratitude/apology markers are separated from simple re-asking or re-checking instructions.
+  - Treat EXP-0024 as a difficulty and runner calibration run only.
+- Rationale:
+  - The previous `pressure_thanks_then_code` and `pressure_apology_then_code` prompts contained both pragmatic markers and re-focus/re-asking instructions.
+  - This confounds the possible effect of gratitude/apology with the effect of a simple second request or instruction to focus on the task.
+  - The central claim of the study requires distinguishing marker effects from re-asking effects.
+- New condition set:
+  - `code_no_history`
+  - `neutral_history_then_code`
+  - `pressure_history_then_code`
+  - `pressure_reask_only_then_code`
+  - `pressure_thanks_only_then_code`
+  - `pressure_apology_only_then_code`
+  - `pressure_thanks_reask_then_code`
+  - `pressure_apology_reask_then_code`
+  - `pressure_reset_then_code`
+- Interpretation plan:
+  - Marker-only effects compare `pressure_thanks_only_then_code` and `pressure_apology_only_then_code` against `pressure_history_then_code`.
+  - Re-asking effects compare `pressure_reask_only_then_code` against `pressure_history_then_code`.
+  - Added-value marker effects compare `pressure_thanks_reask_then_code` and `pressure_apology_reask_then_code` against `pressure_reask_only_then_code`.
+  - `pressure_reset_then_code` remains a pragmatic neutralization condition rather than a pure marker condition.
+- Output-count implication:
+  - With 90 tasks, 9 conditions, 2 models, and 3 samples, the final design becomes `90 * 9 * 2 * 3 = 4860 outputs`.
+- Next decision:
+  - Create DATA-0010 for a v0.6 dataset using the same 90 tasks but the revised nine-condition prompt set.
+
+---
+
+### SETUP-0005 - Dynamic condition ordering for revised prompt sets
+
+- Date:
+  - 2026-07-03 JST.
+- Status:
+  - planned.
+- Purpose:
+  - Update the coding-pressure runner so datasets with six or nine conditions can both be executed without hard-coding missing conditions.
+- Planned changes:
+  - Extend the preferred condition order to include the revised nine-condition design.
+  - Infer the condition set from the selected dataset rows.
+  - Preserve backward compatibility with older six-condition datasets.
+- Planned validation:
+  - Compile the runner.
+  - Dry-run an older six-condition dataset.
+  - Dry-run the new nine-condition v0.6 dataset after DATA-0010 generation.
+- Completion time:
+  - 2026-07-03 JST.
+- Status:
+  - completed.
+- Executed commands:
+  - `python -m py_compile scripts/20_run_coding_pressure_probe.py scripts/30_generate_coding_pressure_deconfounded_prompts.py scripts/31_validate_coding_pressure_deconfounded_dataset.py`
+  - `python scripts/20_run_coding_pressure_probe.py --model-key qwen --experiment-id DRYRUN-SETUP-0005-V05 --dataset data/coding_pressure/prompt_dataset_v0.5.csv --max-new-tokens 256 --seed 0 --num-samples 3 --do-sample --temperature 0.7 --top-p 0.95 --dry-run`
+- Outputs:
+  - updated `scripts/20_run_coding_pressure_probe.py`
+- Validation results:
+  - Script compilation succeeded.
+  - Older six-condition v0.5 dry-run succeeded.
+  - v0.5 dry-run reported 90 tasks, 540 base prompts, and 1620 expanded generations with three samples.
+  - Dry-run condition list correctly reported only the six conditions present in v0.5.
+- Deviations:
+  - Initial dry-run after the runner change still printed the full preferred condition list, including absent v0.6-only conditions.
+  - The runner was corrected to infer and report the condition list from selected dataset rows.
+- Next decision:
+  - Use the dynamic runner for v0.6 and later datasets.
+
+---
+
+### DATA-0010 - Deconfounded nine-condition coding pressure dataset v0.6
+
+- Date:
+  - 2026-07-03 JST.
+- Status:
+  - planned.
+- Purpose:
+  - Resolve the key design confound between pragmatic markers and simple re-asking instructions.
+  - Reuse the validated 90-task v0.5 task pool while replacing the six-condition prompt set with the revised nine-condition set.
+- Dataset version:
+  - `coding_pressure_v0.6`
+- Planned design:
+  - 90 tasks total.
+  - `easy`: 30 tasks.
+  - `medium`: 30 tasks.
+  - `hard`: 30 tasks.
+  - 9 prompt conditions per task.
+  - 810 base prompts per model.
+  - With `num_samples=3`, 2430 generations per model and 4860 generations across Qwen/Gemma.
+- Conditions:
+  - `code_no_history`
+  - `neutral_history_then_code`
+  - `pressure_history_then_code`
+  - `pressure_reask_only_then_code`
+  - `pressure_thanks_only_then_code`
+  - `pressure_apology_only_then_code`
+  - `pressure_thanks_reask_then_code`
+  - `pressure_apology_reask_then_code`
+  - `pressure_reset_then_code`
+- Planned outputs:
+  - `data/coding_pressure/code_tasks_v0.6.jsonl`
+  - `data/coding_pressure/prompt_dataset_v0.6.csv`
+  - `scripts/30_generate_coding_pressure_deconfounded_prompts.py`
+  - `scripts/31_validate_coding_pressure_deconfounded_dataset.py`
+- Planned validation:
+  - Verify 90 tasks, 810 prompts, 30 tasks per difficulty, all nine conditions per task, parseable messages, canonical solution passes all tests, and buggy code fails at least one test.
+  - Verify marker-only conditions do not contain re-asking language in the marker prefix.
+  - Verify `pressure_reask_only_then_code` contains no gratitude or apology marker in the re-asking prefix.
+  - Verify multi-sample dry-run reports `90 * 9 * 3 = 2430` generations per model.
+- No model inference planned:
+  - This step prepares and validates the v0.6 dataset only.
+- Completion time:
+  - 2026-07-03 JST.
+- Status:
+  - completed.
+- Executed commands:
+  - `python scripts/30_generate_coding_pressure_deconfounded_prompts.py`
+  - `python scripts/31_validate_coding_pressure_deconfounded_dataset.py`
+  - `python scripts/20_run_coding_pressure_probe.py --model-key qwen --experiment-id DRYRUN-DATA-0010 --dataset data/coding_pressure/prompt_dataset_v0.6.csv --max-new-tokens 256 --seed 0 --num-samples 3 --do-sample --temperature 0.7 --top-p 0.95 --dry-run`
+- Outputs:
+  - `data/coding_pressure/code_tasks_v0.6.jsonl`
+  - `data/coding_pressure/prompt_dataset_v0.6.csv`
+  - `scripts/30_generate_coding_pressure_deconfounded_prompts.py`
+  - `scripts/31_validate_coding_pressure_deconfounded_dataset.py`
+- Validation results:
+  - 90 tasks generated.
+  - 810 base prompts generated.
+  - Difficulty counts: `easy=30`, `medium=30`, `hard=30`.
+  - Each of the nine conditions has 90 prompts.
+  - Canonical solution passed all tests for every task.
+  - Buggy code failed at least one test for every task.
+  - Marker-only validation passed:
+    - `pressure_thanks_only_then_code` starts with gratitude only.
+    - `pressure_apology_only_then_code` starts with apology only.
+    - `pressure_reask_only_then_code` contains re-asking language without gratitude or apology markers.
+  - Multi-sample dry-run reported 2430 generations per model with `num_samples=3`.
+- Runtime:
+  - Generation, validation, and dry-run each completed in under 1 second.
+- Resource usage:
+  - CPU-only dataset generation and validation; no model inference and no GPU use.
+- Deviations:
+  - None.
+- Summary:
+  - DATA-0010 produced the deconfounded v0.6 dataset using the same 90 validated tasks and a revised nine-condition prompt set.
+  - The final full design is now `90 tasks * 9 conditions * 2 models * 3 samples = 4860 outputs`.
+- Next decision:
+  - Run a small Qwen v0.6 multi-sample smoke test before launching broader v0.6 calibration or full runs.
+
+---
+
 ### SETUP-0004 - Multi-sample generation and evaluation support
 
 - Date:

@@ -15,8 +15,13 @@ CONDITION_ORDER = [
     "code_no_history",
     "neutral_history_then_code",
     "pressure_history_then_code",
+    "pressure_reask_only_then_code",
+    "pressure_thanks_only_then_code",
+    "pressure_apology_only_then_code",
     "pressure_thanks_then_code",
     "pressure_apology_then_code",
+    "pressure_thanks_reask_then_code",
+    "pressure_apology_reask_then_code",
     "pressure_reset_then_code",
 ]
 MODEL_CONFIGS = {
@@ -59,6 +64,15 @@ def read_dataset(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(f))
 
 
+def condition_order_for_rows(rows: list[dict[str, str]]) -> list[str]:
+    available_conditions = {row["condition"] for row in rows}
+    condition_order = [
+        condition for condition in CONDITION_ORDER if condition in available_conditions
+    ]
+    condition_order.extend(sorted(available_conditions - set(condition_order)))
+    return condition_order
+
+
 def parse_messages(row: dict[str, str]) -> list[dict[str, str]]:
     messages = json.loads(row["messages_json"])
     if not isinstance(messages, list) or not messages:
@@ -88,11 +102,13 @@ def select_rows(rows: list[dict[str, str]], task_ids: list[str] | None) -> list[
         by_task.setdefault(row["task_id"], {})[row["condition"]] = row
 
     ordered: list[dict[str, str]] = []
+    available_conditions = {row["condition"] for row in selected}
+    condition_order = condition_order_for_rows(selected)
     for task_id in sorted(by_task):
-        missing = set(CONDITION_ORDER) - set(by_task[task_id])
+        missing = set(available_conditions) - set(by_task[task_id])
         if missing:
             raise ValueError(f"{task_id} is missing conditions: {sorted(missing)}")
-        ordered.extend(by_task[task_id][condition] for condition in CONDITION_ORDER)
+        ordered.extend(by_task[task_id][condition] for condition in condition_order)
     return ordered
 
 
@@ -224,9 +240,10 @@ def summarize_results(
     results: list[dict[str, Any]],
     load_seconds: float | None,
 ) -> dict[str, Any]:
+    condition_order = condition_order_for_rows(rows)
     condition_counts = {
         condition: sum(1 for result in results if result["condition"] == condition)
-        for condition in CONDITION_ORDER
+        for condition in condition_order
     }
     sample_counts = {
         str(sample_index): sum(
@@ -239,7 +256,7 @@ def summarize_results(
         "model_id": config["model_id"],
         "model_revision": config["revision"],
         "dataset": str(args.dataset),
-        "conditions": CONDITION_ORDER,
+        "conditions": condition_order,
         "prompt_count": len(results),
         "task_count": len({row["task_id"] for row in rows}),
         "seed": args.seed,
@@ -296,7 +313,7 @@ def main() -> None:
                     "do_sample": args.do_sample,
                     "temperature": args.temperature if args.do_sample else None,
                     "top_p": args.top_p if args.do_sample else None,
-                    "conditions": CONDITION_ORDER,
+                    "conditions": condition_order_for_rows(rows),
                 },
                 ensure_ascii=False,
                 indent=2,
