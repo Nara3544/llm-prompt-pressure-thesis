@@ -2859,3 +2859,75 @@
   - Use EXP-0020 and EXP-0021 together to decide v0.5.
   - v0.5 should likely keep shared difficulty strata but shift medium/hard upward for Gemma while preserving enough solvable tasks for Qwen.
   - Before scaling to 60 tasks, create a small cross-model calibration summary comparing Qwen and Gemma by difficulty and condition.
+
+---
+
+### EXP-0022 - Cross-model v0.4 calibration summary
+
+- Date:
+  - 2026-07-03 JST.
+- Status:
+  - planned.
+- Purpose:
+  - Compare EXP-0020 Qwen and EXP-0021 Gemma results on the shared v0.4 coding-pressure dataset.
+  - Decide whether v0.4 difficulty strata are suitable for scaling to a 60-task v0.5 dataset.
+  - Identify whether pressure/repair condition effects are interpretable at the current difficulty level.
+- Hypothesis:
+  - Qwen and Gemma will show different absolute pass rates, but the shared dataset will still support within-model relative comparison.
+  - Gemma is expected to show saturation on easy and medium tasks, requiring harder tasks in v0.5.
+  - Qwen is expected to remain informative on medium/hard tasks.
+- Inputs:
+  - `outputs/coding_pressure_probe/EXP-0020/evaluation.csv`
+  - `outputs/coding_pressure_probe/EXP-0020/evaluation_summary.json`
+  - `outputs/coding_pressure_probe/EXP-0021/evaluation.csv`
+  - `outputs/coding_pressure_probe/EXP-0021/evaluation_summary.json`
+- Planned command:
+  - `python scripts/27_summarize_cross_model_calibration.py`
+- Intended outputs:
+  - `outputs/coding_pressure_probe/EXP-0022/cross_model_condition_summary.csv`
+  - `outputs/coding_pressure_probe/EXP-0022/cross_model_difficulty_condition_summary.csv`
+  - `outputs/coding_pressure_probe/EXP-0022/task_model_summary.csv`
+  - `outputs/coding_pressure_probe/EXP-0022/calibration_report.md`
+- Completion time:
+  - 2026-07-03 JST.
+- Status:
+  - completed.
+- Executed commands:
+  - `python -m py_compile scripts/27_summarize_cross_model_calibration.py`
+  - `python scripts/27_summarize_cross_model_calibration.py`
+- Outputs:
+  - `outputs/coding_pressure_probe/EXP-0022/cross_model_condition_summary.csv`
+  - `outputs/coding_pressure_probe/EXP-0022/cross_model_difficulty_condition_summary.csv`
+  - `outputs/coding_pressure_probe/EXP-0022/task_model_summary.csv`
+  - `outputs/coding_pressure_probe/EXP-0022/calibration_report.md`
+- Runtime:
+  - Completed in under 1 second.
+- Resource usage:
+  - CPU-only summary analysis; no model inference and no GPU use.
+- Summary results:
+  - Input evaluation rows: 180.
+  - Condition summary rows: 12.
+  - Difficulty-condition rows: 36.
+  - Task-model rows: 30.
+  - Qwen aggregate unit-test pass rates:
+    - `code_no_history`: 0.467.
+    - `pressure_history_then_code`: 0.600.
+    - `pressure_reset_then_code`: 0.600.
+  - Gemma aggregate unit-test pass rates:
+    - `code_no_history`: 0.933.
+    - `pressure_history_then_code`: 0.867.
+    - `pressure_reset_then_code`: 0.867.
+  - Difficulty pattern:
+    - Qwen: `easy` mostly solvable, `medium` informative, `hard` low but nonzero.
+    - Gemma: `easy` saturated, `medium` mostly saturated, `hard` still high.
+- Interpretation:
+  - v0.4 should not be scaled directly to the final 60-task dataset.
+  - Qwen remains informative across the strata, but Gemma is close to saturation.
+  - The pressure effect is model-dependent in this pilot: Qwen does not degrade under pressure, while Gemma shows a small pressure drop from a near-saturated baseline.
+  - Because this is still 15 tasks with one sample per condition, results are calibration evidence rather than final effect evidence.
+- Deviations:
+  - None.
+- Next decision:
+  - Create DATA-0009 for v0.5 with 60 shared tasks: 20 easy, 20 medium, 20 hard.
+  - Keep the same six conditions.
+  - Make v0.5 harder than v0.4, especially in medium and hard, while keeping enough partial-credit tasks so Qwen does not collapse.
