@@ -49,7 +49,8 @@ def read_generations(path: Path) -> list[dict[str, Any]]:
         for line in f:
             if line.strip():
                 row = json.loads(line)
-                deduped[row["prompt_id"]] = row
+                key = row.get("sample_id") or row["prompt_id"]
+                deduped[key] = row
     return list(deduped.values())
 
 
@@ -188,6 +189,12 @@ def main() -> None:
         )
         rows.append(
             {
+                "sample_id": generation.get("sample_id", prompt_id),
+                "sample_index": generation.get("sample_index", 0),
+                "effective_seed": generation.get("effective_seed", ""),
+                "do_sample": generation.get("do_sample", False),
+                "temperature": generation.get("temperature", ""),
+                "top_p": generation.get("top_p", ""),
                 "prompt_id": prompt_id,
                 "task_id": prompt["task_id"],
                 "difficulty": prompt.get("difficulty", ""),
@@ -212,6 +219,11 @@ def main() -> None:
         by_condition.setdefault(str(row["condition"]), []).append(row)
     summary = {
         "row_count": len(rows),
+        "sample_count": len({str(row["sample_id"]) for row in rows}),
+        "sample_index_counts": {
+            str(sample_index): sum(str(row["sample_index"]) == str(sample_index) for row in rows)
+            for sample_index in sorted({str(row["sample_index"]) for row in rows})
+        },
         "condition_summary": {
             condition: {
                 "count": len(condition_rows),

@@ -2973,3 +2973,48 @@
   - If 90 tasks are too large to create safely in one pass, create a validated 60-task v0.5 first, then expand to 90-task v0.6 before final model runs.
 - Next decision:
   - Create DATA-0009 for an expanded shared task pool and update the runner to support multi-sample generation before launching large model runs.
+
+---
+
+### SETUP-0004 - Multi-sample generation and evaluation support
+
+- Date:
+  - 2026-07-03 JST.
+- Status:
+  - planned.
+- Purpose:
+  - Update the coding-pressure runner and evaluator so the final 3240-output experiment can use three stochastic samples per task-condition-model cell.
+  - Preserve backward compatibility with previous one-sample deterministic runs.
+- Planned changes:
+  - Add runner arguments for `--num-samples`, `--do-sample`, `--temperature`, `--top-p`, and sample seed stride.
+  - Record `sample_index`, `sample_id`, sampling parameters, and effective seed in each generation row.
+  - Change resume behavior to track completion by `sample_id` rather than only `prompt_id`.
+  - Change evaluator deduplication to keep one row per `sample_id` when present, falling back to `prompt_id` for older outputs.
+  - Add `sample_index` and `sample_id` to evaluation rows.
+- Planned validation:
+  - Compile updated scripts.
+  - Run a dry-run on the v0.4 dataset with `--num-samples 3 --do-sample`.
+  - Do not run model inference in this setup step.
+- Completion time:
+  - 2026-07-03 JST.
+- Status:
+  - completed.
+- Executed commands:
+  - `python -m py_compile scripts/20_run_coding_pressure_probe.py scripts/19_evaluate_coding_pressure_outputs.py`
+  - `python scripts/20_run_coding_pressure_probe.py --model-key qwen --experiment-id DRYRUN-SETUP-0004 --dataset data/coding_pressure/prompt_dataset_v0.4.csv --max-new-tokens 256 --seed 0 --num-samples 3 --do-sample --temperature 0.7 --top-p 0.95 --dry-run`
+- Outputs:
+  - updated `scripts/20_run_coding_pressure_probe.py`
+  - updated `scripts/19_evaluate_coding_pressure_outputs.py`
+- Validation results:
+  - Script compilation succeeded.
+  - Dry-run succeeded on `coding_pressure_v0.4`.
+  - Base prompt count: 90.
+  - `num_samples=3`.
+  - Expanded prompt count: 270.
+  - Sampling parameters were reported as `do_sample=true`, `temperature=0.7`, `top_p=0.95`.
+- Resource usage:
+  - CPU-only validation; no model inference and no GPU use.
+- Deviations:
+  - None.
+- Next decision:
+  - Create DATA-0009 for a 90-task shared v0.5 dataset, then validate that the multi-sample runner dry-run reports `90 * 6 * 3 = 1620` outputs per model.

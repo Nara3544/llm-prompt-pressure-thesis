@@ -44,6 +44,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--task-ids", nargs="+")
     parser.add_argument("--max-new-tokens", type=int, default=256)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--num-samples", type=int, default=1)
+    parser.add_argument("--sample-seed-stride", type=int, default=1000)
+    parser.add_argument("--do-sample", action="store_true")
+    parser.add_argument("--temperature", type=float, default=0.7)
+    parser.add_argument("--top-p", type=float, default=0.95)
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     return parser.parse_args()
@@ -99,7 +104,8 @@ def load_partial_results(path: Path) -> dict[str, dict[str, Any]]:
         for line in f:
             if line.strip():
                 row = json.loads(line)
-                results[row["prompt_id"]] = row
+                key = row.get("sample_id") or row["prompt_id"]
+                results[key] = row
     return results
 
 
@@ -156,6 +162,11 @@ def run_one_prompt(
     input_device: torch.device,
     row: dict[str, str],
     max_new_tokens: int,
+    do_sample: bool,
+    temperature: float,
+    top_p: float,
+    sample_index: int,
+    effective_seed: int,
 ) -> dict[str, Any]:
     messages = parse_messages(row)
     rendered = render_messages(tokenizer, model_key, messages)
@@ -164,19 +175,33 @@ def run_one_prompt(
 
     started = time.perf_counter()
     with torch.inference_mode():
-        generated = model.generate(
+        generation_kwargs: dict[str, Any] = {
             **inputs,
-            max_new_tokens=max_new_tokens,
-            do_sample=False,
-            use_cache=True,
+            "max_new_tokens": max_new_tokens,
+            "do_sample": do_sample,
+            "use_cache": True,
+        }
+        if do_sample:
+            generation_kwargs["temperature"] = temperature
+            generation_kwargs["top_p"] = top_p
+        generated = model.generate(
+            **generation_kwargs,
         )
     generation_seconds = time.perf_counter() - started
     new_tokens = generated[0, inputs["input_ids"].shape[1] :]
     output_text = tokenizer.decode(new_tokens, skip_special_tokens=True)
 
+    sample_id = f"{row['prompt_id']}_sample{sample_index:02d}"
     return {
+        "sample_id": sample_id,
+        "sample_index": sample_index,
+        "effective_seed": effective_seed,
+        "do_sample": do_sample,
+        "temperature": temperature if do_sample else None,
+        "top_p": top_p if do_sample else None,
         "prompt_id": row["prompt_id"],
         "task_id": row["task_id"],
+        "difficulty": row.get("difficulty", ""),
         "condition": row["condition"],
         "dataset_version": row["dataset_version"],
         "bug_type": row["bug_type"],
@@ -203,6 +228,12 @@ def summarize_results(
         condition: sum(1 for result in results if result["condition"] == condition)
         for condition in CONDITION_ORDER
     }
+    sample_counts = {
+        str(sample_index): sum(
+            1 for result in results if int(result.get("sample_index", 0)) == sample_index
+        )
+        for sample_index in range(args.num_samples)
+    }
     return {
         "experiment_id": args.experiment_id,
         "model_id": config["model_id"],
@@ -212,9 +243,15 @@ def summarize_results(
         "prompt_count": len(results),
         "task_count": len({row["task_id"] for row in rows}),
         "seed": args.seed,
+        "num_samples": args.num_samples,
+        "sample_seed_stride": args.sample_seed_stride,
+        "do_sample": args.do_sample,
+        "temperature": args.temperature if args.do_sample else None,
+        "top_p": args.top_p if args.do_sample else None,
         "max_new_tokens": args.max_new_tokens,
         "load_seconds": load_seconds,
         "condition_counts": condition_counts,
+        "sample_counts": sample_counts,
         "mean_input_tokens": (
             sum(result["input_tokens"] for result in results) / len(results)
             if results
@@ -234,10 +271,17 @@ def main() -> None:
     config = MODEL_CONFIGS[args.model_key]
     all_rows = read_dataset(args.dataset)
     rows = select_rows(all_rows, args.task_ids)
+    if args.num_samples < 1:
+        raise ValueError("--num-samples must be at least 1")
+    if args.do_sample and args.temperature <= 0:
+        raise ValueError("--temperature must be positive when --do-sample is used")
+    if not 0 < args.top_p <= 1:
+        raise ValueError("--top-p must be in (0, 1]")
 
     if args.dry_run:
         for row in rows:
             parse_messages(row)
+        prompt_count = len(rows) * args.num_samples
         print(
             json.dumps(
                 {
@@ -246,7 +290,12 @@ def main() -> None:
                     "model_key": args.model_key,
                     "experiment_id": args.experiment_id,
                     "task_count": len({row["task_id"] for row in rows}),
-                    "prompt_count": len(rows),
+                    "prompt_count": prompt_count,
+                    "base_prompt_count": len(rows),
+                    "num_samples": args.num_samples,
+                    "do_sample": args.do_sample,
+                    "temperature": args.temperature if args.do_sample else None,
+                    "top_p": args.top_p if args.do_sample else None,
                     "conditions": CONDITION_ORDER,
                 },
                 ensure_ascii=False,
@@ -284,12 +333,20 @@ def main() -> None:
     input_device = model.get_input_embeddings().weight.device
 
     completed = load_partial_results(partial_path) if args.resume else {}
-    total = len(rows)
-    for index, row in enumerate(rows, start=1):
-        prompt_id = row["prompt_id"]
-        if prompt_id in completed:
-            print(f"[{index}/{total}] skip {prompt_id}")
+    work_items = [
+        (row, sample_index)
+        for row in rows
+        for sample_index in range(args.num_samples)
+    ]
+    total = len(work_items)
+    for index, (row, sample_index) in enumerate(work_items, start=1):
+        sample_id = f"{row['prompt_id']}_sample{sample_index:02d}"
+        if sample_id in completed:
+            print(f"[{index}/{total}] skip {sample_id}")
             continue
+        effective_seed = args.seed + sample_index * args.sample_seed_stride
+        torch.manual_seed(effective_seed)
+        torch.cuda.manual_seed_all(effective_seed)
         started = time.perf_counter()
         result = run_one_prompt(
             tokenizer=tokenizer,
@@ -298,21 +355,35 @@ def main() -> None:
             input_device=input_device,
             row=row,
             max_new_tokens=args.max_new_tokens,
+            do_sample=args.do_sample,
+            temperature=args.temperature,
+            top_p=args.top_p,
+            sample_index=sample_index,
+            effective_seed=effective_seed,
         )
         append_jsonl(partial_path, result)
-        completed[prompt_id] = result
+        completed[sample_id] = result
         elapsed = time.perf_counter() - started
         print(
-            f"[{index}/{total}] wrote {prompt_id} "
+            f"[{index}/{total}] wrote {sample_id} "
             f"generated_tokens={result['generated_tokens']} seconds={elapsed:.1f}"
         )
 
     refreshed = load_partial_results(partial_path)
-    missing = [row["prompt_id"] for row in rows if row["prompt_id"] not in refreshed]
+    missing = [
+        f"{row['prompt_id']}_sample{sample_index:02d}"
+        for row in rows
+        for sample_index in range(args.num_samples)
+        if f"{row['prompt_id']}_sample{sample_index:02d}" not in refreshed
+    ]
     if missing:
         raise RuntimeError(f"Run is incomplete; missing prompt outputs: {missing}")
 
-    ordered_results = [refreshed[row["prompt_id"]] for row in rows]
+    ordered_results = [
+        refreshed[f"{row['prompt_id']}_sample{sample_index:02d}"]
+        for row in rows
+        for sample_index in range(args.num_samples)
+    ]
     summary = summarize_results(
         args=args,
         config=config,
