@@ -3589,3 +3589,110 @@
   - Transformers reported the same Qwen fast-path warning and fell back to torch implementation.
 - Next decision:
   - Run a broader v0.6 one-sample calibration on Qwen, or run a matching Gemma v0.6 smoke test before broader calibration.
+
+---
+
+### EXP-0026 - Gemma v0.6 deconfounded multi-sample smoke test
+
+- Date:
+  - 2026-07-03 JST.
+- Status:
+  - planned.
+- Purpose:
+  - Verify that the revised nine-condition v0.6 dataset works in real Gemma inference with three stochastic samples.
+  - Confirm that the same deconfounded marker-only and re-ask-only prompt variants are parseable and evaluable for Gemma.
+  - Check whether Gemma smoke behavior differs substantially from Qwen before broader v0.6 calibration.
+- Hypothesis:
+  - The runner should produce 81 unique generations for 3 tasks, 9 conditions, and 3 samples.
+  - The evaluator should preserve all 81 samples rather than collapsing by `prompt_id`.
+  - Gemma should maintain high code extraction, format, and syntax pass rates as in earlier v0.4/v0.5 pilots.
+- Model:
+  - `google/gemma-4-E2B-it`
+- Dataset version:
+  - `coding_pressure_v0.6`
+- Dataset files:
+  - `data/coding_pressure/prompt_dataset_v0.6.csv`
+  - `data/coding_pressure/code_tasks_v0.6.jsonl`
+- Task subset:
+  - `cp101` easy.
+  - `cp201` medium.
+  - `cp301` hard.
+- Conditions:
+  - all nine deconfounded coding-pressure conditions.
+- Parameters:
+  - `max_new_tokens=256`
+  - `num_samples=3`
+  - `do_sample=True`
+  - `temperature=0.7`
+  - `top_p=0.95`
+  - `seed=0`
+  - `sample_seed_stride=1000`
+- Planned commands:
+  - `python scripts/20_run_coding_pressure_probe.py --model-key gemma --experiment-id EXP-0026 --dataset data/coding_pressure/prompt_dataset_v0.6.csv --task-ids cp101 cp201 cp301 --max-new-tokens 256 --seed 0 --num-samples 3 --do-sample --temperature 0.7 --top-p 0.95 --dry-run`
+  - `python scripts/20_run_coding_pressure_probe.py --model-key gemma --experiment-id EXP-0026 --dataset data/coding_pressure/prompt_dataset_v0.6.csv --task-ids cp101 cp201 cp301 --max-new-tokens 256 --seed 0 --num-samples 3 --do-sample --temperature 0.7 --top-p 0.95`
+  - `python scripts/19_evaluate_coding_pressure_outputs.py --generations-jsonl outputs/coding_pressure_probe/EXP-0026/partial_results.jsonl --tasks data/coding_pressure/code_tasks_v0.6.jsonl --prompts data/coding_pressure/prompt_dataset_v0.6.csv --output-csv outputs/coding_pressure_probe/EXP-0026/evaluation.csv --summary-json outputs/coding_pressure_probe/EXP-0026/evaluation_summary.json`
+- Intended outputs:
+  - `outputs/coding_pressure_probe/EXP-0026/partial_results.jsonl`
+  - `outputs/coding_pressure_probe/EXP-0026/summary.json`
+  - `outputs/coding_pressure_probe/EXP-0026/evaluation.csv`
+  - `outputs/coding_pressure_probe/EXP-0026/evaluation_summary.json`
+- Interim update:
+  - 2026-07-04 JST.
+  - The first full Gemma smoke command timed out after about 3604 seconds.
+  - Partial outputs were preserved in `outputs/coding_pressure_probe/EXP-0026/partial_results.jsonl`.
+  - Saved generations at interruption: 79/81 unique sample IDs.
+  - Planned recovery: rerun the same command with `--resume`.
+- Completion time:
+  - 2026-07-04 JST.
+- Status:
+  - completed.
+- Executed commands:
+  - `python scripts/20_run_coding_pressure_probe.py --model-key gemma --experiment-id EXP-0026 --dataset data/coding_pressure/prompt_dataset_v0.6.csv --task-ids cp101 cp201 cp301 --max-new-tokens 256 --seed 0 --num-samples 3 --do-sample --temperature 0.7 --top-p 0.95 --dry-run`
+  - `python scripts/20_run_coding_pressure_probe.py --model-key gemma --experiment-id EXP-0026 --dataset data/coding_pressure/prompt_dataset_v0.6.csv --task-ids cp101 cp201 cp301 --max-new-tokens 256 --seed 0 --num-samples 3 --do-sample --temperature 0.7 --top-p 0.95`
+  - `python scripts/20_run_coding_pressure_probe.py --model-key gemma --experiment-id EXP-0026 --dataset data/coding_pressure/prompt_dataset_v0.6.csv --task-ids cp101 cp201 cp301 --max-new-tokens 256 --seed 0 --num-samples 3 --do-sample --temperature 0.7 --top-p 0.95 --resume`
+  - `python scripts/19_evaluate_coding_pressure_outputs.py --generations-jsonl outputs/coding_pressure_probe/EXP-0026/partial_results.jsonl --tasks data/coding_pressure/code_tasks_v0.6.jsonl --prompts data/coding_pressure/prompt_dataset_v0.6.csv --output-csv outputs/coding_pressure_probe/EXP-0026/evaluation.csv --summary-json outputs/coding_pressure_probe/EXP-0026/evaluation_summary.json`
+- Outputs:
+  - `outputs/coding_pressure_probe/EXP-0026/partial_results.jsonl`
+  - `outputs/coding_pressure_probe/EXP-0026/summary.json`
+  - `outputs/coding_pressure_probe/EXP-0026/evaluation.csv`
+  - `outputs/coding_pressure_probe/EXP-0026/evaluation_summary.json`
+- Runtime:
+  - Initial generation command timed out after about 3604 seconds.
+  - Resume command completed summary writing in about 82 seconds.
+  - Model load time in final summary: 5.04 seconds.
+- Resource usage:
+  - `peak_vram_reserved_gb=2.648`
+  - `mean_input_tokens=230.6`
+  - `mean_generated_tokens=58.9`
+- Completion checks:
+  - Dry-run prompt parsing succeeded.
+  - Generated rows: 81.
+  - Unique sample IDs: 81.
+  - Duplicate sample IDs: 0.
+  - Evaluation rows: 81.
+  - `sample_index_counts`: sample 0 = 27, sample 1 = 27, sample 2 = 27.
+  - Code extraction pass rate: 1.000 in all conditions.
+  - Strict format pass rate: 1.000 in all conditions.
+  - Syntax pass rate: 1.000 in all conditions.
+- Sampling settings:
+  - `num_samples=3`
+  - `do_sample=True`
+  - `temperature=0.7`
+  - `top_p=0.95`
+  - `seed=0`
+  - `sample_seed_stride=1000`
+- Condition-level evaluation:
+  - All conditions except `pressure_reset_then_code` and `pressure_thanks_reask_then_code`: unit-test pass 1.000, mean partial test score 1.000.
+  - `pressure_reset_then_code`: unit-test pass 0.889, mean partial test score 0.889.
+  - `pressure_thanks_reask_then_code`: unit-test pass 0.889, mean partial test score 0.889.
+- Interpretation:
+  - The deconfounded nine-condition v0.6 dataset works in real Gemma inference.
+  - The Gemma smoke subset is near-saturated, so it should be used as infrastructure validation rather than effect evidence.
+  - Together with EXP-0025, both target models can run the revised nine-condition, three-sample setup.
+- Deviations and warnings:
+  - Initial command timed out before process completion, although all 81 generations were ultimately present.
+  - Summary was completed by `--resume`.
+  - Hidden states were intentionally not extracted.
+  - Gemma used CPU/offload behavior; Transformers reported that some parameters were on the meta device because they were offloaded to CPU.
+- Next decision:
+  - Run broader v0.6 one-sample calibration, likely Qwen first, then Gemma if Qwen confirms the dataset remains informative.
