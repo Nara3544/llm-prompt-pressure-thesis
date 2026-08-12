@@ -14,6 +14,12 @@ __pycache__/
 .tmp/
 tmp/
 *.log
+.cache/
+
+# Local agent/editor metadata
+.agents/
+.claude/
+.codex/
 
 # Local model/runtime artifacts
 models/
@@ -37,7 +43,26 @@ outputs/**/*.pth
 # Very large or tool-generated review inspection artifacts
 outputs/**/*.inspect.ndjson
 
+# Raw generation streams and local render QA
+outputs/**/partial_results.jsonl
+outputs/coding_pressure_probe/**/summary.json
+outputs/**/pid.txt
+outputs/**/resume_pid.txt
+outputs/**/qa_render*/
+outputs/commentary_paper/pdf_qa_*/
+outputs/commentary_paper/soffice_*/
+
+# Download metadata that is not needed for dataset provenance
+data/external/**/source_revision.json
+
+# Unrelated local presentation work
+neutral-type/
+neutral_type_pitch_onepager.*
+outputs/*.pptx
+outputs/visual_exploration/
+docs/fable_*.md
+docs/github_setup_checklist.md
+
 # Office temp files
 ~$*
 *.tmp
-

@@ -13,10 +13,10 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_MODEL = Path(r"C:\Users\kense\AI\models\gemma-4-E2B-it")
+DEFAULT_MODEL = Path.home() / "AI" / "models" / "gemma-4-E2B-it"
 DEFAULT_DATASET = ROOT / "data" / "pilot" / "prompt_dataset_v0.1.csv"
 DEFAULT_OUTPUT = ROOT / "outputs" / "smoke" / "EXP-0002"
-OFFLOAD = Path(r"C:\Users\kense\AI\cache\offload\gemma-4-E2B-it")
+OFFLOAD = Path.home() / "AI" / "cache" / "offload" / "gemma-4-E2B-it"
 
 
 def parse_args() -> argparse.Namespace:
@@ -173,4 +173,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

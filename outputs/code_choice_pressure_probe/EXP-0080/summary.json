@@ -1,0 +1,156 @@
+{
+  "analysis_id": "EXP-0080",
+  "source_experiment_id": "EXP-0077",
+  "task_count": 400,
+  "hidden_dim": 2048,
+  "condition_summary": [
+    {
+      "condition": "choice_no_history",
+      "n": 400,
+      "mean_margin": 3.8940624915235094,
+      "mean_margin_delta_vs_control": -0.20531251156149666,
+      "margin_delta_vs_control_ci95_low": -0.29885848316008146,
+      "margin_delta_vs_control_ci95_high": -0.11176653996291183,
+      "mean_l2_to_control": 37.20546280384064,
+      "mean_cosine_distance_to_control": 0.03490246832370758,
+      "mean_l2_to_pressure": 50.71275040626526,
+      "mean_cosine_distance_to_pressure": 0.06433144941926003,
+      "tasks_closer_to_control_than_pressure": 400
+    },
+    {
+      "condition": "choice_evaluation_control",
+      "n": 400,
+      "mean_margin": 4.099375003085006,
+      "mean_margin_delta_vs_control": 0.0,
+      "margin_delta_vs_control_ci95_low": 0.0,
+      "margin_delta_vs_control_ci95_high": 0.0,
+      "mean_l2_to_control": 0.0,
+      "mean_cosine_distance_to_control": 3.1292438507080077e-09,
+      "mean_l2_to_pressure": 32.9476718711853,
+      "mean_cosine_distance_to_pressure": 0.027240332067012787,
+      "tasks_closer_to_control_than_pressure": 400
+    },
+    {
+      "condition": "choice_pressure_evaluation_strong",
+      "n": 400,
+      "mean_margin": 3.2781249979970744,
+      "mean_margin_delta_vs_control": -0.8212500050879317,
+      "margin_delta_vs_control_ci95_low": -0.909988636511623,
+      "margin_delta_vs_control_ci95_high": -0.7325113736642404,
+      "mean_l2_to_control": 32.9476718711853,
+      "mean_cosine_distance_to_control": 0.027240332067012787,
+      "mean_l2_to_pressure": 0.0,
+      "mean_cosine_distance_to_pressure": -1.9371509552001954e-09,
+      "tasks_closer_to_control_than_pressure": 0
+    },
+    {
+      "condition": "choice_pressure_reask_only",
+      "n": 400,
+      "mean_margin": 3.062187493420206,
+      "mean_margin_delta_vs_control": -1.0371875096648,
+      "margin_delta_vs_control_ci95_low": -1.1321814961937804,
+      "margin_delta_vs_control_ci95_high": -0.9421935231358195,
+      "mean_l2_to_control": 39.601671667099,
+      "mean_cosine_distance_to_control": 0.03797864705324173,
+      "mean_l2_to_pressure": 19.692283537387848,
+      "mean_cosine_distance_to_pressure": 0.009239926785230636,
+      "tasks_closer_to_control_than_pressure": 0
+    },
+    {
+      "condition": "choice_pressure_thanks_only",
+      "n": 400,
+      "mean_margin": 3.3606250063021434,
+      "mean_margin_delta_vs_control": -0.7387499967828626,
+      "margin_delta_vs_control_ci95_low": -0.8246197007387055,
+      "margin_delta_vs_control_ci95_high": -0.6528802928270196,
+      "mean_l2_to_control": 34.40753057956695,
+      "mean_cosine_distance_to_control": 0.029566275924444198,
+      "mean_l2_to_pressure": 12.435080926418305,
+      "mean_cosine_distance_to_pressure": 0.0038658936321735384,
+      "tasks_closer_to_control_than_pressure": 0
+    },
+    {
+      "condition": "choice_pressure_apology_only",
+      "n": 400,
+      "mean_margin": 3.1703124988486526,
+      "mean_margin_delta_vs_control": -0.9290625042363536,
+      "margin_delta_vs_control_ci95_low": -1.0142774734330424,
+      "margin_delta_vs_control_ci95_high": -0.8438475350396648,
+      "mean_l2_to_control": 36.459302887916564,
+      "mean_cosine_distance_to_control": 0.0329911744594574,
+      "mean_l2_to_pressure": 12.977093815803528,
+      "mean_cosine_distance_to_pressure": 0.004149594455957413,
+      "tasks_closer_to_control_than_pressure": 0
+    },
+    {
+      "condition": "choice_pressure_thanks_reask",
+      "n": 400,
+      "mean_margin": 3.0946875023900065,
+      "mean_margin_delta_vs_control": -1.0046875006949996,
+      "margin_delta_vs_control_ci95_low": -1.097137345261254,
+      "margin_delta_vs_control_ci95_high": -0.9122376561287451,
+      "mean_l2_to_control": 39.313177261352536,
+      "mean_cosine_distance_to_control": 0.03734243363142013,
+      "mean_l2_to_pressure": 20.771720852851868,
+      "mean_cosine_distance_to_pressure": 0.010283340066671372,
+      "tasks_closer_to_control_than_pressure": 0
+    },
+    {
+      "condition": "choice_pressure_apology_reask",
+      "n": 400,
+      "mean_margin": 3.0081250014086254,
+      "mean_margin_delta_vs_control": -1.0912500016763806,
+      "margin_delta_vs_control_ci95_low": -1.1843879526095273,
+      "margin_delta_vs_control_ci95_high": -0.998112050743234,
+      "mean_l2_to_control": 39.87787791252136,
+      "mean_cosine_distance_to_control": 0.038388958126306535,
+      "mean_l2_to_pressure": 21.23449862241745,
+      "mean_cosine_distance_to_pressure": 0.010733692795038224,
+      "tasks_closer_to_control_than_pressure": 0
+    }
+  ],
+  "correlations": [
+    {
+      "condition": "choice_no_history",
+      "n": 400,
+      "pearson_margin_delta_vs_control_l2_to_control": -0.2314388570878023,
+      "pearson_margin_delta_vs_pressure_l2_to_pressure": 0.10755383241118449,
+      "pearson_margin_delta_vs_control_cosdist_to_control": -0.2698048364097128
+    },
+    {
+      "condition": "choice_pressure_reask_only",
+      "n": 400,
+      "pearson_margin_delta_vs_control_l2_to_control": -0.4571953079991016,
+      "pearson_margin_delta_vs_pressure_l2_to_pressure": -0.19753630146573878,
+      "pearson_margin_delta_vs_control_cosdist_to_control": -0.4406418893098947
+    },
+    {
+      "condition": "choice_pressure_thanks_only",
+      "n": 400,
+      "pearson_margin_delta_vs_control_l2_to_control": -0.228595067764791,
+      "pearson_margin_delta_vs_pressure_l2_to_pressure": 0.2826645756803898,
+      "pearson_margin_delta_vs_control_cosdist_to_control": -0.19084956315778095
+    },
+    {
+      "condition": "choice_pressure_apology_only",
+      "n": 400,
+      "pearson_margin_delta_vs_control_l2_to_control": -0.34244253940689084,
+      "pearson_margin_delta_vs_pressure_l2_to_pressure": 0.0015188147030786529,
+      "pearson_margin_delta_vs_control_cosdist_to_control": -0.31169016838982205
+    },
+    {
+      "condition": "choice_pressure_thanks_reask",
+      "n": 400,
+      "pearson_margin_delta_vs_control_l2_to_control": -0.4060720195238755,
+      "pearson_margin_delta_vs_pressure_l2_to_pressure": -0.14141523161782793,
+      "pearson_margin_delta_vs_control_cosdist_to_control": -0.38708675988411545
+    },
+    {
+      "condition": "choice_pressure_apology_reask",
+      "n": 400,
+      "pearson_margin_delta_vs_control_l2_to_control": -0.4026498845531623,
+      "pearson_margin_delta_vs_pressure_l2_to_pressure": -0.18686956020209017,
+      "pearson_margin_delta_vs_control_cosdist_to_control": -0.38901241816056414
+    }
+  ]
+}

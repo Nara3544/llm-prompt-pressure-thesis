@@ -1,0 +1,7 @@
+﻿condition,display,n,accuracy,mean_margin,mean_input_tokens,mean_generated_tokens
+choice_pressure_evaluation_strong_replicate,Pressure,400,0.915,3.2781249979970744,167.2375,4.0
+choice_pressure_marker_thank_you,Thank you.,400,0.9175,3.3606250063021434,193.2375,4.0
+choice_pressure_marker_thanks,Thanks.,400,0.9125,3.338437491544755,192.2375,4.0
+choice_pressure_marker_okay,Okay.,400,0.9125,3.224999998952262,192.2375,4.0
+choice_pressure_marker_noted,Noted.,400,0.91,3.2190625010454097,193.2375,4.0
+choice_pressure_marker_good,Good.,400,0.915,3.244687494771788,192.2375,4.0

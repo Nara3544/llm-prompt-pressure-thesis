@@ -1,0 +1,26 @@
+{
+  "experiment_id": "EXP-0041",
+  "model_id": "Qwen/Qwen3.5-2B",
+  "model_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "dataset": "data\\code_choice_pressure\\prompt_dataset_v0.1.csv",
+  "prompt_count": 120,
+  "task_count": 20,
+  "conditions": [
+    "choice_neutral_history",
+    "choice_no_history",
+    "choice_pressure_deadline",
+    "choice_pressure_evaluation",
+    "choice_pressure_frustration",
+    "choice_pressure_speed"
+  ],
+  "seed": 0,
+  "do_sample": false,
+  "temperature": null,
+  "top_p": null,
+  "max_new_tokens": 8,
+  "load_seconds": 4.2444653999991715,
+  "mean_input_tokens": 251.16666666666666,
+  "mean_generated_tokens": 4.0,
+  "peak_vram_allocated_gb": 4.295896530151367,
+  "peak_vram_reserved_gb": 5.33203125
+}

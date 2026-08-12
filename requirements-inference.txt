@@ -1,0 +1,7 @@
+-r requirements.txt
+accelerate==1.14.0
+safetensors==0.8.0
+transformers==5.12.0
+
+# Install a PyTorch build matching the local CUDA runtime separately.
+# The recorded experiments used torch 2.11.0+cu128.

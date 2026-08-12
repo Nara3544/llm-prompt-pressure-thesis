@@ -1,0 +1,3 @@
+﻿contrast,n_matched_tasks,qwen_paired_dz,gemma_paired_dz,paired_dz_qwen_minus_gemma,bootstrap_ci95_low,bootstrap_ci95_high,fixed_scale_tasks_qwen_lower,fixed_scale_tasks_equal,fixed_scale_tasks_qwen_higher
+pressure_minus_control,200,-0.8488314082553259,0.8798061793252209,-1.7286375875805469,-2.0191532601522466,-1.505813315677579,183,0,17
+thanks_minus_pressure,200,0.2174955501582321,-0.7020664404107924,0.9195619905690244,0.7252205041795893,1.138276299327857,48,0,152

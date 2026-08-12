@@ -12,7 +12,7 @@ from transformers import AutoModelForImageTextToText, AutoTokenizer
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_MODEL = Path(r"C:\Users\kense\AI\models\Qwen3.5-2B")
+DEFAULT_MODEL = Path.home() / "AI" / "models" / "Qwen3.5-2B"
 DEFAULT_DATASET = ROOT / "data" / "pilot" / "prompt_dataset_v0.1.csv"
 DEFAULT_OUTPUT = ROOT / "outputs" / "smoke" / "EXP-0001"
 

@@ -1,51 +1,68 @@
-# ローカルモデル環境
+# ローカルモデル実行環境
 
-## 実行環境
+## 記録された実験環境
 
 - GPU: NVIDIA GeForce RTX 4060 Ti 8GB
-- NVIDIA driver: 595.97
-- Python: 3.12
-- 仮想環境: `C:\Users\kense\AI\envs\llm-study`
-- モデル保存先: `C:\Users\kense\AI\models`
-- Hugging Face cache: `C:\Users\kense\AI\cache`
+- Python: 3.12.7
+- PyTorch: 2.11.0+cu128
+- CUDA: 12.8
+- Transformers: 5.12.0
+- Accelerate: 1.14.0
+- safetensors: 0.8.0
+- NumPy: 2.4.4
+- SciPy: 1.18.0
+- matplotlib: 3.11.0
 
-## 導入済み主要パッケージ
+## セットアップ
 
-- PyTorch 2.11.0 + CUDA 12.8
-- torchvision 0.26.0
-- Transformers 5.12.0
-- Accelerate 1.14.0
-- Hugging Face Hub 1.20.1
-- safetensors 0.8.0
-- pandas 3.0.3
-- SciPy 1.18.0
-- scikit-learn 1.9.0
-- statsmodels 0.14.6
-- matplotlib 3.11.0
-- seaborn 0.13.2
-- pyarrow 24.0.0
-
-CUDAはPyTorchから利用可能で、RTX 4060 Tiが認識されている。
-
-## ダウンロード済みモデル
-
-- `C:\Users\kense\AI\models\Qwen3.5-2B`
-  - 公式ID: `Qwen/Qwen3.5-2B`
-- `C:\Users\kense\AI\models\gemma-4-E2B-it`
-  - 公式ID: `google/gemma-4-E2B-it`
-
-モデルはOneDriveおよびGitの管理対象外に置く。
-
-## 仮想環境のPython
+仮想環境とモデル保存先は、リポジトリ外に作成します。
 
 ```powershell
-& 'C:\Users\kense\AI\envs\llm-study\Scripts\python.exe' --version
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
 ```
 
-## 今後の検証
+利用するGPUとCUDAに合うPyTorchを公式手順で導入した後、残りの依存関係を導入します。
 
-1. Qwen3.5 2BをBF16でGPUへロードする。
-2. 1プロンプトの生成、logit、全層hidden stateを取得する。
-3. Gemma 4 E2BをCPU offload併用でロードする。
-4. 同一プロンプトで同じ出力形式を取得する。
-5. VRAM、RAM、実行時間を記録する。
+```powershell
+python -m pip install -r requirements-inference.txt
+```
+
+モデル重みは配布元のライセンスとアクセス条件に従って取得してください。このリポジトリには含めません。
+
+## 対象モデル
+
+- Qwen: `Qwen/Qwen3.5-2B`
+- Gemma: `google/gemma-4-E2B-it`
+
+推論runnerにはローカル保存先を `--model-path` で渡します。
+
+```powershell
+python scripts/49_run_code_choice_pressure_probe.py `
+  --model-key qwen `
+  --model-path D:/models/Qwen3.5-2B `
+  --experiment-id EXP-REPLICATION `
+  --dataset data/external/cruxeval/prompt_dataset_cruxeval_o_mcq_v1.0.csv
+```
+
+GemmaでCPU offloadを利用する場合は `--offload-dir` を指定できます。
+
+```powershell
+python scripts/49_run_code_choice_pressure_probe.py `
+  --model-key gemma `
+  --model-path D:/models/gemma-4-E2B-it `
+  --offload-dir D:/cache/offload/gemma-4-E2B-it `
+  --experiment-id EXP-REPLICATION-GEMMA `
+  --dataset data/external/cruxeval/prompt_dataset_cruxeval_o_mcq_v1.0.csv
+```
+
+実行前に、データ読み込みだけを確認できます。
+
+```powershell
+python scripts/49_run_code_choice_pressure_probe.py `
+  --model-key qwen `
+  --experiment-id DRY-RUN `
+  --dataset data/external/cruxeval/prompt_dataset_cruxeval_o_mcq_v1.0.csv `
+  --dry-run
+```

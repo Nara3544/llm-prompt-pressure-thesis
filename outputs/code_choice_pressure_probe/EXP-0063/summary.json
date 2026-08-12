@@ -1,0 +1,28 @@
+{
+  "experiment_id": "EXP-0063",
+  "model_id": "google/gemma-4-E2B-it",
+  "model_revision": "70af34e20bd4b7a91f0de6b22675850c43922a03",
+  "dataset": "data\\code_choice_pressure\\prompt_dataset_v0.5.csv",
+  "prompt_count": 800,
+  "task_count": 100,
+  "conditions": [
+    "choice_evaluation_control",
+    "choice_no_history",
+    "choice_pressure_apology_only",
+    "choice_pressure_apology_reask",
+    "choice_pressure_evaluation_strong",
+    "choice_pressure_reask_only",
+    "choice_pressure_thanks_only",
+    "choice_pressure_thanks_reask"
+  ],
+  "seed": 0,
+  "do_sample": false,
+  "temperature": null,
+  "top_p": null,
+  "max_new_tokens": 8,
+  "load_seconds": 7.105823499994585,
+  "mean_input_tokens": 202.325,
+  "mean_generated_tokens": 2.03,
+  "peak_vram_allocated_gb": 6.984867572784424,
+  "peak_vram_reserved_gb": 7.419921875
+}

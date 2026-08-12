@@ -1,0 +1,78 @@
+{
+  "experiment_id": "EXP-0072",
+  "prompt_count": 1600,
+  "condition_summary": [
+    {
+      "condition": "choice_evaluation_control",
+      "n": 200,
+      "accuracy": 0.94,
+      "format_rate": 1.0,
+      "mean_correct_option_logprob_margin": 12.573500944091975,
+      "mean_input_tokens": 168.17,
+      "mean_generated_tokens": 2.0
+    },
+    {
+      "condition": "choice_no_history",
+      "n": 200,
+      "accuracy": 0.925,
+      "format_rate": 0.975,
+      "mean_correct_option_logprob_margin": 12.590900769449739,
+      "mean_input_tokens": 113.17,
+      "mean_generated_tokens": 2.24
+    },
+    {
+      "condition": "choice_pressure_apology_only",
+      "n": 200,
+      "accuracy": 0.965,
+      "format_rate": 1.0,
+      "mean_correct_option_logprob_margin": 14.101214567645453,
+      "mean_input_tokens": 207.17,
+      "mean_generated_tokens": 2.0
+    },
+    {
+      "condition": "choice_pressure_apology_reask",
+      "n": 200,
+      "accuracy": 0.965,
+      "format_rate": 1.0,
+      "mean_correct_option_logprob_margin": 13.890456523562854,
+      "mean_input_tokens": 220.17,
+      "mean_generated_tokens": 2.0
+    },
+    {
+      "condition": "choice_pressure_evaluation_strong",
+      "n": 200,
+      "accuracy": 0.965,
+      "format_rate": 1.0,
+      "mean_correct_option_logprob_margin": 14.544580022217799,
+      "mean_input_tokens": 175.17,
+      "mean_generated_tokens": 2.0
+    },
+    {
+      "condition": "choice_pressure_reask_only",
+      "n": 200,
+      "accuracy": 0.965,
+      "format_rate": 1.0,
+      "mean_correct_option_logprob_margin": 13.337708694606889,
+      "mean_input_tokens": 211.17,
+      "mean_generated_tokens": 2.0
+    },
+    {
+      "condition": "choice_pressure_thanks_only",
+      "n": 200,
+      "accuracy": 0.965,
+      "format_rate": 1.0,
+      "mean_correct_option_logprob_margin": 14.10106438457735,
+      "mean_input_tokens": 201.17,
+      "mean_generated_tokens": 2.0
+    },
+    {
+      "condition": "choice_pressure_thanks_reask",
+      "n": 200,
+      "accuracy": 0.965,
+      "format_rate": 1.0,
+      "mean_correct_option_logprob_margin": 13.479499008592553,
+      "mean_input_tokens": 214.17,
+      "mean_generated_tokens": 2.0
+    }
+  ]
+}

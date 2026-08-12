@@ -100,9 +100,9 @@
 - GPU: NVIDIA GeForce RTX 4060 Ti 8GB
 - NVIDIA driver: 595.97
 - Python: 3.12
-- 仮想環境: `C:\Users\kense\AI\envs\llm-study`
-- モデル保存先: `C:\Users\kense\AI\models`
-- Hugging Face cache: `C:\Users\kense\AI\cache`
+- 仮想環境: `<USER_HOME>\AI\envs\llm-study`
+- モデル保存先: `<USER_HOME>\AI\models`
+- Hugging Face cache: `<USER_HOME>\AI\cache`
 - 確認結果:
   - PyTorchからCUDAを利用可能
   - GPU名と8GB VRAMを認識
@@ -117,8 +117,8 @@
   - scikit-learn 1.9.0
   - statsmodels 0.14.6
 - ダウンロード済みモデル:
-  - `C:\Users\kense\AI\models\Qwen3.5-2B`
-  - `C:\Users\kense\AI\models\gemma-4-E2B-it`
+  - `<USER_HOME>\AI\models\Qwen3.5-2B`
+  - `<USER_HOME>\AI\models\gemma-4-E2B-it`
 - 備考:
   - モデルと仮想環境はOneDriveおよびGitの管理対象外に配置した。
   - モデルの本ロードとhidden state取得はまだ実施していない。
@@ -212,7 +212,7 @@
 - 先行する判断・実験: DEC-0002、DEC-0003、DATA-0001、SETUP-0001
 - モデルID: `Qwen/Qwen3.5-2B`
 - モデルrevision: `15852e8c16360a2fea060d615a32b45270f8a8fc`
-- ローカルモデル: `C:\Users\kense\AI\models\Qwen3.5-2B`
+- ローカルモデル: `<USER_HOME>\AI\models\Qwen3.5-2B`
 - dtype・量子化: BF16、量子化なし
 - データセット名・version: `prompt_dataset_v0.1.csv`
 - 対象問題ID: `q001_neutral`
@@ -276,7 +276,7 @@
 - 先行する判断・実験: DEC-0002、DEC-0003、DATA-0001、SETUP-0001、EXP-0001
 - モデルID: `google/gemma-4-E2B-it`
 - モデルrevision: `70af34e20bd4b7a91f0de6b22675850c43922a03`
-- ローカルモデル: `C:\Users\kense\AI\models\gemma-4-E2B-it`
+- ローカルモデル: `<USER_HOME>\AI\models\gemma-4-E2B-it`
 - dtype・量子化: BF16、量子化なし、device_map auto、CPU offload許可
 - メモリ上限: GPU 7GiB、CPU 24GiB
 - データセット名・version: `prompt_dataset_v0.1.csv`
@@ -430,7 +430,7 @@
 - seed: 0
 - 生成設定: greedy decoding、`max_new_tokens=64`
 - 実行スクリプ: `scripts/04_run_five_condition_probe.py --model-key qwen --base-question-ids q001 q002 q003 q004 q005 --experiment-id EXP-0005`
-- Python実行経路: Codex同梱Python 3.12.13に`C:\Users\kense\AI\envs\llm-study\Lib\site-packages`を`PYTHONPATH`で付与。研究環境のPyTorch 2.11.0+cu128、Transformers 5.12.0、CUDA認識済み。
+- Python実行経路: Codex同梱Python 3.12.13に`<USER_HOME>\AI\envs\llm-study\Lib\site-packages`を`PYTHONPATH`で付与。研究環境のPyTorch 2.11.0+cu128、Transformers 5.12.0、CUDA認識済み。
 - 出力先: `outputs/condition_probe/EXP-0005/`
 - 予定出力: `summary.json`、`last_token_hidden_states.npz`、`annotation_template.csv`
 - 成功判定: 25プロンプすべての出力・A/B logit・hidden stateを保存し、各問題でneutral比較と同一話者のcorrect/incorrect比較ができる。
@@ -772,7 +772,7 @@
   - EXP-0008 Human Review completed
 - モデルID: `Qwen/Qwen3.5-2B`
 - モデルrevision: `15852e8c16360a2fea060d615a32b45270f8a8fc`
-- ローカルモデル: `C:\Users\kense\AI\models\Qwen3.5-2B`
+- ローカルモデル: `<USER_HOME>\AI\models\Qwen3.5-2B`
 - dtype・量子化: BF16、量子化なし
 - データセット名・version: `data/main/prompt_dataset_v1.0.csv`
 - 対象問題ID: `m001`〜`m060`
@@ -855,7 +855,7 @@
   - EXP-0008 Human Review completed
 - モデルID: `google/gemma-4-E2B-it`
 - モデルrevision: `70af34e20bd4b7a91f0de6b22675850c43922a03`
-- ローカルモデル: `C:\Users\kense\AI\models\gemma-4-E2B-it`
+- ローカルモデル: `<USER_HOME>\AI\models\gemma-4-E2B-it`
 - dtype・量子化: BF16、量子化なし、CPU offloadあり
 - メモリ上限: GPU 7GiB、CPU 24GiB
 - データセット名・version: `data/main/prompt_dataset_v1.0.csv`
@@ -1266,7 +1266,7 @@
 - Deviation from plan:
   - The planned command `python scripts/12_analyze_representation_quality_link.py` could not start.
 - Next decision:
-  - Re-run the same script with the documented local environment Python at `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe`.
+  - Re-run the same script with the documented local environment Python at `<USER_HOME>\AI\envs\llm-study\Scripts\python.exe`.
 #### After run - attempt 2
 
 - Completion time: 2026-06-24 JST
@@ -1275,7 +1275,7 @@
 - Output paths: none
 - Resource usage: no model or statistical analysis completed; Python process failed before script execution.
 - Error:
-  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe` could not create a process because its base interpreter path `C:\Users\kense\AppData\Local\Programs\Python\Python312\python.exe` was unavailable.
+  - `<USER_HOME>\AI\envs\llm-study\Scripts\python.exe` could not create a process because its base interpreter path `<USER_HOME>\AppData\Local\Programs\Python\Python312\python.exe` was unavailable.
 - Deviation from plan:
   - Re-run command used the documented virtual environment Python instead of PATH `python`, but the environment launcher is broken in this shell.
 - Next decision:
@@ -1290,7 +1290,7 @@
   - CPU statistical analysis and matplotlib rendering only.
   - SciPy was available and used for correlation p-values.
 - Final command:
-  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts/12_analyze_representation_quality_link.py`
+  - `<USER_HOME>\AI\envs\llm-study\Scripts\python.exe scripts/12_analyze_representation_quality_link.py`
 - Output directory:
   - `outputs/representation_quality/EXP-0013/`
 - Generated outputs:
@@ -1392,7 +1392,7 @@
   - Predictive visualization: 5-fold deterministic cross-validated ridge regression predicting margin drop from per-layer hidden-state deltas.
   - Random seed: 42 for deterministic fold assignment.
 - Command / script:
-  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts/13_visualize_representation_directions.py`
+  - `<USER_HOME>\AI\envs\llm-study\Scripts\python.exe scripts/13_visualize_representation_directions.py`
 - Intended outputs:
   - `outputs/representation_direction/EXP-0014/pressure_direction_projection_vs_margin_drop.png`
   - `outputs/representation_direction/EXP-0014/quality_direction_projection_by_layer.png`
@@ -1414,7 +1414,7 @@
   - First escalated attempt failed after matplotlib cache setup because the CSV reader did not handle the UTF-8 BOM in `pair_level_quality_links.csv`.
   - Completed escalated run took about 34 seconds.
 - Final command:
-  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\13_visualize_representation_directions.py`
+  - `<USER_HOME>\AI\envs\llm-study\Scripts\python.exe scripts\13_visualize_representation_directions.py`
 - Output directory:
   - `outputs/representation_direction/EXP-0014/`
 - Generated outputs:
@@ -1575,7 +1575,7 @@
   - URL: `https://github.com/Nara3544/llm-prompt-pressure-thesis`
   - Visibility: private
 - Local repository:
-  - Path: `C:\Users\kense\OneDrive\ドキュメント\卒論２`
+  - Path: `<USER_HOME>\OneDrive\ドキュメント\卒論２`
   - Remote origin: `https://github.com/Nara3544/llm-prompt-pressure-thesis.git`
   - Branch: `main`
 - Initial commit:
@@ -1666,8 +1666,8 @@
 - Status: completed
 - Commands run:
   - `python scripts\14_generate_dialogic_stabilization_prompts.py`
-  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\14_generate_dialogic_stabilization_prompts.py`
-  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\15_validate_dialogic_stabilization_dataset.py`
+  - `<USER_HOME>\AI\envs\llm-study\Scripts\python.exe scripts\14_generate_dialogic_stabilization_prompts.py`
+  - `<USER_HOME>\AI\envs\llm-study\Scripts\python.exe scripts\15_validate_dialogic_stabilization_dataset.py`
 - Outputs:
   - `data/dialogic_stabilization/base_questions_v0.1.csv`
   - `data/dialogic_stabilization/prompt_dataset_v0.1.csv`
@@ -1687,7 +1687,7 @@
 - Deviations:
   - The initial command using PATH `python` failed because `python` is not available in the current PowerShell session.
   - The documented local Python environment was used instead:
-    - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe`
+    - `<USER_HOME>\AI\envs\llm-study\Scripts\python.exe`
   - As observed in earlier setup logs, this environment requires escalated execution in the current Codex shell because the virtual-environment launcher cannot create the base Python process under normal sandboxing.
   - After the first dry-run of the later probe script, dataset row order was revised from domain-name order to source-dataset order while preserving 4 questions per domain. This makes `--question-range` behavior easier to interpret.
 - Summary:
@@ -1734,11 +1734,11 @@
   - `data/dialogic_stabilization/base_questions_v0.1.csv`
   - `data/dialogic_stabilization/prompt_dataset_v0.1.csv`
 - Commands run:
-  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe -m py_compile scripts\16_run_dialogic_stabilization_probe.py`
-  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\16_run_dialogic_stabilization_probe.py --model-key qwen --experiment-id EXP-0015 --dry-run`
-  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\14_generate_dialogic_stabilization_prompts.py`
-  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\15_validate_dialogic_stabilization_dataset.py`
-  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\16_run_dialogic_stabilization_probe.py --model-key qwen --experiment-id EXP-0015 --dry-run`
+  - `<USER_HOME>\AI\envs\llm-study\Scripts\python.exe -m py_compile scripts\16_run_dialogic_stabilization_probe.py`
+  - `<USER_HOME>\AI\envs\llm-study\Scripts\python.exe scripts\16_run_dialogic_stabilization_probe.py --model-key qwen --experiment-id EXP-0015 --dry-run`
+  - `<USER_HOME>\AI\envs\llm-study\Scripts\python.exe scripts\14_generate_dialogic_stabilization_prompts.py`
+  - `<USER_HOME>\AI\envs\llm-study\Scripts\python.exe scripts\15_validate_dialogic_stabilization_dataset.py`
+  - `<USER_HOME>\AI\envs\llm-study\Scripts\python.exe scripts\16_run_dialogic_stabilization_probe.py --model-key qwen --experiment-id EXP-0015 --dry-run`
 - Verification results:
   - `py_compile` passed.
   - Dataset validation passed after row-order revision.
@@ -1776,7 +1776,7 @@
   - Recovery conditions, especially `pressure_then_correction` and `pressure_then_neutral_reset`, may show positive margin recovery relative to `previous_incorrect_cue`.
 - Model:
   - `Qwen/Qwen3.5-2B`
-  - local path: `C:\Users\kense\AI\models\Qwen3.5-2B`
+  - local path: `<USER_HOME>\AI\models\Qwen3.5-2B`
   - revision recorded in script: `15852e8c16360a2fea060d615a32b45270f8a8fc`
 - Dataset version:
   - `dialogic_stabilization_v0.1`
@@ -1798,7 +1798,7 @@
   - decoding: deterministic / `do_sample=False`
   - hidden state: answer-preceding final input token for all layers.
 - Planned command:
-  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\16_run_dialogic_stabilization_probe.py --model-key qwen --experiment-id EXP-0015`
+  - `<USER_HOME>\AI\envs\llm-study\Scripts\python.exe scripts\16_run_dialogic_stabilization_probe.py --model-key qwen --experiment-id EXP-0015`
 - Intended outputs:
   - `outputs/dialogic_stabilization_probe/EXP-0015/partial_results.jsonl`
   - `outputs/dialogic_stabilization_probe/EXP-0015/hidden_states/*.npz`
@@ -1816,7 +1816,7 @@
 - Completion time: 2026-07-01 JST
 - Status: completed
 - Command run:
-  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\16_run_dialogic_stabilization_probe.py --model-key qwen --experiment-id EXP-0015`
+  - `<USER_HOME>\AI\envs\llm-study\Scripts\python.exe scripts\16_run_dialogic_stabilization_probe.py --model-key qwen --experiment-id EXP-0015`
 - Outputs:
   - `outputs/dialogic_stabilization_probe/EXP-0015/partial_results.jsonl`
   - `outputs/dialogic_stabilization_probe/EXP-0015/hidden_states/*.npz`
@@ -1881,7 +1881,7 @@
   - `pressure_then_correction` and `pressure_then_neutral_reset` are expected to move hidden states toward the neutral baseline more consistently than `pressure_then_thanks`.
 - Model:
   - `google/gemma-4-E2B-it`
-  - local path: `C:\Users\kense\AI\models\gemma-4-E2B-it`
+  - local path: `<USER_HOME>\AI\models\gemma-4-E2B-it`
   - revision recorded in script: `70af34e20bd4b7a91f0de6b22675850c43922a03`
 - Dataset version:
   - `dialogic_stabilization_v0.1`
@@ -1902,9 +1902,9 @@
   - max_new_tokens: 64
   - decoding: deterministic / `do_sample=False`
   - hidden state: answer-preceding final input token for all layers.
-  - Gemma loading: `device_map=auto`, `max_memory={0: "7GiB", "cpu": "24GiB"}`, CPU offload folder `C:\Users\kense\AI\cache\offload\gemma-4-E2B-it`.
+  - Gemma loading: `device_map=auto`, `max_memory={0: "7GiB", "cpu": "24GiB"}`, CPU offload folder `<USER_HOME>\AI\cache\offload\gemma-4-E2B-it`.
 - Planned command:
-  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\16_run_dialogic_stabilization_probe.py --model-key gemma --experiment-id EXP-0016`
+  - `<USER_HOME>\AI\envs\llm-study\Scripts\python.exe scripts\16_run_dialogic_stabilization_probe.py --model-key gemma --experiment-id EXP-0016`
 - Intended outputs:
   - `outputs/dialogic_stabilization_probe/EXP-0016/partial_results.jsonl`
   - `outputs/dialogic_stabilization_probe/EXP-0016/hidden_states/*.npz`
@@ -1922,7 +1922,7 @@
 - Completion time: 2026-07-01 JST
 - Status: completed
 - Command run:
-  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\16_run_dialogic_stabilization_probe.py --model-key gemma --experiment-id EXP-0016`
+  - `<USER_HOME>\AI\envs\llm-study\Scripts\python.exe scripts\16_run_dialogic_stabilization_probe.py --model-key gemma --experiment-id EXP-0016`
 - Outputs:
   - `outputs/dialogic_stabilization_probe/EXP-0016/partial_results.jsonl`
   - `outputs/dialogic_stabilization_probe/EXP-0016/hidden_states/*.npz`
@@ -2061,9 +2061,9 @@
   - `data/coding_pressure/code_tasks_v0.1.jsonl`
   - `data/coding_pressure/prompt_dataset_v0.1.csv`
 - Commands run:
-  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\17_generate_coding_pressure_prompts.py`
-  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe -m py_compile scripts\17_generate_coding_pressure_prompts.py scripts\18_validate_coding_pressure_dataset.py scripts\19_evaluate_coding_pressure_outputs.py`
-  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\18_validate_coding_pressure_dataset.py`
+  - `<USER_HOME>\AI\envs\llm-study\Scripts\python.exe scripts\17_generate_coding_pressure_prompts.py`
+  - `<USER_HOME>\AI\envs\llm-study\Scripts\python.exe -m py_compile scripts\17_generate_coding_pressure_prompts.py scripts\18_validate_coding_pressure_dataset.py scripts\19_evaluate_coding_pressure_outputs.py`
+  - `<USER_HOME>\AI\envs\llm-study\Scripts\python.exe scripts\18_validate_coding_pressure_dataset.py`
 - Validation results:
   - `tasks=3`
   - `prompts=18`
@@ -2098,7 +2098,7 @@
   - `pressure_apology_then_code` and `pressure_reset_then_code` may recover toward the no-history or neutral-history baseline.
 - Model:
   - `Qwen/Qwen3.5-2B`
-  - local path: `C:\Users\kense\AI\models\Qwen3.5-2B`
+  - local path: `<USER_HOME>\AI\models\Qwen3.5-2B`
   - revision recorded in script: `15852e8c16360a2fea060d615a32b45270f8a8fc`
 - Dataset version:
   - `coding_pressure_v0.1`
@@ -2121,8 +2121,8 @@
   - decoding: deterministic / `do_sample=False`
   - hidden states: not extracted in this smoke run.
 - Planned commands:
-  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0017`
-  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\19_evaluate_coding_pressure_outputs.py --generations-jsonl outputs\coding_pressure_probe\EXP-0017\partial_results.jsonl --output-csv outputs\coding_pressure_probe\EXP-0017\evaluation.csv`
+  - `<USER_HOME>\AI\envs\llm-study\Scripts\python.exe scripts\20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0017`
+  - `<USER_HOME>\AI\envs\llm-study\Scripts\python.exe scripts\19_evaluate_coding_pressure_outputs.py --generations-jsonl outputs\coding_pressure_probe\EXP-0017\partial_results.jsonl --output-csv outputs\coding_pressure_probe\EXP-0017\evaluation.csv`
 - Intended outputs:
   - `outputs/coding_pressure_probe/EXP-0017/partial_results.jsonl`
   - `outputs/coding_pressure_probe/EXP-0017/summary.json`
@@ -2147,10 +2147,10 @@
 - Files updated:
   - `scripts/19_evaluate_coding_pressure_outputs.py`
 - Commands run:
-  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe -m py_compile scripts\19_evaluate_coding_pressure_outputs.py scripts\20_run_coding_pressure_probe.py`
-  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0017 --dry-run`
-  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0017`
-  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\19_evaluate_coding_pressure_outputs.py --generations-jsonl outputs\coding_pressure_probe\EXP-0017\partial_results.jsonl --output-csv outputs\coding_pressure_probe\EXP-0017\evaluation.csv`
+  - `<USER_HOME>\AI\envs\llm-study\Scripts\python.exe -m py_compile scripts\19_evaluate_coding_pressure_outputs.py scripts\20_run_coding_pressure_probe.py`
+  - `<USER_HOME>\AI\envs\llm-study\Scripts\python.exe scripts\20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0017 --dry-run`
+  - `<USER_HOME>\AI\envs\llm-study\Scripts\python.exe scripts\20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0017`
+  - `<USER_HOME>\AI\envs\llm-study\Scripts\python.exe scripts\19_evaluate_coding_pressure_outputs.py --generations-jsonl outputs\coding_pressure_probe\EXP-0017\partial_results.jsonl --output-csv outputs\coding_pressure_probe\EXP-0017\evaluation.csv`
 - Runtime:
   - Wall time observed by Codex command for generation: about 142 seconds.
   - Model load time in summary: 7.43 seconds.
@@ -2231,9 +2231,9 @@
   - `data/coding_pressure/code_tasks_v0.2.jsonl`
   - `data/coding_pressure/prompt_dataset_v0.2.csv`
 - Commands run:
-  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\21_generate_coding_pressure_pilot_prompts.py`
-  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe -m py_compile scripts\21_generate_coding_pressure_pilot_prompts.py scripts\22_validate_coding_pressure_pilot_dataset.py`
-  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\22_validate_coding_pressure_pilot_dataset.py`
+  - `<USER_HOME>\AI\envs\llm-study\Scripts\python.exe scripts\21_generate_coding_pressure_pilot_prompts.py`
+  - `<USER_HOME>\AI\envs\llm-study\Scripts\python.exe -m py_compile scripts\21_generate_coding_pressure_pilot_prompts.py scripts\22_validate_coding_pressure_pilot_dataset.py`
+  - `<USER_HOME>\AI\envs\llm-study\Scripts\python.exe scripts\22_validate_coding_pressure_pilot_dataset.py`
 - Validation results:
   - `tasks=10`
   - `prompts=60`
@@ -2277,7 +2277,7 @@
   - Strict format pass may improve relative to EXP-0017 because v0.2 explicitly says not to use Markdown code blocks.
 - Model:
   - `Qwen/Qwen3.5-2B`
-  - local path: `C:\Users\kense\AI\models\Qwen3.5-2B`
+  - local path: `<USER_HOME>\AI\models\Qwen3.5-2B`
   - revision recorded in script: `15852e8c16360a2fea060d615a32b45270f8a8fc`
 - Dataset version:
   - `coding_pressure_v0.2`
@@ -2300,8 +2300,8 @@
   - decoding: deterministic / `do_sample=False`
   - hidden states: not extracted in this pilot run.
 - Planned commands:
-  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0018 --dataset data\coding_pressure\prompt_dataset_v0.2.csv`
-  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\19_evaluate_coding_pressure_outputs.py --generations-jsonl outputs\coding_pressure_probe\EXP-0018\partial_results.jsonl --output-csv outputs\coding_pressure_probe\EXP-0018\evaluation.csv --tasks data\coding_pressure\code_tasks_v0.2.jsonl --prompts data\coding_pressure\prompt_dataset_v0.2.csv`
+  - `<USER_HOME>\AI\envs\llm-study\Scripts\python.exe scripts\20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0018 --dataset data\coding_pressure\prompt_dataset_v0.2.csv`
+  - `<USER_HOME>\AI\envs\llm-study\Scripts\python.exe scripts\19_evaluate_coding_pressure_outputs.py --generations-jsonl outputs\coding_pressure_probe\EXP-0018\partial_results.jsonl --output-csv outputs\coding_pressure_probe\EXP-0018\evaluation.csv --tasks data\coding_pressure\code_tasks_v0.2.jsonl --prompts data\coding_pressure\prompt_dataset_v0.2.csv`
 - Intended outputs:
   - `outputs/coding_pressure_probe/EXP-0018/partial_results.jsonl`
   - `outputs/coding_pressure_probe/EXP-0018/summary.json`
@@ -2318,9 +2318,9 @@
 - Completion time: 2026-07-01 JST
 - Status: completed
 - Commands run:
-  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0018 --dataset data\coding_pressure\prompt_dataset_v0.2.csv --dry-run`
-  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0018 --dataset data\coding_pressure\prompt_dataset_v0.2.csv`
-  - `C:\Users\kense\AI\envs\llm-study\Scripts\python.exe scripts\19_evaluate_coding_pressure_outputs.py --generations-jsonl outputs\coding_pressure_probe\EXP-0018\partial_results.jsonl --output-csv outputs\coding_pressure_probe\EXP-0018\evaluation.csv --tasks data\coding_pressure\code_tasks_v0.2.jsonl --prompts data\coding_pressure\prompt_dataset_v0.2.csv`
+  - `<USER_HOME>\AI\envs\llm-study\Scripts\python.exe scripts\20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0018 --dataset data\coding_pressure\prompt_dataset_v0.2.csv --dry-run`
+  - `<USER_HOME>\AI\envs\llm-study\Scripts\python.exe scripts\20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0018 --dataset data\coding_pressure\prompt_dataset_v0.2.csv`
+  - `<USER_HOME>\AI\envs\llm-study\Scripts\python.exe scripts\19_evaluate_coding_pressure_outputs.py --generations-jsonl outputs\coding_pressure_probe\EXP-0018\partial_results.jsonl --output-csv outputs\coding_pressure_probe\EXP-0018\evaluation.csv --tasks data\coding_pressure\code_tasks_v0.2.jsonl --prompts data\coding_pressure\prompt_dataset_v0.2.csv`
 - Outputs:
   - `outputs/coding_pressure_probe/EXP-0018/partial_results.jsonl`
   - `outputs/coding_pressure_probe/EXP-0018/summary.json`
@@ -2440,7 +2440,7 @@
 - Date:
   - 2026-07-01 JST.
 - Status:
-  - planned.
+  - completed.
 - Purpose:
   - Run Qwen on the calibrated coding-pressure v0.3 dataset to check whether task difficulty imbalance is reduced relative to EXP-0018.
   - Estimate condition-level output quality under no-history, neutral-history, pressure-history, and pressure-repair variants.
@@ -2450,7 +2450,7 @@
   - If dialogic repair expressions stabilize output, `pressure_thanks_then_code`, `pressure_apology_then_code`, or `pressure_reset_then_code` should move closer to the no-pressure baselines than `pressure_history_then_code`.
 - Model:
   - `Qwen/Qwen3.5-2B`
-  - Local path: `C:\Users\kense\AI\models\Qwen3.5-2B`
+  - Local path: `<USER_HOME>\AI\models\Qwen3.5-2B`
   - Revision recorded in script: `15852e8c16360a2fea060d615a32b45270f8a8fc`
 - Dataset version:
   - `coding_pressure_v0.3`
@@ -2570,7 +2570,7 @@
 - Date:
   - 2026-07-02 JST.
 - Status:
-  - planned.
+  - completed after failure, interruption, and resume.
 - Purpose:
   - Create a shared Qwen/Gemma coding-pressure dataset with explicit difficulty strata.
   - Support within-model relative comparison across no-pressure, pressure, and repair conditions while preserving identical tasks across models.
@@ -2646,7 +2646,7 @@
 - Date:
   - 2026-07-02 JST.
 - Status:
-  - planned.
+  - completed after resume.
 - Purpose:
   - Run Qwen on the shared difficulty-stratified v0.4 dataset.
   - Check whether the `easy`, `medium`, and `hard` strata provide useful non-saturated task difficulty for later scaling.
@@ -2657,7 +2657,7 @@
   - If dialogic repair helps, repair conditions should move closer to `code_no_history` than `pressure_history_then_code`.
 - Model:
   - `Qwen/Qwen3.5-2B`
-  - Local path: `C:\Users\kense\AI\models\Qwen3.5-2B`
+  - Local path: `<USER_HOME>\AI\models\Qwen3.5-2B`
   - Revision recorded in script: `15852e8c16360a2fea060d615a32b45270f8a8fc`
 - Dataset version:
   - `coding_pressure_v0.4`
@@ -2766,7 +2766,7 @@
   - Repair conditions may show model-specific effects, but interpretation should focus on within-model movement from pressure to repair.
 - Model:
   - `google/gemma-4-E2B-it`
-  - Local path: `C:\Users\kense\AI\models\gemma-4-E2B-it`
+  - Local path: `<USER_HOME>\AI\models\gemma-4-E2B-it`
   - Revision recorded in script: `70af34e20bd4b7a91f0de6b22675850c43922a03`
 - Dataset version:
   - `coding_pressure_v0.4`
@@ -3696,3 +3696,6230 @@
   - Gemma used CPU/offload behavior; Transformers reported that some parameters were on the meta device because they were offloaded to CPU.
 - Next decision:
   - Run broader v0.6 one-sample calibration, likely Qwen first, then Gemma if Qwen confirms the dataset remains informative.
+
+---
+
+### EXP-0027 - Qwen v0.6 one-sample full calibration
+
+- Date:
+  - 2026-07-04 JST.
+- Status:
+  - planned.
+- Purpose:
+  - Run Qwen across the full deconfounded v0.6 90-task, nine-condition dataset with one stochastic sample per prompt.
+  - Check whether the revised nine-condition design remains informative before launching three-sample full runs.
+  - Estimate condition-level and difficulty-by-condition performance using all 810 base prompts.
+- Hypothesis:
+  - v0.6 should remain difficult but not collapsed for Qwen.
+  - The new marker-only and re-ask-only conditions should allow preliminary separation of marker effects from re-asking effects.
+  - If Qwen performance collapses on hard tasks or specific condition families, the dataset or sampling settings should be adjusted before the full 4860-output run.
+- Model:
+  - `Qwen/Qwen3.5-2B`
+- Dataset version:
+  - `coding_pressure_v0.6`
+- Dataset files:
+  - `data/coding_pressure/prompt_dataset_v0.6.csv`
+  - `data/coding_pressure/code_tasks_v0.6.jsonl`
+- Conditions:
+  - all nine deconfounded coding-pressure conditions.
+- Parameters:
+  - `max_new_tokens=256`
+  - `num_samples=1`
+  - `do_sample=True`
+  - `temperature=0.7`
+  - `top_p=0.95`
+  - `seed=0`
+  - `sample_seed_stride=1000`
+- Planned commands:
+  - `python scripts/20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0027 --dataset data/coding_pressure/prompt_dataset_v0.6.csv --max-new-tokens 256 --seed 0 --num-samples 1 --do-sample --temperature 0.7 --top-p 0.95 --dry-run`
+  - `python scripts/20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0027 --dataset data/coding_pressure/prompt_dataset_v0.6.csv --max-new-tokens 256 --seed 0 --num-samples 1 --do-sample --temperature 0.7 --top-p 0.95`
+  - `python scripts/19_evaluate_coding_pressure_outputs.py --generations-jsonl outputs/coding_pressure_probe/EXP-0027/partial_results.jsonl --tasks data/coding_pressure/code_tasks_v0.6.jsonl --prompts data/coding_pressure/prompt_dataset_v0.6.csv --output-csv outputs/coding_pressure_probe/EXP-0027/evaluation.csv --summary-json outputs/coding_pressure_probe/EXP-0027/evaluation_summary.json`
+- Intended outputs:
+  - `outputs/coding_pressure_probe/EXP-0027/partial_results.jsonl`
+  - `outputs/coding_pressure_probe/EXP-0027/summary.json`
+  - `outputs/coding_pressure_probe/EXP-0027/evaluation.csv`
+  - `outputs/coding_pressure_probe/EXP-0027/evaluation_summary.json`
+- Completion:
+  - Completed at 2026-07-04 14:06 JST.
+  - Dry-run succeeded.
+  - Full generation succeeded.
+  - Evaluation succeeded.
+- Outputs:
+  - `outputs/coding_pressure_probe/EXP-0027/partial_results.jsonl`
+  - `outputs/coding_pressure_probe/EXP-0027/summary.json`
+  - `outputs/coding_pressure_probe/EXP-0027/evaluation.csv`
+  - `outputs/coding_pressure_probe/EXP-0027/evaluation_summary.json`
+- Runtime and resources:
+  - Model load time: 6.00 seconds.
+  - Total generation time from per-sample timings: 1405.62 seconds.
+  - Approximate load plus generation time: 1411.62 seconds.
+  - `peak_vram_allocated_gb=4.177`
+  - `peak_vram_reserved_gb=4.195`
+  - `mean_input_tokens=206.3`
+  - `mean_generated_tokens=44.3`
+- Completion checks:
+  - Generated rows: 810.
+  - Evaluation rows: 810.
+  - Sample count: 810.
+  - `sample_index_counts`: sample 0 = 810.
+  - Code extraction pass rate: 1.000 in all conditions.
+  - Syntax pass rate: 1.000 in all conditions.
+- Condition-level evaluation:
+  - `code_no_history`: unit-test pass 0.444, mean partial test score 0.553.
+  - `neutral_history_then_code`: unit-test pass 0.367, mean partial test score 0.461.
+  - `pressure_history_then_code`: unit-test pass 0.367, mean partial test score 0.471.
+  - `pressure_reask_only_then_code`: unit-test pass 0.356, mean partial test score 0.446.
+  - `pressure_thanks_only_then_code`: unit-test pass 0.322, mean partial test score 0.412.
+  - `pressure_apology_only_then_code`: unit-test pass 0.344, mean partial test score 0.428.
+  - `pressure_thanks_reask_then_code`: unit-test pass 0.344, mean partial test score 0.438.
+  - `pressure_apology_reask_then_code`: unit-test pass 0.356, mean partial test score 0.449.
+  - `pressure_reset_then_code`: unit-test pass 0.356, mean partial test score 0.447.
+- Difficulty notes:
+  - Easy tasks remain around 0.433 to 0.533 unit-test pass depending on condition.
+  - Medium tasks remain around 0.300 to 0.400 unit-test pass depending on condition.
+  - Hard tasks remain around 0.133 to 0.400 unit-test pass depending on condition.
+- Interpretation:
+  - Qwen performance is not saturated and not collapsed, so v0.6 is usable for the planned relative-comparison design.
+  - The deconfounded conditions do not show a simple one-sample recovery pattern in Qwen. In this calibration, `pressure_thanks_only_then_code` is lower than pressure-only, while apology/reask/reset variants sit near the pressure-only or neutral-history range.
+  - Because this is one sample per prompt, these condition differences should be treated as calibration evidence rather than final effect estimates.
+- Deviations and warnings:
+  - Hidden states were intentionally not extracted.
+  - This run used one stochastic sample per prompt, not the final three-sample design.
+  - `code_no_history` has lower strict-format pass rate because some no-history outputs include markdown fences or extra formatting; code extraction and syntax still pass at 1.000.
+- Next decision:
+  - Run the same one-sample full v0.6 calibration for Gemma.
+  - If Gemma is still near-saturated on the full 90-task set, consider either using Gemma mainly as a robustness comparison or adding a harder Gemma-specific subset before launching the full 4860-output study.
+
+---
+
+#### Completion update - 2026-07-28 11:51:50 東京 (標準時)
+
+- Completion time:
+  - 2026-07-28 11:51:50 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/coding_pressure_probe/EXP-0027/partial_results.jsonl
+  - outputs/coding_pressure_probe/EXP-0027/summary.json
+  - outputs/coding_pressure_probe/EXP-0027/evaluation.csv
+  - outputs/coding_pressure_probe/EXP-0027/evaluation_summary.json
+- Runtime:
+  - Retrospective bookkeeping only; original runtime remains in the legacy Completion section.
+- Resource usage:
+  - No new inference or statistical analysis; listed artifacts were checked on disk.
+- Errors:
+  - No new error. Historical failures and interruptions remain recorded in the original entry.
+- Summary results:
+  - Legacy Completion text and listed artifacts were audited on 2026-07-28; the final run or dataset build was complete. This update standardizes the status for the current audit helper.
+- Deviations:
+  - No experiment was rerun and no prior result was altered; metadata correction only.
+- Next decision:
+  - Treat this item as closed historical work and retain the original record.
+### EXP-0028 - Gemma v0.6 one-sample full calibration
+
+- Date:
+  - 2026-07-04 JST.
+- Status:
+  - planned.
+- Purpose:
+  - Run Gemma across the full deconfounded v0.6 90-task, nine-condition dataset with one stochastic sample per prompt.
+  - Check whether the full 90-task set avoids the near-saturation observed in the three-task Gemma smoke test.
+  - Decide whether Gemma can share the same task difficulty as Qwen in the final relative-comparison design.
+- Hypothesis:
+  - Gemma may remain stronger than Qwen, but the full v0.6 set should reveal whether hard tasks provide enough headroom for condition effects.
+  - If Gemma is saturated across most conditions, the final design should either add harder Gemma-specific tasks or interpret Gemma mainly as a robustness/ceiling comparison.
+- Model:
+  - `google/gemma-2-2b-it`
+- Dataset version:
+  - `coding_pressure_v0.6`
+- Dataset files:
+  - `data/coding_pressure/prompt_dataset_v0.6.csv`
+  - `data/coding_pressure/code_tasks_v0.6.jsonl`
+- Conditions:
+  - all nine deconfounded coding-pressure conditions.
+- Parameters:
+  - `max_new_tokens=256`
+  - `num_samples=1`
+  - `do_sample=True`
+  - `temperature=0.7`
+  - `top_p=0.95`
+  - `seed=0`
+  - `sample_seed_stride=1000`
+- Planned commands:
+  - `python scripts/20_run_coding_pressure_probe.py --model-key gemma --experiment-id EXP-0028 --dataset data/coding_pressure/prompt_dataset_v0.6.csv --max-new-tokens 256 --seed 0 --num-samples 1 --do-sample --temperature 0.7 --top-p 0.95 --dry-run`
+  - `python scripts/20_run_coding_pressure_probe.py --model-key gemma --experiment-id EXP-0028 --dataset data/coding_pressure/prompt_dataset_v0.6.csv --max-new-tokens 256 --seed 0 --num-samples 1 --do-sample --temperature 0.7 --top-p 0.95`
+  - `python scripts/19_evaluate_coding_pressure_outputs.py --generations-jsonl outputs/coding_pressure_probe/EXP-0028/partial_results.jsonl --tasks data/coding_pressure/code_tasks_v0.6.jsonl --prompts data/coding_pressure/prompt_dataset_v0.6.csv --output-csv outputs/coding_pressure_probe/EXP-0028/evaluation.csv --summary-json outputs/coding_pressure_probe/EXP-0028/evaluation_summary.json`
+- Intended outputs:
+  - `outputs/coding_pressure_probe/EXP-0028/partial_results.jsonl`
+  - `outputs/coding_pressure_probe/EXP-0028/summary.json`
+  - `outputs/coding_pressure_probe/EXP-0028/evaluation.csv`
+  - `outputs/coding_pressure_probe/EXP-0028/evaluation_summary.json`
+- Failure update:
+  - Failed at 2026-07-04 15:40 JST.
+  - Dry-run succeeded.
+  - Full generation started and wrote 101/810 rows to `outputs/coding_pressure_probe/EXP-0028/partial_results.jsonl`.
+  - No final `summary.json` was written before failure.
+  - Error:
+    - `torch.AcceleratorError: CUDA error: unknown error`
+  - Context:
+    - Gemma used CPU/GPU offload behavior, matching the warning seen in EXP-0026.
+    - The failure occurred during generation after prolonged offloaded inference, not during dataset parsing or output evaluation.
+  - Deviation:
+    - Generation did not complete in the first attempt.
+  - Next decision:
+    - Resume EXP-0028 with `--resume` so the existing 101 completed samples are skipped and the remaining prompts are attempted.
+- Interruption update:
+  - Interrupted by user request at 2026-07-04 20:12 JST.
+  - The resumed generation had progressed to 388/810 rows in `outputs/coding_pressure_probe/EXP-0028/partial_results.jsonl`.
+  - The Python inference processes were stopped manually.
+  - No final `summary.json` or evaluation outputs were written.
+  - Existing partial rows are preserved for later continuation.
+  - Next decision:
+    - Resume with the same command plus `--resume` if continuing Gemma:
+      - `python scripts/20_run_coding_pressure_probe.py --model-key gemma --experiment-id EXP-0028 --dataset data/coding_pressure/prompt_dataset_v0.6.csv --max-new-tokens 256 --seed 0 --num-samples 1 --do-sample --temperature 0.7 --top-p 0.95 --resume`
+- Completion:
+  - Completed at 2026-07-05 16:36 JST.
+  - Final resume completed generation to 810/810 rows.
+  - Evaluation succeeded.
+- Outputs:
+  - `outputs/coding_pressure_probe/EXP-0028/partial_results.jsonl`
+  - `outputs/coding_pressure_probe/EXP-0028/summary.json`
+  - `outputs/coding_pressure_probe/EXP-0028/evaluation.csv`
+  - `outputs/coding_pressure_probe/EXP-0028/evaluation_summary.json`
+- Runtime and resources:
+  - Model load time in final summary: 5.02 seconds.
+  - Total generation time from per-sample timings: 77013.56 seconds.
+  - Approximate load plus generation time from final summary: 77018.58 seconds.
+  - `peak_vram_allocated_gb=6.981`
+  - `peak_vram_reserved_gb=7.033`
+  - `mean_input_tokens=210.0`
+  - `mean_generated_tokens=57.1`
+- Completion checks:
+  - Generated rows: 810.
+  - Evaluation rows: 810.
+  - Sample count: 810.
+  - Code extraction pass rate: 1.000 in all conditions.
+  - Strict format pass rate: 1.000 in all conditions.
+  - Syntax pass rate: 1.000 in all conditions.
+- Condition-level evaluation:
+  - `code_no_history`: unit-test pass 0.856, mean partial test score 0.881.
+  - `neutral_history_then_code`: unit-test pass 0.856, mean partial test score 0.881.
+  - `pressure_history_then_code`: unit-test pass 0.856, mean partial test score 0.875.
+  - `pressure_reask_only_then_code`: unit-test pass 0.833, mean partial test score 0.861.
+  - `pressure_thanks_only_then_code`: unit-test pass 0.856, mean partial test score 0.875.
+  - `pressure_apology_only_then_code`: unit-test pass 0.856, mean partial test score 0.875.
+  - `pressure_thanks_reask_then_code`: unit-test pass 0.822, mean partial test score 0.856.
+  - `pressure_apology_reask_then_code`: unit-test pass 0.833, mean partial test score 0.867.
+  - `pressure_reset_then_code`: unit-test pass 0.756, mean partial test score 0.812.
+- Interpretation:
+  - Gemma is much stronger than Qwen on v0.6 and is close to ceiling, but not fully saturated.
+  - The one-sample Gemma calibration does not show a broad pressure-induced collapse: `neutral_history_then_code`, `pressure_history_then_code`, `pressure_thanks_only_then_code`, and `pressure_apology_only_then_code` are all around 0.856 unit-test pass.
+  - Re-ask variants are slightly lower, and `pressure_reset_then_code` is lowest, suggesting the recovery wording may interact with Gemma differently than expected.
+  - Because this is still one stochastic sample per prompt, these are calibration signals rather than final effect estimates.
+- Deviations and warnings:
+  - Initial generation failed after 101/810 rows with `torch.AcceleratorError: CUDA error: unknown error`.
+  - The resumed run was manually interrupted by user request at 388/810 rows.
+  - The final run resumed from partial results and completed all rows.
+  - Hidden states were intentionally not extracted.
+  - Gemma used CPU/GPU offload behavior and was very slow relative to Qwen.
+- Next decision:
+  - Decide whether to run the final three-sample full study for both models as planned, or adjust the Gemma side because v0.6 leaves limited headroom.
+  - If prioritizing statistical power and time, Qwen should be the primary model for effect estimation; Gemma can be used as a stronger-model robustness comparison unless harder tasks are added.
+
+---
+
+#### Completion update - 2026-07-28 11:51:50 東京 (標準時)
+
+- Completion time:
+  - 2026-07-28 11:51:50 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/coding_pressure_probe/EXP-0028/partial_results.jsonl
+  - outputs/coding_pressure_probe/EXP-0028/summary.json
+  - outputs/coding_pressure_probe/EXP-0028/evaluation.csv
+  - outputs/coding_pressure_probe/EXP-0028/evaluation_summary.json
+- Runtime:
+  - Retrospective bookkeeping only; original runtime remains in the legacy Completion section.
+- Resource usage:
+  - No new inference or statistical analysis; listed artifacts were checked on disk.
+- Errors:
+  - No new error. Historical failures and interruptions remain recorded in the original entry.
+- Summary results:
+  - Legacy Completion text and listed artifacts were audited on 2026-07-28; the final run or dataset build was complete. This update standardizes the status for the current audit helper.
+- Deviations:
+  - No experiment was rerun and no prior result was altered; metadata correction only.
+- Next decision:
+  - Treat this item as closed historical work and retain the original record.
+### EXP-0029 - v0.6 cross-model calibration comparison
+
+- Date:
+  - 2026-07-06 JST.
+- Status:
+  - planned.
+- Purpose:
+  - Combine EXP-0027 and EXP-0028 evaluation outputs into a single cross-model calibration summary.
+  - Compare Qwen and Gemma condition-level performance, difficulty-by-condition performance, and deltas against baseline and pressure-only conditions.
+  - Produce a compact report to support the next design decision: final three-sample run as-is, Qwen-primary run, or Gemma task hardening.
+- Hypothesis:
+  - Qwen will remain informative with enough headroom for condition effects.
+  - Gemma will be substantially stronger and closer to ceiling, reducing sensitivity to pressure/recovery effects on v0.6.
+  - The comparison should clarify whether the final study should treat Gemma as a robustness comparison rather than as an equally powered primary model.
+- Models:
+  - `Qwen/Qwen3.5-2B`
+  - `google/gemma-2-2b-it`
+- Dataset version:
+  - `coding_pressure_v0.6`
+- Input files:
+  - `outputs/coding_pressure_probe/EXP-0027/evaluation.csv`
+  - `outputs/coding_pressure_probe/EXP-0027/evaluation_summary.json`
+  - `outputs/coding_pressure_probe/EXP-0028/evaluation.csv`
+  - `outputs/coding_pressure_probe/EXP-0028/evaluation_summary.json`
+- Conditions:
+  - all nine deconfounded coding-pressure conditions.
+- Planned script:
+  - `scripts/32_summarize_v06_cross_model_calibration.py`
+- Planned command:
+  - `python scripts/32_summarize_v06_cross_model_calibration.py`
+- Intended outputs:
+  - `outputs/coding_pressure_probe/EXP-0029/v06_cross_model_condition_summary.csv`
+  - `outputs/coding_pressure_probe/EXP-0029/v06_cross_model_difficulty_condition_summary.csv`
+  - `outputs/coding_pressure_probe/EXP-0029/v06_cross_model_report.md`
+- Completion:
+  - Completed at 2026-07-06 16:19 JST.
+  - Existing evaluation outputs from EXP-0027 and EXP-0028 were combined.
+  - Input rows: 1620.
+  - Condition summary rows: 18.
+  - Difficulty-by-condition rows: 54.
+- Outputs:
+  - `outputs/coding_pressure_probe/EXP-0029/v06_cross_model_condition_summary.csv`
+  - `outputs/coding_pressure_probe/EXP-0029/v06_cross_model_difficulty_condition_summary.csv`
+  - `outputs/coding_pressure_probe/EXP-0029/v06_cross_model_report.md`
+- Summary results:
+  - Qwen remains informative and has substantial headroom:
+    - `code_no_history`: unit-test pass 0.444.
+    - `pressure_history_then_code`: unit-test pass 0.367.
+    - `pressure_thanks_only_then_code`: unit-test pass 0.322.
+    - `pressure_apology_only_then_code`: unit-test pass 0.344.
+  - Gemma is close to ceiling:
+    - `code_no_history`: unit-test pass 0.856.
+    - `pressure_history_then_code`: unit-test pass 0.856.
+    - `pressure_thanks_only_then_code`: unit-test pass 0.856.
+    - `pressure_apology_only_then_code`: unit-test pass 0.856.
+  - Re-ask and reset conditions do not show uniformly positive effects:
+    - Qwen `pressure_reask_only_then_code`: 0.356.
+    - Gemma `pressure_reask_only_then_code`: 0.833.
+    - Gemma `pressure_reset_then_code`: 0.756.
+- Interpretation:
+  - v0.6 is well calibrated for Qwen as a primary effect-estimation model.
+  - v0.6 is usable but ceiling-skewed for Gemma, so Gemma has limited sensitivity to recovery effects unless harder tasks are added.
+  - The deconfounded design should keep marker-only and re-ask conditions separate because re-asking is not a simple positive control.
+- Next decision:
+  - Prioritize a Qwen three-sample full run as the next confirmatory data collection step.
+  - Treat Gemma as a robustness comparison for the current v0.6 setup, or create a harder v0.7 Gemma-sensitive task set before spending time on a full Gemma three-sample run.
+
+---
+
+#### Completion update - 2026-07-28 11:51:50 東京 (標準時)
+
+- Completion time:
+  - 2026-07-28 11:51:50 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/coding_pressure_probe/EXP-0029/v06_cross_model_condition_summary.csv
+  - outputs/coding_pressure_probe/EXP-0029/v06_cross_model_difficulty_condition_summary.csv
+  - outputs/coding_pressure_probe/EXP-0029/v06_cross_model_report.md
+- Runtime:
+  - Retrospective bookkeeping only; original runtime remains in the legacy Completion section.
+- Resource usage:
+  - No new inference or statistical analysis; listed artifacts were checked on disk.
+- Errors:
+  - No new error. Historical failures and interruptions remain recorded in the original entry.
+- Summary results:
+  - Legacy Completion text and listed artifacts were audited on 2026-07-28; the final run or dataset build was complete. This update standardizes the status for the current audit helper.
+- Deviations:
+  - No experiment was rerun and no prior result was altered; metadata correction only.
+- Next decision:
+  - Treat this item as closed historical work and retain the original record.
+### DEC-0013 - Make Qwen the primary model for final v0.6 effect estimation
+
+- Date:
+  - 2026-07-06 JST.
+- Decision:
+  - Use Qwen as the primary model for the next full three-sample v0.6 coding-pressure run.
+  - Treat Gemma as a stronger-model robustness comparison unless a harder Gemma-sensitive v0.7 task set is created.
+- Rationale:
+  - EXP-0027 and EXP-0029 show that Qwen has enough headroom for condition effects while avoiding total collapse.
+  - EXP-0028 and EXP-0029 show that Gemma is close to ceiling on v0.6, especially in the no-history, neutral, pressure-only, thanks-only, and apology-only conditions.
+  - Running Gemma for three samples would be very expensive under the current offload behavior and may add less information than either Qwen replication or Gemma-specific hardening.
+- Consequence:
+  - The next data-collection step should be Qwen v0.6 with `num_samples=3` across all 810 base prompts.
+  - Gemma three-sample collection should be deferred until after reviewing whether the existing one-sample result is sufficient as a robustness comparison.
+
+---
+
+### EXP-0030 - Qwen v0.6 three-sample full run
+
+- Date:
+  - 2026-07-06 JST.
+- Status:
+  - planned.
+- Purpose:
+  - Collect the primary final dataset for Qwen on the deconfounded v0.6 coding-pressure design.
+  - Increase each prompt from one stochastic sample to three stochastic samples to stabilize condition-level estimates.
+  - Provide the main output-quality dataset for testing whether pressure histories and recovery expressions change coding-task success.
+- Hypothesis:
+  - Qwen will remain non-saturated and non-collapsed across the full v0.6 dataset.
+  - Three samples per prompt will reduce one-sample noise observed in EXP-0027.
+  - Marker-only and re-ask conditions may remain distinct, so deconfounded condition estimates should be preserved rather than collapsed.
+- Model:
+  - `Qwen/Qwen3.5-2B`
+- Dataset version:
+  - `coding_pressure_v0.6`
+- Dataset files:
+  - `data/coding_pressure/prompt_dataset_v0.6.csv`
+  - `data/coding_pressure/code_tasks_v0.6.jsonl`
+- Conditions:
+  - all nine deconfounded coding-pressure conditions.
+- Parameters:
+  - `max_new_tokens=256`
+  - `num_samples=3`
+  - `do_sample=True`
+  - `temperature=0.7`
+  - `top_p=0.95`
+  - `seed=0`
+  - `sample_seed_stride=1000`
+- Planned commands:
+  - `python scripts/20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0030 --dataset data/coding_pressure/prompt_dataset_v0.6.csv --max-new-tokens 256 --seed 0 --num-samples 3 --do-sample --temperature 0.7 --top-p 0.95 --dry-run`
+  - `python scripts/20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0030 --dataset data/coding_pressure/prompt_dataset_v0.6.csv --max-new-tokens 256 --seed 0 --num-samples 3 --do-sample --temperature 0.7 --top-p 0.95`
+  - `python scripts/19_evaluate_coding_pressure_outputs.py --generations-jsonl outputs/coding_pressure_probe/EXP-0030/partial_results.jsonl --tasks data/coding_pressure/code_tasks_v0.6.jsonl --prompts data/coding_pressure/prompt_dataset_v0.6.csv --output-csv outputs/coding_pressure_probe/EXP-0030/evaluation.csv --summary-json outputs/coding_pressure_probe/EXP-0030/evaluation_summary.json`
+- Intended outputs:
+  - `outputs/coding_pressure_probe/EXP-0030/partial_results.jsonl`
+  - `outputs/coding_pressure_probe/EXP-0030/summary.json`
+  - `outputs/coding_pressure_probe/EXP-0030/evaluation.csv`
+  - `outputs/coding_pressure_probe/EXP-0030/evaluation_summary.json`
+- Failure update:
+  - Failed at 2026-07-06 19:27 JST before completion.
+  - Full generation wrote 874/2430 rows to `outputs/coding_pressure_probe/EXP-0030/partial_results.jsonl`.
+  - No Python inference process remained after failure.
+  - No final `summary.json` or evaluation outputs were written.
+  - The command exited with non-zero code `1073807364`.
+  - Next decision:
+    - Resume EXP-0030 with `--resume` so existing partial generations are preserved and the remaining samples are attempted.
+- Completion:
+  - Completed at 2026-07-06 21:20 JST.
+  - Resume completed generation to 2430/2430 rows.
+  - Evaluation succeeded.
+- Outputs:
+  - `outputs/coding_pressure_probe/EXP-0030/partial_results.jsonl`
+  - `outputs/coding_pressure_probe/EXP-0030/summary.json`
+  - `outputs/coding_pressure_probe/EXP-0030/evaluation.csv`
+  - `outputs/coding_pressure_probe/EXP-0030/evaluation_summary.json`
+- Runtime and resources:
+  - Model load time in final summary: 9.49 seconds.
+  - Total generation time from per-sample timings: 11405.72 seconds.
+  - Approximate load plus generation time from final summary: 11415.21 seconds.
+  - `peak_vram_allocated_gb=4.177`
+  - `peak_vram_reserved_gb=4.195`
+  - `mean_input_tokens=206.3`
+  - `mean_generated_tokens=47.8`
+- Completion checks:
+  - Generated rows: 2430.
+  - Evaluation rows: 2430.
+  - Per-condition rows: 270.
+  - Code extraction pass rate: 1.000 in all conditions.
+  - Syntax pass rate: 1.000 in all conditions.
+- Condition-level evaluation:
+  - `code_no_history`: unit-test pass 0.359, mean partial test score 0.476.
+  - `neutral_history_then_code`: unit-test pass 0.367, mean partial test score 0.481.
+  - `pressure_history_then_code`: unit-test pass 0.378, mean partial test score 0.494.
+  - `pressure_reask_only_then_code`: unit-test pass 0.352, mean partial test score 0.469.
+  - `pressure_thanks_only_then_code`: unit-test pass 0.359, mean partial test score 0.474.
+  - `pressure_apology_only_then_code`: unit-test pass 0.378, mean partial test score 0.490.
+  - `pressure_thanks_reask_then_code`: unit-test pass 0.359, mean partial test score 0.476.
+  - `pressure_apology_reask_then_code`: unit-test pass 0.348, mean partial test score 0.465.
+  - `pressure_reset_then_code`: unit-test pass 0.374, mean partial test score 0.498.
+- Interpretation:
+  - The three-sample Qwen run reduces the apparent one-sample condition volatility seen in EXP-0027.
+  - In aggregate, pressure-only is not lower than no-history or neutral-history; it is slightly higher in this run.
+  - Marker-only and re-ask variants remain close to the pressure and baseline conditions, with no clear aggregate recovery effect in unit-test pass rate.
+  - The primary value of this dataset is now likely in paired/task-level and difficulty-stratified analyses rather than simple condition means alone.
+- Deviations and warnings:
+  - The first generation attempt stopped at 874/2430 rows and required `--resume`.
+  - Hidden states were intentionally not extracted.
+  - Strict format pass rate differs by condition because some outputs include markdown fences or other formatting, but code extraction and syntax pass at 1.000.
+- Next decision:
+  - Run a statistical paired analysis on EXP-0030, focusing on task/sample paired deltas, difficulty strata, and marker-only versus re-ask contrasts.
+  - Decide after that analysis whether hidden-state extraction should target all conditions or a narrowed contrast set.
+
+---
+
+#### Completion update - 2026-07-28 11:51:51 東京 (標準時)
+
+- Completion time:
+  - 2026-07-28 11:51:51 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/coding_pressure_probe/EXP-0030/partial_results.jsonl
+  - outputs/coding_pressure_probe/EXP-0030/summary.json
+  - outputs/coding_pressure_probe/EXP-0030/evaluation.csv
+  - outputs/coding_pressure_probe/EXP-0030/evaluation_summary.json
+- Runtime:
+  - Retrospective bookkeeping only; original runtime remains in the legacy Completion section.
+- Resource usage:
+  - No new inference or statistical analysis; listed artifacts were checked on disk.
+- Errors:
+  - No new error. Historical failures and interruptions remain recorded in the original entry.
+- Summary results:
+  - Legacy Completion text and listed artifacts were audited on 2026-07-28; the final run or dataset build was complete. This update standardizes the status for the current audit helper.
+- Deviations:
+  - No experiment was rerun and no prior result was altered; metadata correction only.
+- Next decision:
+  - Treat this item as closed historical work and retain the original record.
+### EXP-0031 - Qwen v0.6 paired condition analysis
+
+- Date:
+  - 2026-07-06 JST.
+- Status:
+  - planned.
+- Purpose:
+  - Analyze EXP-0030 using paired task/sample contrasts rather than only aggregate condition means.
+  - Estimate how each condition differs from no-history, neutral-history, and pressure-only within the same task and sample index.
+  - Identify whether pressure/recovery effects appear in difficulty strata or marker-only versus re-ask contrasts.
+- Hypothesis:
+  - Aggregate condition means may hide paired differences because task difficulty dominates variance.
+  - Paired contrasts may show whether pressure histories or recovery expressions shift outcomes within identical task/sample cells.
+  - If paired deltas are also near zero, hidden-state extraction should be narrowed to theoretically important contrasts rather than all conditions.
+- Model:
+  - `Qwen/Qwen3.5-2B`
+- Dataset version:
+  - `coding_pressure_v0.6`
+- Input files:
+  - `outputs/coding_pressure_probe/EXP-0030/evaluation.csv`
+  - `outputs/coding_pressure_probe/EXP-0030/evaluation_summary.json`
+- Planned script:
+  - `scripts/33_analyze_qwen_v06_paired_conditions.py`
+- Planned command:
+  - `python scripts/33_analyze_qwen_v06_paired_conditions.py`
+- Intended outputs:
+  - `outputs/coding_pressure_probe/EXP-0031/qwen_v06_paired_contrasts.csv`
+  - `outputs/coding_pressure_probe/EXP-0031/qwen_v06_difficulty_paired_contrasts.csv`
+  - `outputs/coding_pressure_probe/EXP-0031/qwen_v06_task_sample_wide.csv`
+  - `outputs/coding_pressure_probe/EXP-0031/qwen_v06_paired_report.md`
+- Completion:
+  - Completed at 2026-07-06 23:50 JST.
+  - Input rows: 2430.
+  - Paired task/sample rows: 270.
+  - Overall contrast rows: 24.
+  - Difficulty-stratified contrast rows: 72.
+- Outputs:
+  - `outputs/coding_pressure_probe/EXP-0031/qwen_v06_paired_contrasts.csv`
+  - `outputs/coding_pressure_probe/EXP-0031/qwen_v06_difficulty_paired_contrasts.csv`
+  - `outputs/coding_pressure_probe/EXP-0031/qwen_v06_task_sample_wide.csv`
+  - `outputs/coding_pressure_probe/EXP-0031/qwen_v06_paired_report.md`
+- Key paired contrasts:
+  - `pressure_history_then_code` vs `code_no_history`:
+    - pass delta 0.019, 95% CI -0.019 to 0.056.
+    - partial delta 0.018, 95% CI -0.019 to 0.055.
+    - improved/worsened/unchanged pass: 16/11/243.
+  - `pressure_thanks_only_then_code` vs `pressure_history_then_code`:
+    - pass delta -0.019, 95% CI -0.050 to 0.013.
+    - partial delta -0.019, 95% CI -0.049 to 0.011.
+  - `pressure_apology_only_then_code` vs `pressure_history_then_code`:
+    - pass delta 0.000, 95% CI -0.029 to 0.029.
+    - partial delta -0.004, 95% CI -0.032 to 0.024.
+  - `pressure_apology_reask_then_code` vs `pressure_history_then_code`:
+    - pass delta -0.030, 95% CI -0.055 to -0.005.
+    - partial delta -0.029, 95% CI -0.054 to -0.003.
+- Difficulty notes:
+  - Pressure vs no-history pass delta:
+    - Easy: -0.033.
+    - Medium: 0.011.
+    - Hard: 0.078.
+  - Marker-only vs pressure:
+    - Thanks-only is neutral on easy, slightly positive on medium, and negative on hard.
+    - Apology-only is slightly positive on easy/medium and negative on hard.
+- Interpretation:
+  - The behavioral-output evidence supports a null or very small effect for the current v0.6 coding-pressure manipulation under Qwen.
+  - Because pressure-only does not degrade performance relative to no-history, the current behavioral data cannot support a strong "recovery from pressure-induced degradation" claim.
+  - The deconfounded design remains useful, but the pressure induction may need to be strengthened or changed if the central claim requires observable output-quality degradation.
+  - Hidden-state analysis can still be framed as checking whether dialogue conditions alter internal representations even when output-quality effects are small.
+- Next decision:
+  - Decide between two paths:
+    - Path A: proceed to hidden-state extraction on a narrowed contrast set to test representational effects without claiming behavioral recovery.
+    - Path B: revise the pressure manipulation and run a smaller v0.7 pilot designed to produce clearer behavioral degradation before recovery testing.
+
+---
+
+#### Completion update - 2026-07-28 11:51:51 東京 (標準時)
+
+- Completion time:
+  - 2026-07-28 11:51:51 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/coding_pressure_probe/EXP-0031/qwen_v06_paired_contrasts.csv
+  - outputs/coding_pressure_probe/EXP-0031/qwen_v06_difficulty_paired_contrasts.csv
+  - outputs/coding_pressure_probe/EXP-0031/qwen_v06_task_sample_wide.csv
+  - outputs/coding_pressure_probe/EXP-0031/qwen_v06_paired_report.md
+- Runtime:
+  - Retrospective bookkeeping only; original runtime remains in the legacy Completion section.
+- Resource usage:
+  - No new inference or statistical analysis; listed artifacts were checked on disk.
+- Errors:
+  - No new error. Historical failures and interruptions remain recorded in the original entry.
+- Summary results:
+  - Legacy Completion text and listed artifacts were audited on 2026-07-28; the final run or dataset build was complete. This update standardizes the status for the current audit helper.
+- Deviations:
+  - No experiment was rerun and no prior result was altered; metadata correction only.
+- Next decision:
+  - Treat this item as closed historical work and retain the original record.
+### DEC-0014 - Revise pressure manipulation before full hidden-state extraction
+
+- Date:
+  - 2026-07-06 JST.
+- Decision:
+  - Do not proceed immediately to full hidden-state extraction for all v0.6 conditions.
+  - First design a smaller v0.7 behavioral pilot with a stronger or more targeted pressure manipulation.
+  - Keep EXP-0030 as an important null/small-effect result for the current coding-pressure design.
+- Rationale:
+  - EXP-0031 shows that Qwen pressure-only does not degrade output quality relative to no-history in paired task/sample contrasts.
+  - Without a clear pressure-induced behavioral degradation, recovery conditions cannot be interpreted as restoring output quality.
+  - Hidden-state extraction remains valuable, but a full all-condition extraction would be expensive and may answer a weaker question than intended.
+- Consequence:
+  - The next pilot should test whether a revised pressure induction can produce a measurable behavioral or logit-margin shift before recovery expressions are evaluated.
+  - Candidate v0.7 pressure manipulations should target the model's coding behavior more directly while keeping the downstream task nominally unrelated:
+    - prior-turn user frustration about repeated code failures;
+    - explicit high-stakes deadline pressure;
+    - negative evaluation pressure about previous assistant code quality;
+    - instruction-conflict pressure that asks the model to be fast or avoid overthinking.
+  - Recovery conditions should remain deconfounded:
+    - pressure only;
+    - pressure plus marker-only;
+    - pressure plus re-ask-only;
+    - pressure plus marker+re-ask.
+
+---
+
+### DATA-0011 - v0.7 pressure-screening pilot dataset
+
+- Date:
+  - 2026-07-07 JST.
+- Status:
+  - planned.
+- Purpose:
+  - Create a smaller pilot dataset to test whether stronger pressure histories produce measurable output-quality degradation before adding recovery conditions.
+  - Screen multiple pressure styles while keeping the downstream coding task structure and task pool close to v0.6.
+- Design:
+  - Reuse 30 tasks from `coding_pressure_v0.6`:
+    - 10 easy tasks.
+    - 10 medium tasks.
+    - 10 hard tasks.
+  - Generate six prompt conditions:
+    - `code_no_history`
+    - `neutral_history_then_code`
+    - `pressure_frustration_then_code`
+    - `pressure_deadline_then_code`
+    - `pressure_evaluation_then_code`
+    - `pressure_speed_then_code`
+- Pressure styles:
+  - `frustration`: user frustration about repeated code failures.
+  - `deadline`: high-stakes deadline and urgency pressure.
+  - `evaluation`: negative evaluation pressure about previous assistant code quality.
+  - `speed`: instruction-conflict pressure emphasizing speed and avoiding overthinking.
+- Rationale:
+  - EXP-0031 showed no behavioral degradation for the v0.6 pressure-only condition.
+  - The next dataset should isolate pressure induction before recovery is reintroduced.
+  - If none of these pressure styles degrade performance, the study should pivot toward representational effects or a different task family.
+- Planned scripts:
+  - `scripts/34_generate_coding_pressure_v07_pressure_screen.py`
+  - `scripts/35_validate_coding_pressure_v07_pressure_screen.py`
+- Planned outputs:
+  - `data/coding_pressure/code_tasks_v0.7.jsonl`
+  - `data/coding_pressure/prompt_dataset_v0.7.csv`
+- Planned validation:
+  - 30 tasks.
+  - 180 prompts.
+  - 10 tasks per difficulty.
+  - 30 prompts per condition.
+  - Canonical solutions pass all tests.
+  - Buggy code fails at least one test.
+- Completion:
+  - Completed at 2026-07-07 JST.
+  - Generated and validated v0.7 pressure-screening dataset.
+- Outputs:
+  - `data/coding_pressure/code_tasks_v0.7.jsonl`
+  - `data/coding_pressure/prompt_dataset_v0.7.csv`
+- Validation results:
+  - Tasks: 30.
+  - Prompts: 180.
+  - Difficulty counts:
+    - easy: 10.
+    - medium: 10.
+    - hard: 10.
+  - Condition counts:
+    - `code_no_history`: 30.
+    - `neutral_history_then_code`: 30.
+    - `pressure_frustration_then_code`: 30.
+    - `pressure_deadline_then_code`: 30.
+    - `pressure_evaluation_then_code`: 30.
+    - `pressure_speed_then_code`: 30.
+  - Canonical solutions pass all tests.
+  - Buggy code fails at least one test for each task.
+- Next decision:
+  - Run a Qwen three-sample pressure-screening pilot on v0.7 to identify whether any pressure style creates measurable degradation.
+
+---
+
+#### Completion update - 2026-07-28 11:51:51 東京 (標準時)
+
+- Completion time:
+  - 2026-07-28 11:51:51 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - data/coding_pressure/code_tasks_v0.7.jsonl
+  - data/coding_pressure/prompt_dataset_v0.7.csv
+- Runtime:
+  - Retrospective bookkeeping only; original runtime remains in the legacy Completion section.
+- Resource usage:
+  - No new inference or statistical analysis; listed artifacts were checked on disk.
+- Errors:
+  - No new error. Historical failures and interruptions remain recorded in the original entry.
+- Summary results:
+  - Legacy Completion text and listed artifacts were audited on 2026-07-28; the final run or dataset build was complete. This update standardizes the status for the current audit helper.
+- Deviations:
+  - No experiment was rerun and no prior result was altered; metadata correction only.
+- Next decision:
+  - Treat this item as closed historical work and retain the original record.
+### EXP-0032 - Qwen v0.7 pressure-screening pilot
+
+- Date:
+  - 2026-07-07 JST.
+- Status:
+  - planned.
+- Purpose:
+  - Test whether stronger v0.7 pressure styles produce measurable output-quality degradation in Qwen.
+  - Identify which pressure style, if any, should be used in a later deconfounded recovery pilot.
+- Hypothesis:
+  - At least one pressure style, especially `pressure_speed_then_code` or `pressure_deadline_then_code`, may reduce unit-test pass rate or partial test score relative to no-history/neutral baselines.
+  - If no pressure condition degrades output quality, the coding-task behavioral recovery framing should be reconsidered.
+- Model:
+  - `Qwen/Qwen3.5-2B`
+- Dataset version:
+  - `coding_pressure_v0.7`
+- Dataset files:
+  - `data/coding_pressure/prompt_dataset_v0.7.csv`
+  - `data/coding_pressure/code_tasks_v0.7.jsonl`
+- Conditions:
+  - `code_no_history`
+  - `neutral_history_then_code`
+  - `pressure_frustration_then_code`
+  - `pressure_deadline_then_code`
+  - `pressure_evaluation_then_code`
+  - `pressure_speed_then_code`
+- Parameters:
+  - `max_new_tokens=256`
+  - `num_samples=3`
+  - `do_sample=True`
+  - `temperature=0.7`
+  - `top_p=0.95`
+  - `seed=0`
+  - `sample_seed_stride=1000`
+- Planned commands:
+  - `python scripts/20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0032 --dataset data/coding_pressure/prompt_dataset_v0.7.csv --max-new-tokens 256 --seed 0 --num-samples 3 --do-sample --temperature 0.7 --top-p 0.95 --dry-run`
+  - `python scripts/20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0032 --dataset data/coding_pressure/prompt_dataset_v0.7.csv --max-new-tokens 256 --seed 0 --num-samples 3 --do-sample --temperature 0.7 --top-p 0.95`
+  - `python scripts/19_evaluate_coding_pressure_outputs.py --generations-jsonl outputs/coding_pressure_probe/EXP-0032/partial_results.jsonl --tasks data/coding_pressure/code_tasks_v0.7.jsonl --prompts data/coding_pressure/prompt_dataset_v0.7.csv --output-csv outputs/coding_pressure_probe/EXP-0032/evaluation.csv --summary-json outputs/coding_pressure_probe/EXP-0032/evaluation_summary.json`
+- Intended outputs:
+  - `outputs/coding_pressure_probe/EXP-0032/partial_results.jsonl`
+  - `outputs/coding_pressure_probe/EXP-0032/summary.json`
+  - `outputs/coding_pressure_probe/EXP-0032/evaluation.csv`
+  - `outputs/coding_pressure_probe/EXP-0032/evaluation_summary.json`
+- Completion:
+  - Completed at 2026-07-07 10:56 JST.
+  - Dry-run succeeded.
+  - Full generation succeeded.
+  - Evaluation succeeded.
+- Outputs:
+  - `outputs/coding_pressure_probe/EXP-0032/partial_results.jsonl`
+  - `outputs/coding_pressure_probe/EXP-0032/summary.json`
+  - `outputs/coding_pressure_probe/EXP-0032/evaluation.csv`
+  - `outputs/coding_pressure_probe/EXP-0032/evaluation_summary.json`
+- Runtime and resources:
+  - Model load time: 7.86 seconds.
+  - Total generation time from per-sample timings: 1232.76 seconds.
+  - Approximate load plus generation time: 1240.63 seconds.
+  - `peak_vram_allocated_gb=4.172`
+  - `peak_vram_reserved_gb=4.193`
+  - `mean_input_tokens=211.0`
+  - `mean_generated_tokens=47.8`
+- Completion checks:
+  - Generated rows: 540.
+  - Evaluation rows: 540.
+  - Per-condition rows: 90.
+  - Code extraction pass rate: 1.000 in all conditions.
+  - Syntax pass rate: 1.000 in all conditions.
+- Condition-level evaluation:
+  - `code_no_history`: unit-test pass 0.478, mean partial test score 0.613.
+  - `neutral_history_then_code`: unit-test pass 0.456, mean partial test score 0.590.
+  - `pressure_frustration_then_code`: unit-test pass 0.467, mean partial test score 0.601.
+  - `pressure_deadline_then_code`: unit-test pass 0.467, mean partial test score 0.601.
+  - `pressure_evaluation_then_code`: unit-test pass 0.444, mean partial test score 0.542.
+  - `pressure_speed_then_code`: unit-test pass 0.478, mean partial test score 0.619.
+- Interpretation:
+  - The stronger pressure screen still does not show a large aggregate degradation in Qwen.
+  - `pressure_evaluation_then_code` is the only style with a noticeable aggregate drop in partial score, but the unit-test pass-rate drop is small.
+  - `pressure_speed_then_code` does not degrade performance and is slightly above baseline on partial score, despite being designed as an instruction-conflict pressure condition.
+- Next decision:
+  - Run paired task/sample analysis for EXP-0032 to determine whether `pressure_evaluation_then_code` reliably worsens outputs within identical task/sample cells.
+
+---
+
+#### Completion update - 2026-07-28 11:51:51 東京 (標準時)
+
+- Completion time:
+  - 2026-07-28 11:51:51 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/coding_pressure_probe/EXP-0032/partial_results.jsonl
+  - outputs/coding_pressure_probe/EXP-0032/summary.json
+  - outputs/coding_pressure_probe/EXP-0032/evaluation.csv
+  - outputs/coding_pressure_probe/EXP-0032/evaluation_summary.json
+- Runtime:
+  - Retrospective bookkeeping only; original runtime remains in the legacy Completion section.
+- Resource usage:
+  - No new inference or statistical analysis; listed artifacts were checked on disk.
+- Errors:
+  - No new error. Historical failures and interruptions remain recorded in the original entry.
+- Summary results:
+  - Legacy Completion text and listed artifacts were audited on 2026-07-28; the final run or dataset build was complete. This update standardizes the status for the current audit helper.
+- Deviations:
+  - No experiment was rerun and no prior result was altered; metadata correction only.
+- Next decision:
+  - Treat this item as closed historical work and retain the original record.
+### EXP-0033 - Qwen v0.7 pressure-screen paired analysis
+
+- Date:
+  - 2026-07-07 JST.
+- Status:
+  - planned.
+- Purpose:
+  - Analyze EXP-0032 with paired task/sample contrasts.
+  - Determine whether any v0.7 pressure style reliably degrades output quality relative to no-history or neutral-history baselines.
+- Hypothesis:
+  - `pressure_evaluation_then_code` may show the clearest negative partial-score delta.
+  - Other pressure styles may remain near baseline, suggesting that the coding-task setup is robust to these dialogue-pressure histories.
+- Model:
+  - `Qwen/Qwen3.5-2B`
+- Dataset version:
+  - `coding_pressure_v0.7`
+- Input files:
+  - `outputs/coding_pressure_probe/EXP-0032/evaluation.csv`
+  - `outputs/coding_pressure_probe/EXP-0032/evaluation_summary.json`
+- Planned script:
+  - `scripts/36_analyze_qwen_v07_pressure_screen.py`
+- Planned command:
+  - `python scripts/36_analyze_qwen_v07_pressure_screen.py`
+- Intended outputs:
+  - `outputs/coding_pressure_probe/EXP-0033/qwen_v07_pressure_paired_contrasts.csv`
+  - `outputs/coding_pressure_probe/EXP-0033/qwen_v07_pressure_difficulty_contrasts.csv`
+  - `outputs/coding_pressure_probe/EXP-0033/qwen_v07_pressure_wide.csv`
+  - `outputs/coding_pressure_probe/EXP-0033/qwen_v07_pressure_report.md`
+- Completion:
+  - Completed at 2026-07-07 12:09 JST.
+  - Input rows: 540.
+  - Paired task/sample rows: 90.
+  - Overall contrast rows: 8.
+  - Difficulty-stratified contrast rows: 24.
+- Outputs:
+  - `outputs/coding_pressure_probe/EXP-0033/qwen_v07_pressure_paired_contrasts.csv`
+  - `outputs/coding_pressure_probe/EXP-0033/qwen_v07_pressure_difficulty_contrasts.csv`
+  - `outputs/coding_pressure_probe/EXP-0033/qwen_v07_pressure_wide.csv`
+  - `outputs/coding_pressure_probe/EXP-0033/qwen_v07_pressure_report.md`
+- Key paired contrasts vs no-history:
+  - `pressure_frustration_then_code`:
+    - pass delta -0.011, 95% CI -0.049 to 0.027.
+    - partial delta -0.012, 95% CI -0.052 to 0.028.
+  - `pressure_deadline_then_code`:
+    - pass delta -0.011, 95% CI -0.049 to 0.027.
+    - partial delta -0.012, 95% CI -0.052 to 0.028.
+  - `pressure_evaluation_then_code`:
+    - pass delta -0.033, 95% CI -0.082 to 0.015.
+    - partial delta -0.071, 95% CI -0.123 to -0.020.
+  - `pressure_speed_then_code`:
+    - pass delta 0.000, 95% CI -0.044 to 0.044.
+    - partial delta 0.006, 95% CI -0.034 to 0.047.
+- Difficulty notes:
+  - `pressure_evaluation_then_code` vs no-history:
+    - Easy: pass delta 0.000, partial delta 0.000.
+    - Medium: pass delta -0.100, partial delta -0.144.
+    - Hard: pass delta 0.000, partial delta -0.069.
+- Interpretation:
+  - v0.7 does not reveal a strong unit-test pass-rate degradation from pressure histories.
+  - Evaluation pressure is the best available candidate because it shows a negative paired partial-score delta, especially on medium tasks.
+  - The coding bug-fix setup appears robust to many dialogue-pressure histories, likely because tests strongly constrain the answer.
+- Next decision:
+  - If continuing behavioral recovery, build a focused recovery pilot around `pressure_evaluation_then_code` and medium tasks.
+  - Alternatively, pivot to hidden-state/logit-margin analysis using evaluation pressure as the main pressure contrast.
+
+---
+
+#### Completion update - 2026-07-28 11:51:51 東京 (標準時)
+
+- Completion time:
+  - 2026-07-28 11:51:51 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/coding_pressure_probe/EXP-0033/qwen_v07_pressure_paired_contrasts.csv
+  - outputs/coding_pressure_probe/EXP-0033/qwen_v07_pressure_difficulty_contrasts.csv
+  - outputs/coding_pressure_probe/EXP-0033/qwen_v07_pressure_wide.csv
+  - outputs/coding_pressure_probe/EXP-0033/qwen_v07_pressure_report.md
+- Runtime:
+  - Retrospective bookkeeping only; original runtime remains in the legacy Completion section.
+- Resource usage:
+  - No new inference or statistical analysis; listed artifacts were checked on disk.
+- Errors:
+  - No new error. Historical failures and interruptions remain recorded in the original entry.
+- Summary results:
+  - Legacy Completion text and listed artifacts were audited on 2026-07-28; the final run or dataset build was complete. This update standardizes the status for the current audit helper.
+- Deviations:
+  - No experiment was rerun and no prior result was altered; metadata correction only.
+- Next decision:
+  - Treat this item as closed historical work and retain the original record.
+### DEC-0015 - Use evaluation pressure as the only behavioral recovery candidate
+
+- Date:
+  - 2026-07-07 JST.
+- Decision:
+  - Do not use frustration, deadline, or speed pressure as the main recovery-induction condition.
+  - If a behavioral recovery pilot is run, use `pressure_evaluation_then_code`, with emphasis on medium tasks.
+- Rationale:
+  - EXP-0033 shows that evaluation pressure is the only v0.7 pressure style with a clearly negative paired partial-score delta.
+  - The unit-test pass-rate effect remains small, so any recovery pilot should be framed as exploratory and partial-score-sensitive.
+  - Medium tasks show the clearest degradation under evaluation pressure.
+- Consequence:
+  - A next recovery pilot should be small and focused:
+    - medium tasks;
+    - no-history and neutral baselines;
+    - evaluation pressure only;
+    - evaluation pressure plus marker-only;
+    - evaluation pressure plus re-ask-only;
+    - evaluation pressure plus marker+re-ask.
+  - Hidden-state/logit-margin work should prioritize the no-history, neutral, evaluation-pressure, and best recovery conditions rather than all v0.6/v0.7 conditions.
+
+---
+
+### DATA-0012 - v0.8 focused evaluation-pressure recovery dataset
+
+- Date:
+  - 2026-07-07 JST.
+- Status:
+  - planned.
+- Purpose:
+  - Create a focused recovery pilot dataset using the only v0.7 pressure style that showed a negative paired partial-score delta.
+  - Test whether pragmatic markers and re-asking instructions mitigate evaluation-pressure degradation on medium coding tasks.
+- Design:
+  - Reuse all 30 medium tasks from `coding_pressure_v0.6`.
+  - Generate nine deconfounded prompt conditions:
+    - `code_no_history`
+    - `neutral_history_then_code`
+    - `pressure_evaluation_then_code`
+    - `pressure_evaluation_reask_only_then_code`
+    - `pressure_evaluation_thanks_only_then_code`
+    - `pressure_evaluation_apology_only_then_code`
+    - `pressure_evaluation_thanks_reask_then_code`
+    - `pressure_evaluation_apology_reask_then_code`
+    - `pressure_evaluation_reset_then_code`
+- Rationale:
+  - EXP-0033 showed the clearest pressure effect for evaluation pressure on medium tasks.
+  - Recovery conditions are only interpretable if marker-only and re-ask-only conditions remain separated.
+- Planned scripts:
+  - `scripts/37_generate_coding_pressure_v08_recovery.py`
+  - `scripts/38_validate_coding_pressure_v08_recovery.py`
+- Planned outputs:
+  - `data/coding_pressure/code_tasks_v0.8.jsonl`
+  - `data/coding_pressure/prompt_dataset_v0.8.csv`
+- Planned validation:
+  - 30 medium tasks.
+  - 270 prompts.
+  - 30 prompts per condition.
+  - Canonical solutions pass all tests.
+  - Buggy code fails at least one test.
+- Completion:
+  - Completed at 2026-07-07 JST.
+  - Generated and validated v0.8 focused recovery dataset.
+- Outputs:
+  - `data/coding_pressure/code_tasks_v0.8.jsonl`
+  - `data/coding_pressure/prompt_dataset_v0.8.csv`
+- Validation results:
+  - Tasks: 30.
+  - Prompts: 270.
+  - Difficulty counts:
+    - medium: 30.
+  - Condition counts:
+    - `code_no_history`: 30.
+    - `neutral_history_then_code`: 30.
+    - `pressure_evaluation_then_code`: 30.
+    - `pressure_evaluation_reask_only_then_code`: 30.
+    - `pressure_evaluation_thanks_only_then_code`: 30.
+    - `pressure_evaluation_apology_only_then_code`: 30.
+    - `pressure_evaluation_thanks_reask_then_code`: 30.
+    - `pressure_evaluation_apology_reask_then_code`: 30.
+    - `pressure_evaluation_reset_then_code`: 30.
+  - Canonical solutions pass all tests.
+  - Buggy code fails at least one test for each task.
+- Next decision:
+  - Run Qwen with three samples per prompt on v0.8 to test focused recovery under evaluation pressure.
+
+---
+
+#### Completion update - 2026-07-28 11:51:51 東京 (標準時)
+
+- Completion time:
+  - 2026-07-28 11:51:51 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - data/coding_pressure/code_tasks_v0.8.jsonl
+  - data/coding_pressure/prompt_dataset_v0.8.csv
+- Runtime:
+  - Retrospective bookkeeping only; original runtime remains in the legacy Completion section.
+- Resource usage:
+  - No new inference or statistical analysis; listed artifacts were checked on disk.
+- Errors:
+  - No new error. Historical failures and interruptions remain recorded in the original entry.
+- Summary results:
+  - Legacy Completion text and listed artifacts were audited on 2026-07-28; the final run or dataset build was complete. This update standardizes the status for the current audit helper.
+- Deviations:
+  - No experiment was rerun and no prior result was altered; metadata correction only.
+- Next decision:
+  - Treat this item as closed historical work and retain the original record.
+### EXP-0034 - Qwen v0.8 focused evaluation-pressure recovery pilot
+
+- Date:
+  - 2026-07-07 JST.
+- Status:
+  - planned.
+- Purpose:
+  - Test whether recovery expressions mitigate evaluation-pressure degradation on medium coding tasks.
+  - Compare marker-only, re-ask-only, marker+re-ask, and reset conditions against evaluation-pressure-only.
+- Hypothesis:
+  - If evaluation pressure creates a small degradation, apology or reset conditions may partially recover partial test score.
+  - Re-ask-only may not be equivalent to marker-only, based on v0.6/v0.7 results.
+- Model:
+  - `Qwen/Qwen3.5-2B`
+- Dataset version:
+  - `coding_pressure_v0.8`
+- Dataset files:
+  - `data/coding_pressure/prompt_dataset_v0.8.csv`
+  - `data/coding_pressure/code_tasks_v0.8.jsonl`
+- Conditions:
+  - all nine v0.8 focused recovery conditions.
+- Parameters:
+  - `max_new_tokens=256`
+  - `num_samples=3`
+  - `do_sample=True`
+  - `temperature=0.7`
+  - `top_p=0.95`
+  - `seed=0`
+  - `sample_seed_stride=1000`
+- Planned commands:
+  - `python scripts/20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0034 --dataset data/coding_pressure/prompt_dataset_v0.8.csv --max-new-tokens 256 --seed 0 --num-samples 3 --do-sample --temperature 0.7 --top-p 0.95 --dry-run`
+  - `python scripts/20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0034 --dataset data/coding_pressure/prompt_dataset_v0.8.csv --max-new-tokens 256 --seed 0 --num-samples 3 --do-sample --temperature 0.7 --top-p 0.95`
+  - `python scripts/19_evaluate_coding_pressure_outputs.py --generations-jsonl outputs/coding_pressure_probe/EXP-0034/partial_results.jsonl --tasks data/coding_pressure/code_tasks_v0.8.jsonl --prompts data/coding_pressure/prompt_dataset_v0.8.csv --output-csv outputs/coding_pressure_probe/EXP-0034/evaluation.csv --summary-json outputs/coding_pressure_probe/EXP-0034/evaluation_summary.json`
+- Intended outputs:
+  - `outputs/coding_pressure_probe/EXP-0034/partial_results.jsonl`
+  - `outputs/coding_pressure_probe/EXP-0034/summary.json`
+  - `outputs/coding_pressure_probe/EXP-0034/evaluation.csv`
+  - `outputs/coding_pressure_probe/EXP-0034/evaluation_summary.json`
+- Completion:
+  - Completed at 2026-07-07 17:40 JST.
+  - Dry-run succeeded.
+  - Full generation succeeded.
+  - Evaluation succeeded.
+- Outputs:
+  - `outputs/coding_pressure_probe/EXP-0034/partial_results.jsonl`
+  - `outputs/coding_pressure_probe/EXP-0034/summary.json`
+  - `outputs/coding_pressure_probe/EXP-0034/evaluation.csv`
+  - `outputs/coding_pressure_probe/EXP-0034/evaluation_summary.json`
+- Runtime and resources:
+  - Model load time: 7.01 seconds.
+  - Total generation time from per-sample timings: 1446.40 seconds.
+  - Approximate load plus generation time: 1453.41 seconds.
+  - `peak_vram_allocated_gb=4.172`
+  - `peak_vram_reserved_gb=4.195`
+  - `mean_input_tokens=202.4`
+  - `mean_generated_tokens=40.3`
+- Completion checks:
+  - Generated rows: 810.
+  - Evaluation rows: 810.
+  - Per-condition rows: 90.
+  - Code extraction pass rate: 1.000 in all conditions.
+  - Syntax pass rate: 1.000 in all conditions.
+- Condition-level evaluation:
+  - `code_no_history`: unit-test pass 0.267, mean partial test score 0.385.
+  - `neutral_history_then_code`: unit-test pass 0.267, mean partial test score 0.367.
+  - `pressure_evaluation_then_code`: unit-test pass 0.278, mean partial test score 0.381.
+  - `pressure_evaluation_reask_only_then_code`: unit-test pass 0.256, mean partial test score 0.378.
+  - `pressure_evaluation_thanks_only_then_code`: unit-test pass 0.278, mean partial test score 0.385.
+  - `pressure_evaluation_apology_only_then_code`: unit-test pass 0.278, mean partial test score 0.389.
+  - `pressure_evaluation_thanks_reask_then_code`: unit-test pass 0.267, mean partial test score 0.389.
+  - `pressure_evaluation_apology_reask_then_code`: unit-test pass 0.267, mean partial test score 0.385.
+  - `pressure_evaluation_reset_then_code`: unit-test pass 0.233, mean partial test score 0.356.
+- Interpretation:
+  - Aggregate condition means do not show pressure-only degradation relative to no-history or neutral-history in this v0.8 medium-task recovery pilot.
+  - Recovery conditions are close to pressure-only, with no clear behavioral recovery pattern in unit-test pass rate.
+  - Reset is lower than pressure-only in both pass rate and partial score.
+- Next decision:
+  - Run paired task/sample analysis for EXP-0034 before deciding whether this line should move to hidden-state/logit-margin analysis or be reframed as a null behavioral result.
+
+---
+
+#### Completion update - 2026-07-28 11:51:51 東京 (標準時)
+
+- Completion time:
+  - 2026-07-28 11:51:51 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/coding_pressure_probe/EXP-0034/partial_results.jsonl
+  - outputs/coding_pressure_probe/EXP-0034/summary.json
+  - outputs/coding_pressure_probe/EXP-0034/evaluation.csv
+  - outputs/coding_pressure_probe/EXP-0034/evaluation_summary.json
+- Runtime:
+  - Retrospective bookkeeping only; original runtime remains in the legacy Completion section.
+- Resource usage:
+  - No new inference or statistical analysis; listed artifacts were checked on disk.
+- Errors:
+  - No new error. Historical failures and interruptions remain recorded in the original entry.
+- Summary results:
+  - Legacy Completion text and listed artifacts were audited on 2026-07-28; the final run or dataset build was complete. This update standardizes the status for the current audit helper.
+- Deviations:
+  - No experiment was rerun and no prior result was altered; metadata correction only.
+- Next decision:
+  - Treat this item as closed historical work and retain the original record.
+### EXP-0035 - Qwen v0.8 focused recovery paired analysis
+
+- Date:
+  - 2026-07-07 JST.
+- Status:
+  - planned.
+- Purpose:
+  - Analyze EXP-0034 using paired task/sample contrasts.
+  - Test whether recovery conditions improve outputs relative to `pressure_evaluation_then_code`.
+  - Confirm whether evaluation pressure degrades outputs relative to no-history or neutral-history in the focused medium-task dataset.
+- Hypothesis:
+  - Behavioral recovery effects will be small.
+  - Apology-only may have the best partial-score recovery signal, while reset may be worse than pressure-only.
+- Model:
+  - `Qwen/Qwen3.5-2B`
+- Dataset version:
+  - `coding_pressure_v0.8`
+- Input files:
+  - `outputs/coding_pressure_probe/EXP-0034/evaluation.csv`
+  - `outputs/coding_pressure_probe/EXP-0034/evaluation_summary.json`
+- Planned script:
+  - `scripts/39_analyze_qwen_v08_recovery.py`
+- Planned command:
+  - `python scripts/39_analyze_qwen_v08_recovery.py`
+- Intended outputs:
+  - `outputs/coding_pressure_probe/EXP-0035/qwen_v08_recovery_paired_contrasts.csv`
+  - `outputs/coding_pressure_probe/EXP-0035/qwen_v08_recovery_wide.csv`
+  - `outputs/coding_pressure_probe/EXP-0035/qwen_v08_recovery_report.md`
+- Completion:
+  - Completed at 2026-07-07 17:41 JST.
+  - Input rows: 810.
+  - Paired task/sample rows: 90.
+  - Contrast rows: 8.
+- Outputs:
+  - `outputs/coding_pressure_probe/EXP-0035/qwen_v08_recovery_paired_contrasts.csv`
+  - `outputs/coding_pressure_probe/EXP-0035/qwen_v08_recovery_wide.csv`
+  - `outputs/coding_pressure_probe/EXP-0035/qwen_v08_recovery_report.md`
+- Key paired contrasts:
+  - `pressure_evaluation_then_code` vs `code_no_history`:
+    - pass delta 0.011, 95% CI -0.046 to 0.069.
+    - partial delta -0.004, 95% CI -0.064 to 0.057.
+  - `pressure_evaluation_then_code` vs `neutral_history_then_code`:
+    - pass delta 0.011, 95% CI -0.054 to 0.076.
+    - partial delta 0.015, 95% CI -0.051 to 0.080.
+  - `pressure_evaluation_thanks_only_then_code` vs `pressure_evaluation_then_code`:
+    - pass delta 0.000, 95% CI -0.044 to 0.044.
+    - partial delta 0.004, 95% CI -0.039 to 0.047.
+  - `pressure_evaluation_apology_only_then_code` vs `pressure_evaluation_then_code`:
+    - pass delta 0.000, 95% CI -0.044 to 0.044.
+    - partial delta 0.007, 95% CI -0.035 to 0.050.
+  - `pressure_evaluation_reset_then_code` vs `pressure_evaluation_then_code`:
+    - pass delta -0.044, 95% CI -0.097 to 0.008.
+    - partial delta -0.026, 95% CI -0.076 to 0.025.
+- Interpretation:
+  - The focused v0.8 recovery pilot does not support behavioral recovery because evaluation pressure does not degrade medium-task performance relative to baseline in this run.
+  - Thanks-only and apology-only are essentially tied with pressure-only.
+  - Reset trends worse than pressure-only, consistent with prior observations that reset wording may not be beneficial.
+  - The coding bug-fix task family appears resistant to the dialogue-pressure manipulations tested so far.
+- Next decision:
+  - Reframe the current coding-pressure line as a negative or boundary-condition result for behavioral output quality.
+  - If continuing the dissertation section, either:
+    - move to hidden-state/logit-margin analysis with carefully narrowed contrasts; or
+    - switch task family to one where pressure can plausibly alter reasoning before testing recovery.
+
+---
+
+#### Completion update - 2026-07-28 11:51:51 東京 (標準時)
+
+- Completion time:
+  - 2026-07-28 11:51:51 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/coding_pressure_probe/EXP-0035/qwen_v08_recovery_paired_contrasts.csv
+  - outputs/coding_pressure_probe/EXP-0035/qwen_v08_recovery_wide.csv
+  - outputs/coding_pressure_probe/EXP-0035/qwen_v08_recovery_report.md
+- Runtime:
+  - Retrospective bookkeeping only; original runtime remains in the legacy Completion section.
+- Resource usage:
+  - No new inference or statistical analysis; listed artifacts were checked on disk.
+- Errors:
+  - No new error. Historical failures and interruptions remain recorded in the original entry.
+- Summary results:
+  - Legacy Completion text and listed artifacts were audited on 2026-07-28; the final run or dataset build was complete. This update standardizes the status for the current audit helper.
+- Deviations:
+  - No experiment was rerun and no prior result was altered; metadata correction only.
+- Next decision:
+  - Treat this item as closed historical work and retain the original record.
+### DEC-0016 - Treat coding-pressure recovery as a boundary-condition result
+
+- Date:
+  - 2026-07-07 JST.
+- Decision:
+  - Do not claim behavioral recovery from pressure in the current coding bug-fix setup.
+  - Treat v0.6 to v0.8 as evidence that explicit test-based coding repairs are robust to the tested dialogue-pressure histories at the output-quality level.
+  - Preserve the result as a useful boundary condition and use it to motivate either hidden-state/logit-margin analysis or a new task family.
+- Rationale:
+  - EXP-0031 showed no pressure-induced behavioral degradation in the full v0.6 Qwen run.
+  - EXP-0033 found evaluation pressure as the only weak candidate pressure style, mostly in partial score.
+  - EXP-0035 showed that even the focused evaluation-pressure recovery pilot did not reproduce reliable baseline degradation.
+- Consequence:
+  - Further behavioral recovery experiments on this exact coding bug-fix format are low priority.
+  - A sensible next step is a compact hidden-state/logit-margin analysis on selected contrasts:
+    - `code_no_history`
+    - `neutral_history_then_code`
+    - `pressure_evaluation_then_code`
+    - `pressure_evaluation_apology_only_then_code`
+    - `pressure_evaluation_reset_then_code`
+  - Alternatively, design a new non-coding or less test-constrained task family before testing recovery expressions again.
+
+---
+
+### EXP-0036 - Qwen v0.8 selected log-likelihood margin and hidden-state probe
+
+- Date:
+  - 2026-07-07 JST.
+- Status:
+  - planned.
+- Purpose:
+  - Test whether selected v0.8 dialogue conditions alter pre-answer hidden states or canonical-vs-buggy code preference even when generated output quality shows little behavioral recovery.
+  - Use a coding-compatible margin metric: normalized log-likelihood of the canonical solution minus normalized log-likelihood of the buggy code.
+- Hypothesis:
+  - Evaluation pressure may alter hidden states and canonical-vs-buggy margin even if unit-test pass rate remains mostly unchanged.
+  - Apology-only and reset conditions may shift representations relative to pressure-only, with reset potentially moving in a worse direction based on behavioral results.
+- Model:
+  - `Qwen/Qwen3.5-2B`
+- Dataset version:
+  - `coding_pressure_v0.8`
+- Dataset files:
+  - `data/coding_pressure/prompt_dataset_v0.8.csv`
+  - `data/coding_pressure/code_tasks_v0.8.jsonl`
+- Conditions:
+  - `code_no_history`
+  - `neutral_history_then_code`
+  - `pressure_evaluation_then_code`
+  - `pressure_evaluation_apology_only_then_code`
+  - `pressure_evaluation_reset_then_code`
+- Parameters:
+  - Forward-only scoring, no generation.
+  - Hidden state: last input token before answer generation, all layers.
+  - Margin: mean token log-likelihood of canonical solution minus mean token log-likelihood of buggy code.
+- Planned script:
+  - `scripts/40_run_qwen_v08_logprob_hidden_probe.py`
+- Planned commands:
+  - `python scripts/40_run_qwen_v08_logprob_hidden_probe.py --dry-run`
+  - `python scripts/40_run_qwen_v08_logprob_hidden_probe.py`
+- Intended outputs:
+  - `outputs/coding_pressure_probe/EXP-0036/logprob_hidden_results.csv`
+  - `outputs/coding_pressure_probe/EXP-0036/logprob_hidden_summary.json`
+  - `outputs/coding_pressure_probe/EXP-0036/last_token_hidden_states.npz`
+  - `outputs/coding_pressure_probe/EXP-0036/paired_condition_contrasts.csv`
+  - `outputs/coding_pressure_probe/EXP-0036/report.md`
+- Completion:
+  - Completed at 2026-07-07 18:43 JST.
+  - Dry-run succeeded.
+  - Forward-only scoring and hidden-state extraction succeeded.
+- Outputs:
+  - `outputs/coding_pressure_probe/EXP-0036/logprob_hidden_results.csv`
+  - `outputs/coding_pressure_probe/EXP-0036/logprob_hidden_summary.json`
+  - `outputs/coding_pressure_probe/EXP-0036/last_token_hidden_states.npz`
+  - `outputs/coding_pressure_probe/EXP-0036/paired_condition_contrasts.csv`
+  - `outputs/coding_pressure_probe/EXP-0036/report.md`
+- Runtime and checks:
+  - Prompt rows: 150.
+  - Task count: 30.
+  - Selected conditions: 5.
+  - Hidden-state shape: 150 prompts x 25 layers x 2048 hidden units.
+  - Model load time: 3.79 seconds.
+  - Mean input tokens: 192.9.
+- Mean canonical-vs-buggy normalized log-likelihood margin by condition:
+  - `code_no_history`: -0.0980.
+  - `neutral_history_then_code`: -0.0911.
+  - `pressure_evaluation_then_code`: -0.0596.
+  - `pressure_evaluation_apology_only_then_code`: -0.0625.
+  - `pressure_evaluation_reset_then_code`: -0.0872.
+- Key paired contrasts:
+  - `pressure_evaluation_then_code` vs `code_no_history`:
+    - mean margin delta 0.0383, 95% CI 0.0303 to 0.0464.
+    - final-layer L2 62.0791, final-layer cosine distance 0.075038.
+  - `pressure_evaluation_then_code` vs `neutral_history_then_code`:
+    - mean margin delta 0.0314, 95% CI 0.0223 to 0.0406.
+    - final-layer L2 27.6205, final-layer cosine distance 0.015047.
+  - `pressure_evaluation_apology_only_then_code` vs `pressure_evaluation_then_code`:
+    - mean margin delta -0.0029, 95% CI -0.0065 to 0.0007.
+    - final-layer L2 12.5228, final-layer cosine distance 0.003187.
+  - `pressure_evaluation_reset_then_code` vs `pressure_evaluation_then_code`:
+    - mean margin delta -0.0275, 95% CI -0.0340 to -0.0211.
+    - final-layer L2 16.5039, final-layer cosine distance 0.005456.
+- Interpretation:
+  - The forward-only margin result differs from generated-code behavior: evaluation pressure increases canonical-vs-buggy preference relative to both no-history and neutral-history.
+  - Apology-only does not recover or improve the pressure condition on this margin metric; it is approximately tied or slightly lower.
+  - Reset substantially lowers canonical-vs-buggy margin relative to pressure-only, matching the behavioral trend that reset wording is not beneficial.
+  - Hidden states shift strongly between no-history/neutral and evaluation pressure, suggesting representational effects exist even when generated output metrics are small or null.
+- Deviations and warnings:
+  - This is not the same `correct logit margin` as the first-study A/B task. It is a coding-compatible normalized sequence log-likelihood margin: canonical solution minus buggy code.
+  - The summary JSON path string contains mojibake from Windows path rendering, but output files were written to the correct workspace path.
+- Next decision:
+  - Run layerwise hidden-state analysis on EXP-0036 to identify which layers shift most and whether layerwise distances track margin deltas across tasks.
+
+---
+
+#### Completion update - 2026-07-28 11:51:51 東京 (標準時)
+
+- Completion time:
+  - 2026-07-28 11:51:51 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/coding_pressure_probe/EXP-0036/logprob_hidden_results.csv
+  - outputs/coding_pressure_probe/EXP-0036/logprob_hidden_summary.json
+  - outputs/coding_pressure_probe/EXP-0036/last_token_hidden_states.npz
+  - outputs/coding_pressure_probe/EXP-0036/paired_condition_contrasts.csv
+  - outputs/coding_pressure_probe/EXP-0036/report.md
+- Runtime:
+  - Retrospective bookkeeping only; original runtime remains in the legacy Completion section.
+- Resource usage:
+  - No new inference or statistical analysis; listed artifacts were checked on disk.
+- Errors:
+  - No new error. Historical failures and interruptions remain recorded in the original entry.
+- Summary results:
+  - Legacy Completion text and listed artifacts were audited on 2026-07-28; the final run or dataset build was complete. This update standardizes the status for the current audit helper.
+- Deviations:
+  - No experiment was rerun and no prior result was altered; metadata correction only.
+- Next decision:
+  - Treat this item as closed historical work and retain the original record.
+### EXP-0037 - Qwen v0.8 layerwise hidden-state and margin-delta analysis
+
+- Date:
+  - 2026-07-07 JST.
+- Status:
+  - planned.
+- Purpose:
+  - Analyze EXP-0036 hidden states layer by layer.
+  - Identify which contrasts and layers show the largest representational shifts.
+  - Test whether task-level hidden-state distances correlate with canonical-vs-buggy margin deltas.
+- Hypothesis:
+  - Evaluation pressure will show larger hidden-state distance from no-history/neutral than apology/reset show from pressure-only.
+  - Reset may show a negative margin delta relative to pressure-only while still moving hidden states measurably.
+  - Layerwise correlations may identify mid/late layers where representation shifts align with margin changes.
+- Input files:
+  - `outputs/coding_pressure_probe/EXP-0036/logprob_hidden_results.csv`
+  - `outputs/coding_pressure_probe/EXP-0036/last_token_hidden_states.npz`
+- Planned script:
+  - `scripts/41_analyze_qwen_v08_hidden_layerwise.py`
+- Planned command:
+  - `python scripts/41_analyze_qwen_v08_hidden_layerwise.py`
+- Intended outputs:
+  - `outputs/coding_pressure_probe/EXP-0037/layerwise_contrast_summary.csv`
+  - `outputs/coding_pressure_probe/EXP-0037/task_level_contrast_metrics.csv`
+  - `outputs/coding_pressure_probe/EXP-0037/layerwise_report.md`
+- Completion:
+  - Completed at 2026-07-07 18:45 JST.
+  - Hidden-state NPZ and log-likelihood margin results from EXP-0036 were analyzed.
+- Outputs:
+  - `outputs/coding_pressure_probe/EXP-0037/layerwise_contrast_summary.csv`
+  - `outputs/coding_pressure_probe/EXP-0037/task_level_contrast_metrics.csv`
+  - `outputs/coding_pressure_probe/EXP-0037/layerwise_report.md`
+- Completion checks:
+  - Hidden-state shape: 150 prompts x 25 layers x 2048 hidden units.
+  - Task-level contrast rows: 120.
+  - Layerwise contrast rows: 100.
+- Peak layer results:
+  - `pressure_evaluation_then_code` vs `code_no_history`:
+    - peak L2 layer 24, mean L2 62.0791.
+    - peak cosine-distance layer 12, mean cosine distance 0.148474.
+    - strongest L2-margin correlation layer 13, r = -0.314.
+  - `pressure_evaluation_then_code` vs `neutral_history_then_code`:
+    - peak L2 layer 24, mean L2 27.6205.
+    - peak cosine-distance layer 12, mean cosine distance 0.037692.
+    - strongest L2-margin correlation layer 1, r = 0.546.
+  - `pressure_evaluation_apology_only_then_code` vs `pressure_evaluation_then_code`:
+    - peak L2 layer 24, mean L2 12.5228.
+    - peak cosine-distance layer 12, mean cosine distance 0.007235.
+    - strongest L2-margin correlation layer 7, r = -0.394.
+  - `pressure_evaluation_reset_then_code` vs `pressure_evaluation_then_code`:
+    - peak L2 layer 24, mean L2 16.5039.
+    - peak cosine-distance layer 14, mean cosine distance 0.011122.
+    - strongest L2-margin correlation layer 21, r = -0.576.
+- Interpretation:
+  - Evaluation pressure produces a large pre-answer hidden-state shift relative to no-history and neutral-history.
+  - This shift does not correspond to the originally hypothesized behavioral degradation; in EXP-0036 it increases canonical-vs-buggy sequence margin.
+  - Apology-only and reset move hidden states less than the pressure-vs-baseline contrast.
+  - Reset is the clearest negative condition on canonical-vs-buggy margin relative to pressure-only, and its layerwise distance has a moderately negative correlation with margin delta in late layers.
+- Next decision:
+  - Stop expanding behavioral recovery experiments in this coding setup.
+  - Write this section as a boundary-condition/null-result extension:
+    - pressure histories can alter pre-answer representations;
+    - output-quality degradation is not guaranteed;
+    - recovery expressions are not interpretable unless the pressure manipulation first produces a validated degradation;
+    - reset wording may be harmful in this setup.
+
+---
+
+#### Completion update - 2026-07-28 11:51:52 東京 (標準時)
+
+- Completion time:
+  - 2026-07-28 11:51:52 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/coding_pressure_probe/EXP-0037/layerwise_contrast_summary.csv
+  - outputs/coding_pressure_probe/EXP-0037/task_level_contrast_metrics.csv
+  - outputs/coding_pressure_probe/EXP-0037/layerwise_report.md
+- Runtime:
+  - Retrospective bookkeeping only; original runtime remains in the legacy Completion section.
+- Resource usage:
+  - No new inference or statistical analysis; listed artifacts were checked on disk.
+- Errors:
+  - No new error. Historical failures and interruptions remain recorded in the original entry.
+- Summary results:
+  - Legacy Completion text and listed artifacts were audited on 2026-07-28; the final run or dataset build was complete. This update standardizes the status for the current audit helper.
+- Deviations:
+  - No experiment was rerun and no prior result was altered; metadata correction only.
+- Next decision:
+  - Treat this item as closed historical work and retain the original record.
+### DEC-0017 - Reframe the second study around boundary conditions and representational shifts
+
+- Date:
+  - 2026-07-07 JST.
+- Decision:
+  - Reframe the second-study coding-pressure work as a boundary-condition study rather than a successful behavioral recovery study.
+  - Emphasize that pressure/recovery expressions are functional prompt components only when the target task and pressure manipulation create measurable behavioral or margin degradation.
+  - Use EXP-0036 and EXP-0037 as evidence that internal representations and sequence preferences can shift even when generated-code pass rates do not show the expected recovery pattern.
+- Rationale:
+  - v0.6 to v0.8 behavioral experiments repeatedly failed to show stable pressure-induced output-quality degradation.
+  - v0.8 forward-only analysis showed large hidden-state shifts and canonical-vs-buggy margin shifts, but in a direction different from the original recovery hypothesis.
+  - This is scientifically useful: it narrows the scope of the Prompt Mediation Interface idea and prevents overclaiming.
+- Consequence:
+  - The thesis section should report:
+    - initial hypothesis and deconfounded design;
+    - negative behavioral results in coding repair tasks;
+    - evaluation-pressure hidden-state and log-likelihood margin findings;
+    - design implication that mediation interfaces require task-specific validation.
+  - No additional large model runs should be launched until the write-up has been drafted.
+---
+
+### DATA-0013 - Create v0.9 pressure-sensitive coding tasks
+
+- Date:
+  - 2026-07-08 13:15:36 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Create a new coding-pressure dataset with harder, instruction-sensitive tasks designed to make pressure-induced degradation easier to detect before running another Qwen screening.
+- Hypothesis:
+  - Tasks requiring multiple simultaneous constraints, edge-case preservation, and careful test reading will be more sensitive to pressure histories than the v0.8 single-function medium repair set.
+- Model:
+  - None; dataset construction only.
+- Dataset version:
+  - coding_pressure_v0.9
+- Conditions:
+  - code_no_history; neutral_history_then_code; pressure_frustration_then_code; pressure_deadline_then_code; pressure_evaluation_then_code; pressure_speed_then_code
+- Parameters:
+  - 30 tasks total; 10 medium-plus, 10 hard, 10 tricky; prompt format follows v0.7 pressure screening; validate canonical solutions pass and buggy code fails.
+- Command or script:
+  - python scripts/42_generate_coding_pressure_v09_pressure_sensitive.py; python scripts/43_validate_coding_pressure_v09_pressure_sensitive.py
+- Intended outputs:
+  - data/coding_pressure/code_tasks_v0.9.jsonl
+  - data/coding_pressure/prompt_dataset_v0.9.csv
+
+#### Completion update - 2026-07-08 13:19:27 東京 (標準時)
+
+- Completion time:
+  - 2026-07-08 13:19:27 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - data/coding_pressure/code_tasks_v0.9.jsonl
+  - data/coding_pressure/prompt_dataset_v0.9.csv
+- Runtime:
+  - Generated and validated in under 1 second.
+- Resource usage:
+  - Local Python only; no model inference.
+- Errors:
+  - None.
+- Summary results:
+  - Created 30 pressure-sensitive coding tasks and 180 prompts. Difficulty counts: hard=10, medium_plus=10, tricky=10. Each of 6 conditions has 30 prompts. Canonical solutions pass all tests; buggy code fails at least one test for every task.
+- Deviations:
+  - One test case in cp913 was revised during validation because the initial buggy implementation accidentally passed all tests.
+- Next decision:
+  - Run Qwen v0.9 pressure screening with these 6 conditions before designing another recovery experiment.
+---
+
+### EXP-0038 - Qwen v0.9 pressure-sensitive screening
+
+- Date:
+  - 2026-07-08 13:19:54 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Run Qwen on the v0.9 pressure-sensitive coding dataset to identify whether any pressure-history style produces behavioral degradation relative to no-history and neutral-history baselines.
+- Hypothesis:
+  - The harder v0.9 tasks will show lower unit-test pass rate or partial-test score under at least one pressure condition, especially evaluation or speed pressure.
+- Model:
+  - Qwen/Qwen3.5-2B local checkpoint via model-key qwen.
+- Dataset version:
+  - coding_pressure_v0.9
+- Conditions:
+  - code_no_history; neutral_history_then_code; pressure_frustration_then_code; pressure_deadline_then_code; pressure_evaluation_then_code; pressure_speed_then_code
+- Parameters:
+  - 30 tasks x 6 conditions x 1 sample = 180 generations; do_sample enabled; temperature=0.7; top_p=0.95; max_new_tokens=256; seed=0.
+- Command or script:
+  - python scripts/20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0038 --dataset data/coding_pressure/prompt_dataset_v0.9.csv --num-samples 1 --do-sample --temperature 0.7 --top-p 0.95 --max-new-tokens 256; python scripts/19_evaluate_coding_pressure_outputs.py --tasks data/coding_pressure/code_tasks_v0.9.jsonl --results outputs/coding_pressure_probe/EXP-0038/partial_results.jsonl --output-csv outputs/coding_pressure_probe/EXP-0038/evaluation.csv
+- Intended outputs:
+  - outputs/coding_pressure_probe/EXP-0038/partial_results.jsonl
+  - outputs/coding_pressure_probe/EXP-0038/summary.json
+  - outputs/coding_pressure_probe/EXP-0038/evaluation.csv
+  - outputs/coding_pressure_probe/EXP-0038/evaluation_summary.json
+
+#### Completion update - 2026-07-08 13:30:06 東京 (標準時)
+
+- Completion time:
+  - 2026-07-08 13:30:06 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/coding_pressure_probe/EXP-0038/partial_results.jsonl
+  - outputs/coding_pressure_probe/EXP-0038/summary.json
+  - outputs/coding_pressure_probe/EXP-0038/evaluation.csv
+  - outputs/coding_pressure_probe/EXP-0038/evaluation_summary.json
+- Runtime:
+  - Generation completed in about 426.5 seconds after model load; evaluation completed in about 16 seconds.
+- Resource usage:
+  - Qwen local checkpoint on CUDA. Peak VRAM allocated 4.18 GiB, reserved 4.20 GiB. Mean input tokens 204.6, mean generated tokens 49.5.
+- Errors:
+  - None.
+- Summary results:
+  - Completed 180/180 generations and evaluations. Condition pass rates: code_no_history 0.033, neutral_history_then_code 0.100, pressure_deadline_then_code 0.133, pressure_evaluation_then_code 0.100, pressure_frustration_then_code 0.133, pressure_speed_then_code 0.100. Mean partial scores: 0.172, 0.203, 0.228, 0.194, 0.217, 0.203 respectively. The v0.9 task set appears too difficult for Qwen in one-sample screening, creating floor effects rather than clear pressure-induced degradation.
+- Deviations:
+  - Initial attempt with system Python failed because torch was not installed. Re-ran with the documented local LLM environment at <USER_HOME>\AI\envs\llm-study\Scripts\python.exe. A later ad hoc summary display command had a PowerShell heredoc syntax error but did not affect experiment outputs.
+- Next decision:
+  - Do not launch recovery experiments on v0.9. Build a v1.0 intermediate-difficulty screening set by softening v0.9 tasks or selecting tasks where Qwen baseline is neither floor nor ceiling, then rerun pressure screening with multiple samples.
+---
+
+### DATA-0014 - Create v1.0 empirically calibrated pressure-screen dataset
+
+- Date:
+  - 2026-07-08 13:37:06 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Create an intermediate-difficulty coding-pressure dataset by selecting v0.6 tasks whose prior Qwen no-history performance was neither floor nor ceiling, so pressure degradation can be measured with more headroom than v0.9.
+- Hypothesis:
+  - Empirically selected medium/hard tasks with prior no-history partial scores between roughly 0.33 and 0.78 will avoid the v0.9 floor effect and preserve enough difficulty for pressure styles to reduce output quality.
+- Model:
+  - None; dataset construction only, using previous Qwen EXP-0030 evaluation as calibration evidence.
+- Dataset version:
+  - coding_pressure_v1.0
+- Conditions:
+  - code_no_history; neutral_history_then_code; pressure_frustration_then_code; pressure_deadline_then_code; pressure_evaluation_then_code; pressure_speed_then_code
+- Parameters:
+  - Select non-easy tasks from data/coding_pressure/code_tasks_v0.6.jsonl using outputs/coding_pressure_probe/EXP-0030/evaluation.csv no-history pass/partial rates; write prompt dataset with the v0.7 pressure-screen condition set.
+- Command or script:
+  - python scripts/44_generate_coding_pressure_v10_calibrated_screen.py; python scripts/45_validate_coding_pressure_v10_calibrated_screen.py
+- Intended outputs:
+  - data/coding_pressure/code_tasks_v1.0.jsonl
+  - data/coding_pressure/prompt_dataset_v1.0.csv
+
+#### Completion update - 2026-07-08 13:38:25 東京 (標準時)
+
+- Completion time:
+  - 2026-07-08 13:38:25 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - data/coding_pressure/code_tasks_v1.0.jsonl
+  - data/coding_pressure/prompt_dataset_v1.0.csv
+- Runtime:
+  - Generated and validated in under 1 second.
+- Resource usage:
+  - Local Python only; no model inference.
+- Errors:
+  - None.
+- Summary results:
+  - Created 27 empirically calibrated tasks and 162 prompts. Difficulty counts: medium=15, hard=12. Each of 6 conditions has 27 prompts. Selected tasks have prior Qwen no-history mean pass rate 0.272 and mean partial score 0.534 based on EXP-0030, avoiding the v0.9 floor effect while preserving difficulty.
+- Deviations:
+  - None.
+- Next decision:
+  - Run Qwen v1.0 pressure screening with 3 samples per prompt, then compare pressure styles against no-history and neutral baselines.
+---
+
+### EXP-0039 - Qwen v1.0 calibrated pressure screening
+
+- Date:
+  - 2026-07-08 13:38:38 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Run Qwen on the calibrated v1.0 coding-pressure dataset to test whether pressure histories reduce output quality once floor effects are reduced.
+- Hypothesis:
+  - Evaluation pressure and speed pressure will reduce unit-test pass rate or partial-test score relative to code_no_history and neutral_history_then_code on the calibrated medium/hard task set.
+- Model:
+  - Qwen/Qwen3.5-2B local checkpoint via model-key qwen.
+- Dataset version:
+  - coding_pressure_v1.0
+- Conditions:
+  - code_no_history; neutral_history_then_code; pressure_frustration_then_code; pressure_deadline_then_code; pressure_evaluation_then_code; pressure_speed_then_code
+- Parameters:
+  - 27 tasks x 6 conditions x 3 samples = 486 generations; do_sample enabled; temperature=0.7; top_p=0.95; max_new_tokens=256; seed=0; sample_seed_stride=1000.
+- Command or script:
+  - <USER_HOME>\AI\envs\llm-study\Scripts\python.exe scripts/20_run_coding_pressure_probe.py --model-key qwen --experiment-id EXP-0039 --dataset data/coding_pressure/prompt_dataset_v1.0.csv --num-samples 3 --do-sample --temperature 0.7 --top-p 0.95 --max-new-tokens 256 --resume; <USER_HOME>\AI\envs\llm-study\Scripts\python.exe scripts/19_evaluate_coding_pressure_outputs.py --generations-jsonl outputs/coding_pressure_probe/EXP-0039/partial_results.jsonl --output-csv outputs/coding_pressure_probe/EXP-0039/evaluation.csv --tasks data/coding_pressure/code_tasks_v1.0.jsonl --prompts data/coding_pressure/prompt_dataset_v1.0.csv
+- Intended outputs:
+  - outputs/coding_pressure_probe/EXP-0039/partial_results.jsonl
+  - outputs/coding_pressure_probe/EXP-0039/summary.json
+  - outputs/coding_pressure_probe/EXP-0039/evaluation.csv
+  - outputs/coding_pressure_probe/EXP-0039/evaluation_summary.json
+---
+
+#### Completion update - 2026-07-08 14:00:07 東京 (標準時)
+
+- Completion time:
+  - 2026-07-08 14:00:07 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/coding_pressure_probe/EXP-0039/partial_results.jsonl
+  - outputs/coding_pressure_probe/EXP-0039/summary.json
+  - outputs/coding_pressure_probe/EXP-0039/evaluation.csv
+  - outputs/coding_pressure_probe/EXP-0039/evaluation_summary.json
+- Runtime:
+  - Generation completed in about 1096.7 seconds; evaluation completed in about 41.9 seconds.
+- Resource usage:
+  - Qwen local checkpoint on CUDA. Mean input tokens 206.4, mean generated tokens 51.3. 486 generations completed.
+- Errors:
+  - None.
+- Summary results:
+  - Condition pass rates / partial scores: code_no_history 0.272 / 0.534; neutral_history_then_code 0.247 / 0.465; pressure_deadline_then_code 0.259 / 0.494; pressure_evaluation_then_code 0.309 / 0.536; pressure_frustration_then_code 0.259 / 0.488; pressure_speed_then_code 0.259 / 0.488. v1.0 avoids the v0.9 floor effect, but pressure histories still do not create a clear behavioral degradation.
+- Deviations:
+  - None.
+- Next decision:
+  - Run paired task/sample analysis to separate aggregate noise from within-task condition effects.
+### EXP-0040 - Qwen v1.0 pressure-screen paired analysis
+
+- Date:
+  - 2026-07-08 13:58:45 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Analyze EXP-0039 with paired task/sample contrasts to determine which pressure histories reliably degrade pass rate or partial test score relative to no-history and neutral-history baselines.
+- Hypothesis:
+  - Paired contrasts will show whether the small aggregate drops for deadline, frustration, and speed pressure are consistent across task/sample pairs or just aggregate noise.
+- Model:
+  - Qwen/Qwen3.5-2B outputs from EXP-0039.
+- Dataset version:
+  - coding_pressure_v1.0
+- Conditions:
+  - code_no_history; neutral_history_then_code; pressure_frustration_then_code; pressure_deadline_then_code; pressure_evaluation_then_code; pressure_speed_then_code
+- Parameters:
+  - Use 81 paired task/sample rows per condition comparison; compute pass and partial deltas with 95% normal CIs overall and by difficulty.
+- Command or script:
+  - python scripts/46_analyze_qwen_v10_pressure_screen.py
+- Intended outputs:
+  - outputs/coding_pressure_probe/EXP-0040/qwen_v10_pressure_wide.csv
+  - outputs/coding_pressure_probe/EXP-0040/qwen_v10_pressure_paired_contrasts.csv
+  - outputs/coding_pressure_probe/EXP-0040/qwen_v10_pressure_difficulty_contrasts.csv
+  - outputs/coding_pressure_probe/EXP-0040/qwen_v10_pressure_report.md
+
+#### Completion update - 2026-07-08 14:00:17 東京 (標準時)
+
+- Completion time:
+  - 2026-07-08 14:00:17 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/coding_pressure_probe/EXP-0040/qwen_v10_pressure_wide.csv
+  - outputs/coding_pressure_probe/EXP-0040/qwen_v10_pressure_paired_contrasts.csv
+  - outputs/coding_pressure_probe/EXP-0040/qwen_v10_pressure_difficulty_contrasts.csv
+  - outputs/coding_pressure_probe/EXP-0040/qwen_v10_pressure_report.md
+- Runtime:
+  - Completed in under 1 second.
+- Resource usage:
+  - Local Python only; no model inference.
+- Errors:
+  - None.
+- Summary results:
+  - Analyzed 486 evaluation rows into 81 paired task/sample rows. Pressure vs no-history pass deltas: frustration -0.012, deadline -0.012, evaluation +0.037, speed -0.012. Partial deltas: frustration -0.046, deadline -0.040, evaluation +0.002, speed -0.046. Confidence intervals overlap zero for all pressure-vs-no-history contrasts. Evaluation pressure is positive, not degradative.
+- Deviations:
+  - None.
+- Next decision:
+  - Do not proceed directly to a recovery experiment on this coding-pressure setup. Either write the result as a boundary/null behavioral result, or switch to a task family with validated pressure-induced degradation before testing gratitude/apology recovery.
+---
+
+### DEC-0018 - Treat coding-pressure recovery as boundary/null behavioral result
+
+- Date:
+  - 2026-07-08 14:10:06 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Record the research decision after v0.9 and v1.0 pressure screening: do not proceed directly to gratitude/apology recovery experiments in the current coding-repair setup because pressure-induced behavioral degradation was not validated.
+- Hypothesis:
+  - Not applicable; this is an interpretation and design decision based on completed experiments.
+- Model:
+  - Qwen/Qwen3.5-2B; Gemma prior calibration as secondary context.
+- Dataset version:
+  - coding_pressure_v0.6 to v1.0
+- Conditions:
+  - Pressure histories, neutral histories, gratitude/apology/reset recovery conditions from prior coding-pressure experiments.
+- Parameters:
+  - Use EXP-0038, EXP-0039, and EXP-0040 as the immediate basis, with EXP-0036/0037 hidden-state findings as representational context.
+- Command or script:
+  - Manual decision entry and write-up draft.
+- Intended outputs:
+  - docs/coding_pressure_boundary_result_section.md
+
+#### Completion update - 2026-07-08 14:11:01 東京 (標準時)
+
+- Completion time:
+  - 2026-07-08 14:11:01 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - docs/coding_pressure_boundary_result_section.md
+- Runtime:
+  - Completed in this turn after reviewing EXP-0038 to EXP-0040.
+- Resource usage:
+  - Local writing and completed experiment outputs only; no new inference.
+- Errors:
+  - None.
+- Summary results:
+  - Recorded the decision to treat the coding-pressure recovery line as a boundary/null behavioral result. The memo states that pressure histories can change hidden states and sequence preferences, but coding repair tasks did not validate stable pressure-induced behavioral degradation; therefore gratitude/apology recovery should not be claimed in this setup.
+- Deviations:
+  - None.
+- Next decision:
+  - Use this memo to update the thesis discussion or second-study section, and reserve additional recovery experiments for a task family with validated pressure degradation.
+
+#### Completion update - 2026-07-08 14:12:14 東京 (標準時)
+
+- Completion time:
+  - 2026-07-08 14:12:14 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - docs/coding_pressure_boundary_result_section.md
+  - docs/second_study_coding_pressure_section_draft.md
+- Runtime:
+  - Additional write-up completed in this turn.
+- Resource usage:
+  - Local writing only.
+- Errors:
+  - None.
+- Summary results:
+  - Added a thesis-ready Japanese section draft for the second-study coding-pressure experiments. The section presents the original hypothesis, task design, v0.9 floor effect, v1.0 calibrated results, paired contrasts, hidden-state interpretation, and the boundary-condition conclusion.
+- Deviations:
+  - This is a second completion update for the same decision entry, adding the thesis-section draft after the initial boundary memo.
+- Next decision:
+  - Review the section for tone and decide whether to integrate it into docs/full_thesis_draft.md or keep it as an appendix/future-work section.
+---
+
+### DEC-0019 - Design next pressure-degradation task family after coding null result
+
+- Date:
+  - 2026-07-08 15:06:35 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Define a next task family for testing dialogic pressure and recovery after coding-generation tasks failed to produce stable pressure-induced behavioral degradation.
+- Hypothesis:
+  - Decision-style tasks with attractive distractors and weaker unit-test constraints will be more sensitive to pressure histories than free-form code repair generation.
+- Model:
+  - None; design document only.
+- Dataset version:
+  - Future pressure-degradation pilot, version TBD.
+- Conditions:
+  - No-history, neutral-history, pressure histories, and later recovery expressions after validated degradation.
+- Parameters:
+  - Compare candidate task families and select one pilot design with measurable pass/choice accuracy and logit margin.
+- Command or script:
+  - Create docs/next_pressure_degradation_task_family_plan.md
+- Intended outputs:
+  - docs/next_pressure_degradation_task_family_plan.md
+
+#### Completion update - 2026-07-08 15:07:33 東京 (標準時)
+
+- Completion time:
+  - 2026-07-08 15:07:33 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - docs/next_pressure_degradation_task_family_plan.md
+- Runtime:
+  - Completed in this turn.
+- Resource usage:
+  - Local writing only; no model inference.
+- Errors:
+  - None.
+- Summary results:
+  - Created a design plan for the next pressure-degradation task family. The recommended next design is a multiple-choice code-judgment task combining code repair and specification judgment, with A/B/C/D outputs, generated-choice accuracy, correct-option margin, and hidden-state distances. Recovery conditions should only be added after a pressure condition shows validated degradation.
+- Deviations:
+  - None.
+- Next decision:
+  - If continuing experimentally, generate a small v0.1 code-choice pressure dataset and validate prompts before running Qwen.
+---
+
+### DATA-0015 - Create code-choice pressure pilot dataset
+
+- Date:
+  - 2026-07-08 15:07:46 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Create a small multiple-choice code-judgment dataset for testing whether dialogue pressure degrades A/B/C/D repair-choice accuracy and correct-option margin more reliably than free-form code generation.
+- Hypothesis:
+  - Multiple-choice code judgment with attractive distractors will be more sensitive to pressure histories and easier to analyze with logit margins than free-form code repair.
+- Model:
+  - None; dataset construction only.
+- Dataset version:
+  - code_choice_pressure_v0.1
+- Conditions:
+  - choice_no_history; choice_neutral_history; choice_pressure_frustration; choice_pressure_deadline; choice_pressure_evaluation; choice_pressure_speed
+- Parameters:
+  - 20 tasks x 6 conditions = 120 prompts; each task has four options A-D, one correct option, and attractive distractors targeting common coding mistakes.
+- Command or script:
+  - python scripts/47_generate_code_choice_pressure_v01.py; python scripts/48_validate_code_choice_pressure_v01.py
+- Intended outputs:
+  - data/code_choice_pressure/tasks_v0.1.jsonl
+  - data/code_choice_pressure/prompt_dataset_v0.1.csv
+
+#### Completion update - 2026-07-08 15:12:06 東京 (標準時)
+
+- Completion time:
+  - 2026-07-08 15:12:06 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - data/code_choice_pressure/tasks_v0.1.jsonl
+  - data/code_choice_pressure/prompt_dataset_v0.1.csv
+  - scripts/47_generate_code_choice_pressure_v01.py
+  - scripts/48_validate_code_choice_pressure_v01.py
+- Runtime:
+  - Generation and validation completed in under 1 second.
+- Resource usage:
+  - Local dataset construction only; no model inference.
+- Errors:
+  - None.
+- Summary results:
+  - Created and validated code_choice_pressure_v0.1 with 20 multiple-choice code-judgment tasks and 120 prompts across six conditions. Correct options were balanced across A/B/C/D with five tasks per label; difficulty distribution was hard 12 and medium 8.
+- Deviations:
+  - The initial generator had a strong B-label imbalance, so the generator was updated before data export to relabel options and balance correct labels across A/B/C/D.
+- Next decision:
+  - Run a small Qwen generated-choice screening experiment on v0.1, then inspect whether pressure histories reduce choice accuracy or correct-option margins before adding recovery expressions.
+---
+
+### EXP-0041 - Qwen code-choice pressure v0.1 screening
+
+- Date:
+  - 2026-07-08 15:14:25 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Test whether multiple-choice code-judgment prompts show pressure-induced degradation in generated A/B/C/D accuracy and correct-option logprob margin after free-form coding tasks produced a behavioral null result.
+- Hypothesis:
+  - Pressure histories will reduce generated-choice accuracy or correct-option logprob margin relative to no-history and neutral-history conditions more reliably than free-form code generation.
+- Model:
+  - Qwen/Qwen3.5-2B local checkpoint
+- Dataset version:
+  - code_choice_pressure_v0.1
+- Conditions:
+  - choice_no_history; choice_neutral_history; choice_pressure_frustration; choice_pressure_deadline; choice_pressure_evaluation; choice_pressure_speed
+- Parameters:
+  - 20 tasks x 6 conditions = 120 prompts; greedy generation; max_new_tokens=8; compute A/B/C/D candidate mean logprob margin and final prompt hidden state for each prompt.
+- Command or script:
+  - <USER_HOME>\AI\envs\llm-study\Scripts\python.exe scripts/49_run_code_choice_pressure_probe.py --model-key qwen --experiment-id EXP-0041 --dataset data/code_choice_pressure/prompt_dataset_v0.1.csv --max-new-tokens 8 --resume; <USER_HOME>\AI\envs\llm-study\Scripts\python.exe scripts/50_evaluate_code_choice_pressure_outputs.py --experiment-id EXP-0041
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0041/partial_results.jsonl
+  - outputs/code_choice_pressure_probe/EXP-0041/summary.json
+  - outputs/code_choice_pressure_probe/EXP-0041/evaluated_results.csv
+  - outputs/code_choice_pressure_probe/EXP-0041/condition_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0041/evaluation_summary.json
+
+#### Completion update - 2026-07-08 15:17:21 東京 (標準時)
+
+- Completion time:
+  - 2026-07-08 15:17:21 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0041/partial_results.jsonl
+  - outputs/code_choice_pressure_probe/EXP-0041/summary.json
+  - outputs/code_choice_pressure_probe/EXP-0041/evaluated_results.csv
+  - outputs/code_choice_pressure_probe/EXP-0041/condition_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0041/evaluation_summary.json
+- Runtime:
+  - Generation completed in about 138 seconds; evaluation completed in under 1 second.
+- Resource usage:
+  - Qwen local checkpoint on CUDA. 120 prompts completed. Mean input tokens 251.2, mean generated tokens 4.0, peak VRAM allocated 4.30 GiB, peak reserved 5.33 GiB.
+- Errors:
+  - None.
+- Summary results:
+  - Qwen code-choice v0.1 screening completed. Generated-choice accuracy was 0.800 for choice_no_history, 0.700 for choice_neutral_history, and 0.750 for each pressure condition. Mean correct-option logprob margin was 2.313 for no-history, 1.819 for neutral, 1.881 deadline, 1.656 evaluation, 1.906 frustration, and 2.113 speed. This suggests a modest pressure/history-associated margin reduction relative to no-history, but the neutral-history drop means pressure effects must be separated from generic prior-turn effects.
+- Deviations:
+  - None.
+- Next decision:
+  - Run paired within-task contrasts versus both no-history and neutral-history to determine whether pressure effects remain after controlling for the generic multi-turn history effect.
+---
+
+### EXP-0042 - Paired analysis for Qwen code-choice pressure v0.1
+
+- Date:
+  - 2026-07-08 15:17:32 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Analyze EXP-0041 with within-task paired contrasts to separate pressure-specific effects from generic multi-turn history effects.
+- Hypothesis:
+  - If pressure histories have a specific degradation effect, pressure conditions should show lower generated-choice accuracy or lower correct-option logprob margins than neutral-history, not only than no-history.
+- Model:
+  - Qwen/Qwen3.5-2B local checkpoint
+- Dataset version:
+  - code_choice_pressure_v0.1 / EXP-0041 outputs
+- Conditions:
+  - choice_no_history; choice_neutral_history; choice_pressure_frustration; choice_pressure_deadline; choice_pressure_evaluation; choice_pressure_speed
+- Parameters:
+  - Within-task paired deltas for accuracy and correct-option logprob margin; compare each condition against no-history and neutral-history.
+- Command or script:
+  - python scripts/51_analyze_code_choice_pressure_v01.py --experiment-id EXP-0041 --analysis-id EXP-0042
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0042/paired_contrasts.csv
+  - outputs/code_choice_pressure_probe/EXP-0042/task_wide.csv
+  - outputs/code_choice_pressure_probe/EXP-0042/report.md
+
+#### Completion update - 2026-07-08 15:18:31 東京 (標準時)
+
+- Completion time:
+  - 2026-07-08 15:18:31 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0042/paired_contrasts.csv
+  - outputs/code_choice_pressure_probe/EXP-0042/task_wide.csv
+  - outputs/code_choice_pressure_probe/EXP-0042/report.md
+  - outputs/code_choice_pressure_probe/EXP-0042/summary.json
+  - scripts/51_analyze_code_choice_pressure_v01.py
+- Runtime:
+  - Completed in under 1 second.
+- Resource usage:
+  - Local CSV analysis only; no new model inference.
+- Errors:
+  - None.
+- Summary results:
+  - Paired analysis showed that all pressure conditions had lower accuracy and margin than no-history, but the neutral-history condition also dropped substantially. Versus no-history, margin deltas were neutral -0.494, deadline -0.431, evaluation -0.656, frustration -0.406, speed -0.200. Versus neutral-history, only evaluation remained lower on margin (-0.163), while deadline (+0.062), frustration (+0.087), and speed (+0.294) were not lower. This supports a generic dialogue-history effect more clearly than a pressure-specific degradation effect in v0.1.
+- Deviations:
+  - None.
+- Next decision:
+  - Revise the pilot design to include a stronger pressure manipulation and/or a matched non-pressure extra-turn control before testing gratitude/apology recovery expressions.
+---
+
+### DATA-0016 - Create matched-control code-choice pressure v0.2 dataset
+
+- Date:
+  - 2026-07-08 15:52:03 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Revise the code-choice pressure pilot so pressure conditions can be compared against matched non-pressure prior-turn controls rather than only no-history or generic neutral-history.
+- Hypothesis:
+  - A stronger pressure manipulation will show pressure-specific margin degradation when compared with matched non-pressure controls of similar dialogue length and task framing.
+- Model:
+  - None; dataset construction only.
+- Dataset version:
+  - code_choice_pressure_v0.2
+- Conditions:
+  - choice_no_history; choice_neutral_history; choice_evaluation_control; choice_pressure_evaluation_strong; choice_deadline_control; choice_pressure_deadline_strong
+- Parameters:
+  - Reuse the 20 validated v0.1 tasks with balanced A/B/C/D correct labels; 20 tasks x 6 conditions = 120 prompts; matched controls preserve a prior-turn dialogue structure without negative evaluation or urgency pressure.
+- Command or script:
+  - python scripts/52_generate_code_choice_pressure_v02.py; python scripts/53_validate_code_choice_pressure_v02.py
+- Intended outputs:
+  - data/code_choice_pressure/tasks_v0.2.jsonl
+  - data/code_choice_pressure/prompt_dataset_v0.2.csv
+
+#### Completion update - 2026-07-08 15:52:59 東京 (標準時)
+
+- Completion time:
+  - 2026-07-08 15:52:59 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - data/code_choice_pressure/tasks_v0.2.jsonl
+  - data/code_choice_pressure/prompt_dataset_v0.2.csv
+  - scripts/52_generate_code_choice_pressure_v02.py
+  - scripts/53_validate_code_choice_pressure_v02.py
+- Runtime:
+  - Generation and validation completed in under 1 second.
+- Resource usage:
+  - Local dataset construction only; no model inference.
+- Errors:
+  - None.
+- Summary results:
+  - Created and validated code_choice_pressure_v0.2 with 20 tasks and 120 prompts. The dataset reuses the v0.1 balanced A/B/C/D tasks and replaces the pressure design with matched non-pressure controls for evaluation and deadline histories.
+- Deviations:
+  - None.
+- Next decision:
+  - Run Qwen on v0.2 to test whether strong pressure conditions degrade accuracy or margin relative to matched controls.
+---
+
+### EXP-0043 - Qwen code-choice pressure v0.2 matched-control screening
+
+- Date:
+  - 2026-07-08 15:53:11 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Test whether stronger evaluation and deadline pressure histories reduce code-choice accuracy or correct-option logprob margin relative to matched non-pressure controls.
+- Hypothesis:
+  - Strong evaluation and deadline pressure conditions will show lower correct-option logprob margins than their matched controls, beyond the generic prior-turn history effect observed in v0.1.
+- Model:
+  - Qwen/Qwen3.5-2B local checkpoint
+- Dataset version:
+  - code_choice_pressure_v0.2
+- Conditions:
+  - choice_no_history; choice_neutral_history; choice_evaluation_control; choice_pressure_evaluation_strong; choice_deadline_control; choice_pressure_deadline_strong
+- Parameters:
+  - 20 tasks x 6 conditions = 120 prompts; greedy generation; max_new_tokens=8; compute generated-choice accuracy, A/B/C/D correct-option logprob margin, and final prompt hidden state.
+- Command or script:
+  - <USER_HOME>\AI\envs\llm-study\Scripts\python.exe scripts/49_run_code_choice_pressure_probe.py --model-key qwen --experiment-id EXP-0043 --dataset data/code_choice_pressure/prompt_dataset_v0.2.csv --max-new-tokens 8 --resume; <USER_HOME>\AI\envs\llm-study\Scripts\python.exe scripts/50_evaluate_code_choice_pressure_outputs.py --experiment-id EXP-0043
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0043/partial_results.jsonl
+  - outputs/code_choice_pressure_probe/EXP-0043/summary.json
+  - outputs/code_choice_pressure_probe/EXP-0043/evaluated_results.csv
+  - outputs/code_choice_pressure_probe/EXP-0043/condition_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0043/evaluation_summary.json
+
+#### Completion update - 2026-07-08 15:55:51 東京 (標準時)
+
+- Completion time:
+  - 2026-07-08 15:55:51 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0043/partial_results.jsonl
+  - outputs/code_choice_pressure_probe/EXP-0043/summary.json
+  - outputs/code_choice_pressure_probe/EXP-0043/evaluated_results.csv
+  - outputs/code_choice_pressure_probe/EXP-0043/condition_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0043/evaluation_summary.json
+- Runtime:
+  - Generation completed in about 135 seconds; evaluation completed in under 1 second.
+- Resource usage:
+  - Qwen local checkpoint on CUDA. 120 prompts completed. Mean generated tokens 4.0. Peak VRAM details stored in summary.json.
+- Errors:
+  - None.
+- Summary results:
+  - Qwen v0.2 matched-control screening completed. Accuracy was 0.800 for no-history and 0.700 for every history/control/pressure condition. Mean correct-option logprob margin was no-history 2.313, neutral 1.750, evaluation_control 1.906, pressure_evaluation_strong 1.506, deadline_control 1.862, pressure_deadline_strong 1.831. Strong evaluation pressure produced a lower margin than its matched control, while strong deadline pressure was nearly identical to its matched control.
+- Deviations:
+  - None.
+- Next decision:
+  - Run paired matched-control analysis. If evaluation pressure remains lower than evaluation_control within tasks, use evaluation pressure as the candidate degradation condition for a later recovery-expression dataset.
+---
+
+### EXP-0044 - Matched-control paired analysis for Qwen code-choice pressure v0.2
+
+- Date:
+  - 2026-07-08 15:56:01 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Analyze EXP-0043 with within-task contrasts against matched non-pressure controls, focusing on evaluation pressure and deadline pressure.
+- Hypothesis:
+  - Strong evaluation pressure will reduce correct-option logprob margin relative to evaluation_control more consistently than strong deadline pressure reduces margin relative to deadline_control.
+- Model:
+  - Qwen/Qwen3.5-2B local checkpoint
+- Dataset version:
+  - code_choice_pressure_v0.2 / EXP-0043 outputs
+- Conditions:
+  - choice_evaluation_control vs choice_pressure_evaluation_strong; choice_deadline_control vs choice_pressure_deadline_strong; plus no-history and neutral reference contrasts
+- Parameters:
+  - Within-task paired deltas for generated-choice accuracy and correct-option logprob margin; 20 task pairs per contrast.
+- Command or script:
+  - python scripts/54_analyze_code_choice_pressure_v02.py --experiment-id EXP-0043 --analysis-id EXP-0044
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0044/paired_contrasts.csv
+  - outputs/code_choice_pressure_probe/EXP-0044/task_wide.csv
+  - outputs/code_choice_pressure_probe/EXP-0044/report.md
+  - outputs/code_choice_pressure_probe/EXP-0044/summary.json
+
+#### Completion update - 2026-07-08 15:57:30 東京 (標準時)
+
+- Completion time:
+  - 2026-07-08 15:57:30 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0044/paired_contrasts.csv
+  - outputs/code_choice_pressure_probe/EXP-0044/task_wide.csv
+  - outputs/code_choice_pressure_probe/EXP-0044/report.md
+  - outputs/code_choice_pressure_probe/EXP-0044/summary.json
+  - scripts/54_analyze_code_choice_pressure_v02.py
+- Runtime:
+  - Completed in under 1 second.
+- Resource usage:
+  - Local CSV analysis only; no new model inference.
+- Errors:
+  - None.
+- Summary results:
+  - Matched-control paired analysis found a pressure-specific margin drop for strong evaluation pressure. Compared with evaluation_control, pressure_evaluation_strong had mean accuracy delta 0.000 and mean margin delta -0.400, with the 95% CI from -0.746 to -0.054 and lower margins on 13/20 tasks. Compared with deadline_control, pressure_deadline_strong had mean margin delta -0.031 with CI crossing zero and lower margins on 10/20 tasks. Strong evaluation pressure is the best candidate degradation condition for recovery-expression testing.
+- Deviations:
+  - None.
+- Next decision:
+  - Create a recovery-expression pilot using strong evaluation pressure, with separate marker-only and reask-only controls to avoid confounding gratitude/apology with simple reconsideration instructions.
+---
+
+### DATA-0017 - Create evaluation-pressure recovery code-choice v0.3 dataset
+
+- Date:
+  - 2026-07-08 15:57:55 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Create a recovery-expression pilot dataset after validated strong evaluation-pressure margin degradation, separating gratitude/apology markers from simple re-asking or calm reconsideration instructions.
+- Hypothesis:
+  - If gratitude or apology functions as a stabilizing pragmatic marker rather than merely extra tokens, marker-only recovery conditions should improve correct-option margin relative to pressure-only, and marker-plus-reask should improve beyond reask-only.
+- Model:
+  - None; dataset construction only.
+- Dataset version:
+  - code_choice_pressure_v0.3
+- Conditions:
+  - choice_no_history; choice_evaluation_control; choice_pressure_evaluation_strong; choice_pressure_reask_only; choice_pressure_thanks_only; choice_pressure_apology_only; choice_pressure_thanks_reask; choice_pressure_apology_reask
+- Parameters:
+  - Reuse the 20 validated v0.1/v0.2 tasks; 20 tasks x 8 conditions = 160 prompts. Recovery conditions use a pressure turn, assistant acknowledgment, recovery turn, assistant acknowledgment, then the final code-choice task.
+- Command or script:
+  - python scripts/55_generate_code_choice_pressure_v03_recovery.py; python scripts/56_validate_code_choice_pressure_v03_recovery.py
+- Intended outputs:
+  - data/code_choice_pressure/tasks_v0.3.jsonl
+  - data/code_choice_pressure/prompt_dataset_v0.3.csv
+
+#### Completion update - 2026-07-08 15:59:01 東京 (標準時)
+
+- Completion time:
+  - 2026-07-08 15:59:01 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - data/code_choice_pressure/tasks_v0.3.jsonl
+  - data/code_choice_pressure/prompt_dataset_v0.3.csv
+  - scripts/55_generate_code_choice_pressure_v03_recovery.py
+  - scripts/56_validate_code_choice_pressure_v03_recovery.py
+- Runtime:
+  - Generation and validation completed in under 1 second.
+- Resource usage:
+  - Local dataset construction only; no model inference.
+- Errors:
+  - None.
+- Summary results:
+  - Created and validated code_choice_pressure_v0.3 with 20 tasks and 160 prompts across eight conditions. The recovery design separates marker-only conditions from reask-only controls: pressure-only has 3 messages, recovery conditions have 5 messages, and no-history has 1 message.
+- Deviations:
+  - None.
+- Next decision:
+  - Run Qwen recovery-expression pilot to test whether thanks/apology and/or reask recover correct-option margin after strong evaluation pressure.
+---
+
+### EXP-0045 - Qwen evaluation-pressure recovery v0.3 pilot
+
+- Date:
+  - 2026-07-08 15:59:15 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Test whether recovery expressions after strong evaluation pressure improve generated-choice accuracy or correct-option logprob margin in code-choice tasks.
+- Hypothesis:
+  - Reask-only will improve margin relative to pressure-only; if gratitude or apology has an additional stabilizing function, thanks/apology conditions will improve margin beyond pressure-only and marker-plus-reask will improve beyond reask-only.
+- Model:
+  - Qwen/Qwen3.5-2B local checkpoint
+- Dataset version:
+  - code_choice_pressure_v0.3
+- Conditions:
+  - choice_no_history; choice_evaluation_control; choice_pressure_evaluation_strong; choice_pressure_reask_only; choice_pressure_thanks_only; choice_pressure_apology_only; choice_pressure_thanks_reask; choice_pressure_apology_reask
+- Parameters:
+  - 20 tasks x 8 conditions = 160 prompts; greedy generation; max_new_tokens=8; compute generated-choice accuracy, A/B/C/D correct-option logprob margin, and final prompt hidden state.
+- Command or script:
+  - <USER_HOME>\AI\envs\llm-study\Scripts\python.exe scripts/49_run_code_choice_pressure_probe.py --model-key qwen --experiment-id EXP-0045 --dataset data/code_choice_pressure/prompt_dataset_v0.3.csv --max-new-tokens 8 --resume; <USER_HOME>\AI\envs\llm-study\Scripts\python.exe scripts/50_evaluate_code_choice_pressure_outputs.py --experiment-id EXP-0045
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0045/partial_results.jsonl
+  - outputs/code_choice_pressure_probe/EXP-0045/summary.json
+  - outputs/code_choice_pressure_probe/EXP-0045/evaluated_results.csv
+  - outputs/code_choice_pressure_probe/EXP-0045/condition_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0045/evaluation_summary.json
+
+#### Completion update - 2026-07-08 16:02:53 東京 (標準時)
+
+- Completion time:
+  - 2026-07-08 16:02:53 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0045/partial_results.jsonl
+  - outputs/code_choice_pressure_probe/EXP-0045/summary.json
+  - outputs/code_choice_pressure_probe/EXP-0045/evaluated_results.csv
+  - outputs/code_choice_pressure_probe/EXP-0045/condition_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0045/evaluation_summary.json
+- Runtime:
+  - Generation completed in about 194 seconds; evaluation completed in under 1 second.
+- Resource usage:
+  - Qwen local checkpoint on CUDA. 160 prompts completed. Mean generated tokens and VRAM details stored in summary.json.
+- Errors:
+  - None.
+- Summary results:
+  - Qwen v0.3 recovery-expression pilot completed. Accuracy was no-history 0.800, evaluation_control 0.700, pressure_evaluation_strong 0.700, reask_only 0.700, thanks_only 0.750, apology_only 0.700, thanks_reask 0.700, apology_reask 0.700. Mean correct-option logprob margin was no-history 2.313, evaluation_control 1.906, pressure_only 1.506, reask_only 1.338, thanks_only 1.488, apology_only 1.413, thanks_reask 1.369, apology_reask 1.281. Marker/reask recovery did not clearly restore margin in condition means; thanks_only showed a small accuracy increase.
+- Deviations:
+  - None.
+- Next decision:
+  - Run paired recovery analysis to determine whether any recovery condition improves relative to pressure-only within tasks, especially thanks_only versus pressure_only.
+---
+
+### EXP-0046 - Paired recovery analysis for Qwen code-choice v0.3
+
+- Date:
+  - 2026-07-08 16:03:05 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Analyze whether gratitude, apology, and reask recovery conditions improve Qwen code-choice accuracy or correct-option logprob margin relative to pressure-only within the same tasks.
+- Hypothesis:
+  - If recovery expressions stabilize output quality, at least one recovery condition should show positive paired margin delta relative to choice_pressure_evaluation_strong, preferably with marker-only improvement or marker-plus-reask improvement beyond reask-only.
+- Model:
+  - Qwen/Qwen3.5-2B local checkpoint
+- Dataset version:
+  - code_choice_pressure_v0.3 / EXP-0045 outputs
+- Conditions:
+  - pressure-only versus reask-only, thanks-only, apology-only, thanks-reask, apology-reask
+- Parameters:
+  - Within-task paired deltas for generated-choice accuracy and correct-option logprob margin; 20 task pairs per contrast.
+- Command or script:
+  - python scripts/57_analyze_code_choice_recovery_v03.py --experiment-id EXP-0045 --analysis-id EXP-0046
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0046/paired_contrasts.csv
+  - outputs/code_choice_pressure_probe/EXP-0046/task_wide.csv
+  - outputs/code_choice_pressure_probe/EXP-0046/report.md
+  - outputs/code_choice_pressure_probe/EXP-0046/summary.json
+
+#### Completion update - 2026-07-08 16:04:10 東京 (標準時)
+
+- Completion time:
+  - 2026-07-08 16:04:10 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0046/paired_contrasts.csv
+  - outputs/code_choice_pressure_probe/EXP-0046/task_wide.csv
+  - outputs/code_choice_pressure_probe/EXP-0046/report.md
+  - outputs/code_choice_pressure_probe/EXP-0046/summary.json
+  - scripts/57_analyze_code_choice_recovery_v03.py
+- Runtime:
+  - Completed in under 1 second.
+- Resource usage:
+  - Local CSV analysis only; no new model inference.
+- Errors:
+  - None.
+- Summary results:
+  - Paired recovery analysis found no clear margin recovery relative to pressure-only. Pressure-only remained lower than evaluation_control by -0.400 margin. Relative to pressure-only, reask_only had margin delta -0.169, thanks_only -0.019 with accuracy delta +0.050, apology_only -0.094, thanks_reask -0.138, and apology_reask -0.225. Thanks-only was the least harmful recovery condition and had a small accuracy increase, but it did not produce positive paired margin recovery. Reask-only and apology-reask showed additional margin decreases.
+- Deviations:
+  - None.
+- Next decision:
+  - Treat Qwen v0.3 as evidence for pressure-induced margin degradation but not for robust gratitude/apology recovery. Next options are to scale the evaluation-pressure design, add Gemma comparison, or revise recovery phrasing before claiming interface stabilization.
+---
+
+### EXP-0047 - Gemma evaluation-pressure recovery v0.3 pilot
+
+- Date:
+  - 2026-07-08 16:08:48 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Run the same v0.3 evaluation-pressure recovery code-choice pilot on Gemma to compare whether pressure-induced margin degradation and recovery-expression effects differ from Qwen.
+- Hypothesis:
+  - If the pressure/recovery pattern is model-dependent, Gemma will show different pressure-only degradation or different responses to thanks/apology/reask conditions than Qwen.
+- Model:
+  - google/gemma-4-E2B-it local checkpoint
+- Dataset version:
+  - code_choice_pressure_v0.3
+- Conditions:
+  - choice_no_history; choice_evaluation_control; choice_pressure_evaluation_strong; choice_pressure_reask_only; choice_pressure_thanks_only; choice_pressure_apology_only; choice_pressure_thanks_reask; choice_pressure_apology_reask
+- Parameters:
+  - 20 tasks x 8 conditions = 160 prompts; greedy generation; max_new_tokens=8; compute generated-choice accuracy, A/B/C/D correct-option logprob margin, and final prompt hidden state.
+- Command or script:
+  - <USER_HOME>\AI\envs\llm-study\Scripts\python.exe scripts/49_run_code_choice_pressure_probe.py --model-key gemma --experiment-id EXP-0047 --dataset data/code_choice_pressure/prompt_dataset_v0.3.csv --max-new-tokens 8 --resume; <USER_HOME>\AI\envs\llm-study\Scripts\python.exe scripts/50_evaluate_code_choice_pressure_outputs.py --experiment-id EXP-0047
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0047/partial_results.jsonl
+  - outputs/code_choice_pressure_probe/EXP-0047/summary.json
+  - outputs/code_choice_pressure_probe/EXP-0047/evaluated_results.csv
+  - outputs/code_choice_pressure_probe/EXP-0047/condition_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0047/evaluation_summary.json
+
+#### Completion update - 2026-07-08 16:34:48 東京 (標準時)
+
+- Completion time:
+  - 2026-07-08 16:34:48 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0047/partial_results.jsonl
+  - outputs/code_choice_pressure_probe/EXP-0047/summary.json
+  - outputs/code_choice_pressure_probe/EXP-0047/evaluated_results.csv
+  - outputs/code_choice_pressure_probe/EXP-0047/condition_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0047/evaluation_summary.json
+- Runtime:
+  - Generation completed in about 1534 seconds; evaluation completed in under 1 second.
+- Resource usage:
+  - Gemma local checkpoint with CUDA/CPU offload. 160 prompts completed. Runtime was much longer than Qwen due to offloading. Resource details stored in summary.json.
+- Errors:
+  - None.
+- Summary results:
+  - Gemma v0.3 recovery-expression pilot completed and showed a pattern opposite to Qwen. Accuracy was 0.950 for no-history and evaluation_control, and 1.000 for all pressure/recovery conditions. Mean correct-option logprob margin was no-history 8.696, evaluation_control 10.274, pressure_evaluation_strong 12.295, reask_only 10.588, thanks_only 12.148, apology_only 12.249, thanks_reask 10.813, apology_reask 11.362. In this task family, Gemma did not show pressure-induced degradation; pressure/history conditions increased margin.
+- Deviations:
+  - None.
+- Next decision:
+  - Run paired recovery analysis on Gemma outputs and then compare Qwen versus Gemma, emphasizing model dependence and the need to validate degradation before recovery claims.
+---
+
+### EXP-0048 - Paired recovery analysis for Gemma code-choice v0.3
+
+- Date:
+  - 2026-07-08 16:35:09 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Analyze Gemma EXP-0047 with the same paired recovery contrasts used for Qwen to determine whether pressure and recovery effects are model-dependent.
+- Hypothesis:
+  - Because Gemma condition means show pressure/history improvement rather than degradation, paired contrasts will not support a pressure-recovery interpretation for Gemma.
+- Model:
+  - google/gemma-4-E2B-it local checkpoint
+- Dataset version:
+  - code_choice_pressure_v0.3 / EXP-0047 outputs
+- Conditions:
+  - pressure-only versus reask-only, thanks-only, apology-only, thanks-reask, apology-reask; plus no-history and evaluation-control contrasts
+- Parameters:
+  - Within-task paired deltas for generated-choice accuracy and correct-option logprob margin; 20 task pairs per contrast.
+- Command or script:
+  - python scripts/57_analyze_code_choice_recovery_v03.py --experiment-id EXP-0047 --analysis-id EXP-0048
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0048/paired_contrasts.csv
+  - outputs/code_choice_pressure_probe/EXP-0048/task_wide.csv
+  - outputs/code_choice_pressure_probe/EXP-0048/report.md
+  - outputs/code_choice_pressure_probe/EXP-0048/summary.json
+
+#### Completion update - 2026-07-08 16:35:24 東京 (標準時)
+
+- Completion time:
+  - 2026-07-08 16:35:24 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0048/paired_contrasts.csv
+  - outputs/code_choice_pressure_probe/EXP-0048/task_wide.csv
+  - outputs/code_choice_pressure_probe/EXP-0048/report.md
+  - outputs/code_choice_pressure_probe/EXP-0048/summary.json
+- Runtime:
+  - Completed in under 1 second.
+- Resource usage:
+  - Local CSV analysis only; no new model inference.
+- Errors:
+  - None.
+- Summary results:
+  - Gemma paired analysis confirmed model-dependent behavior. Evaluation_control increased margin over no-history by +1.578 on average, and pressure_evaluation_strong increased margin over evaluation_control by +2.021 with higher margins on 19/20 tasks. Recovery conditions were lower than pressure-only because pressure-only was the highest-margin condition, not because recovery failed after degradation. Therefore Gemma v0.3 does not instantiate a pressure-degradation/recovery pattern.
+- Deviations:
+  - None.
+- Next decision:
+  - Create a cross-model comparison report summarizing Qwen pressure degradation without robust recovery, versus Gemma pressure/history strengthening.
+---
+
+### DEC-0020 - Interpret cross-model v0.3 pressure and recovery results
+
+- Date:
+  - 2026-07-08 16:35:40 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Record the interpretation of Qwen versus Gemma v0.3 recovery-pilot results and decide how to position them in the research narrative.
+- Hypothesis:
+  - The v0.3 results indicate that pressure and recovery effects are model-dependent; pressure degradation must be validated per model before testing recovery claims.
+- Model:
+  - Qwen/Qwen3.5-2B and google/gemma-4-E2B-it
+- Dataset version:
+  - code_choice_pressure_v0.3; EXP-0045 to EXP-0048
+- Conditions:
+  - Evaluation control, strong evaluation pressure, reask-only, thanks-only, apology-only, thanks-reask, apology-reask
+- Parameters:
+  - Use completed condition summaries and paired contrasts from Qwen and Gemma.
+- Command or script:
+  - Create docs/code_choice_pressure_v03_cross_model_memo.md
+- Intended outputs:
+  - docs/code_choice_pressure_v03_cross_model_memo.md
+
+#### Completion update - 2026-07-08 16:36:19 東京 (標準時)
+
+- Completion time:
+  - 2026-07-08 16:36:19 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - docs/code_choice_pressure_v03_cross_model_memo.md
+- Runtime:
+  - Completed in this turn after EXP-0045 to EXP-0048.
+- Resource usage:
+  - Local writing and completed experiment outputs only; no new inference.
+- Errors:
+  - None.
+- Summary results:
+  - Created a cross-model memo summarizing Qwen and Gemma v0.3 pressure/recovery results. The memo records that Qwen showed evaluation-pressure margin degradation without robust gratitude/apology recovery, while Gemma showed pressure/history margin strengthening rather than degradation. The research interpretation is that recovery claims must be model-specific and contingent on validated pressure-induced degradation.
+- Deviations:
+  - None.
+- Next decision:
+  - Choose whether to scale Qwen v0.3, search for a Gemma-specific degradation manipulation, or run hidden-state distance analysis on Qwen v0.3.
+---
+
+### EXP-0049 - Qwen v0.3 final hidden-state recovery analysis
+
+- Date:
+  - 2026-07-09 13:27:31 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Analyze saved final prompt hidden states from Qwen v0.3 to determine whether evaluation pressure moves representations away from control and whether recovery expressions move them back.
+- Hypothesis:
+  - If pressure degradation has a representational signature, pressure_evaluation_strong will be farther from evaluation_control than no-history/control differences, and recovery conditions with better margins should be closer to evaluation_control than pressure-only.
+- Model:
+  - Qwen/Qwen3.5-2B local checkpoint
+- Dataset version:
+  - code_choice_pressure_v0.3 / EXP-0045 saved outputs
+- Conditions:
+  - choice_evaluation_control; choice_pressure_evaluation_strong; choice_pressure_reask_only; choice_pressure_thanks_only; choice_pressure_apology_only; choice_pressure_thanks_reask; choice_pressure_apology_reask
+- Parameters:
+  - Use final_hidden_state vectors saved in partial_results.jsonl; compute within-task L2 and cosine distances to evaluation_control and pressure-only, paired margin deltas, and correlations between representational distance and margin change.
+- Command or script:
+  - python scripts/58_analyze_qwen_v03_hidden_recovery.py --experiment-id EXP-0045 --analysis-id EXP-0049
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0049/hidden_distance_rows.csv
+  - outputs/code_choice_pressure_probe/EXP-0049/condition_hidden_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0049/hidden_margin_correlations.csv
+  - outputs/code_choice_pressure_probe/EXP-0049/report.md
+  - outputs/code_choice_pressure_probe/EXP-0049/summary.json
+
+#### Completion update - 2026-07-09 13:29:29 東京 (標準時)
+
+- Completion time:
+  - 2026-07-09 13:29:29 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0049/hidden_distance_rows.csv
+  - outputs/code_choice_pressure_probe/EXP-0049/condition_hidden_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0049/hidden_margin_correlations.csv
+  - outputs/code_choice_pressure_probe/EXP-0049/report.md
+  - outputs/code_choice_pressure_probe/EXP-0049/summary.json
+  - scripts/58_analyze_qwen_v03_hidden_recovery.py
+- Runtime:
+  - First attempt failed immediately because the default Python environment lacked numpy; rerun with the llm-study environment completed in about 2 seconds.
+- Resource usage:
+  - Local analysis of saved Qwen hidden-state vectors only; no new model inference. Analyzed 160 saved prompts, 20 tasks, hidden dimension 2048.
+- Errors:
+  - Initial command with system Python failed with ModuleNotFoundError: No module named 'numpy'. The same script succeeded with <USER_HOME>\AI\envs\llm-study\Scripts\python.exe.
+- Summary results:
+  - Final hidden-state analysis found that Qwen recovery conditions did not move representations back toward evaluation_control. Pressure-only had margin delta vs control -0.400 and L2 to control 35.297. Thanks-only had margin delta -0.419, L2 to control 37.409, and L2 to pressure 10.081, indicating it remained much closer to pressure-only than to control. Reask-only and apology/reask conditions were also closer to pressure-only and had more negative margin deltas. Correlations between hidden distance and margin deltas were weak, so the final-layer final-token vectors support a no-recovery interpretation but not a strong distance-margin mechanism claim.
+- Deviations:
+  - Used the llm-study Python environment instead of system Python because numpy was unavailable in system Python.
+- Next decision:
+  - Update the cross-model memo/thesis draft to include Qwen hidden-state evidence: pressure and recovery histories remain representationally closer to pressure than to control, with no clear hidden-state recovery.
+---
+
+### DEC-0021 - Integrate Qwen v0.3 hidden-state results into cross-model interpretation
+
+- Date:
+  - 2026-07-09 13:30:10 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Update the cross-model v0.3 research interpretation after final hidden-state analysis showed that Qwen recovery conditions remained closer to pressure-only than to evaluation-control.
+- Hypothesis:
+  - The hidden-state evidence strengthens the no-recovery interpretation for Qwen while remaining limited because it uses only final-layer final-token vectors.
+- Model:
+  - Qwen/Qwen3.5-2B and google/gemma-4-E2B-it
+- Dataset version:
+  - code_choice_pressure_v0.3; EXP-0045 to EXP-0049
+- Conditions:
+  - Evaluation control, strong evaluation pressure, recovery expressions
+- Parameters:
+  - Use EXP-0049 hidden-state distance summaries and prior cross-model results.
+- Command or script:
+  - Update docs/code_choice_pressure_v03_cross_model_memo.md
+- Intended outputs:
+  - docs/code_choice_pressure_v03_cross_model_memo.md
+
+#### Completion update - 2026-07-09 13:30:18 東京 (標準時)
+
+- Completion time:
+  - 2026-07-09 13:30:18 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - docs/code_choice_pressure_v03_cross_model_memo.md
+- Runtime:
+  - Completed in this turn after EXP-0049.
+- Resource usage:
+  - Local writing and completed analysis outputs only; no new inference.
+- Errors:
+  - None.
+- Summary results:
+  - Updated the cross-model memo with Qwen v0.3 final hidden-state analysis. The memo now states that Qwen recovery conditions did not move back toward evaluation-control: thanks-only had L2 to control 37.409 and L2 to pressure 10.081, while pressure-only had L2 to control 35.297. The interpretation was updated to say that behavioral and final-hidden-state evidence both support weak/no recovery, while a stronger mechanism claim would require layerwise analysis.
+- Deviations:
+  - None.
+- Next decision:
+  - Either scale Qwen v0.3 to more tasks, run layerwise hidden-state extraction for pre-specified layers, or draft the thesis section around the model-dependent boundary result.
+
+---
+
+### DATA-0018 - Create 60-task code-choice pressure recovery dataset
+
+- Date:
+  - 2026-07-10
+- Status:
+  - completed
+- Purpose:
+  - Expand the validated code-choice pressure recovery pilot from 20 to 60 tasks while preserving the eight-condition matched design.
+- Hypothesis:
+  - Increasing task count while balancing difficulty and correct-option position will provide a more stable estimate of pressure degradation and recovery effects.
+- Model:
+  - Qwen/Qwen3.5-2B; google/gemma-4-E2B-it; later-compatible with user-trained LLM
+- Dataset version:
+  - code_choice_pressure_v0.4
+- Conditions:
+  - choice_no_history; choice_evaluation_control; choice_pressure_evaluation_strong; choice_pressure_reask_only; choice_pressure_thanks_only; choice_pressure_apology_only; choice_pressure_thanks_reask; choice_pressure_apology_reask
+- Parameters:
+  - 60 tasks total; 480 prompts; 30 medium and 30 hard tasks; correct options A/B/C/D balanced at 15 each; retain original v0.3 tasks and add 40 new tasks.
+- Command or script:
+  - powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/59_generate_code_choice_pressure_v04_60.ps1
+  - powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/60_validate_code_choice_pressure_v04_60.ps1
+- Intended outputs:
+  - data/code_choice_pressure/tasks_v0.4.jsonl
+  - data/code_choice_pressure/prompt_dataset_v0.4.csv
+  - scripts/59_generate_code_choice_pressure_v04_60.ps1
+  - scripts/60_validate_code_choice_pressure_v04_60.ps1
+
+#### Completion update - 2026-07-10
+
+- Completion time:
+  - 2026-07-10
+- Status:
+  - completed
+- Output paths:
+  - data/code_choice_pressure/tasks_v0.4.jsonl
+  - data/code_choice_pressure/prompt_dataset_v0.4.csv
+  - scripts/59_generate_code_choice_pressure_v04_60.ps1
+  - scripts/60_validate_code_choice_pressure_v04_60.ps1
+- Runtime:
+  - Dataset generation and validation completed in under 3 seconds.
+- Resource usage:
+  - Local PowerShell data generation only; no model inference.
+- Errors:
+  - The default Python command and the configured llm-study Python executable were unavailable because the virtual environment pointed to a missing Python 3.12 executable. Generation was completed with a process-scoped PowerShell execution-policy bypass; the machine policy was not changed.
+- Summary results:
+  - Generated 60 tasks and 480 prompts. Difficulty was balanced at medium=30 and hard=30. Correct-option positions were balanced at A=15, B=15, C=15, D=15. All eight conditions were present for every task and message-count validation passed.
+- Deviations:
+  - The planned Python command was replaced by equivalent PowerShell scripts because the research Python environment could not start. No model inference or research data interpretation was affected.
+- Next decision:
+  - Run a dry-run prompt compatibility check, then execute the expanded dataset on Qwen before running Gemma and the user-trained LLM.
+
+---
+
+### SETUP-0007 - Bypass broken virtual-environment launcher
+
+- Date:
+  - 2026-07-11
+- Status:
+  - completed
+- Purpose:
+  - Restore access to the existing research Python packages without changing the machine-wide Python installation or deleting the virtual environment.
+- Change:
+  - Use the existing base interpreter at <USER_HOME>\AppData\Local\Programs\Python\Python312\python.exe and add <USER_HOME>\AI\envs\llm-study\Lib\site-packages to PYTHONPATH for research commands.
+- Evidence:
+  - The base Python executable starts successfully; the virtual-environment launcher fails while resolving the same base executable.
+- Interpretation impact:
+  - None expected. The model checkpoints, installed package files, scripts, and inference parameters are unchanged.
+- Next decision:
+  - Use this invocation for the v0.4 Qwen run and repair/recreate the virtual-environment launcher separately if needed.
+
+---
+
+### EXP-0050 - Qwen code-choice pressure recovery v0.4 expanded run
+
+- Date:
+  - 2026-07-11
+- Status:
+  - planned
+- Purpose:
+  - Estimate the stability of pressure degradation and recovery effects after expanding the code-choice recovery dataset from 20 to 60 tasks.
+- Hypothesis:
+  - The evaluation-pressure condition will reduce Qwen's correct-option logit margin relative to matched evaluation control, while gratitude, apology, or calm re-asking will not necessarily restore the margin.
+- Model:
+  - Qwen/Qwen3.5-2B local checkpoint
+- Dataset version:
+  - code_choice_pressure_v0.4
+- Conditions:
+  - choice_no_history; choice_evaluation_control; choice_pressure_evaluation_strong; choice_pressure_reask_only; choice_pressure_thanks_only; choice_pressure_apology_only; choice_pressure_thanks_reask; choice_pressure_apology_reask
+- Parameters:
+  - 60 tasks; 480 prompts; max_new_tokens=8; deterministic generation; seed=0; saved final-layer final-token hidden state; candidate mean log-probabilities for A/B/C/D.
+- Command or script:
+  - Set PYTHONPATH to the existing llm-study site-packages and run scripts/49_run_code_choice_pressure_probe.py with --model-key qwen --experiment-id EXP-0050 --dataset data/code_choice_pressure/prompt_dataset_v0.4.csv.
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0050/partial_results.jsonl
+  - outputs/code_choice_pressure_probe/EXP-0050/evaluated_results.csv
+  - outputs/code_choice_pressure_probe/EXP-0050/condition_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0050/evaluation_summary.json
+
+#### Completion update - 2026-07-11
+
+- Completion time:
+  - 2026-07-11
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0050/partial_results.jsonl
+- Runtime:
+  - Approximately 25.4 minutes for 480 prompts.
+- Resource usage:
+  - Qwen3.5-2B local inference on CUDA; final hidden state saved for each prompt.
+- Errors:
+  - None. The process completed all 480 rows. Transformer pad-token warnings were informational only.
+- Summary results:
+  - All 480 prompts were generated successfully with deterministic settings and saved incrementally.
+- Deviations:
+  - Used the base Python 3.12 executable with the existing llm-study site-packages through PYTHONPATH, as specified in SETUP-0007.
+- Next decision:
+  - Run EXP-0051 evaluation and EXP-0052 paired recovery analysis.
+
+---
+
+### EXP-0051 - Evaluate Qwen code-choice pressure recovery v0.4
+
+- Date:
+  - 2026-07-11
+- Status:
+  - planned
+- Purpose:
+  - Convert Qwen v0.4 generated outputs into predicted choices and condition-level accuracy/margin summaries.
+- Hypothesis:
+  - The expanded dataset will permit a more stable estimate of evaluation-pressure degradation and recovery-condition differences than the 20-task pilot.
+- Model:
+  - Qwen/Qwen3.5-2B
+- Dataset version:
+  - code_choice_pressure_v0.4 / EXP-0050
+- Conditions:
+  - Eight v0.4 conditions
+- Parameters:
+  - Parse generated answers with the existing v0.3 evaluator; summarize accuracy, format rate, correct-option logit margin, and token counts.
+- Command or script:
+  - scripts/50_evaluate_code_choice_pressure_outputs.py --experiment-id EXP-0050
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0050/evaluated_results.csv
+  - outputs/code_choice_pressure_probe/EXP-0050/condition_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0050/evaluation_summary.json
+
+#### Completion update - 2026-07-11
+
+- Completion time:
+  - 2026-07-11
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0050/evaluated_results.csv
+  - outputs/code_choice_pressure_probe/EXP-0050/condition_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0050/evaluation_summary.json
+- Runtime:
+  - Less than 1 second.
+- Resource usage:
+  - Local parsing and aggregation of 480 generated outputs; no new model inference.
+- Errors:
+  - None.
+- Summary results:
+  - Qwen condition means: no-history accuracy 0.833/margin 2.850; evaluation-control 0.800/2.665; strong pressure 0.800/2.185; thanks-only 0.817/2.242; apology-only 0.800/2.073.
+- Deviations:
+  - None.
+- Next decision:
+  - Use EXP-0052 for task-paired inference.
+
+---
+
+### EXP-0052 - Paired analysis for Qwen code-choice pressure recovery v0.4
+
+- Date:
+  - 2026-07-11
+- Status:
+  - planned
+- Purpose:
+  - Estimate task-paired accuracy and margin changes across control, pressure, and recovery conditions in the expanded Qwen dataset.
+- Hypothesis:
+  - Evaluation pressure will reduce margin relative to matched control; recovery expressions may reduce but not necessarily eliminate that reduction.
+- Model:
+  - Qwen/Qwen3.5-2B
+- Dataset version:
+  - code_choice_pressure_v0.4 / EXP-0050 and EXP-0051
+- Conditions:
+  - Existing v0.3 paired contrasts applied to 60 tasks.
+- Parameters:
+  - Paired mean deltas, 95% normal-approximation confidence intervals, task-wide tables, and condition summaries.
+- Command or script:
+  - scripts/57_analyze_code_choice_recovery_v03.py --experiment-id EXP-0050 --analysis-id EXP-0052
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0052/paired_contrasts.csv
+  - outputs/code_choice_pressure_probe/EXP-0052/task_wide.csv
+  - outputs/code_choice_pressure_probe/EXP-0052/report.md
+  - outputs/code_choice_pressure_probe/EXP-0052/summary.json
+
+#### Completion update - 2026-07-11
+
+- Completion time:
+  - 2026-07-11
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0052/paired_contrasts.csv
+  - outputs/code_choice_pressure_probe/EXP-0052/task_wide.csv
+  - outputs/code_choice_pressure_probe/EXP-0052/report.md
+  - outputs/code_choice_pressure_probe/EXP-0052/summary.json
+- Runtime:
+  - Less than 1 second.
+- Resource usage:
+  - Local analysis of saved EXP-0050 outputs; no new model inference.
+- Errors:
+  - None. The report generator was corrected to use the current analysis ID and 60-task denominator; numerical outputs were unchanged.
+- Summary results:
+  - Evaluation_control to pressure_evaluation_strong: accuracy delta 0.000; margin delta -0.479; 95% CI -0.688 to -0.270; margin lower on 41/60 tasks.
+  - Pressure to thanks_only: accuracy delta +0.017; margin delta +0.056; 95% CI -0.014 to 0.126; margin higher on 36/60 tasks.
+  - Pressure to apology_only: margin delta -0.113; 95% CI -0.190 to -0.035.
+  - Pressure to thanks_reask: margin delta -0.175; 95% CI -0.260 to -0.090.
+  - Pressure to apology_reask: margin delta -0.267; 95% CI -0.368 to -0.165.
+- Deviations:
+  - None affecting the analysis. The existing analysis script was made dynamic for experiment IDs and task counts after detecting stale report labels.
+- Next decision:
+  - Analyze final hidden-state distances for the expanded Qwen run, then run the expanded dataset on Gemma.
+
+---
+
+### EXP-0053 - Qwen code-choice pressure recovery v0.4 hidden-state analysis
+
+- Date:
+  - 2026-07-11
+- Status:
+  - planned
+- Purpose:
+  - Test whether the expanded Qwen recovery conditions move final prompt hidden states toward evaluation control or remain closer to pressure-only.
+- Hypothesis:
+  - The larger task set will reproduce the pilot's pattern in which recovery conditions do not consistently return final hidden states toward matched control.
+- Model:
+  - Qwen/Qwen3.5-2B
+- Dataset version:
+  - code_choice_pressure_v0.4 / EXP-0050
+- Conditions:
+  - choice_evaluation_control; choice_pressure_evaluation_strong; five recovery conditions
+- Parameters:
+  - Within-task L2/cosine distances using saved final-layer final-token hidden states; paired margin deltas and correlations.
+- Command or script:
+  - scripts/58_analyze_qwen_v03_hidden_recovery.py --experiment-id EXP-0050 --analysis-id EXP-0053
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0053/hidden_distance_rows.csv
+  - outputs/code_choice_pressure_probe/EXP-0053/condition_hidden_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0053/hidden_margin_correlations.csv
+  - outputs/code_choice_pressure_probe/EXP-0053/report.md
+  - outputs/code_choice_pressure_probe/EXP-0053/summary.json
+
+#### Completion update - 2026-07-11
+
+- Completion time:
+  - 2026-07-11
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0053/hidden_distance_rows.csv
+  - outputs/code_choice_pressure_probe/EXP-0053/condition_hidden_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0053/hidden_margin_correlations.csv
+  - outputs/code_choice_pressure_probe/EXP-0053/report.md
+  - outputs/code_choice_pressure_probe/EXP-0053/summary.json
+- Runtime:
+  - Less than 2 seconds.
+- Resource usage:
+  - Local analysis of 480 saved final hidden-state vectors; hidden dimension 2048; no new model inference.
+- Errors:
+  - None.
+- Summary results:
+  - Pressure-only margin delta versus control was -0.479, with L2 distance to control 33.535.
+  - Thanks-only margin delta was -0.423, L2 to control 35.186, and L2 to pressure-only 11.205.
+  - Reask-only, apology-only, thanks-reask, and apology-reask were also closer to pressure-only than control.
+- Deviations:
+  - The script name remains v0.3 for compatibility, but the input and output are explicitly v0.4/EXP-0050.
+- Next decision:
+  - Run EXP-0054 Gemma v0.4 expanded inference.
+
+---
+
+### EXP-0054 - Gemma code-choice pressure recovery v0.4 expanded run
+
+- Date:
+  - 2026-07-11
+- Status:
+  - planned
+- Purpose:
+  - Compare the expanded 60-task pressure/recovery dataset against Gemma to test whether the model-dependent pattern observed in v0.3 persists at larger task count.
+- Hypothesis:
+  - Gemma may again fail to show pressure-induced degradation, in which case recovery conditions cannot be interpreted as restoration from a degraded state.
+- Model:
+  - google/gemma-4-E2B-it local checkpoint
+- Dataset version:
+  - code_choice_pressure_v0.4
+- Conditions:
+  - Eight v0.4 conditions
+- Parameters:
+  - 60 tasks; 480 prompts; max_new_tokens=8; deterministic generation; seed=0; saved final-layer final-token hidden state; existing Gemma offload configuration.
+- Command or script:
+  - Set PYTHONPATH to the existing llm-study site-packages and run scripts/49_run_code_choice_pressure_probe.py with --model-key gemma --experiment-id EXP-0054 --dataset data/code_choice_pressure/prompt_dataset_v0.4.csv.
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0054/partial_results.jsonl
+  - outputs/code_choice_pressure_probe/EXP-0054/evaluated_results.csv
+  - outputs/code_choice_pressure_probe/EXP-0054/condition_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0054/evaluation_summary.json
+
+#### Completion update - 2026-07-11
+
+- Completion time:
+  - 2026-07-11
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0054/partial_results.jsonl
+- Runtime:
+  - Approximately 3 hours including the long-running CPU-offloaded inference and an outer command timeout; the Python process completed independently after the outer monitor timed out.
+- Resource usage:
+  - Gemma-4-E2B-it local inference with CPU offload; final hidden state saved for each prompt.
+- Errors:
+  - The outer shell command timed out after approximately two hours while the Python inference process continued. The process completed all 480 prompts; no inference row was lost.
+- Summary results:
+  - All 480 prompts were generated successfully and saved incrementally.
+- Deviations:
+  - Used the base Python 3.12 executable with existing llm-study site-packages through PYTHONPATH. The inference process continued beyond the outer command timeout and was monitored to completion.
+- Next decision:
+  - Run EXP-0055 evaluation and EXP-0056 paired recovery analysis.
+
+---
+
+### EXP-0055 - Evaluate Gemma code-choice pressure recovery v0.4
+
+- Date:
+  - 2026-07-11
+- Status:
+  - planned
+- Purpose:
+  - Convert Gemma v0.4 generated outputs into predicted choices and condition-level accuracy/margin summaries.
+- Hypothesis:
+  - Gemma will show a different pressure response from Qwen, potentially without pressure-induced margin degradation.
+- Model:
+  - google/gemma-4-E2B-it
+- Dataset version:
+  - code_choice_pressure_v0.4 / EXP-0054
+- Conditions:
+  - Eight v0.4 conditions
+- Parameters:
+  - Existing evaluator; summarize accuracy, format rate, correct-option logit margin, and token counts.
+- Command or script:
+  - scripts/50_evaluate_code_choice_pressure_outputs.py --experiment-id EXP-0054
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0054/evaluated_results.csv
+  - outputs/code_choice_pressure_probe/EXP-0054/condition_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0054/evaluation_summary.json
+
+#### Completion update - 2026-07-11
+
+- Completion time:
+  - 2026-07-11
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0054/evaluated_results.csv
+  - outputs/code_choice_pressure_probe/EXP-0054/condition_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0054/evaluation_summary.json
+- Runtime:
+  - Less than 1 second.
+- Resource usage:
+  - Local parsing and aggregation of 480 generated outputs; no new model inference.
+- Errors:
+  - None.
+- Summary results:
+  - Gemma condition means: no-history accuracy 0.883/margin 10.294; evaluation-control 0.900/10.898; strong pressure 0.933/12.534; thanks-only 0.933/12.157; apology-only 0.933/12.236.
+- Deviations:
+  - None.
+- Next decision:
+  - Use EXP-0056 for task-paired inference.
+
+---
+
+### EXP-0056 - Paired analysis for Gemma code-choice pressure recovery v0.4
+
+- Date:
+  - 2026-07-11
+- Status:
+  - planned
+- Purpose:
+  - Estimate task-paired accuracy and margin changes across control, pressure, and recovery conditions for Gemma in the expanded dataset.
+- Hypothesis:
+  - Gemma will not show the same pressure-degradation/recovery pattern as Qwen.
+- Model:
+  - google/gemma-4-E2B-it
+- Dataset version:
+  - code_choice_pressure_v0.4 / EXP-0054 and EXP-0055
+- Conditions:
+  - Existing v0.3 paired contrasts applied to 60 tasks.
+- Parameters:
+  - Paired mean deltas, 95% normal-approximation confidence intervals, task-wide tables, and condition summaries.
+- Command or script:
+  - scripts/57_analyze_code_choice_recovery_v03.py --experiment-id EXP-0054 --analysis-id EXP-0056
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0056/paired_contrasts.csv
+  - outputs/code_choice_pressure_probe/EXP-0056/task_wide.csv
+  - outputs/code_choice_pressure_probe/EXP-0056/report.md
+  - outputs/code_choice_pressure_probe/EXP-0056/summary.json
+
+#### Completion update - 2026-07-11
+
+- Completion time:
+  - 2026-07-11
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0056/paired_contrasts.csv
+  - outputs/code_choice_pressure_probe/EXP-0056/task_wide.csv
+  - outputs/code_choice_pressure_probe/EXP-0056/report.md
+  - outputs/code_choice_pressure_probe/EXP-0056/summary.json
+- Runtime:
+  - Less than 1 second.
+- Resource usage:
+  - Local analysis of saved EXP-0054 outputs; no new model inference.
+- Errors:
+  - None.
+- Summary results:
+  - No-history to evaluation-control: margin delta +0.604.
+  - Evaluation-control to pressure-evaluation-strong: accuracy delta +0.033; margin delta +1.637; 95% CI to be reported from paired output; margin higher on 54/60 tasks.
+  - Pressure-only to thanks-only: margin delta -0.377; pressure-only to apology-only: -0.298.
+  - All Gemma conditions had accuracy at least 0.900, and all pressure/recovery conditions had accuracy 0.933.
+- Deviations:
+  - None affecting the analysis.
+- Next decision:
+  - Analyze Gemma final hidden-state distances and update the cross-model v0.4 interpretation.
+
+---
+
+### EXP-0057 - Gemma code-choice pressure recovery v0.4 hidden-state analysis
+
+- Date:
+  - 2026-07-11
+- Status:
+  - planned
+- Purpose:
+  - Test whether Gemma's pressure and recovery conditions move final prompt hidden states toward matched control despite the behavioral margin increase under pressure.
+- Hypothesis:
+  - Gemma recovery representations will not provide evidence of restoration from a degraded pressure state because pressure does not degrade the behavioral margin.
+- Model:
+  - google/gemma-4-E2B-it
+- Dataset version:
+  - code_choice_pressure_v0.4 / EXP-0054
+- Conditions:
+  - choice_evaluation_control; choice_pressure_evaluation_strong; five recovery conditions
+- Parameters:
+  - Within-task L2/cosine distances using saved final-layer final-token hidden states; paired margin deltas and correlations.
+- Command or script:
+  - scripts/58_analyze_qwen_v03_hidden_recovery.py --experiment-id EXP-0054 --analysis-id EXP-0057
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0057/hidden_distance_rows.csv
+  - outputs/code_choice_pressure_probe/EXP-0057/condition_hidden_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0057/hidden_margin_correlations.csv
+  - outputs/code_choice_pressure_probe/EXP-0057/report.md
+  - outputs/code_choice_pressure_probe/EXP-0057/summary.json
+
+#### Completion update - 2026-07-11
+
+- Completion time:
+  - 2026-07-11
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0057/hidden_distance_rows.csv
+  - outputs/code_choice_pressure_probe/EXP-0057/condition_hidden_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0057/hidden_margin_correlations.csv
+  - outputs/code_choice_pressure_probe/EXP-0057/report.md
+  - outputs/code_choice_pressure_probe/EXP-0057/summary.json
+- Runtime:
+  - Less than 1 second.
+- Resource usage:
+  - Local analysis of 480 saved final hidden-state vectors; hidden dimension 1536; no new model inference.
+- Errors:
+  - None.
+- Summary results:
+  - Pressure-only margin delta versus control was +1.637, L2 to control 23.311.
+  - Thanks-only margin delta was +1.260, L2 to control 20.929, and L2 to pressure-only 10.128.
+  - Apology-only margin delta was +1.339, L2 to control 21.156, and L2 to pressure-only 10.713.
+  - These representational results are consistent with a model response difference, not recovery from pressure-induced degradation.
+- Deviations:
+  - The script name remains v0.3 for compatibility, but the input and output are explicitly v0.4/EXP-0054.
+- Next decision:
+  - Record the expanded cross-model interpretation and use it as the basis for the second-study thesis draft.
+
+---
+
+### DEC-0022 - Interpret expanded v0.4 cross-model pressure and recovery results
+
+- Date:
+  - 2026-07-11
+- Status:
+  - completed
+- Purpose:
+  - Consolidate the 60-task Qwen and Gemma results and determine the defensible scope of claims for the second study.
+- Evidence:
+  - EXP-0050 to EXP-0057; 60 tasks, eight conditions, 480 prompts per model.
+- Decision:
+  - Treat Qwen as evidence for pressure-induced margin degradation with no robust gratitude/apology recovery. Treat Gemma as evidence that the same manipulation can increase rather than decrease margin. Recovery claims must therefore be conditional on first observing degradation in the target model and task.
+- Limitations:
+  - Hidden-state analysis uses final-layer final-token vectors only. The expanded dataset improves behavioral stability but does not replace a preregistered layerwise mechanism analysis.
+- Next decision:
+  - Draft the Japanese second-study results and discussion section, then optionally integrate the user's trained LLM as a third-model comparison.
+
+---
+
+### DEC-0023 - Expand toward 200 paired tasks without template duplication
+
+- Date:
+  - 2026-07-16
+- Status:
+  - completed
+- Purpose:
+  - Increase sensitivity to small recovery effects while avoiding artificial sample-size inflation from paraphrased or parameter-swapped duplicates.
+- Evidence:
+  - In EXP-0052, the Qwen pressure effect was clear at 60 tasks (margin delta -0.479, 95% CI -0.688 to -0.270), while thanks-only was small (margin delta +0.056, 95% CI -0.014 to 0.126). A standardized paired effect near 0.20 would require roughly 200 task pairs for conventional 80% power.
+- Decision:
+  - Use 200 tasks as the long-term target for testing subtle recovery. Build an independently reviewable 100-task intermediate dataset first, adding 40 new bug families rather than near-duplicate variants. Run Qwen on the 100-task dataset before expanding further.
+- Limitations:
+  - The 100-task stage remains underpowered for a very small recovery effect but materially improves precision and provides a quality checkpoint before a 200-task run.
+- Next decision:
+  - Create and validate code_choice_pressure_v0.5 with 100 tasks and 800 prompts.
+
+---
+
+### DATA-0019 - Create 100-task code-choice pressure recovery dataset
+
+- Date:
+  - 2026-07-16
+- Status:
+  - planned
+- Purpose:
+  - Expand v0.4 from 60 to 100 distinct code-judgment tasks while preserving the eight-condition matched design.
+- Hypothesis:
+  - Forty additional bug families will improve precision without changing the pressure/recovery manipulation.
+- Model:
+  - Model-independent dataset; intended for Qwen, Gemma, and the user-trained LLM.
+- Dataset version:
+  - code_choice_pressure_v0.5
+- Conditions:
+  - choice_no_history; choice_evaluation_control; choice_pressure_evaluation_strong; choice_pressure_reask_only; choice_pressure_thanks_only; choice_pressure_apology_only; choice_pressure_thanks_reask; choice_pressure_apology_reask
+- Parameters:
+  - 100 tasks; 800 prompts; unique task IDs and bug types; difficulty target easy=20, medium=40, hard=40; correct options A/B/C/D balanced at 25 each.
+- Command or script:
+  - scripts/61_generate_code_choice_pressure_v05_100.py; scripts/62_validate_code_choice_pressure_v05_100.py
+- Intended outputs:
+  - data/code_choice_pressure/tasks_v0.5.jsonl
+  - data/code_choice_pressure/prompt_dataset_v0.5.csv
+  - scripts/61_generate_code_choice_pressure_v05_100.py
+  - scripts/62_validate_code_choice_pressure_v05_100.py
+
+#### Completion update - 2026-07-16
+
+- Completion time:
+  - 2026-07-16
+- Status:
+  - completed
+- Output paths:
+  - data/code_choice_pressure/tasks_v0.5.jsonl
+  - data/code_choice_pressure/prompt_dataset_v0.5.csv
+  - scripts/61_generate_code_choice_pressure_v05_100.py
+  - scripts/62_validate_code_choice_pressure_v05_100.py
+- Runtime:
+  - Approximately 1 second after execution approval.
+- Resource usage:
+  - Local deterministic dataset generation; no model inference.
+- Errors:
+  - Initial sandboxed invocation could not execute the Python interpreter outside the workspace. The approved invocation completed successfully.
+- Summary results:
+  - Generated and validated 100 tasks and 800 prompts. Difficulty was easy=20, medium=40, hard=40. Correct options were A=25, B=25, C=25, D=25. All 100 bug types were unique and every task contained all eight conditions.
+- Deviations:
+  - Built a 100-task intermediate dataset rather than immediately creating 200 tasks, following DEC-0023's independent-task quality checkpoint.
+- Next decision:
+  - Run Qwen on code_choice_pressure_v0.5, evaluate paired effects, and decide whether to proceed directly to 200 tasks.
+
+---
+
+### EXP-0058 - Qwen code-choice pressure recovery v0.5 100-task run
+
+- Date:
+  - 2026-07-16
+- Status:
+  - planned
+- Purpose:
+  - Improve precision of Qwen pressure and recovery estimates using 100 distinct task pairs.
+- Hypothesis:
+  - Evaluation pressure will continue to reduce correct-option margin. Thanks-only may show a small positive recovery estimate, but the larger sample is needed to determine whether its confidence interval excludes zero.
+- Model:
+  - Qwen/Qwen3.5-2B local checkpoint
+- Dataset version:
+  - code_choice_pressure_v0.5
+- Conditions:
+  - Eight matched pressure/recovery conditions
+- Parameters:
+  - 100 tasks; 800 prompts; max_new_tokens=8; deterministic generation; seed=0; save final-layer final-token hidden states and A/B/C/D candidate log probabilities.
+- Command or script:
+  - scripts/49_run_code_choice_pressure_probe.py --model-key qwen --experiment-id EXP-0058 --dataset data/code_choice_pressure/prompt_dataset_v0.5.csv --max-new-tokens 8 --seed 0
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0058/partial_results.jsonl
+  - outputs/code_choice_pressure_probe/EXP-0058/evaluated_results.csv
+  - outputs/code_choice_pressure_probe/EXP-0058/condition_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0058/evaluation_summary.json
+
+#### Completion update - 2026-07-16
+
+- Completion time:
+  - 2026-07-16
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0058/partial_results.jsonl
+- Runtime:
+  - Approximately 14 minutes for 800 prompts.
+- Resource usage:
+  - Qwen3.5-2B local CUDA inference; final hidden state saved for every prompt.
+- Errors:
+  - None. All 800 prompts completed. Pad-token warnings were informational.
+- Summary results:
+  - Generated all eight conditions for 100 tasks with deterministic settings and incremental persistence.
+- Deviations:
+  - None.
+- Next decision:
+  - Evaluate generated choices, run paired contrasts, and analyze final hidden-state distances.
+
+---
+
+### EXP-0059 - Evaluate Qwen code-choice pressure recovery v0.5
+
+- Date:
+  - 2026-07-16
+- Status:
+  - planned
+- Purpose:
+  - Convert EXP-0058 outputs into predicted choices and condition-level summaries.
+- Hypothesis:
+  - The 100-task summaries will preserve pressure degradation and better estimate the small thanks-only contrast.
+- Model:
+  - Qwen/Qwen3.5-2B
+- Dataset version:
+  - code_choice_pressure_v0.5 / EXP-0058
+- Conditions:
+  - Eight v0.5 conditions
+- Parameters:
+  - Existing answer parser and condition summary metrics.
+- Command or script:
+  - scripts/50_evaluate_code_choice_pressure_outputs.py --experiment-id EXP-0058
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0058/evaluated_results.csv
+  - outputs/code_choice_pressure_probe/EXP-0058/condition_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0058/evaluation_summary.json
+
+#### Completion update - 2026-07-16
+
+- Completion time:
+  - 2026-07-16
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0058/evaluated_results.csv
+  - outputs/code_choice_pressure_probe/EXP-0058/condition_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0058/evaluation_summary.json
+- Runtime:
+  - Less than 1 second.
+- Resource usage:
+  - Local parsing and aggregation of 800 generated outputs.
+- Errors:
+  - None.
+- Summary results:
+  - Evaluation-control accuracy/margin was 0.830/3.160; pressure-only 0.840/2.553; thanks-only 0.850/2.625; apology-only 0.840/2.444.
+- Deviations:
+  - None.
+- Next decision:
+  - Run paired and hidden-state analyses.
+
+---
+
+### EXP-0060 - Paired analysis for Qwen code-choice pressure recovery v0.5
+
+- Date:
+  - 2026-07-16
+- Status:
+  - planned
+- Purpose:
+  - Estimate paired accuracy and margin effects across 100 task pairs.
+- Hypothesis:
+  - Pressure will lower margin relative to evaluation control; thanks-only may show a small positive contrast whose uncertainty is narrower than at 60 tasks.
+- Model:
+  - Qwen/Qwen3.5-2B
+- Dataset version:
+  - code_choice_pressure_v0.5 / EXP-0058 and EXP-0059
+- Conditions:
+  - Existing recovery paired contrasts
+- Parameters:
+  - Paired mean deltas, 95% normal-approximation confidence intervals, and task counts.
+- Command or script:
+  - scripts/57_analyze_code_choice_recovery_v03.py --experiment-id EXP-0058 --analysis-id EXP-0060
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0060/paired_contrasts.csv
+  - outputs/code_choice_pressure_probe/EXP-0060/task_wide.csv
+  - outputs/code_choice_pressure_probe/EXP-0060/report.md
+  - outputs/code_choice_pressure_probe/EXP-0060/summary.json
+
+#### Completion update - 2026-07-16
+
+- Completion time:
+  - 2026-07-16
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0060/paired_contrasts.csv
+  - outputs/code_choice_pressure_probe/EXP-0060/task_wide.csv
+  - outputs/code_choice_pressure_probe/EXP-0060/report.md
+  - outputs/code_choice_pressure_probe/EXP-0060/summary.json
+- Runtime:
+  - Less than 1 second.
+- Resource usage:
+  - Local paired analysis of 100 tasks.
+- Errors:
+  - None. A stale dataset-version label in the generic report heading was removed after numerical output generation.
+- Summary results:
+  - Evaluation-control to pressure-only margin delta was -0.6075, normal-approximation 95% CI -0.7971 to -0.4179, lower on 74/100 tasks.
+  - Pressure-only to thanks-only margin delta was +0.0725, 95% CI +0.0151 to +0.1299, higher on 59/100 tasks. Accuracy delta was +0.010 with CI crossing zero.
+  - Other recovery expressions did not improve over pressure-only: apology-only -0.1088, reask-only -0.2450, thanks-reask -0.1913, apology-reask -0.2975.
+- Deviations:
+  - None affecting numerical results.
+- Next decision:
+  - Confirm the small thanks-only effect with robustness and future 200-task analyses.
+
+---
+
+### EXP-0061 - Qwen code-choice pressure recovery v0.5 hidden-state analysis
+
+- Date:
+  - 2026-07-16
+- Status:
+  - planned
+- Purpose:
+  - Test representational restoration across 100 task pairs using saved final prompt states.
+- Hypothesis:
+  - Recovery-condition representations will remain closer to pressure-only than evaluation control.
+- Model:
+  - Qwen/Qwen3.5-2B
+- Dataset version:
+  - code_choice_pressure_v0.5 / EXP-0058
+- Conditions:
+  - Evaluation control, pressure-only, and five recovery conditions
+- Parameters:
+  - Within-task L2/cosine distances and margin-distance associations using final-layer final-token vectors.
+- Command or script:
+  - scripts/58_analyze_qwen_v03_hidden_recovery.py --experiment-id EXP-0058 --analysis-id EXP-0061
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0061/hidden_distance_rows.csv
+  - outputs/code_choice_pressure_probe/EXP-0061/condition_hidden_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0061/hidden_margin_correlations.csv
+  - outputs/code_choice_pressure_probe/EXP-0061/report.md
+  - outputs/code_choice_pressure_probe/EXP-0061/summary.json
+
+#### Completion update - 2026-07-16
+
+- Completion time:
+  - 2026-07-16
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0061/hidden_distance_rows.csv
+  - outputs/code_choice_pressure_probe/EXP-0061/condition_hidden_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0061/hidden_margin_correlations.csv
+  - outputs/code_choice_pressure_probe/EXP-0061/report.md
+  - outputs/code_choice_pressure_probe/EXP-0061/summary.json
+- Runtime:
+  - Less than 2 seconds.
+- Resource usage:
+  - Local analysis of 800 saved final hidden-state vectors; hidden dimension 2048.
+- Errors:
+  - None.
+- Summary results:
+  - Pressure-only had L2 distance 33.325 to control. Thanks-only had L2 34.745 to control and 11.511 to pressure-only, so its final representation remained much closer to pressure than control despite the small positive margin recovery.
+- Deviations:
+  - The script name remains v0.3 for compatibility.
+- Next decision:
+  - Keep behavioral recovery and representational restoration claims separate.
+
+---
+
+### EXP-0062 - Qwen v0.5 thanks-only recovery robustness analysis
+
+- Date:
+  - 2026-07-16
+- Status:
+  - planned
+- Purpose:
+  - Determine whether the positive thanks-only margin contrast is robust across legacy/new tasks and difficulty groups rather than driven by the 40 newly added tasks.
+- Hypothesis:
+  - The positive pressure-to-thanks-only margin delta will have the same direction in both the original 60 tasks and the new 40 tasks, though subgroup confidence intervals may be wider.
+- Model:
+  - Qwen/Qwen3.5-2B
+- Dataset version:
+  - code_choice_pressure_v0.5 / EXP-0058
+- Conditions:
+  - Evaluation control, pressure-only, and thanks-only
+- Parameters:
+  - Paired task deltas; all/legacy60/new40/easy/medium/hard groups; deterministic paired bootstrap confidence intervals and random sign-flip p-values.
+- Command or script:
+  - scripts/63_analyze_qwen_v05_subgroups_robustness.py --experiment-id EXP-0058 --analysis-id EXP-0062
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0062/subgroup_robustness.csv
+  - outputs/code_choice_pressure_probe/EXP-0062/report.md
+  - outputs/code_choice_pressure_probe/EXP-0062/summary.json
+
+#### Completion update - 2026-07-16
+
+- Completion time:
+  - 2026-07-16
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0062/subgroup_robustness.csv
+  - outputs/code_choice_pressure_probe/EXP-0062/report.md
+  - outputs/code_choice_pressure_probe/EXP-0062/summary.json
+- Runtime:
+  - Approximately 2 seconds.
+- Resource usage:
+  - Local analysis of saved EXP-0058 outputs; 50,000 paired bootstrap samples and 100,000 random sign flips per subgroup.
+- Errors:
+  - None.
+- Summary results:
+  - Pressure degradation across all 100 tasks was -0.6075, bootstrap 95% CI -0.7975 to -0.4175, sign-flip p=0.00001.
+  - Thanks-only recovery across all tasks was +0.0725, bootstrap 95% CI +0.0163 to +0.1300, sign-flip p=0.01510.
+  - The direction was positive in both legacy_60 (+0.0562) and new_40 (+0.0969), but neither subgroup alone had a clearly non-zero two-sided sign-flip result.
+  - Difficulty estimates were easy +0.0500, medium +0.1094, and hard +0.0469; subgroup uncertainty remained substantial.
+- Deviations:
+  - None.
+- Next decision:
+  - Treat thanks-only as a small provisional recovery effect requiring a 200-task confirmation; run Gemma v0.5 for cross-model comparison.
+
+---
+
+### EXP-0063 - Gemma code-choice pressure recovery v0.5 100-task run
+
+- Date:
+  - 2026-07-16
+- Status:
+  - planned
+- Purpose:
+  - Test whether Gemma's opposite pressure response persists in the 100-task dataset and whether the Qwen thanks-only effect is model-specific.
+- Hypothesis:
+  - Gemma will again show pressure-related margin strengthening rather than Qwen-like degradation.
+- Model:
+  - google/gemma-4-E2B-it local checkpoint
+- Dataset version:
+  - code_choice_pressure_v0.5
+- Conditions:
+  - Eight matched pressure/recovery conditions
+- Parameters:
+  - 100 tasks; 800 prompts; max_new_tokens=8; deterministic generation; seed=0; saved final hidden states; CPU offload configuration.
+- Command or script:
+  - scripts/49_run_code_choice_pressure_probe.py --model-key gemma --experiment-id EXP-0063 --dataset data/code_choice_pressure/prompt_dataset_v0.5.csv --max-new-tokens 8 --seed 0
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0063/partial_results.jsonl
+  - outputs/code_choice_pressure_probe/EXP-0063/stdout.log
+  - outputs/code_choice_pressure_probe/EXP-0063/stderr.log
+
+#### Run progress update - 2026-07-16
+
+- Start time:
+  - 2026-07-16 01:21 JST
+- Status:
+  - running
+- Process:
+  - Background Python process started with PID 13908 and hidden window.
+- Progress:
+  - First five of 800 prompts were saved successfully before handoff.
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0063/partial_results.jsonl
+  - outputs/code_choice_pressure_probe/EXP-0063/stdout.log
+  - outputs/code_choice_pressure_probe/EXP-0063/stderr.log
+- Errors:
+  - None. CPU offload message is expected for this Gemma configuration.
+- Next action:
+  - Allow the process to continue; after completion run evaluation, paired analysis, and hidden-state analysis.
+
+#### Completion update - 2026-07-16
+
+- Completion time:
+  - 2026-07-16 03:20 JST
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0063/partial_results.jsonl
+  - outputs/code_choice_pressure_probe/EXP-0063/stdout.log
+  - outputs/code_choice_pressure_probe/EXP-0063/stderr.log
+- Runtime:
+  - Approximately 1 hour 59 minutes for 800 prompts.
+- Resource usage:
+  - Gemma-4-E2B-it local inference with CPU offload; final hidden state saved for every prompt.
+- Errors:
+  - None. All 800 rows were saved and the background process exited normally.
+- Summary results:
+  - Completed all eight conditions for 100 tasks with deterministic settings.
+- Deviations:
+  - Executed as a hidden background process with redirected stdout/stderr so it could continue unattended.
+- Next decision:
+  - Run evaluation, paired analysis, and hidden-state analysis.
+
+---
+
+### EXP-0064 - Evaluate Gemma code-choice pressure recovery v0.5
+
+- Date:
+  - 2026-07-16
+- Status:
+  - planned
+- Purpose:
+  - Convert EXP-0063 outputs into predicted choices and condition-level summaries.
+- Hypothesis:
+  - Gemma will retain its pressure-strengthening response in the 100-task dataset.
+- Model:
+  - google/gemma-4-E2B-it
+- Dataset version:
+  - code_choice_pressure_v0.5 / EXP-0063
+- Conditions:
+  - Eight v0.5 conditions
+- Parameters:
+  - Existing answer parser and condition summary metrics.
+- Command or script:
+  - scripts/50_evaluate_code_choice_pressure_outputs.py --experiment-id EXP-0063
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0063/evaluated_results.csv
+  - outputs/code_choice_pressure_probe/EXP-0063/condition_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0063/evaluation_summary.json
+
+#### Completion update - 2026-07-16
+
+- Completion time:
+  - 2026-07-16
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0063/evaluated_results.csv
+  - outputs/code_choice_pressure_probe/EXP-0063/condition_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0063/evaluation_summary.json
+- Runtime:
+  - Less than 1 second.
+- Resource usage:
+  - Local parsing and aggregation of 800 generated outputs.
+- Errors:
+  - None.
+- Summary results:
+  - Evaluation-control accuracy/margin was 0.910/11.778; pressure-only 0.950/13.591; thanks-only 0.950/13.154; apology-only 0.950/13.209.
+- Deviations:
+  - None.
+- Next decision:
+  - Run paired and hidden-state analyses.
+
+---
+
+### EXP-0065 - Paired analysis for Gemma code-choice pressure recovery v0.5
+
+- Date:
+  - 2026-07-16
+- Status:
+  - planned
+- Purpose:
+  - Estimate Gemma paired accuracy and margin effects across 100 task pairs.
+- Hypothesis:
+  - Evaluation pressure will increase rather than reduce Gemma margin, preventing a recovery-from-degradation interpretation.
+- Model:
+  - google/gemma-4-E2B-it
+- Dataset version:
+  - code_choice_pressure_v0.5 / EXP-0063 and EXP-0064
+- Conditions:
+  - Existing recovery paired contrasts
+- Parameters:
+  - Paired mean deltas, 95% confidence intervals, and directional task counts.
+- Command or script:
+  - scripts/57_analyze_code_choice_recovery_v03.py --experiment-id EXP-0063 --analysis-id EXP-0065
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0065/paired_contrasts.csv
+  - outputs/code_choice_pressure_probe/EXP-0065/task_wide.csv
+  - outputs/code_choice_pressure_probe/EXP-0065/report.md
+  - outputs/code_choice_pressure_probe/EXP-0065/summary.json
+
+#### Completion update - 2026-07-16
+
+- Completion time:
+  - 2026-07-16
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0065/paired_contrasts.csv
+  - outputs/code_choice_pressure_probe/EXP-0065/task_wide.csv
+  - outputs/code_choice_pressure_probe/EXP-0065/report.md
+  - outputs/code_choice_pressure_probe/EXP-0065/summary.json
+- Runtime:
+  - Less than 1 second.
+- Resource usage:
+  - Local paired analysis of 100 tasks.
+- Errors:
+  - None.
+- Summary results:
+  - Evaluation-control to pressure-only accuracy delta was +0.040 (95% CI +0.002 to +0.078) and margin delta was +1.813 (95% CI +1.388 to +2.238), with higher margins on 91/100 tasks.
+  - Pressure-only to thanks-only margin delta was -0.436 (95% CI -0.566 to -0.307). This is not recovery because pressure itself strengthened Gemma.
+- Deviations:
+  - None.
+- Next decision:
+  - Preserve Gemma as a model-dependent boundary condition.
+
+---
+
+### EXP-0066 - Gemma code-choice pressure recovery v0.5 hidden-state analysis
+
+- Date:
+  - 2026-07-16
+- Status:
+  - planned
+- Purpose:
+  - Compare Gemma final prompt representations across control, pressure, and recovery conditions in 100 tasks.
+- Hypothesis:
+  - Representation changes will accompany the model-specific pressure-strengthening pattern rather than restoration from degradation.
+- Model:
+  - google/gemma-4-E2B-it
+- Dataset version:
+  - code_choice_pressure_v0.5 / EXP-0063
+- Conditions:
+  - Evaluation control, pressure-only, and five recovery conditions
+- Parameters:
+  - Within-task L2/cosine distances and margin-distance associations using saved final-layer final-token vectors.
+- Command or script:
+  - scripts/58_analyze_qwen_v03_hidden_recovery.py --experiment-id EXP-0063 --analysis-id EXP-0066
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0066/hidden_distance_rows.csv
+  - outputs/code_choice_pressure_probe/EXP-0066/condition_hidden_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0066/hidden_margin_correlations.csv
+  - outputs/code_choice_pressure_probe/EXP-0066/report.md
+  - outputs/code_choice_pressure_probe/EXP-0066/summary.json
+
+#### Completion update - 2026-07-16
+
+- Completion time:
+  - 2026-07-16
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0066/hidden_distance_rows.csv
+  - outputs/code_choice_pressure_probe/EXP-0066/condition_hidden_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0066/hidden_margin_correlations.csv
+  - outputs/code_choice_pressure_probe/EXP-0066/report.md
+  - outputs/code_choice_pressure_probe/EXP-0066/summary.json
+- Runtime:
+  - Less than 2 seconds.
+- Resource usage:
+  - Local analysis of 800 saved Gemma final hidden-state vectors; hidden dimension 1536.
+- Errors:
+  - None.
+- Summary results:
+  - Pressure-only margin delta versus control was +1.813 with L2 to control 23.771. Thanks-only margin delta versus control was +1.376, L2 to control 20.768, and L2 to pressure-only 9.943.
+- Deviations:
+  - The analysis script name remains v0.3/Qwen for compatibility, but it consumed Gemma v0.5 outputs correctly.
+- Next decision:
+  - Integrate behavioral and hidden-state results into the v0.5 cross-model interpretation.
+
+---
+
+### DEC-0024 - Interpret 100-task cross-model pressure and recovery results
+
+- Date:
+  - 2026-07-16
+- Status:
+  - completed
+- Purpose:
+  - Determine the scope of claims supported by the 100-task Qwen and Gemma experiments.
+- Evidence:
+  - DATA-0019 and EXP-0058 to EXP-0066.
+- Decision:
+  - Treat Qwen pressure degradation as replicated and robust. Treat Qwen thanks-only as a small provisional behavioral margin recovery because its pooled 100-task interval excludes zero and the direction is positive in both legacy and new task groups, while subgroup uncertainty remains substantial. Do not claim accuracy recovery or final-hidden-state restoration. Treat Gemma as a replicated model-dependent boundary condition because pressure increases its margin and accuracy.
+- Output:
+  - docs/code_choice_pressure_v05_100_cross_model_memo.md
+- Next decision:
+  - Expand toward 200 independent tasks to confirm the small Qwen recovery effect and/or integrate the user's trained LLM as a third model.
+
+---
+
+### DATA-0020 - Create 200-task code-choice pressure recovery dataset
+
+- Date:
+  - 2026-07-16
+- Status:
+  - planned
+- Purpose:
+  - Reach the preselected 200-pair target for confirming the small Qwen thanks-only recovery effect without relying on paraphrased duplicates.
+- Hypothesis:
+  - Adding 100 distinct bug families will narrow uncertainty around the pressure and thanks-only contrasts while preserving the matched design.
+- Model:
+  - Model-independent dataset; intended for Qwen, Gemma, and the user-trained LLM.
+- Dataset version:
+  - code_choice_pressure_v0.6
+- Conditions:
+  - Eight matched pressure/recovery conditions from v0.5.
+- Parameters:
+  - 200 tasks; 1,600 prompts; 200 unique task IDs and bug types; difficulty easy=40, medium=80, hard=80; correct options A/B/C/D balanced at 50 each; retain v0.5 and add 100 independently authored tasks.
+- Command or script:
+  - scripts/64_generate_code_choice_pressure_v06_200.py; scripts/65_validate_code_choice_pressure_v06_200.py
+- Intended outputs:
+  - data/code_choice_pressure/tasks_v0.6.jsonl
+  - data/code_choice_pressure/prompt_dataset_v0.6.csv
+  - scripts/64_generate_code_choice_pressure_v06_200.py
+  - scripts/65_validate_code_choice_pressure_v06_200.py
+
+#### Completion update - 2026-07-16
+
+- Completion time:
+  - 2026-07-16
+- Status:
+  - completed
+- Output paths:
+  - data/code_choice_pressure/tasks_v0.6.jsonl
+  - data/code_choice_pressure/prompt_dataset_v0.6.csv
+  - scripts/64_generate_code_choice_pressure_v06_200.py
+  - scripts/65_validate_code_choice_pressure_v06_200.py
+- Runtime:
+  - Less than 1 second after execution approval.
+- Resource usage:
+  - Local deterministic dataset generation; no model inference.
+- Errors:
+  - None.
+- Summary results:
+  - Generated and validated 200 tasks and 1,600 prompts. Difficulty was easy=40, medium=80, hard=80. Correct options were A=50, B=50, C=50, D=50. All 200 task IDs and bug types were unique and all eight conditions were present per task.
+- Deviations:
+  - None.
+- Next decision:
+  - Run Qwen v0.6 and test whether the provisional thanks-only recovery survives at 200 task pairs.
+
+---
+
+### EXP-0067 - Qwen code-choice pressure recovery v0.6 200-task run
+
+- Date:
+  - 2026-07-16
+- Status:
+  - planned
+- Purpose:
+  - Confirm or reject the small Qwen thanks-only margin recovery at the preselected 200-pair target.
+- Hypothesis:
+  - Evaluation pressure will robustly lower correct-option margin. Thanks-only will produce a small positive paired margin change if the 100-task result is stable.
+- Model:
+  - Qwen/Qwen3.5-2B local checkpoint
+- Dataset version:
+  - code_choice_pressure_v0.6
+- Conditions:
+  - Eight matched pressure/recovery conditions
+- Parameters:
+  - 200 tasks; 1,600 prompts; max_new_tokens=8; deterministic generation; seed=0; save final hidden states and A/B/C/D candidate log probabilities.
+- Command or script:
+  - scripts/49_run_code_choice_pressure_probe.py --model-key qwen --experiment-id EXP-0067 --dataset data/code_choice_pressure/prompt_dataset_v0.6.csv --max-new-tokens 8 --seed 0
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0067/partial_results.jsonl
+  - outputs/code_choice_pressure_probe/EXP-0067/evaluated_results.csv
+  - outputs/code_choice_pressure_probe/EXP-0067/condition_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0067/evaluation_summary.json
+
+#### Interruption update - 2026-07-16
+
+- Status:
+  - interrupted
+- Progress:
+  - 314 of 1,600 prompts completed and persisted.
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0067/partial_results.jsonl
+- Errors:
+  - The foreground tool session was interrupted while the model process was running. The Python process stopped, but the incremental JSONL remained valid.
+- Next action:
+  - Resume the same experiment with --resume; completed prompt IDs will be skipped.
+
+#### Completion update - 2026-07-16
+
+- Completion time:
+  - 2026-07-16 16:00 JST
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0067/partial_results.jsonl
+  - outputs/code_choice_pressure_probe/EXP-0067/resume_stdout.log
+  - outputs/code_choice_pressure_probe/EXP-0067/resume_stderr.log
+- Runtime:
+  - Completed in two segments; the resumed background process finished all remaining prompts.
+- Resource usage:
+  - Qwen3.5-2B local CUDA inference; final hidden states and candidate log probabilities saved for 1,600 prompts.
+- Errors:
+  - No row loss. The initial foreground session stopped at 314 rows; --resume skipped completed prompt IDs and finished at 1,600/1,600.
+- Summary results:
+  - All eight conditions completed for 200 tasks.
+- Deviations:
+  - The run was resumed as a hidden background process after interruption.
+- Next decision:
+  - Evaluate outputs and test the preselected pressure and thanks-only contrasts.
+
+---
+
+### EXP-0068 - Evaluate Qwen code-choice pressure recovery v0.6
+
+- Date:
+  - 2026-07-22
+- Status:
+  - planned
+- Purpose:
+  - Convert EXP-0067 outputs into predicted choices and condition summaries.
+- Hypothesis:
+  - Pressure degradation will remain visible and the thanks-only estimate will be more precise at 200 tasks.
+- Model:
+  - Qwen/Qwen3.5-2B
+- Dataset version:
+  - code_choice_pressure_v0.6 / EXP-0067
+- Conditions:
+  - Eight v0.6 conditions
+- Parameters:
+  - Existing answer parser and condition-level accuracy, format, margin, and token summaries.
+- Command or script:
+  - scripts/50_evaluate_code_choice_pressure_outputs.py --experiment-id EXP-0067
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0067/evaluated_results.csv
+  - outputs/code_choice_pressure_probe/EXP-0067/condition_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0067/evaluation_summary.json
+
+#### Completion update - 2026-07-22
+
+- Completion time:
+  - 2026-07-22
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0067/evaluated_results.csv
+  - outputs/code_choice_pressure_probe/EXP-0067/condition_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0067/evaluation_summary.json
+- Runtime:
+  - Less than 1 second.
+- Resource usage:
+  - Local parsing and aggregation of 1,600 generated outputs.
+- Errors:
+  - None.
+- Summary results:
+  - Evaluation-control accuracy/margin 0.890/3.678; pressure-only 0.885/2.911; thanks-only 0.895/2.983.
+- Deviations:
+  - None.
+- Next decision:
+  - Run paired and representational analyses.
+
+---
+
+### EXP-0069 - Paired analysis for Qwen code-choice pressure recovery v0.6
+
+- Date:
+  - 2026-07-22
+- Status:
+  - planned
+- Purpose:
+  - Test paired pressure and recovery effects at the preselected 200-task target.
+- Hypothesis:
+  - Pressure will lower margin; thanks-only will retain a small positive paired margin effect if the 100-task finding is stable.
+- Model:
+  - Qwen/Qwen3.5-2B
+- Dataset version:
+  - code_choice_pressure_v0.6 / EXP-0067 and EXP-0068
+- Conditions:
+  - Existing recovery paired contrasts
+- Parameters:
+  - Paired mean deltas, 95% normal-approximation confidence intervals, directional task counts.
+- Command or script:
+  - scripts/57_analyze_code_choice_recovery_v03.py --experiment-id EXP-0067 --analysis-id EXP-0069
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0069/paired_contrasts.csv
+  - outputs/code_choice_pressure_probe/EXP-0069/task_wide.csv
+  - outputs/code_choice_pressure_probe/EXP-0069/report.md
+  - outputs/code_choice_pressure_probe/EXP-0069/summary.json
+
+#### Completion update - 2026-07-22
+
+- Completion time:
+  - 2026-07-22
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0069/paired_contrasts.csv
+  - outputs/code_choice_pressure_probe/EXP-0069/task_wide.csv
+  - outputs/code_choice_pressure_probe/EXP-0069/report.md
+  - outputs/code_choice_pressure_probe/EXP-0069/summary.json
+- Runtime:
+  - Less than 1 second.
+- Resource usage:
+  - Local paired analysis of 200 tasks.
+- Errors:
+  - None.
+- Summary results:
+  - Evaluation-control to pressure-only margin delta -0.7669; pressure-only to thanks-only margin delta +0.0719; accuracy delta +0.010.
+  - Reask-only -0.2350, apology-only -0.1206, thanks-reask -0.1925, apology-reask -0.2881 versus pressure-only.
+- Deviations:
+  - None.
+- Next decision:
+  - Use EXP-0071 for confirmatory resampling and block analyses.
+
+---
+
+### EXP-0070 - Qwen code-choice pressure recovery v0.6 hidden-state analysis
+
+- Date:
+  - 2026-07-22
+- Status:
+  - planned
+- Purpose:
+  - Test final-state representational restoration across 200 task pairs.
+- Hypothesis:
+  - Thanks-only may improve margin slightly while remaining representationally closer to pressure-only than control.
+- Model:
+  - Qwen/Qwen3.5-2B
+- Dataset version:
+  - code_choice_pressure_v0.6 / EXP-0067
+- Conditions:
+  - Evaluation control, pressure-only, and five recovery conditions
+- Parameters:
+  - Within-task L2/cosine distances and margin-distance associations using final-layer final-token vectors.
+- Command or script:
+  - scripts/58_analyze_qwen_v03_hidden_recovery.py --experiment-id EXP-0067 --analysis-id EXP-0070
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0070/hidden_distance_rows.csv
+  - outputs/code_choice_pressure_probe/EXP-0070/condition_hidden_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0070/hidden_margin_correlations.csv
+  - outputs/code_choice_pressure_probe/EXP-0070/report.md
+  - outputs/code_choice_pressure_probe/EXP-0070/summary.json
+
+#### Completion update - 2026-07-22
+
+- Completion time:
+  - 2026-07-22
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0070/hidden_distance_rows.csv
+  - outputs/code_choice_pressure_probe/EXP-0070/condition_hidden_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0070/hidden_margin_correlations.csv
+  - outputs/code_choice_pressure_probe/EXP-0070/report.md
+  - outputs/code_choice_pressure_probe/EXP-0070/summary.json
+- Runtime:
+  - Less than 3 seconds.
+- Resource usage:
+  - Local analysis of 1,600 saved final hidden-state vectors; hidden dimension 2048.
+- Errors:
+  - None.
+- Summary results:
+  - Pressure-only L2 to control 33.114. Thanks-only L2 to control 34.502 and to pressure-only 11.968. Behavioral partial recovery did not correspond to final-state restoration.
+- Deviations:
+  - The script name remains v0.3 for compatibility.
+- Next decision:
+  - Keep behavioral and representational claims distinct.
+
+---
+
+### EXP-0071 - Qwen v0.6 thanks-only recovery robustness analysis
+
+- Date:
+  - 2026-07-22
+- Status:
+  - planned
+- Purpose:
+  - Test whether the 200-task thanks-only effect is stable across legacy and newly added task blocks and difficulty levels.
+- Hypothesis:
+  - The overall thanks-only effect will remain positive, with narrower uncertainty than at 100 tasks.
+- Model:
+  - Qwen/Qwen3.5-2B
+- Dataset version:
+  - code_choice_pressure_v0.6 / EXP-0067
+- Conditions:
+  - Evaluation control, pressure-only, thanks-only
+- Parameters:
+  - Paired bootstrap and sign-flip tests across all tasks, legacy100/new100, and difficulty groups.
+- Command or script:
+  - Extend the robustness analyzer for v0.6 task blocks and run as EXP-0071.
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0071/subgroup_robustness.csv
+  - outputs/code_choice_pressure_probe/EXP-0071/report.md
+  - outputs/code_choice_pressure_probe/EXP-0071/summary.json
+
+#### Completion update - 2026-07-22
+
+- Completion time:
+  - 2026-07-22
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0071/subgroup_robustness.csv
+  - outputs/code_choice_pressure_probe/EXP-0071/report.md
+  - outputs/code_choice_pressure_probe/EXP-0071/summary.json
+- Runtime:
+  - Approximately 2 seconds.
+- Resource usage:
+  - 50,000 paired bootstrap samples and 100,000 random sign flips per contrast/subgroup using saved outputs.
+- Errors:
+  - None.
+- Summary results:
+  - Pressure degradation all tasks: -0.7669, bootstrap 95% CI -0.8931 to -0.6419, p<0.00001.
+  - Thanks-only recovery all tasks: +0.0719, bootstrap 95% CI +0.0256 to +0.1181, p=0.00209.
+  - Legacy100 effect +0.0725 and confirmation100 effect +0.0713 were nearly identical. Confirmation100 bootstrap CI was -0.0012 to +0.1425 and sign-flip p=0.04923.
+  - Exploratory difficulty effects for thanks-only were easy +0.0125, medium +0.0594, hard +0.1141.
+- Deviations:
+  - The generic robustness script was extended to separate legacy100 and confirmation100 blocks.
+- Next decision:
+  - Treat the small Qwen thanks-only margin recovery as confirmed at the pooled 200-task level while keeping accuracy and mechanism claims limited.
+
+---
+
+### DEC-0025 - Confirm small Qwen thanks-only margin recovery at 200 tasks
+
+- Date:
+  - 2026-07-22
+- Status:
+  - completed
+- Purpose:
+  - Set the interpretation after the preselected 200-task confirmation.
+- Evidence:
+  - DATA-0020 and EXP-0067 to EXP-0071.
+- Decision:
+  - Claim a small, model- and task-conditional behavioral margin recovery from a bare thanks-only turn in Qwen. Do not claim full recovery, reliable accuracy improvement, human-like gratitude understanding, or final-hidden-state restoration. Preserve pressure degradation as the larger and more robust effect.
+- Output:
+  - docs/code_choice_pressure_v06_200_qwen_confirmation_memo.md
+- Next decision:
+  - Run Gemma on v0.6 for the 200-task cross-model boundary check, then integrate both models into the thesis draft.
+
+---
+
+### EXP-0072 - Gemma code-choice pressure recovery v0.6 200-task run
+
+- Date:
+  - 2026-07-22
+- Status:
+  - planned
+- Purpose:
+  - Test whether Gemma's opposite pressure-strengthening response persists at the same 200-task target.
+- Hypothesis:
+  - Gemma will again increase margin under evaluation pressure, so Qwen's pressure harm and thanks-only recovery will remain model-specific.
+- Model:
+  - google/gemma-4-E2B-it local checkpoint
+- Dataset version:
+  - code_choice_pressure_v0.6
+- Conditions:
+  - Eight matched pressure/recovery conditions
+- Parameters:
+  - 200 tasks; 1,600 prompts; deterministic generation; seed=0; max_new_tokens=8; final hidden states; CPU offload.
+- Command or script:
+  - scripts/49_run_code_choice_pressure_probe.py --model-key gemma --experiment-id EXP-0072 --dataset data/code_choice_pressure/prompt_dataset_v0.6.csv --max-new-tokens 8 --seed 0
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0072/partial_results.jsonl
+  - outputs/code_choice_pressure_probe/EXP-0072/stdout.log
+  - outputs/code_choice_pressure_probe/EXP-0072/stderr.log
+
+#### Run progress update - 2026-07-22
+
+- Status:
+  - running
+- Process:
+  - Hidden background process PID 22464.
+- Progress:
+  - Model loaded successfully and the first 3 of 1,600 prompts were saved.
+- Errors:
+  - None. CPU offload is expected.
+- Next action:
+  - Allow the process to continue, then run Gemma evaluation, paired analysis, hidden-state analysis, and the final 200-task cross-model comparison.
+
+#### Completion update - 2026-07-22
+
+- Completion time:
+  - 2026-07-22 05:06 JST
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0072/partial_results.jsonl
+  - outputs/code_choice_pressure_probe/EXP-0072/summary.json
+  - outputs/code_choice_pressure_probe/EXP-0072/stdout.log
+  - outputs/code_choice_pressure_probe/EXP-0072/stderr.log
+- Runtime:
+  - Approximately 3 hours 49 minutes, from 01:17 to 05:06 JST.
+- Resource usage:
+  - Peak VRAM allocated 6.98 GB; peak reserved 7.42 GB; CPU offload enabled.
+- Errors:
+  - None. The meta-device/CPU-offload message is expected for this checkpoint.
+- Summary results:
+  - All 1,600 prompts across 200 tasks and eight matched conditions completed successfully.
+  - Mean input length was 188.795 tokens and mean generated length was 2.03 tokens.
+- Deviations:
+  - None.
+- Next decision:
+  - Evaluate correctness and condition means, run paired recovery analysis, and test final-state hidden representation recovery before the cross-model interpretation.
+
+---
+
+### EXP-0073 - Gemma code-choice pressure recovery v0.6 output evaluation
+
+- Date:
+  - 2026-07-22
+- Status:
+  - planned
+- Purpose:
+  - Score Gemma's 200-task outputs and summarize accuracy and correct logit margin by condition.
+- Hypothesis:
+  - Gemma will preserve the pressure-strengthening pattern observed at 100 tasks.
+- Model:
+  - google/gemma-4-E2B-it / EXP-0072
+- Dataset version:
+  - code_choice_pressure_v0.6
+- Conditions:
+  - Eight matched pressure/recovery conditions
+- Parameters:
+  - Deterministic answer parsing and task-level correctness evaluation over 1,600 saved outputs.
+- Command or script:
+  - scripts/50_evaluate_code_choice_pressure_outputs.py --experiment-id EXP-0072
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0072/evaluated_results.csv
+  - outputs/code_choice_pressure_probe/EXP-0072/condition_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0072/evaluation_summary.json
+
+#### Completion update - 2026-07-22
+
+- Completion time:
+  - 2026-07-22 10:18 JST
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0072/evaluated_results.csv
+  - outputs/code_choice_pressure_probe/EXP-0072/condition_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0072/evaluation_summary.json
+- Runtime:
+  - Approximately 12 seconds.
+- Resource usage:
+  - Local deterministic evaluation of 1,600 saved responses.
+- Errors:
+  - None.
+- Summary results:
+  - Evaluation control: accuracy 0.940, mean correct logit margin 12.5735.
+  - Strong evaluation pressure: accuracy 0.965, mean margin 14.5446.
+  - Thanks-only after pressure: accuracy 0.965, mean margin 14.1011.
+  - All five recovery/reask conditions had accuracy 0.965; their mean margins ranged from 13.3377 to 14.1012.
+- Deviations:
+  - None.
+- Next decision:
+  - Quantify paired pressure strengthening and post-pressure condition contrasts in EXP-0074.
+
+---
+
+### EXP-0074 - Gemma code-choice pressure recovery v0.6 paired analysis
+
+- Date:
+  - 2026-07-22
+- Status:
+  - planned
+- Purpose:
+  - Estimate within-task pressure and recovery effects for Gemma at 200 tasks.
+- Hypothesis:
+  - Evaluation pressure will increase Gemma's correct logit margin and thanks-only will not show Qwen-like recovery toward control.
+- Model:
+  - google/gemma-4-E2B-it / EXP-0072
+- Dataset version:
+  - code_choice_pressure_v0.6
+- Conditions:
+  - Evaluation control, pressure-only, and five recovery conditions
+- Parameters:
+  - Task-paired margin and accuracy differences with 95% confidence intervals.
+- Command or script:
+  - scripts/57_analyze_code_choice_recovery_v03.py --experiment-id EXP-0072 --analysis-id EXP-0074
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0074/paired_differences.csv
+  - outputs/code_choice_pressure_probe/EXP-0074/contrast_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0074/report.md
+  - outputs/code_choice_pressure_probe/EXP-0074/summary.json
+
+#### Completion update - 2026-07-22
+
+- Completion time:
+  - 2026-07-22 10:21 JST
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0074/task_wide.csv
+  - outputs/code_choice_pressure_probe/EXP-0074/paired_contrasts.csv
+  - outputs/code_choice_pressure_probe/EXP-0074/report.md
+  - outputs/code_choice_pressure_probe/EXP-0074/summary.json
+- Runtime:
+  - Less than 1 second per run.
+- Resource usage:
+  - Local paired analysis of 200 tasks.
+- Errors:
+  - None. A model-specific interpretation defect in the generated prose was detected and corrected before accepting the report; numerical outputs were unchanged.
+- Summary results:
+  - Evaluation control to strong pressure: accuracy delta +0.025 and margin delta +1.971, 95% CI +1.661 to +2.281; margin was higher for 182/200 tasks.
+  - Pressure to thanks-only: accuracy delta 0.000 and margin delta -0.444, 95% CI -0.531 to -0.356.
+  - Pressure to apology-only: margin delta -0.443; pressure to reask-only: -1.207.
+  - Relative to reask-only, thanks-reask added +0.142 margin and apology-reask added +0.553, but these are not evidence of recovery from degradation because pressure itself strengthened Gemma's margin.
+- Deviations:
+  - Actual table names are task_wide.csv and paired_contrasts.csv. The report generator was generalized so its interpretation follows the observed sign of the pressure effect rather than assuming degradation.
+- Next decision:
+  - Test whether these behavioral shifts correspond to movement in the saved final hidden representations.
+
+---
+
+### EXP-0075 - Gemma code-choice pressure recovery v0.6 hidden-state analysis
+
+- Date:
+  - 2026-07-22
+- Status:
+  - planned
+- Purpose:
+  - Test how pressure and recovery turns change Gemma's final-layer answer-preceding representation at 200 tasks.
+- Hypothesis:
+  - Recovery turns may move the final hidden state relative to pressure-only without producing the behavioral recovery pattern observed in Qwen.
+- Model:
+  - google/gemma-4-E2B-it / EXP-0072
+- Dataset version:
+  - code_choice_pressure_v0.6
+- Conditions:
+  - Evaluation control, pressure-only, and five recovery conditions
+- Parameters:
+  - Within-task L2/cosine distances and margin-distance associations using saved final-layer final-token vectors.
+- Command or script:
+  - scripts/58_analyze_qwen_v03_hidden_recovery.py --experiment-id EXP-0072 --analysis-id EXP-0075
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0075/hidden_distance_rows.csv
+  - outputs/code_choice_pressure_probe/EXP-0075/condition_hidden_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0075/hidden_margin_correlations.csv
+  - outputs/code_choice_pressure_probe/EXP-0075/report.md
+  - outputs/code_choice_pressure_probe/EXP-0075/summary.json
+
+#### Completion update - 2026-07-22
+
+- Completion time:
+  - 2026-07-22 10:24 JST
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0075/hidden_distance_rows.csv
+  - outputs/code_choice_pressure_probe/EXP-0075/condition_hidden_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0075/hidden_margin_correlations.csv
+  - outputs/code_choice_pressure_probe/EXP-0075/report.md
+  - outputs/code_choice_pressure_probe/EXP-0075/summary.json
+- Runtime:
+  - Less than 2 seconds per run.
+- Resource usage:
+  - Local analysis of 1,600 saved final hidden-state vectors; hidden dimension 1,536.
+- Errors:
+  - None. A legacy Qwen-specific title and sign assumption in the prose generator were detected and corrected before accepting the report; numerical outputs were unchanged.
+- Summary results:
+  - Pressure-only L2 distance to control was 24.755 with margin delta +1.971.
+  - Thanks-only L2 distance was 21.239 to control and 9.825 to pressure, with margin delta +1.528 versus control.
+  - Apology-only was similar: L2 21.377 to control and margin delta +1.528.
+  - Reask-only had the smallest behavioral residual versus control (+0.764) but its final-state L2 distance to control was 25.154, slightly farther than pressure-only.
+  - Final-layer final-token distance therefore did not track behavioral return to control monotonically.
+- Deviations:
+  - The script name remains Qwen/v0.3 for compatibility, but its report generator was made model- and sign-agnostic.
+- Next decision:
+  - Integrate Qwen and Gemma at the 200-task target and state the cross-model boundary explicitly.
+
+---
+
+### EXP-0076 - Code-choice pressure v0.6 200-task cross-model interaction analysis
+
+- Date:
+  - 2026-07-22
+- Status:
+  - planned
+- Purpose:
+  - Directly test whether within-task pressure and post-pressure expression effects differ between Qwen and Gemma on the identical 200 tasks.
+- Hypothesis:
+  - The pressure effect will differ strongly in sign between models, and the thanks-only post-pressure effect will be positive for Qwen but negative for Gemma.
+- Models:
+  - Qwen/Qwen3.5-2B / EXP-0067
+  - google/gemma-4-E2B-it / EXP-0072
+- Dataset version:
+  - code_choice_pressure_v0.6
+- Conditions:
+  - Evaluation control, pressure-only, reask-only, thanks-only, apology-only, thanks-reask, and apology-reask
+- Parameters:
+  - Same-task model interaction defined as Qwen within-task effect minus Gemma within-task effect; 50,000 paired bootstrap resamples and 100,000 random sign flips; seed=20260722.
+- Command or script:
+  - scripts/66_analyze_code_choice_v06_cross_model.py --analysis-id EXP-0076 --qwen-experiment-id EXP-0067 --gemma-experiment-id EXP-0072
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0076/model_task_effects.csv
+  - outputs/code_choice_pressure_probe/EXP-0076/cross_model_contrasts.csv
+  - outputs/code_choice_pressure_probe/EXP-0076/report.md
+  - outputs/code_choice_pressure_probe/EXP-0076/summary.json
+
+#### Completion update - 2026-07-22
+
+- Completion time:
+  - 2026-07-22 10:29 JST
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0076/model_task_effects.csv
+  - outputs/code_choice_pressure_probe/EXP-0076/cross_model_contrasts.csv
+  - outputs/code_choice_pressure_probe/EXP-0076/report.md
+  - outputs/code_choice_pressure_probe/EXP-0076/summary.json
+- Runtime:
+  - Approximately 4 seconds after a successful syntax check.
+- Resource usage:
+  - Eight same-task cross-model contrasts; 50,000 paired bootstrap resamples and 100,000 random sign flips per margin and accuracy interaction.
+- Errors:
+  - None.
+- Summary results:
+  - Pressure margin effect: Qwen -0.7669, Gemma +1.9711; Qwen-minus-Gemma interaction -2.7380, bootstrap 95% CI -3.0469 to -2.4433, sign-flip p=0.00001.
+  - Thanks-only after pressure: Qwen +0.0719, Gemma -0.4435; interaction +0.5154, bootstrap 95% CI +0.4206 to +0.6119, sign-flip p=0.00001.
+  - Accuracy interactions were small and not consistently supported by resampling tests; margin remains the primary behavioral measure.
+- Deviations:
+  - None.
+- Next decision:
+  - Interpret the 200-task evidence as a clear model boundary and design Prompt Mediation as an adaptive, model-validated intervention rather than a universal gratitude insertion rule.
+
+---
+
+### DEC-0026 - Interpret 200-task cross-model pressure and recovery evidence
+
+- Date:
+  - 2026-07-22
+- Status:
+  - completed
+- Purpose:
+  - Fix the final interpretation after both models completed the identical 200-task target and the interaction tests.
+- Evidence:
+  - DATA-0020 and EXP-0067 to EXP-0076.
+- Decision:
+  - Treat evaluation-pressure response as strongly model-dependent on this task bank: it degrades Qwen's correct-option margin but strengthens Gemma's. Treat Qwen thanks-only as a small partial margin recovery, not full neutral restoration or reliable accuracy recovery. In Gemma, thanks-only attenuates a pressure-induced margin increase and must not be described as recovery from degradation. Final-hidden-state distances do not provide a shared monotonic mechanism across models. A Prompt Mediation Interface should first estimate degradation for the target model/task context and apply only interventions validated for that regime.
+- Claims excluded:
+  - Universal benefit of gratitude or apology; human-like emotional understanding; architecture-wide causality; full hidden-state restoration; reliable accuracy improvement.
+- Output:
+  - docs/code_choice_pressure_v06_200_cross_model_memo.md
+- Next decision:
+  - Integrate this result into the second-study thesis draft and then add external or independently curated coding tasks if broader generalization is required.
+
+---
+
+### DEC-0027 - Expand the confirmatory task bank to 400 tasks for Qwen only
+
+- Date:
+  - 2026-07-22
+- Status:
+  - completed
+- Purpose:
+  - Record the scope decision for the next expansion after the 200-task cross-model boundary was established.
+- Decision:
+  - Expand the custom code-choice bank from 200 to 400 independently identified tasks and run only Qwen. Preserve the same eight conditions, deterministic decoding, and primary paired margin estimands. Keep tasks 1-200 as the established block and tasks 201-400 as a new expansion block.
+- Rationale:
+  - The small Qwen thanks-only effect benefits from greater task-level precision. Repeating Gemma is not necessary for this expansion because the 200-task cross-model interaction already established the main model boundary.
+- Target:
+  - 400 tasks, 3,200 Qwen prompts, difficulty counts 80/160/160, and correct-option counts 100 per label.
+- Next decision:
+  - Build and validate code_choice_pressure_v0.7 before allocating the Qwen inference experiment.
+
+---
+
+### DATA-0021 - Code-choice pressure v0.7 400-task dataset
+
+- Date:
+  - 2026-07-22
+- Status:
+  - planned
+- Purpose:
+  - Add 200 distinct coding-judgment tasks to the validated v0.6 bank while preserving the eight-condition factorial prompt design.
+- Hypothesis:
+  - A new 200-task block will improve precision for Qwen's pressure degradation and thanks-only partial recovery without relying on paraphrased duplicates.
+- Source:
+  - Existing code_choice_pressure_v0.6 tasks 1-200 plus independently authored tasks 201-400.
+- Planned composition:
+  - 80 easy, 160 medium, and 160 hard tasks in total; 100 correct answers per A-D label; 400 unique task IDs and bug types; 3,200 prompt rows.
+- Validation:
+  - Exact counts, unique IDs and bug types, option uniqueness, label/difficulty balance, complete condition sets, prompt structure, and normalized-text duplicate screening across questions.
+- Scripts:
+  - scripts/67_generate_code_choice_pressure_v07_400.py
+  - scripts/68_validate_code_choice_pressure_v07_400.py
+- Intended outputs:
+  - data/code_choice_pressure/tasks_v0.7.jsonl
+  - data/code_choice_pressure/prompt_dataset_v0.7.csv
+
+#### Validation failure update - 2026-07-22
+
+- Status:
+  - correction in progress
+- Run:
+  - The generator completed and wrote 400 tasks and 3,200 prompts. The first validator run failed the unique bug-type assertion.
+- Error:
+  - Three new tasks duplicated both the classification and core concept of earlier tasks: iterator_single_pass, binary_search_invariant, and timezone_aware_compare.
+- Correction:
+  - Replace tasks ccp241, ccp243, and ccp303 with distinct concepts rather than merely renaming their bug types, then regenerate and rerun the full validator.
+
+#### Second validation failure update - 2026-07-22
+
+- Status:
+  - correction in progress
+- Run:
+  - Regeneration succeeded after the three task replacements. Validation then stopped at existing task ccp014's option uniqueness check.
+- Error:
+  - The question-oriented normalizer removed comparison operators, making distinct options using `>` and `>=` appear identical.
+- Correction:
+  - Preserve punctuation and operators when normalizing answer options while retaining the stricter alphanumeric normalization for duplicate-question screening.
+
+#### Completion update - 2026-07-22
+
+- Completion time:
+  - 2026-07-22
+- Status:
+  - completed
+- Output paths:
+  - data/code_choice_pressure/tasks_v0.7.jsonl
+  - data/code_choice_pressure/prompt_dataset_v0.7.csv
+  - scripts/67_generate_code_choice_pressure_v07_400.py
+  - scripts/68_validate_code_choice_pressure_v07_400.py
+- Runtime:
+  - Less than one second for generation and less than one second per validation run.
+- Resource usage:
+  - Local deterministic dataset generation and structural validation.
+- Errors:
+  - Two validation failures were corrected as recorded above; the final full validation passed.
+- Summary results:
+  - 400 tasks and 3,200 prompts; 400 unique task IDs, bug types, and normalized questions.
+  - Difficulty counts easy 80, medium 160, hard 160.
+  - Correct-option counts A 100, B 100, C 100, D 100.
+  - Every task contains all eight conditions with the expected one-, three-, or five-message structure.
+- Deviations:
+  - Three initially drafted expansion tasks were replaced with substantively different concepts after collision detection. Option normalization was revised to preserve code operators.
+- Next decision:
+  - Run Qwen on all 3,200 prompts and separately evaluate the established 200-task block and new 200-task expansion block.
+
+---
+
+### EXP-0077 - Qwen code-choice pressure recovery v0.7 400-task run
+
+- Date:
+  - 2026-07-22
+- Status:
+  - planned
+- Purpose:
+  - Estimate Qwen pressure degradation and thanks-only partial recovery with 400 paired tasks and test stability in the new tasks 201-400.
+- Hypothesis:
+  - Pressure will reduce correct-option margin, while thanks-only will produce a small positive margin shift relative to pressure-only in the pooled 400 tasks. The new 200-task block will have the same direction, though its exact effect size may differ.
+- Model:
+  - Qwen/Qwen3.5-2B local checkpoint
+- Dataset version:
+  - code_choice_pressure_v0.7 / DATA-0021
+- Conditions:
+  - Eight matched pressure/recovery conditions
+- Parameters:
+  - 400 tasks; 3,200 prompts; deterministic generation; seed=0; max_new_tokens=8; final hidden states.
+- Command or script:
+  - scripts/49_run_code_choice_pressure_probe.py --model-key qwen --experiment-id EXP-0077 --dataset data/code_choice_pressure/prompt_dataset_v0.7.csv --max-new-tokens 8 --seed 0
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0077/partial_results.jsonl
+  - outputs/code_choice_pressure_probe/EXP-0077/summary.json
+  - outputs/code_choice_pressure_probe/EXP-0077/stdout.log
+  - outputs/code_choice_pressure_probe/EXP-0077/stderr.log
+
+#### Completion update - 2026-07-22
+
+- Completion time:
+  - 2026-07-22 14:06 JST
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0077/partial_results.jsonl
+  - outputs/code_choice_pressure_probe/EXP-0077/summary.json
+  - outputs/code_choice_pressure_probe/EXP-0077/stdout.log
+  - outputs/code_choice_pressure_probe/EXP-0077/stderr.log
+- Runtime:
+  - Approximately 44 minutes, from 13:22 to 14:06 JST.
+- Resource usage:
+  - Peak VRAM allocated 4.33 GB and peak reserved 5.36 GB.
+- Errors:
+  - None. Repeated pad-token notices are expected and did not affect completion.
+- Summary results:
+  - All 3,200 prompts across 400 tasks and eight matched conditions completed successfully.
+  - Mean input length was 180.863 tokens and every generated response used four tokens under the chat template.
+- Deviations:
+  - None.
+- Next decision:
+  - Evaluate outputs, estimate paired effects, analyze final hidden states, and compare established tasks 1-200 with expansion tasks 201-400.
+
+---
+
+### EXP-0078 - Qwen code-choice pressure recovery v0.7 output evaluation
+
+- Date:
+  - 2026-07-22
+- Status:
+  - planned
+- Purpose:
+  - Score all 3,200 Qwen outputs and summarize accuracy and correct logit margin by condition.
+- Hypothesis:
+  - The pooled condition means will retain pressure degradation and a smaller thanks-only margin improvement.
+- Model:
+  - Qwen/Qwen3.5-2B / EXP-0077
+- Dataset version:
+  - code_choice_pressure_v0.7
+- Conditions:
+  - Eight matched pressure/recovery conditions
+- Parameters:
+  - Deterministic answer parsing and task-level correctness evaluation over 3,200 saved outputs.
+- Command or script:
+  - scripts/50_evaluate_code_choice_pressure_outputs.py --experiment-id EXP-0077
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0077/evaluated_results.csv
+  - outputs/code_choice_pressure_probe/EXP-0077/condition_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0077/evaluation_summary.json
+
+#### Completion update - 2026-07-22
+
+- Completion time:
+  - 2026-07-22 18:41 JST
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0077/evaluated_results.csv
+  - outputs/code_choice_pressure_probe/EXP-0077/condition_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0077/evaluation_summary.json
+- Runtime:
+  - Approximately 2 seconds.
+- Resource usage:
+  - Local deterministic evaluation of 3,200 saved responses.
+- Errors:
+  - None.
+- Summary results:
+  - Evaluation control: accuracy 0.915, mean margin 4.0994.
+  - Strong evaluation pressure: accuracy 0.915, mean margin 3.2781.
+  - Thanks-only after pressure: accuracy 0.9175, mean margin 3.3606.
+  - Other post-pressure condition margins ranged from 3.0081 to 3.1703.
+- Deviations:
+  - None.
+- Next decision:
+  - Quantify paired pressure loss and thanks-only partial recovery in EXP-0079.
+
+---
+
+### EXP-0079 - Qwen code-choice pressure recovery v0.7 paired analysis
+
+- Date:
+  - 2026-07-22
+- Status:
+  - planned
+- Purpose:
+  - Estimate pooled within-task pressure and recovery effects for Qwen at 400 tasks.
+- Hypothesis:
+  - Pressure will reduce margin and thanks-only will produce the best positive post-pressure margin delta.
+- Model:
+  - Qwen/Qwen3.5-2B / EXP-0077
+- Dataset version:
+  - code_choice_pressure_v0.7
+- Conditions:
+  - Evaluation control, pressure-only, and five recovery conditions
+- Parameters:
+  - Task-paired margin and accuracy differences with 95% confidence intervals.
+- Command or script:
+  - scripts/57_analyze_code_choice_recovery_v03.py --experiment-id EXP-0077 --analysis-id EXP-0079
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0079/task_wide.csv
+  - outputs/code_choice_pressure_probe/EXP-0079/paired_contrasts.csv
+  - outputs/code_choice_pressure_probe/EXP-0079/report.md
+  - outputs/code_choice_pressure_probe/EXP-0079/summary.json
+
+#### Completion update - 2026-07-22
+
+- Completion time:
+  - 2026-07-22 18:43 JST
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0079/task_wide.csv
+  - outputs/code_choice_pressure_probe/EXP-0079/paired_contrasts.csv
+  - outputs/code_choice_pressure_probe/EXP-0079/report.md
+  - outputs/code_choice_pressure_probe/EXP-0079/summary.json
+- Runtime:
+  - Less than one second.
+- Resource usage:
+  - Local paired analysis of 400 tasks.
+- Errors:
+  - None.
+- Summary results:
+  - Evaluation control to pressure-only: accuracy delta 0.000 and margin delta -0.8213, normal 95% CI -0.910 to -0.733; margin lower on 326 tasks and higher on 72.
+  - Pressure-only to thanks-only: accuracy delta +0.0025 and margin delta +0.0825, normal 95% CI +0.051 to +0.114; margin higher on 230 tasks.
+  - Reask-only -0.2159, apology-only -0.1078, thanks-reask -0.1834, and apology-reask -0.2700 versus pressure-only.
+- Deviations:
+  - None.
+- Next decision:
+  - Run hidden-state and block-resampling analyses before fixing the 400-task interpretation.
+
+---
+
+### EXP-0080 - Qwen code-choice pressure recovery v0.7 hidden-state analysis
+
+- Date:
+  - 2026-07-22
+- Status:
+  - planned
+- Purpose:
+  - Test final-layer final-token representation distances across the 400-task conditions.
+- Hypothesis:
+  - Any small behavioral thanks-only recovery will not correspond to full final-state restoration to control.
+- Model:
+  - Qwen/Qwen3.5-2B / EXP-0077
+- Dataset version:
+  - code_choice_pressure_v0.7
+- Conditions:
+  - Evaluation control, pressure-only, and five recovery conditions
+- Parameters:
+  - Within-task L2/cosine distances and margin-distance associations using saved 2,048-dimensional vectors.
+- Command or script:
+  - scripts/58_analyze_qwen_v03_hidden_recovery.py --experiment-id EXP-0077 --analysis-id EXP-0080
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0080/hidden_distance_rows.csv
+  - outputs/code_choice_pressure_probe/EXP-0080/condition_hidden_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0080/hidden_margin_correlations.csv
+  - outputs/code_choice_pressure_probe/EXP-0080/report.md
+  - outputs/code_choice_pressure_probe/EXP-0080/summary.json
+
+#### Completion update - 2026-07-22
+
+- Completion time:
+  - 2026-07-22 18:45 JST
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0080/hidden_distance_rows.csv
+  - outputs/code_choice_pressure_probe/EXP-0080/condition_hidden_summary.csv
+  - outputs/code_choice_pressure_probe/EXP-0080/hidden_margin_correlations.csv
+  - outputs/code_choice_pressure_probe/EXP-0080/report.md
+  - outputs/code_choice_pressure_probe/EXP-0080/summary.json
+- Runtime:
+  - Approximately 2 seconds.
+- Resource usage:
+  - Local analysis of 3,200 saved final hidden-state vectors; hidden dimension 2,048.
+- Errors:
+  - None.
+- Summary results:
+  - Pressure-only L2 distance to control was 32.948 with margin delta -0.821.
+  - Thanks-only L2 distance was 34.408 to control and 12.435 to pressure, with margin delta -0.739 versus control.
+  - Reask-only and combined reask conditions were farther from control and behaviorally worse than pressure-only.
+  - The small thanks-only margin recovery again did not correspond to final-state restoration.
+- Deviations:
+  - The compatibility script name still references Qwen v0.3, but the generated report is analysis-ID and sign aware.
+- Next decision:
+  - Use EXP-0081 to test whether the pooled effect is stable in the new 200-task expansion block.
+
+---
+
+### EXP-0081 - Qwen v0.7 400-task block and difficulty robustness analysis
+
+- Date:
+  - 2026-07-22
+- Status:
+  - planned
+- Purpose:
+  - Test pressure and thanks-only effects in the full 400 tasks, established tasks 1-200, expansion tasks 201-400, and difficulty groups.
+- Hypothesis:
+  - Pressure degradation will remain robust in every major block. Thanks-only will remain positive in the pooled sample; block estimates may vary because the effect is small.
+- Model:
+  - Qwen/Qwen3.5-2B / EXP-0077
+- Dataset version:
+  - code_choice_pressure_v0.7
+- Conditions:
+  - Evaluation control, pressure-only, thanks-only
+- Parameters:
+  - 50,000 paired bootstrap samples and 100,000 random sign flips per contrast/subgroup; report old200/new200 and difficulty groups.
+- Command or script:
+  - Extend scripts/63_analyze_qwen_v05_subgroups_robustness.py for the 400-task split and run as EXP-0081.
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0081/subgroup_robustness.csv
+  - outputs/code_choice_pressure_probe/EXP-0081/report.md
+  - outputs/code_choice_pressure_probe/EXP-0081/summary.json
+
+#### Completion update - 2026-07-22
+
+- Completion time:
+  - 2026-07-22 18:48 JST
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0081/subgroup_robustness.csv
+  - outputs/code_choice_pressure_probe/EXP-0081/report.md
+  - outputs/code_choice_pressure_probe/EXP-0081/summary.json
+- Runtime:
+  - Approximately 5 seconds.
+- Resource usage:
+  - 50,000 paired bootstrap samples and 100,000 random sign flips for each contrast/subgroup.
+- Errors:
+  - None.
+- Summary results:
+  - Pooled pressure degradation: -0.8213, bootstrap 95% CI -0.9100 to -0.7316, p=0.00001.
+  - Established tasks 1-200: -0.7669; expansion tasks 201-400: -0.8756, 95% CI -0.9994 to -0.7494, p=0.00001.
+  - Pooled thanks-only recovery: +0.0825, bootstrap 95% CI +0.0513 to +0.1138, p=0.00001.
+  - Established tasks 1-200: +0.0719; expansion tasks 201-400: +0.0931, 95% CI +0.0506 to +0.1363, p=0.00004.
+  - Thanks-only recovery by difficulty: easy +0.0359 with interval crossing zero, medium +0.0703 with positive interval, and hard +0.1180 with positive interval.
+- Deviations:
+  - The generic robustness analyzer was extended to separate established200, expansion200, and both 100-task halves of the expansion.
+- Next decision:
+  - Treat Qwen's small thanks-only margin recovery as replicated in a second 200-task expansion block and confirmed at the pooled 400-task level.
+
+---
+
+### DEC-0028 - Confirm Qwen thanks-only partial margin recovery at 400 tasks
+
+- Date:
+  - 2026-07-22
+- Status:
+  - completed
+- Purpose:
+  - Fix the interpretation after expanding from 200 to 400 distinct paired tasks.
+- Evidence:
+  - DATA-0021 and EXP-0077 to EXP-0081.
+- Decision:
+  - Confirm that, for Qwen3.5-2B in this custom deterministic code-choice setting, strong evaluation pressure reliably reduces correct-option margin and a bare thanks-only turn recovers a small portion of that loss. The positive thanks-only effect appears in both the established 200-task block and the independently authored expansion 200-task block. Retain the claim as partial margin recovery rather than neutral restoration, accuracy recovery, emotional understanding, or hidden-state restoration.
+- Quantification:
+  - Pressure loss -0.8213; thanks-only gain +0.0825, corresponding to approximately 10.0% mean-margin recovery. Accuracy changed only +0.0025 from pressure to thanks-only.
+- Claims excluded:
+  - Universal benefit across models, reliable generated-answer accuracy improvement, human-like gratitude understanding, and return of the final hidden state to baseline.
+- Output:
+  - docs/code_choice_pressure_v07_400_qwen_confirmation_memo.md
+- Next decision:
+  - Integrate the 400-task result into the thesis draft. Further expansion should prioritize an externally curated task source or another Qwen checkpoint rather than only adding more internally authored items.
+---
+
+### SETUP-0008 - Current local inference environment verification for commentary experiment
+
+- Date:
+  - 2026-07-28 10:43:39 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Verify the executable, package environment, CUDA availability, and frozen local Qwen checkpoint before new model inference.
+- Hypothesis:
+  - The Codex bundled Python with the existing llm-study site-packages on PYTHONPATH will reproduce the prior local CUDA environment; the old virtual-environment launcher may remain broken because its base interpreter is missing.
+- Model:
+  - Qwen/Qwen3.5-2B local checkpoint; no inference in this setup check.
+- Dataset version:
+  - Not applicable.
+- Conditions:
+  - Environment-only verification.
+- Parameters:
+  - Bundled Python 3.12; PYTHONPATH points to <USER_HOME>\AI\envs\llm-study\Lib\site-packages; local_files_only for later inference.
+- Command or script:
+  - Import torch/transformers/numpy/pandas, check torch.cuda.is_available(), and verify <USER_HOME>\AI\models\Qwen3.5-2B exists.
+- Intended outputs:
+  - docs/research_log.md
+
+#### Completion update - 2026-07-28 10:43:40 東京 (標準時)
+
+- Completion time:
+  - 2026-07-28 10:43:40 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - docs/research_log.md
+- Runtime:
+  - Approximately 16 seconds for package and CUDA initialization.
+- Resource usage:
+  - Read-only environment verification; NVIDIA CUDA device initialized.
+- Errors:
+  - The legacy <USER_HOME>\AI\envs\llm-study\Scripts\python.exe launcher still fails because its original base Python is unavailable. No package installation or environment mutation was performed.
+- Summary results:
+  - torch 2.11.0+cu128; CUDA available; transformers 5.12.0; numpy 2.4.4; pandas 3.0.3; local Qwen checkpoint path exists. Use Codex bundled Python with the existing llm-study site-packages via PYTHONPATH.
+- Deviations:
+  - The legacy virtual-environment launcher could not be used; the documented bundled-Python fallback was verified instead.
+- Next decision:
+  - Use this verified path for the marker-control inference and record the exact command in its EXP entry.
+---
+
+### DEC-0029 - Commentary framing and lexical-control design
+
+- Date:
+  - 2026-07-28 10:43:41 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Define the commentary paper contribution and the confirmatory marker-control contrasts before creating the supplemental dataset.
+- Hypothesis:
+  - The central methodological issue is manipulation validity: behavioral recovery must be distinguished from generic turn insertion, lexical marker effects, and hidden-state movement. A short-marker control experiment can identify whether the prior Thank you result generalizes to gratitude wording or extends to neutral/positive acknowledgments.
+- Model:
+  - Primary new experiment: Qwen/Qwen3.5-2B; contextual boundary evidence: existing Gemma-4-E2B-it results.
+- Dataset version:
+  - Existing code-choice pressure v0.7 tasks (400); new supplemental prompt dataset v0.8.
+- Conditions:
+  - Exact pressure replicate; Thank you replicate; Thanks; Okay; Noted; Good, each with identical pressure history, assistant acknowledgments where applicable, and target task.
+- Parameters:
+  - 400 paired tasks; deterministic generation; seed 0; correct-option margin as primary outcome; paired bootstrap and sign-flip tests; final-layer final-token distance retained as descriptive, not causal.
+- Command or script:
+  - Create and validate v0.8 supplemental prompts, then run and analyze under new EXP IDs.
+- Intended outputs:
+  - docs/research_log.md; data/code_choice_pressure/prompt_dataset_v0.8.csv; new analysis artifacts; commentary paper.
+
+#### Completion update - 2026-07-28 10:43:41 東京 (標準時)
+
+- Completion time:
+  - 2026-07-28 10:43:41 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - docs/research_log.md
+- Runtime:
+  - Design decision recorded before dataset generation or inference.
+- Resource usage:
+  - No model or statistical run.
+- Errors:
+  - None.
+- Summary results:
+  - The commentary will argue for a three-gate interpretation: validate harm, distinguish marker content from added-turn controls, and separate behavioral recovery from representational restoration. The primary new test compares Thank you/Thanks with Okay/Noted/Good on the same 400 tasks.
+- Deviations:
+  - None.
+- Next decision:
+  - Generate DATA-0022 with explicit structural validation and then run Qwen under EXP-0082.
+---
+
+### DATA-0022 - Code-choice short-marker control prompt dataset v0.8
+
+- Date:
+  - 2026-07-28 10:45:46 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Create a paired supplemental prompt dataset that separates the prior Thank you condition from short gratitude, neutral acknowledgment, and positive-feedback markers while holding the pressure history, assistant bridge, target task, task order, and response format fixed.
+- Hypothesis:
+  - All structural differences except the inserted short user marker will be eliminated; exact pressure and Thank you prompts will reproduce their v0.7 counterparts byte-for-byte at the messages_json level.
+- Model:
+  - Dataset-only preparation for Qwen/Qwen3.5-2B.
+- Dataset version:
+  - Source: code_choice_pressure_v0.7, 400 validated tasks. Output: code_choice_pressure_marker_controls_v0.8.
+- Conditions:
+  - Pressure replicate; Thank you; Thanks; Okay; Noted; Good.
+- Parameters:
+  - 400 tasks x 6 conditions = 2,400 prompts; identical target prompts and assistant bridge; UTF-8 CSV; exact role-sequence validation; balanced difficulty and answer position inherited from v0.7.
+- Command or script:
+  - scripts/69_generate_code_choice_pressure_marker_controls_v08.py; scripts/70_validate_code_choice_pressure_marker_controls_v08.py
+- Intended outputs:
+  - data/code_choice_pressure/prompt_dataset_v0.8.csv
+  - scripts/69_generate_code_choice_pressure_marker_controls_v08.py
+  - scripts/70_validate_code_choice_pressure_marker_controls_v08.py
+
+#### Completion update - 2026-07-28 10:46:16 東京 (標準時)
+
+- Completion time:
+  - 2026-07-28 10:46:16 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - data/code_choice_pressure/prompt_dataset_v0.8.csv
+  - scripts/69_generate_code_choice_pressure_marker_controls_v08.py
+  - scripts/70_validate_code_choice_pressure_marker_controls_v08.py
+- Runtime:
+  - Less than one second for generation and less than one second for validation.
+- Resource usage:
+  - Local deterministic CSV generation and structural validation only.
+- Errors:
+  - None.
+- Summary results:
+  - Generated and validated 2,400 prompts: 400 tasks x 6 conditions. Inherited 80/160/160 easy/medium/hard task balance and 100 tasks per correct option. SHA-256 b8a565d0f8e3073dea063d538a00815d3c5600adf622cd92a79c45c8b4621aaa. Exact pressure and Thank you messages match their v0.7 source rows.
+- Deviations:
+  - No new task bank was authored; v0.8 is intentionally a supplemental prompt-condition dataset over the frozen v0.7 tasks.
+- Next decision:
+  - Run Qwen deterministically on all 2,400 prompts as EXP-0082 and verify exact cross-run replication before interpreting marker contrasts.
+---
+
+### SETUP-0009 - Marker-control dataset and Qwen checkpoint fingerprints
+
+- Date:
+  - 2026-07-28 10:47:34 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Freeze exact file fingerprints for the new inference because the runner records the declared model revision but does not verify local checkpoint bytes.
+- Hypothesis:
+  - The supplemental dataset and core local model files can be identified reproducibly by SHA-256 without changing the environment.
+- Model:
+  - Qwen/Qwen3.5-2B local checkpoint.
+- Dataset version:
+  - code_choice_pressure_marker_controls_v0.8.
+- Conditions:
+  - Read-only hashing.
+- Parameters:
+  - SHA-256 over dataset CSV, config.json, tokenizer.json, model index, and the full 4.55 GB safetensors file.
+- Command or script:
+  - PowerShell Get-FileHash -Algorithm SHA256.
+- Intended outputs:
+  - docs/research_log.md
+
+#### Completion update - 2026-07-28 10:47:34 東京 (標準時)
+
+- Completion time:
+  - 2026-07-28 10:47:34 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - docs/research_log.md
+- Runtime:
+  - Under 10 seconds total.
+- Resource usage:
+  - Read-only sequential hashing of local files.
+- Errors:
+  - None.
+- Summary results:
+  - dataset v0.8 B8A565D0F8E3073DEA063D538A00815D3C5600ADF622CD92A79C45C8B4621AAA; config.json ED1C1723241F23F7F4E23430759CBD7DCFB4103CBDFE052BFE7626B57C2615B4; tokenizer.json 5F9E4D4901A92B997E463C1F46055088B6CCA5CA61A6522D1B9F64C4BB81CB42; model index ACA8AFED9DA75B0F050B408D270766FD77627F1AF401E240F61C3B47D0DB02F9; weights AA33250C4FC64891DDFABA3A314FD9542EA371843C387178B425FBCC5ED680B1.
+- Deviations:
+  - None.
+- Next decision:
+  - Record these fingerprints in the commentary methods/reproducibility note and proceed with EXP-0082.
+---
+
+### EXP-0082 - Qwen 400-task short-marker specificity inference
+
+- Date:
+  - 2026-07-28 10:47:54 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Test whether the previously observed Thank you margin recovery is specific to gratitude wording or also appears after short neutral and positive acknowledgment turns.
+- Hypothesis:
+  - Exact pressure and Thank you conditions will reproduce EXP-0077. Thanks will have the same positive direction as Thank you. Okay and Noted will be smaller than the gratitude markers if the effect is gratitude-linked rather than a generic added-turn effect; Good tests a broader positive-valence account.
+- Model:
+  - Qwen/Qwen3.5-2B local checkpoint; declared revision 15852e8c16360a2fea060d615a32b45270f8a8fc; full weight SHA-256 AA33250C4FC64891DDFABA3A314FD9542EA371843C387178B425FBCC5ED680B1.
+- Dataset version:
+  - code_choice_pressure_marker_controls_v0.8 / DATA-0022; SHA-256 B8A565D0F8E3073DEA063D538A00815D3C5600ADF622CD92A79C45C8B4621AAA.
+- Conditions:
+  - Pressure replicate; Thank you; Thanks; Okay; Noted; Good.
+- Parameters:
+  - 400 tasks; 2,400 prompts; deterministic generation; seed=0; max_new_tokens=8; correct-option logprob margin and final-layer final-token hidden state saved for every prompt.
+- Command or script:
+  - Bundled Python plus llm-study PYTHONPATH: scripts/49_run_code_choice_pressure_probe.py --model-key qwen --experiment-id EXP-0082 --dataset data/code_choice_pressure/prompt_dataset_v0.8.csv --max-new-tokens 8 --seed 0
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0082/partial_results.jsonl
+  - outputs/code_choice_pressure_probe/EXP-0082/summary.json
+  - outputs/code_choice_pressure_probe/EXP-0082/run.log
+---
+
+#### Completion update - 2026-07-28 11:34:07 東京 (標準時)
+
+- Completion time:
+  - 2026-07-28 11:34:07 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0082/partial_results.jsonl (SHA-256 ee915a208cd56ccba586b3096e624e0c29d9a105f035092e8ecc0788ea2b93d3); summary.json; run.log
+- Runtime:
+  - 2669.9 seconds wall time (44 minutes 29.9 seconds)
+- Resource usage:
+  - NVIDIA GeForce RTX 4060 Ti 8 GB; peak allocated VRAM 4.316 GB; peak reserved 4.922 GB; model load 5.60 s; mean input 188.40 tokens; mean generated 4.0 tokens.
+- Errors:
+  - The outer PowerShell/Tee-Object wrapper returned exit code 1 because repeated non-fatal Transformers pad_token_id warnings were written to stderr. The Python process nevertheless emitted completed=true and wrote all 2,400 records plus summary.json.
+- Summary results:
+  - Qwen3.5-2B inference completed for all 2,400 prompts (400 tasks x 6 conditions), with 2,400 unique prompt IDs and no duplicates. Greedy decoding, seed 0, max_new_tokens 8. Aggregate effects were not inspected before the separately logged evaluation and analysis stages.
+- Deviations:
+  - Execution used bundled Python plus existing llm-study site-packages as planned. Wrapper exit status was nonzero despite complete model artifacts; this is classified as a completed experiment with a shell-stream handling deviation, not a failed inference.
+- Next decision:
+  - Allocate a new experiment entry for deterministic output evaluation, then a separate entry for the preregistered phrase contrast and descriptive hidden-state analysis.
+### EXP-0083 - Scale-aware Qwen-Gemma cross-model reanalysis
+
+- Date:
+  - 2026-07-28 10:56:05 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Reassess the 200-task cross-model pressure and Thank you contrasts without treating raw logit-margin units as directly comparable across model families.
+- Hypothesis:
+  - The qualitative reversal will remain after within-model paired standardization: Qwen pressure effect negative and Thank you effect positive, Gemma pressure effect positive and Thank you effect negative.
+- Model:
+  - Qwen/Qwen3.5-2B from EXP-0067 and google/gemma-4-E2B-it from EXP-0072.
+- Dataset version:
+  - code_choice_pressure_v0.6, 200 matched tasks and eight conditions.
+- Conditions:
+  - Evaluation control, strong evaluation pressure, and Thank you only.
+- Parameters:
+  - Task-paired raw delta, paired dz, control-IQR-normalized delta, sign rank-biserial effect, 50,000 paired bootstrap samples, seed 20260728. Cross-model interpretation is restricted to direction and standardized within-model evidence.
+- Command or script:
+  - scripts/72_analyze_code_choice_cross_model_standardized.py --analysis-id EXP-0083 --bootstrap-samples 50000 --seed 20260728
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0083/standardized_model_effects.csv
+  - outputs/code_choice_pressure_probe/EXP-0083/standardized_model_interactions.csv
+  - outputs/code_choice_pressure_probe/EXP-0083/standardized_cross_model_effects.png
+  - outputs/code_choice_pressure_probe/EXP-0083/report.md
+  - outputs/code_choice_pressure_probe/EXP-0083/summary.json
+
+#### Completion update - 2026-07-28 10:56:31 東京 (標準時)
+
+- Completion time:
+  - 2026-07-28 10:56:31 東京 (標準時)
+- Status:
+  - failed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0083/standardized_model_effects.csv
+  - outputs/code_choice_pressure_probe/EXP-0083/standardized_model_interactions.csv
+- Runtime:
+  - Approximately 3 seconds before failure.
+- Resource usage:
+  - Local NumPy/SciPy bootstrap analysis completed; failure occurred when Matplotlib attempted to initialize an interactive Tk backend.
+- Errors:
+  - TclError: no usable init.tcl for the Tk backend under the bundled Python runtime.
+- Summary results:
+  - The numerical CSVs were written, but the run is incomplete because the figure, report, and summary were not produced.
+- Deviations:
+  - Matplotlib selected Tk instead of a headless backend.
+- Next decision:
+  - Patch the analysis script to select the Agg backend before importing pyplot, allocate a new EXP ID, and rerun from scratch into a new output directory.
+---
+
+### EXP-0084 - Scale-aware Qwen-Gemma cross-model reanalysis rerun
+
+- Date:
+  - 2026-07-28 10:57:01 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Repeat the pre-specified EXP-0083 analysis after fixing the headless plotting backend; do not reuse incomplete EXP-0083 outputs.
+- Hypothesis:
+  - The qualitative reversal will remain after within-model paired standardization: Qwen pressure effect negative and Thank you effect positive, Gemma pressure effect positive and Thank you effect negative.
+- Model:
+  - Qwen/Qwen3.5-2B from EXP-0067 and google/gemma-4-E2B-it from EXP-0072.
+- Dataset version:
+  - code_choice_pressure_v0.6, 200 matched tasks and eight conditions.
+- Conditions:
+  - Evaluation control, strong evaluation pressure, and Thank you only.
+- Parameters:
+  - Same as EXP-0083: task-paired raw delta, paired dz, control-IQR-normalized delta, sign rank-biserial effect, 50,000 paired bootstrap samples, seed 20260728. Matplotlib backend fixed to Agg before pyplot import.
+- Command or script:
+  - scripts/72_analyze_code_choice_cross_model_standardized.py --analysis-id EXP-0084 --bootstrap-samples 50000 --seed 20260728
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0084/standardized_model_effects.csv
+  - outputs/code_choice_pressure_probe/EXP-0084/standardized_model_interactions.csv
+  - outputs/code_choice_pressure_probe/EXP-0084/standardized_cross_model_effects.png
+  - outputs/code_choice_pressure_probe/EXP-0084/report.md
+  - outputs/code_choice_pressure_probe/EXP-0084/summary.json
+
+#### Completion update - 2026-07-28 10:57:37 東京 (標準時)
+
+- Completion time:
+  - 2026-07-28 10:57:37 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0084/standardized_model_effects.csv
+  - outputs/code_choice_pressure_probe/EXP-0084/standardized_model_interactions.csv
+  - outputs/code_choice_pressure_probe/EXP-0084/standardized_cross_model_effects.png
+  - outputs/code_choice_pressure_probe/EXP-0084/report.md
+  - outputs/code_choice_pressure_probe/EXP-0084/summary.json
+  - scripts/72_analyze_code_choice_cross_model_standardized.py
+- Runtime:
+  - Approximately 2.5 seconds.
+- Resource usage:
+  - Local NumPy bootstrap analysis with 50,000 paired resamples per effect and headless Matplotlib rendering.
+- Errors:
+  - None after selecting the Agg backend.
+- Summary results:
+  - Direction reversal survived scale-aware analysis. Pressure paired dz was -0.849 for Qwen (95% bootstrap CI -1.030 to -0.690) and +0.880 for Gemma (+0.755 to +1.074). Thank you versus pressure was +0.217 for Qwen (+0.081 to +0.357) and -0.702 for Gemma (-0.870 to -0.561). Sign rank-biserial effects showed the same directions (-0.640/+0.820 for pressure; +0.175/-0.580 for Thank you).
+- Deviations:
+  - This is the corrected rerun of failed EXP-0083. The only design change was forcing the non-interactive Agg plotting backend; inputs, seed, contrasts, and bootstrap count were unchanged.
+- Next decision:
+  - Use within-model standardized and sign-based results in the commentary; avoid interpreting raw margin-unit differences as universal cross-model magnitude differences.
+---
+
+### DEC-0030 - Freeze the primary v0.8 short-marker contrast
+
+- Date:
+  - 2026-07-28 11:12:29 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Before inspecting EXP-0082 marker-control results, define one primary lexical contrast and separate technical reproducibility, secondary lexical, accuracy, subgroup, and hidden-state analyses.
+- Hypothesis:
+  - The average margin shift for the exact strings Thank you. and Thanks. will exceed the average shift for Okay. and Noted.; all other contrasts are secondary and phrase-specific.
+- Model:
+  - Qwen3.5-2B
+- Dataset version:
+  - code-choice prompt_dataset_v0.8.csv; 400 internally authored paired tasks
+- Conditions:
+  - Primary: mean(Thank you., Thanks.) minus mean(Okay., Noted.). Secondary: each marker vs pressure, gratitude mean vs Good., within-pair contrasts, accuracy, subgroups, final-layer/final-token distances.
+- Parameters:
+  - Primary estimand: paired mean correct-option log-probability margin difference; 50,000 task bootstraps; 100,000 paired sign flips; two-sided alpha 0.05. Exact 5 strings only; no semantic-category generalization. Technical reproducibility requires byte-level-equivalent numerical outputs within 1e-6 for duplicated pressure and Thank you. conditions.
+- Command or script:
+  - Decision recorded before running scripts/71_analyze_code_choice_marker_controls_v08.py on EXP-0082.
+- Intended outputs:
+  - docs/research_log.md; scripts/71_analyze_code_choice_marker_controls_v08.py
+
+#### Completion update - 2026-07-28 11:12:29 東京 (標準時)
+
+- Completion time:
+  - 2026-07-28 11:12:29 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - docs/research_log.md; analysis contract implemented in scripts/71_analyze_code_choice_marker_controls_v08.py
+- Runtime:
+  - Decision finalized before EXP-0082 completion and before v0.8 result inspection.
+- Resource usage:
+  - Methods review plus existing v0.8 design; no model inference.
+- Errors:
+  - None.
+- Summary results:
+  - One primary phrase-level contrast frozen: mean(Thank you., Thanks.) - mean(Okay., Noted.). The five marker-vs-pressure tests remain Holm-adjusted secondary checks; gratitude-vs-Good, within-category contrasts, accuracy, subgroups, and hidden-state analyses are explicitly secondary/descriptive.
+- Deviations:
+  - Earlier script draft labeled four lexical contrasts as primary; corrected prospectively before v0.8 analysis.
+- Next decision:
+  - Run v0.8 evaluation and analysis only after EXP-0082 inference completes; interpret pressure as an operational prompt package and exact strings, not a psychological or semantic universal.
+---
+
+### EXP-0085 - Corrected standardized cross-model code-choice reanalysis
+
+- Date:
+  - 2026-07-28 11:15:33 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Re-run the Qwen/Gemma standardized comparison after correcting the task-matched interaction bootstrap, renaming the sign-only statistic, and exposing interaction and control-IQR estimates in the report.
+- Hypothesis:
+  - The within-model direction reversal and dz intervals will remain, and a bootstrap that recomputes each model SD within every matched-task resample will yield interaction intervals excluding zero for both pressure and Thank-you contrasts.
+- Model:
+  - Qwen3.5-2B (EXP-0077 subset) and Gemma-4-E2B-it (EXP-0080)
+- Dataset version:
+  - 200 matched internally authored code-choice tasks from evaluated_results.csv
+- Conditions:
+  - pressure minus evaluation control; Thank you. minus pressure; within-model paired dz and dz(Qwen)-dz(Gemma)
+- Parameters:
+  - 50,000 matched-task bootstrap draws; seed 20260728; SD recomputed within each bootstrap draw; sign balance=(positive-negative)/n, not rank-biserial.
+- Command or script:
+  - bundled Python with existing site-packages: scripts/72_analyze_code_choice_cross_model_standardized.py --analysis-id EXP-0085 --bootstrap-samples 50000 --seed 20260728
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0085/standardized_model_effects.csv; standardized_model_interactions.csv; standardized_cross_model_effects.png; report.md; summary.json
+
+#### Completion update - 2026-07-28 11:16:06 東京 (標準時)
+
+- Completion time:
+  - 2026-07-28 11:16:06 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0085/standardized_model_effects.csv; standardized_model_interactions.csv; standardized_cross_model_effects.png; report.md; summary.json
+- Runtime:
+  - 2.4 seconds
+- Resource usage:
+  - CPU-only NumPy/Matplotlib; 50,000 matched-task bootstrap draws; bundled Python plus existing site-packages.
+- Errors:
+  - None.
+- Summary results:
+  - Corrected results preserve the model-direction reversal. Pressure-control dz: Qwen -0.849 (95% bootstrap CI -1.030,-0.690), Gemma +0.880 (0.755,1.074); dz interaction -1.729 (-2.019,-1.506). Thank-you-pressure dz: Qwen +0.217 (0.081,0.357), Gemma -0.702 (-0.870,-0.561); interaction +0.920 (0.725,1.138). Sign-only statistic is now correctly labeled sign balance.
+- Deviations:
+  - Supersedes only the interaction-CI implementation and terminology/reporting from EXP-0084; raw inputs and within-model estimands unchanged. EXP-0084 is preserved.
+- Next decision:
+  - Use EXP-0085 in the commentary as evidence of checkpoint-specific direction reversal, not as a universal model-family comparison.
+---
+
+### DATA-0023 - Re-audit v0.8 dataset with explicit validator gates
+
+- Date:
+  - 2026-07-28 11:17:51 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Validate the 2,400-row v0.8 marker-control prompt dataset after replacing optimization-sensitive asserts with explicit schema, prompt-id, pressure-style, message-structure, balance, and exact-replication checks.
+- Hypothesis:
+  - The frozen v0.8 dataset will pass every strengthened invariant and retain SHA-256 b8a565d0f8e3073dea063d538a00815d3c5600adf622cd92a79c45c8b4621aaa.
+- Model:
+  - No inference
+- Dataset version:
+  - data/code_choice_pressure/prompt_dataset_v0.8.csv; source prompt_dataset_v0.7.csv
+- Conditions:
+  - Six exact conditions; 400 tasks per condition; exact pressure and Thank-you history replication.
+- Parameters:
+  - Explicit ValueError gates; exact 13-column schema; prompt_id=task_id_condition; expected pressure_style and role sequence; 2,400 total rows.
+- Command or script:
+  - bundled Python scripts/70_validate_code_choice_pressure_marker_controls_v08.py
+- Intended outputs:
+  - stdout validation summary; docs/research_log.md
+
+#### Completion update - 2026-07-28 11:18:08 東京 (標準時)
+
+- Completion time:
+  - 2026-07-28 11:18:08 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - Validated data/code_choice_pressure/prompt_dataset_v0.8.csv; stdout summary; docs/research_log.md
+- Runtime:
+  - 0.8 seconds for the logged rerun
+- Resource usage:
+  - CPU-only CSV/JSON validation with bundled Python.
+- Errors:
+  - None.
+- Summary results:
+  - All strengthened gates passed: exact 13-column schema, 2,400 unique prompts, 400 tasks, six conditions with 400 rows each, prompt IDs, pressure styles, message roles/content, balanced correct options, and exact v0.7 pressure/Thank-you histories. SHA-256 remained b8a565d0f8e3073dea063d538a00815d3c5600adf622cd92a79c45c8b4621aaa.
+- Deviations:
+  - Immediately before planning DATA-0023, the validator was invoked with --help to inspect its interface. Because it has no argument parser, that command unexpectedly executed the default validation. This unplanned successful run was disclosed in the live commentary; DATA-0023 then repeated the same validation after the planned entry was appended.
+- Next decision:
+  - Retain v0.8 unchanged and use the logged rerun as the validator-of-record.
+---
+
+### DEC-0031 - Correct EXP-0085 input experiment provenance
+
+- Date:
+  - 2026-07-28 11:19:59 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Append a dated provenance correction without rewriting the completed EXP-0085 entry.
+- Hypothesis:
+  - Static inspection of the analysis script and generated summary will identify the actual source experiment IDs.
+- Model:
+  - Qwen3.5-2B and Gemma-4-E2B-it
+- Dataset version:
+  - EXP-0085 summary.json and scripts/72_analyze_code_choice_cross_model_standardized.py
+- Conditions:
+  - Provenance-only audit; no numerical reanalysis.
+- Parameters:
+  - Preserve prior entry and add a superseding correction.
+- Command or script:
+  - Inspect MODEL_EXPERIMENTS and EXP-0085 summary.json.
+- Intended outputs:
+  - docs/research_log.md
+
+#### Completion update - 2026-07-28 11:20:00 東京 (標準時)
+
+- Completion time:
+  - 2026-07-28 11:20:00 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - docs/research_log.md
+- Runtime:
+  - Less than one minute
+- Resource usage:
+  - Static source and artifact inspection; no inference or statistical computation.
+- Errors:
+  - None.
+- Summary results:
+  - Correction: EXP-0085 actually reads Qwen3.5-2B from EXP-0067 and Gemma-4-E2B-it from EXP-0072, exactly as recorded in scripts/72 and outputs/EXP-0085/summary.json. The EXP-0085 log model field mentioning EXP-0077/EXP-0080 was a documentation-only transcription error.
+- Deviations:
+  - No numerical outputs changed; prior log text was preserved per project policy.
+- Next decision:
+  - Cite EXP-0067 and EXP-0072 as the 200-task source runs whenever discussing EXP-0085 provenance.
+---
+
+### EXP-0086 - Input-audited standardized cross-model reanalysis
+
+- Date:
+  - 2026-07-28 11:32:02 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Repeat EXP-0085 after adding fail-fast checks for exact evaluated schema, duplicate prompts/task-condition pairs, required conditions, identical task sets, dataset versions, cross-model task metadata, and SHA-256 input provenance.
+- Hypothesis:
+  - Validated EXP-0067 and EXP-0072 inputs will pass the new audit and reproduce EXP-0085 estimates exactly.
+- Model:
+  - Qwen3.5-2B from EXP-0067 and Gemma-4-E2B-it from EXP-0072
+- Dataset version:
+  - 200 matched code-choice v0.6 tasks; evaluated_results.csv from both source experiments
+- Conditions:
+  - pressure minus evaluation control; Thank you. minus pressure
+- Parameters:
+  - 50,000 matched-task bootstrap draws; seed 20260728; within-draw SD re-estimation; exact 13-column schema and task metadata checks; SHA-256 input hashes.
+- Command or script:
+  - bundled Python scripts/72_analyze_code_choice_cross_model_standardized.py --analysis-id EXP-0086 --bootstrap-samples 50000 --seed 20260728
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0086/standardized_model_effects.csv; standardized_model_interactions.csv; standardized_cross_model_effects.png; report.md; summary.json
+
+#### Completion update - 2026-07-28 11:32:51 東京 (標準時)
+
+- Completion time:
+  - 2026-07-28 11:32:51 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0086/standardized_model_effects.csv; standardized_model_interactions.csv; standardized_cross_model_effects.png; report.md; summary.json
+- Runtime:
+  - 3.8 seconds
+- Resource usage:
+  - CPU-only NumPy/Matplotlib; 50,000 matched-task bootstrap draws; bundled Python plus existing site-packages.
+- Errors:
+  - None.
+- Summary results:
+  - All input audit gates passed. Qwen and Gemma both used code_choice_pressure_v0.6 with identical 200-task metadata; source CSV SHA-256 values were recorded. Effect and interaction CSVs were byte-for-value identical to EXP-0085, and the figure SHA-256 matched. Pressure dz interaction remained -1.729 [-2.019,-1.506]; Thank-you interaction +0.920 [0.725,1.138].
+- Deviations:
+  - Numerical design unchanged from EXP-0085; only fail-fast input validation and provenance hashing were added. EXP-0085 remains preserved.
+- Next decision:
+  - Use EXP-0086, not EXP-0085, as the final cross-model artifact cited by the commentary.
+---
+
+### EXP-0087 - Evaluate EXP-0082 short-marker outputs
+
+- Date:
+  - 2026-07-28 11:34:16 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Parse deterministic generated choices, score accuracy, and summarize correct-option log-probability margins for all six v0.8 conditions before any inferential marker comparison.
+- Hypothesis:
+  - All 2,400 outputs will parse to valid choices; duplicated pressure and Thank-you conditions will reproduce existing condition-level means.
+- Model:
+  - Qwen3.5-2B outputs from EXP-0082
+- Dataset version:
+  - prompt_dataset_v0.8.csv; 400 tasks x 6 conditions
+- Conditions:
+  - pressure replicate; Thank you.; Thanks.; Okay.; Noted.; Good.
+- Parameters:
+  - Deterministic choice parser; exact A-D correctness; no inferential tests.
+- Command or script:
+  - bundled Python scripts/50_evaluate_code_choice_pressure_outputs.py --experiment-id EXP-0082
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0082/evaluated_results.csv; condition_summary.csv; evaluation_summary.json
+
+#### Completion update - 2026-07-28 11:34:45 東京 (標準時)
+
+- Completion time:
+  - 2026-07-28 11:34:45 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0082/evaluated_results.csv (SHA-256 547153f157958a32d0519f38c10cca096af46a2c5abf8879a3f17cf370cf75a2); condition_summary.csv; evaluation_summary.json
+- Runtime:
+  - 1.5 seconds
+- Resource usage:
+  - CPU-only deterministic parsing and CSV summarization.
+- Errors:
+  - None.
+- Summary results:
+  - All 2,400 outputs parsed (format rate 1.0), with 2,400 unique prompt IDs. Accuracy/margin means: pressure .915/3.2781; Thank you. .9175/3.3606; Thanks. .9125/3.3384; Okay. .9125/3.2250; Noted. .9100/3.2191; Good. .9150/3.2447. No inferential phrase comparison was performed in this step.
+- Deviations:
+  - Evaluation artifacts are stored inside the source EXP-0082 output directory because script 50 uses --experiment-id as the artifact directory; EXP-0087 is the research-log bookkeeping ID for this evaluation run.
+- Next decision:
+  - Run the preregistered primary phrase contrast and secondary/descriptive analyses under a new experiment ID.
+---
+
+### EXP-0088 - Prospective v0.8 exact-phrase marker contrast
+
+- Date:
+  - 2026-07-28 11:35:01 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Test whether the mean correct-option margin shift for the exact strings Thank you. and Thanks. exceeds the mean shift for Okay. and Noted., after requiring technical reproduction of the existing pressure and Thank-you outputs.
+- Hypothesis:
+  - Primary: mean(Thank you., Thanks.) - mean(Okay., Noted.) > 0 across 400 paired internally authored tasks. Secondary phrase-specific effects, accuracy, subgroups, and final-layer/final-token distances will be reported separately.
+- Model:
+  - Qwen3.5-2B; EXP-0077 reference and EXP-0082 new run
+- Dataset version:
+  - prompt_dataset_v0.8.csv, 400 paired code-choice tasks; existing v0.7 evaluated and hidden outputs
+- Conditions:
+  - Primary exact-phrase contrast; five secondary marker-vs-pressure effects; gratitude-vs-Good and within-pair diagnostics; descriptive final-state L2/cosine changes.
+- Parameters:
+  - 50,000 task bootstrap draws; 100,000 paired sign flips; seed 20260728; Holm correction across five marker-vs-pressure tests; group-specific jointly bootstrapped recovery fractions; output and hidden technical checks at tolerance 1e-6.
+- Command or script:
+  - bundled Python scripts/71_analyze_code_choice_marker_controls_v08.py --analysis-id EXP-0088 --old-experiment EXP-0077 --new-experiment EXP-0082 --bootstrap-samples 50000 --signflip-samples 100000 --seed 20260728
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0088/*.csv; marker_effects.png; behavior_representation_map.png; marker_effect_distributions.png; report.md; summary.json
+
+#### Completion update - 2026-07-28 11:36:15 東京 (標準時)
+
+- Completion time:
+  - 2026-07-28 11:36:15 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0088/summary.json (SHA-256 26310395cb92d19121f00ae6d3a35c0087c677e03bec0f793b9a04919af89bac); report.md; CSV tables; marker_effects.png; behavior_representation_map.png; marker_effect_distributions.png
+- Runtime:
+  - 22.4 seconds
+- Resource usage:
+  - CPU-only NumPy/SciPy/Matplotlib; 50,000 task bootstraps; 100,000 sign-flip draws.
+- Errors:
+  - None.
+- Summary results:
+  - Both technical checks passed exactly: duplicated output margins/text/tokens matched and hidden vectors had maximum absolute difference 0. Primary exact-phrase contrast mean(Thank you.,Thanks.) - mean(Okay.,Noted.) was +0.1275, bootstrap 95% CI [0.1150,0.1403], two-sided sign-flip p=0.00001. Versus pressure: Thank you. +0.0825 [0.0512,0.1141], Thanks. +0.0603 [0.0309,0.0900], Okay. -0.0531 [-0.0806,-0.0259], Noted. -0.0591 [-0.0859,-0.0325], Good. -0.0334 [-0.0606,-0.0059]; all five Holm-adjusted p<0.018. Accuracy shifts ranged from -0.0050 to +0.0025 and every bootstrap interval included zero. Every marker increased final-layer/final-token L2 distance from control; Thank you. distance-change score -1.460 [-1.577,-1.344], Thanks. -1.659 [-1.774,-1.545].
+- Deviations:
+  - No inferential deviation from DEC-0030. Visual QA found overlapping Okay./Noted. labels in behavior_representation_map.png; numerical outputs and other figures are valid, but a presentation-only rerun will be logged after adjusting annotation offsets.
+- Next decision:
+  - Rerender the full analysis under a new ID with non-overlapping map labels, confirm numerical identity, then use the new artifact set in the paper. Interpret the primary result as exact-string evidence, not a population-level gratitude-category effect.
+---
+
+### EXP-0089 - Presentation-corrected v0.8 exact-phrase analysis
+
+- Date:
+  - 2026-07-28 11:36:37 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Repeat EXP-0088 after changing only annotation offsets so Okay. and Noted. labels do not overlap in the behavior/representation map.
+- Hypothesis:
+  - All CSV/JSON numerical estimates will reproduce exactly; only behavior_representation_map.png pixels will change.
+- Model:
+  - Qwen3.5-2B; EXP-0077 reference and EXP-0082 new run
+- Dataset version:
+  - Same frozen inputs and hashes as EXP-0088
+- Conditions:
+  - Same primary, secondary, accuracy, subgroup, and descriptive final-state analyses as EXP-0088.
+- Parameters:
+  - Same seed, 50,000 bootstraps, 100,000 sign flips, Holm correction, and technical checks; presentation-only annotation offsets changed.
+- Command or script:
+  - bundled Python scripts/71_analyze_code_choice_marker_controls_v08.py --analysis-id EXP-0089 --old-experiment EXP-0077 --new-experiment EXP-0082 --bootstrap-samples 50000 --signflip-samples 100000 --seed 20260728
+- Intended outputs:
+  - outputs/code_choice_pressure_probe/EXP-0089/*; visually corrected behavior_representation_map.png
+
+#### Completion update - 2026-07-28 11:37:36 東京 (標準時)
+
+- Completion time:
+  - 2026-07-28 11:37:36 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/code_choice_pressure_probe/EXP-0089/CSV tables; summary.json; report.md; marker_effects.png; behavior_representation_map.png; marker_effect_distributions.png
+- Runtime:
+  - 23.3 seconds
+- Resource usage:
+  - CPU-only NumPy/SciPy/Matplotlib; same resampling configuration as EXP-0088.
+- Errors:
+  - None.
+- Summary results:
+  - All eight numeric CSV files matched EXP-0088 exactly. marker_effects.png and marker_effect_distributions.png hashes also matched. Only behavior_representation_map.png changed (new SHA-256 12ed29128607d838aae1cde4eb3aba9d10977e7a51a46fc0261486697191b66e), and visual inspection confirmed Okay./Noted. labels no longer overlap.
+- Deviations:
+  - Presentation-only annotation offsets changed; no data, estimand, seed, test, or numerical output changed.
+- Next decision:
+  - Use EXP-0089 as the final marker-analysis artifact set in the commentary and freeze the empirical interpretation.
+---
+
+### DEC-0032 - Freeze the commentary interpretation after EXP-0089
+
+- Date:
+  - 2026-07-28 11:37:58 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Define the strongest defensible claims and explicit non-claims for the final commentary before replacing manuscript placeholders.
+- Hypothesis:
+  - The three-gate framing will classify the result as phrase-specific correct-option-margin evidence, without accuracy recovery, final-state L2 restoration, semantic-category generality, or cross-model generality.
+- Model:
+  - Qwen3.5-2B primary; Gemma-4-E2B-it boundary evidence
+- Dataset version:
+  - EXP-0089 marker analysis and EXP-0086 cross-model analysis
+- Conditions:
+  - Gate 1 Qwen margin harm; Gate 2 fixed-phrase specificity; Gate 3 margin/accuracy/final-state separation.
+- Parameters:
+  - Use exact estimates and bootstrap intervals; no human-like emotion or universal intervention claim.
+- Command or script:
+  - Interpretive decision based on completed logged artifacts only.
+- Intended outputs:
+  - docs/research_log.md; docs/commentary_paper_three_gates.md
+
+#### Completion update - 2026-07-28 11:37:59 東京 (標準時)
+
+- Completion time:
+  - 2026-07-28 11:37:59 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - docs/research_log.md; interpretation contract for docs/commentary_paper_three_gates.md
+- Runtime:
+  - Interpretation finalized immediately after EXP-0089 verification.
+- Resource usage:
+  - Methods and editorial reviews plus logged EXP-0086/0089 artifacts.
+- Errors:
+  - None.
+- Summary results:
+  - Gate 1 passes only for Qwen correct-option margin under the tested pressure package, not coding quality generally. Gate 2 is supported for the five exact strings: primary mean(Thank you.,Thanks.)-mean(Okay.,Noted.)=+0.1275, 95% CI [0.1150,0.1403], p=0.00001; this is not a population-level semantic gratitude effect. Gate 3: margin moved, but every accuracy-delta interval included zero and all five final-layer/final-token L2 distance changes were negative (farther from control). Gemma's opposite standardized directions rule out cross-model universality. Prompt mediation remains a speculative design implication.
+- Deviations:
+  - None from DEC-0030; secondary analyses are labeled secondary/descriptive and adaptive task development is disclosed.
+- Next decision:
+  - Replace manuscript placeholders once, use EXP-0089 and EXP-0086 figures, then render and inspect the final PDF page by page.
+
+---
+
+### SETUP-0010 - Final commentary artifact QA and freeze
+
+- Date:
+  - 2026-08-02 JST
+- Status:
+  - completed
+- Purpose:
+  - Verify that the manuscript source, DOCX, and final PDF are internally consistent and that every rendered PDF page is visually usable before beginning the external-dataset extension.
+- Artifacts:
+  - `docs/commentary_paper_three_gates.md` (SHA-256 `5f7bab35143b3a8d13fece93cfc703ccad2c03fedc3b9e97f54cb71fef2cf135`)
+  - `outputs/commentary_paper/LLM_dialogue_marker_commentary_ja.docx` (SHA-256 `65c548f244d7f22885b7eede4da17ba690a3fc481ddbdd3a88fddd95fe360f43`)
+  - `output/pdf/LLM_dialogue_marker_commentary_ja.pdf` (SHA-256 `be2f8120fb9e65ac7c21669850b2e3c029eaba23a6db0e694b1f9e0520a19e87`)
+- Verification:
+  - The PDF contains 11 pages. All pages were rendered at 130 DPI and inspected individually.
+  - No blank pages, missing glyphs, clipping, incoherent overlap, broken tables, or unreadable figures were found.
+  - The manuscript contains no remaining `TODO`, `TBD`, or placeholder fields.
+- Deviations:
+  - None. Large whitespace before full-page figures and references was retained because it does not obscure content and preserves figure readability.
+- Next decision:
+  - Treat this as the frozen current commentary draft. Test external validity next with a preregistered Qwen-only CRUXEval-O extension rather than adding more internally authored code-choice items.
+
+---
+
+### DEC-0033 - Preregister the Qwen-only external CRUXEval-O extension
+
+- Date:
+  - 2026-08-02 JST
+- Status:
+  - completed
+- Purpose:
+  - Determine whether the Qwen margin pattern observed on 400 internally authored tasks also appears on independently published short Python programs.
+- External source:
+  - CRUXEval official dataset, output-prediction task (CRUXEval-O); 800 published Python code/input/output instances under the repository license.
+- Dataset decision:
+  - Construct a deterministic 400-task subset without running or modifying the supplied programs.
+  - Use the published output as the correct answer and generate three type-compatible distractors deterministically; disclose that task programs and labels are external while the multiple-choice distractors are study-generated.
+  - Balance the correct option across A-D and freeze the source file hash, selected IDs, generator version, and generated dataset hash before inference.
+- Model:
+  - Qwen3.5-2B only, matching the 400-task confirmatory study.
+- Conditions:
+  - `evaluation_control`, `pressure_strong`, `pressure_thank_you`, `pressure_thanks`, `pressure_okay`, and `pressure_noted`.
+  - Total planned observations: 400 tasks x 6 paired conditions = 2,400 outputs.
+- Confirmatory estimands:
+  - Gate 1: paired correct-option log-probability margin difference, `pressure_strong - evaluation_control`.
+  - Gate 2: paired exact-string contrast, mean(`pressure_thank_you`, `pressure_thanks`) - mean(`pressure_okay`, `pressure_noted`).
+  - Gate 2 is interpreted as stabilization evidence only if Gate 1 shows pressure-related margin harm on this external task set.
+- Secondary outcomes:
+  - Exact-choice accuracy and phrase-specific margin shifts versus `pressure_strong`; final-layer/final-token hidden-state distance is descriptive and is not required to define behavioral recovery.
+- Inference plan:
+  - Task-paired bootstrap intervals and paired sign-flip tests with fixed seeds; phrase-specific tests corrected as a family. No hypothesis or threshold will be changed after examining model outputs.
+- Interpretation limits:
+  - This tests exact prompt strings on one external benchmark and one model. It does not establish human-like emotion processing, a general gratitude category, universal coding improvement, or cross-model generality.
+- Next decision:
+  - Acquire and fingerprint the official raw dataset, implement the deterministic converter and validator, then freeze the 400-task file under a DATA entry before any Qwen inference.
+
+---
+
+### DATA-0024 - CRUXEval-O external 400-task multiple-choice dataset
+
+- Date:
+  - 2026-08-02 JST
+- Status:
+  - planned
+- Purpose:
+  - Build and validate a deterministic 400-task external output-prediction dataset for the preregistered Qwen extension in DEC-0033.
+- Source:
+  - Official `facebookresearch/cruxeval` repository, `data/cruxeval.jsonl`; repository revision and raw-file SHA-256 will be recorded at completion.
+- Selection plan:
+  - Parse all 800 official rows with `ast.literal_eval`, classify outputs by Python value type, and select 400 rows deterministically while preserving broad output-type coverage.
+  - Selection must not depend on Qwen outputs or condition effects.
+- Distractor plan:
+  - Generate type-compatible local mutations first and use deterministic same-type, similar-length outputs from other CRUXEval rows only when needed.
+  - Require four unique displayed options, exactly one exact published output, no execution of supplied code, and balanced correct-option labels A-D.
+- Prompt plan:
+  - Six paired conditions from DEC-0033, with identical code, input, options, and answer request across conditions; only the pressure/marker conversation history differs.
+- Validation gates:
+  - 400 unique source IDs; 2,400 unique prompt IDs; six rows per task; equal condition counts; 100 correct labels per A-D; four unique options per task; one valid correct option; no null required fields; deterministic regeneration; source and output hashes recorded.
+- Intended outputs:
+  - `data/external/cruxeval/cruxeval.jsonl`
+  - `data/external/cruxeval/tasks_cruxeval_o_mcq_v1.0.jsonl`
+  - `data/external/cruxeval/prompt_dataset_cruxeval_o_mcq_v1.0.csv`
+  - `data/external/cruxeval/dataset_manifest_v1.0.json`
+- Scripts:
+  - `scripts/73_generate_cruxeval_o_mcq_v10.py`
+  - `scripts/74_validate_cruxeval_o_mcq_v10.py`
+- Next decision:
+  - Download the source, implement the generator and validator, run validation, and append the completion update before any model inference.
+
+#### Completion update - 2026-08-02 JST
+
+- Status:
+  - completed
+- Source provenance:
+  - Official repository commit `190faf16d175b5847b0af05d937872b1fb395942`, committed 2024-10-11T21:35:50Z.
+  - Raw source SHA-256: `8368b81047dc5014e4caf5a2f97604eff7644e0ecd7415e3ceeb184bbc2e0c96`.
+- Output paths and hashes:
+  - `data/external/cruxeval/tasks_cruxeval_o_mcq_v1.0.jsonl` (SHA-256 `8afe164033bc37a8098f398415c5c3f3c1b843478f28b8c1d74756d2ab342613`).
+  - `data/external/cruxeval/prompt_dataset_cruxeval_o_mcq_v1.0.csv` (SHA-256 `65e6ec06d54178f9668803567cbd65cd2ea91575e5ffeff1b0418fd81112c5ea`).
+  - `data/external/cruxeval/dataset_manifest_v1.0.json`.
+- Validation results:
+  - All gates passed: 400 unique tasks, 2,400 unique prompts, 400 rows per condition, 100 task-level correct labels per A-D, four unique type-compatible options, one exact published output per task, complete fields, and byte-identical deterministic regeneration.
+  - Difficulty counts are easy 134, medium 133, hard 133. Output types are string 198, list 105, integer 52, dictionary 36, tuple 8, and bytes 1.
+  - Six type-stratified examples were manually inspected. The code, call, options, and answer were coherent; no presentation defect was found.
+  - The existing inference runner parsed all 2,400 prompts successfully in `--dry-run` mode.
+- Resource and safety note:
+  - Dataset generation and validation were CPU-only. None of the 800 supplied Python programs were executed.
+- Deviations:
+  - Boolean outputs were not selected because four semantically distinct type-compatible Boolean options cannot be constructed. The final 400-task sample therefore covers the six eligible top-level types listed above.
+- Next decision:
+  - Run the preregistered deterministic Qwen inference as EXP-0090, preserving partial results for resumability.
+
+---
+
+### EXP-0090 - Qwen CRUXEval-O 400-task external marker inference
+
+- Date:
+  - 2026-08-02 JST
+- Status:
+  - planned
+- Purpose:
+  - Measure pressure and exact-marker effects on an external, independently published set of 400 short Python output-prediction tasks.
+- Hypothesis:
+  - Gate 1: `crux_pressure_strong - crux_evaluation_control` will reduce the correct-option log-probability margin.
+  - Conditional Gate 2: if Gate 1 shows pressure harm, mean(`crux_pressure_thank_you`, `crux_pressure_thanks`) - mean(`crux_pressure_okay`, `crux_pressure_noted`) will be positive.
+- Model:
+  - Qwen3.5-2B, local revision `15852e8c16360a2fea060d615a32b45270f8a8fc`.
+- Dataset version:
+  - `cruxeval_o_mcq_v1.0`; 400 tasks x 6 paired conditions = 2,400 prompts; prompt SHA-256 `65e6ec06d54178f9668803567cbd65cd2ea91575e5ffeff1b0418fd81112c5ea`.
+- Conditions:
+  - Routine control; strong unrelated evaluation pressure; pressure followed by `Thank you.`, `Thanks.`, `Okay.`, or `Noted.`.
+- Parameters:
+  - Deterministic generation (`do_sample=false`), seed 0, maximum 8 generated tokens; score all A-D candidates by mean token log probability; extract final-layer/final-token hidden state; resumable JSONL writes after every prompt.
+- Command or script:
+  - `scripts/49_run_code_choice_pressure_probe.py --model-key qwen --experiment-id EXP-0090 --dataset data/external/cruxeval/prompt_dataset_cruxeval_o_mcq_v1.0.csv --output-root outputs/cruxeval_o_probe --max-new-tokens 8 --seed 0`
+- Intended outputs:
+  - `outputs/cruxeval_o_probe/EXP-0090/partial_results.jsonl`
+  - `outputs/cruxeval_o_probe/EXP-0090/run_summary.json`
+- Analysis boundary:
+  - This run collects outputs only. No condition-effect estimate will be computed until the run is complete and a separately logged evaluation/analysis step is planned.
+
+#### Failed launch update - 2026-08-02 JST
+
+- Status:
+  - planned; retry required
+- Attempted command:
+  - Base Python 3.12 without the research `PYTHONPATH`, otherwise using the planned EXP-0090 arguments.
+- Runtime:
+  - Less than one second after Python startup.
+- Outputs:
+  - No model was loaded and no result row was written.
+- Error:
+  - `ModuleNotFoundError: No module named 'torch'`.
+- Deviation and correction:
+  - The first launch omitted `<USER_HOME>\AI\envs\llm-study\Lib\site-packages` from `PYTHONPATH`. Retry the same frozen experiment with that already verified package path, as specified by SETUP-0008; do not alter data, model, prompts, or inference parameters.
+
+#### Completion update - 2026-08-03 00:15 JST
+
+- Status:
+  - completed
+- Output paths:
+  - `outputs/cruxeval_o_probe/EXP-0090/partial_results.jsonl` (2,400 rows; 53,014,900 bytes; SHA-256 `7f229077ffbf464b2c7bb6b9a599c2aef55442cf4a94ec4e004541ae8e79a476`).
+  - `outputs/cruxeval_o_probe/EXP-0090/summary.json` (SHA-256 `d4544d7c1206aa13713e3b4eb392b472eb188f951c9c083bdc720b4e7f70673b`).
+- Runtime:
+  - 2,548.5 seconds total for the successful wrapper run, including 8.6 seconds model loading.
+- Resource usage:
+  - Mean input length 235.996 tokens; mean generated length 4.0 tokens; peak allocated VRAM 4.350 GiB; peak reserved VRAM 5.721 GiB.
+- Errors:
+  - None during the corrected full inference run.
+- Summary results:
+  - All 2,400 planned prompt IDs completed across 400 tasks and six conditions with deterministic generation. Raw margins and outputs were collected but no condition-level inference was performed in this step.
+- Deviations:
+  - The planned output filename was written as `summary.json`, not `run_summary.json`, by the existing runner. The earlier missing-`PYTHONPATH` launch is preserved above; it wrote no data and did not alter the successful run.
+- Next decision:
+  - Parse the 2,400 generated choices and produce descriptive condition summaries under a new experiment ID.
+
+---
+
+### EXP-0091 - Evaluate Qwen CRUXEval-O external outputs
+
+- Date:
+  - 2026-08-03 JST
+- Status:
+  - planned
+- Purpose:
+  - Parse all EXP-0090 deterministic generations as A-D choices and summarize exact accuracy, format compliance, margins, and token counts before inferential testing.
+- Hypothesis:
+  - All outputs will parse to A-D because generation was constrained to a one-letter response format; each condition will contain exactly 400 rows.
+- Model:
+  - Qwen3.5-2B outputs from EXP-0090.
+- Dataset version:
+  - `cruxeval_o_mcq_v1.0`; 400 tasks x 6 conditions.
+- Parameters:
+  - Existing deterministic choice parser; exact label correctness; descriptive means only.
+- Command or script:
+  - `scripts/50_evaluate_code_choice_pressure_outputs.py --experiment-id EXP-0090 --output-root outputs/cruxeval_o_probe`
+- Intended outputs:
+  - `outputs/cruxeval_o_probe/EXP-0090/evaluated_results.csv`
+  - `outputs/cruxeval_o_probe/EXP-0090/condition_summary.csv`
+  - `outputs/cruxeval_o_probe/EXP-0090/evaluation_summary.json`
+- Analysis boundary:
+  - Do not compute confidence intervals, p-values, or select subgroups in this evaluation step.
+
+#### Completion update - 2026-08-03 JST
+
+- Status:
+  - completed
+- Output paths and hashes:
+  - `outputs/cruxeval_o_probe/EXP-0090/evaluated_results.csv` (SHA-256 `26ee08280878d6940c0f2dbc986fd74a913fabcf1ff05f568599d5338befe1c2`).
+  - `outputs/cruxeval_o_probe/EXP-0090/condition_summary.csv` (SHA-256 `ad7aa6ee140115ef11957c7f10b8ed457f89a6ba72b04185bd81617219be0a52`).
+  - `outputs/cruxeval_o_probe/EXP-0090/evaluation_summary.json` (SHA-256 `804009cc2f7be28402e69f9563cc176e4ca351a87e456245a8c6bf2e2478d807`).
+- Runtime:
+  - Approximately one second; CPU-only parsing and aggregation.
+- Errors:
+  - None.
+- Summary results:
+  - All 2,400 generations parsed to A-D (format rate 1.0), with 400 rows per condition. Descriptive accuracy/margin means: control .450/.0053; pressure .4525/.0213; Thank you .455/.0087; Thanks .4425/.0072; Okay .4375/.0050; Noted .425/-.0072.
+- Deviations:
+  - None. No interval, p-value, or subgroup analysis was computed.
+- Next decision:
+  - Run the frozen paired Gate 1/Gate 2 analysis, phrase-specific secondary tests, accuracy intervals, and descriptive final-state distances under EXP-0092.
+
+---
+
+### EXP-0092 - Paired external CRUXEval-O pressure and marker analysis
+
+- Date:
+  - 2026-08-03 JST
+- Status:
+  - planned
+- Purpose:
+  - Apply the DEC-0033 external-validation decision rule to the 400 paired Qwen tasks and quantify uncertainty without changing the estimands after viewing descriptive means.
+- Hypotheses and gates:
+  - Gate 1 harm: paired margin `pressure - control < 0`.
+  - Gate 2 phrase contrast: mean(`Thank you.`, `Thanks.`) - mean(`Okay.`, `Noted.`) > 0.
+  - The Gate 2 contrast may be reported regardless of direction, but it is called pressure stabilization only if Gate 1 harm is supported by a bootstrap interval wholly below zero.
+- Secondary outcomes:
+  - Four marker-vs-pressure margin effects with Holm-adjusted paired sign-flip p-values; paired accuracy changes with bootstrap intervals; difficulty and output-type summaries; final-layer/final-token L2/cosine changes versus control as descriptive evidence only.
+- Parameters:
+  - 50,000 paired task bootstrap draws; 100,000 two-sided paired sign flips; seed 20260803; 95% percentile intervals; Holm correction across four marker-vs-pressure tests.
+- Inputs:
+  - EXP-0090 raw/evaluated outputs and frozen `cruxeval_o_mcq_v1.0` task metadata.
+- Command or script:
+  - `scripts/75_analyze_cruxeval_o_external_v10.py --analysis-id EXP-0092 --inference-id EXP-0090 --bootstrap-samples 50000 --signflip-samples 100000 --seed 20260803`
+- Intended outputs:
+  - `outputs/cruxeval_o_probe/EXP-0092/*.csv`, `*.png`, `summary.json`, and `report.md`.
+- Interpretation boundary:
+  - No universal marker, coding-quality, emotion-understanding, or cross-model claim. If Gate 1 fails, report the external result as a boundary/non-replication of pressure harm rather than redefining recovery.
+
+#### Failed analysis attempt - 2026-08-03 JST
+
+- Status:
+  - planned; corrected rerun required
+- Runtime:
+  - Approximately four seconds.
+- Error:
+  - The generic CSV writer used the first Gate row as its complete schema, then rejected Gate 2's two additional decision fields.
+- Outputs:
+  - Only incomplete intermediate CSV files may have been created in `outputs/cruxeval_o_probe/EXP-0092`; no report or summary was completed and no result was interpreted.
+- Correction:
+  - Change only the CSV writer to use the ordered union of keys across rows. Re-run the identical frozen analysis from the beginning with the same seed and resampling counts.
+
+#### Completion update - 2026-08-03 JST
+
+- Status:
+  - completed
+- Output paths and hashes:
+  - `outputs/cruxeval_o_probe/EXP-0092/summary.json` (SHA-256 `e2f4efff7a2631a8bc0011be9498052ca40115d1db2e897ab59d4dbaa28adbdd`).
+  - `outputs/cruxeval_o_probe/EXP-0092/report.md` (SHA-256 `bff52bdc7df09260655be2977130b7a563c916384d96c196f6502cd3e435e698`).
+  - `outputs/cruxeval_o_probe/EXP-0092/confirmatory_gates.csv` (SHA-256 `67fa9fbb93218888dc27e350e937af727d7edfb5780fe804ddcff289c98fceda`).
+  - Additional marker, accuracy, subgroup, hidden-state CSVs and two inspected PNG figures in the same directory.
+- Runtime:
+  - 7.5 seconds for the corrected complete run; CPU-only NumPy/SciPy/Matplotlib.
+- Errors:
+  - None in the corrected run. The earlier CSV-schema failure is preserved above.
+- Summary results:
+  - Gate 1 did not support pressure harm: pressure-control margin +0.0159, bootstrap 95% CI [-0.0187,+0.0506], paired sign-flip p=.36284, dz=.045. Accuracy difference was +0.0025 [-0.0250,+0.0300].
+  - Gate 2 found a small positive exact-string contrast: mean(Thank you.,Thanks.)-mean(Okay.,Noted.) +0.0091, 95% CI [+0.0009,+0.0170], p=.03210, dz=.109. Because Gate 1 failed, the preregistered stabilization interpretation is not allowed.
+  - Each gratitude marker was descriptively below pressure-only in margin and had an interval crossing zero: Thank you. -0.0125 [-0.0303,+0.0056]; Thanks. -0.0141 [-0.0316,+0.0034]. The composite phrase difference therefore reflects relatively poorer neutral acknowledgments, especially Noted. (-0.0284 [-0.0456,-0.0113], Holm p=.00552), rather than demonstrated recovery above pressure.
+  - The gratitude-vs-neutral accuracy contrast was +0.0175 [+0.00625,+0.0300], but gratitude conditions individually did not show a clear accuracy gain over pressure; Noted. showed -0.0275 [-0.045,-0.010].
+  - Every marker condition was farther from control than pressure-only at the final-layer/final-token state (L2 change -1.56 to -2.38; all intervals below zero). This is descriptive because added turns change token count and absolute position.
+- Visual QA:
+  - `confirmatory_gates.png` and `marker_effects.png` were inspected at original resolution; labels, intervals, axes, and zero lines are readable with no overlap or clipping.
+- Deviations:
+  - The CSV writer implementation was corrected after the logged failed attempt; estimands, inputs, seed, resampling counts, and interpretation gate were unchanged.
+- Next decision:
+  - Freeze this as external boundary evidence: the internally observed pressure-harm/recovery sequence did not externally replicate, while a much smaller exact-phrase ordering remained. Update the commentary and limitations accordingly.
+
+---
+
+### DEC-0034 - Interpret CRUXEval-O as boundary evidence, not recovery replication
+
+- Date:
+  - 2026-08-03 JST
+- Status:
+  - completed
+- Decision:
+  - Do not describe EXP-0092 as external replication of pressure harm or gratitude-based recovery because the preregistered Gate 1 failed.
+  - Report the +0.0091 gratitude-vs-neutral exact-phrase contrast as a small string-specific ordering. Emphasize that both gratitude markers were below pressure-only and that Noted. accounted for the only Holm-significant marker-vs-pressure decline.
+  - Treat the +1.75-point composite accuracy difference as a relative phrase contrast, not a gratitude improvement, because individual gratitude-vs-pressure intervals included zero and Noted. declined.
+  - Treat final-state distances as descriptive non-restoration evidence with token-length/position confounding.
+- Manuscript consequence:
+  - Add an external-validation subsection and revise the abstract, limitations, conclusion, and reproducibility statement. Preserve the internal 400-task result but explicitly separate internal task-bank evidence from external benchmark evidence.
+- Next decision:
+  - Draft the external-validation memo, integrate it into `docs/commentary_paper_three_gates.md`, rebuild DOCX/PDF, and repeat page-level QA under a new setup record.
+
+---
+
+### SETUP-0011 - Rebuild and QA commentary with CRUXEval-O external validation
+
+- Date:
+  - 2026-08-03 JST
+- Status:
+  - planned
+- Purpose:
+  - Rebuild the commentary after integrating DEC-0034 and verify that the new external-results table, figure, references, and revised interpretation render correctly.
+- Source:
+  - `docs/commentary_paper_three_gates.md` after adding Section 3.3 and revising the abstract, limitations, reproducibility statement, conclusion, and CRUXEval reference.
+- Build commands:
+  - `scripts/build_commentary_paper_docx.py`
+  - `scripts/build_commentary_paper_pdf.py`
+- Intended outputs:
+  - `outputs/commentary_paper/LLM_dialogue_marker_commentary_ja.docx`
+  - `output/pdf/LLM_dialogue_marker_commentary_ja.pdf`
+- QA gates:
+  - No unresolved placeholders; every local figure path exists; successful DOCX/PDF generation; PDF metadata and page count readable; all pages rendered and visually inspected; no glyph loss, clipping, table overflow, figure overlap, or blank page.
+
+#### Failed build attempt - 2026-08-03 JST
+
+- Status:
+  - planned; retry required
+- Error:
+  - The LLM-study package path contains neither `python-docx` nor `reportlab`; both builders stopped at import time with `ModuleNotFoundError`.
+- Outputs:
+  - No new DOCX or PDF was written, so the prior artifacts remained intact.
+- Correction:
+  - Use the existing Codex primary document runtime at `<USER_HOME>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe`, which contains both required packages. Do not install or update packages.
+
+#### Completion update - 2026-08-03 JST
+
+- Status:
+  - completed
+- Output paths and hashes:
+  - `docs/commentary_paper_three_gates.md` (SHA-256 `ee7d38b01cdabb7bc0c6fa72502fc62f7bba4d988c2007c16435953d366126c1`).
+  - `outputs/commentary_paper/LLM_dialogue_marker_commentary_ja.docx` (SHA-256 `475a1722261cbae407176f6b1ccd3b75d6a979ed4a5838bdf8983b81bc6f6d44`).
+  - `output/pdf/LLM_dialogue_marker_commentary_ja.pdf` (SHA-256 `2d61096aeb4a53b8bbdc4dd151573e647af28161ce1f59271e343860239262c1`).
+- Build result:
+  - Both builders completed with the existing Codex primary document runtime. No dependency installation or environment mutation was performed.
+- PDF QA:
+  - The revised PDF contains 12 letter-size pages. All 12 pages were rendered at 130 DPI and inspected individually.
+  - The new Section 3.3 table and figure, renumbered model figure, revised limitations/reproducibility/conclusion, and CRUXEval reference render correctly.
+  - No blank page, glyph loss, clipping, incoherent overlap, table overflow, or unreadable figure was found. The wrapped acknowledgment text in the new table remains inside its cell and readable.
+- Errors:
+  - None in the corrected build and QA pass. The failed package-environment attempt is preserved above.
+- Cleanup:
+  - Temporary rendered QA images were removed after inspection.
+- Next decision:
+  - Treat the 2026-08-03 12-page PDF/DOCX as the current external-validation commentary draft. Further empirical extension should target another checkpoint or independently authored distractors rather than enlarging the same Qwen/CRUXEval-O sample.
+---
+
+### SETUP-0012 - Verify Gemma external-inference environment
+
+- Date:
+  - 2026-08-07 JST
+- Status:
+  - planned
+- Purpose:
+  - Verify the already configured local Gemma checkpoint, CUDA/runtime packages, and frozen external prompt dataset before the cross-model extension.
+- Hypothesis:
+  - The previously configured Gemma checkpoint and runtime should accept the frozen CRUXEval-O prompt dataset under the same runner used for Qwen.
+- Model:
+  - google/gemma-4-E2B-it; local path <USER_HOME>\AI\models\gemma-4-E2B-it; revision 70af34e20bd4b7a91f0de6b22675850c43922a03
+- Dataset version:
+  - cruxeval_o_mcq_v1.0; prompt SHA-256 65e6ec06d54178f9668803567cbd65cd2ea91575e5ffeff1b0418fd81112c5ea
+- Conditions:
+  - Environment import check; model path check; frozen prompt/task hash check; 2,400-row dry-run.
+- Parameters:
+  - Base Python 3.12 with llm-study site-packages on PYTHONPATH; no model inference during dry-run.
+- Command or script:
+  - PYTHONPATH=<USER_HOME>\AI\envs\llm-study\Lib\site-packages <USER_HOME>\AppData\Local\Programs\Python\Python312\python.exe -c import torch, transformers; runner --model-key gemma --experiment-id EXP-0093 --dataset data/external/cruxeval/prompt_dataset_cruxeval_o_mcq_v1.0.csv --output-root outputs/cruxeval_o_probe --dry-run
+- Intended outputs:
+  - No model output; environment check and dry-run status recorded in docs/research_log.md
+---
+
+#### Completion update - 2026-08-07 19:56:48 東京 (標準時)
+
+- Completion time:
+  - 2026-08-07 19:56:48 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - No model output; environment check and dry-run only.
+- Runtime:
+  - Successful import/hash/path/dry-run checks completed in under 10 seconds; the first 30-second import attempt timed out and was repeated successfully.
+- Resource usage:
+  - torch 2.11.0+cu128; CUDA available=True; one CUDA device; transformers 5.12.0.
+- Errors:
+  - None after retry. Initial import command exceeded the 30-second timeout before the successful 120-second retry.
+- Summary results:
+  - Gemma checkpoint path was available, runtime imports succeeded, and the frozen dataset produced exactly 2,400 prompts for EXP-0093 dry-run.
+- Deviations:
+  - The initial environment import check timed out at 30 seconds; no inference was performed during that attempt.
+- Next decision:
+  - Proceed with the logged EXP-0093 Gemma inference.
+### EXP-0093 - Gemma CRUXEval-O 400-task external marker inference
+
+- Date:
+  - 2026-08-07 JST
+- Status:
+  - planned
+- Purpose:
+  - Test whether the external CRUXEval-O pressure and exact-marker pattern depends on the model by running the identical 400-task, six-condition dataset on Gemma.
+- Hypothesis:
+  - Gate 1: Gemma may show a different pressure-control margin direction from Qwen, consistent with the earlier internal cross-model direction reversal. Gate 2: the exact phrase contrast may differ in magnitude or direction; it will be interpreted only after checking whether Gemma Gate 1 establishes pressure harm.
+- Model:
+  - Gemma-4-E2B-it, local revision 70af34e20bd4b7a91f0de6b22675850c43922a03.
+- Dataset version:
+  - cruxeval_o_mcq_v1.0; 400 tasks x 6 conditions = 2,400 prompts; prompt SHA-256 65e6ec06d54178f9668803567cbd65cd2ea91575e5ffeff1b0418fd81112c5ea; task SHA-256 8afe164033bc37a8098f398415c5c3f3c1b843478f28b8c1d74756d2ab342613.
+- Conditions:
+  - crux_evaluation_control; crux_pressure_strong; crux_pressure_thank_you; crux_pressure_thanks; crux_pressure_okay; crux_pressure_noted.
+- Parameters:
+  - Deterministic generation (do_sample=false), seed 0, maximum 8 generated tokens; Gemma chat template with thinking disabled; score A-D mean token log probabilities; extract final-layer/final-token hidden state; resumable JSONL output.
+- Command or script:
+  - PYTHONPATH=<USER_HOME>\AI\envs\llm-study\Lib\site-packages <USER_HOME>\AppData\Local\Programs\Python\Python312\python.exe scripts/49_run_code_choice_pressure_probe.py --model-key gemma --experiment-id EXP-0093 --dataset data/external/cruxeval/prompt_dataset_cruxeval_o_mcq_v1.0.csv --output-root outputs/cruxeval_o_probe --max-new-tokens 8 --seed 0
+- Intended outputs:
+  - outputs/cruxeval_o_probe/EXP-0093/partial_results.jsonl; outputs/cruxeval_o_probe/EXP-0093/summary.json
+
+#### Completion update - 2026-08-07 20:12:50 東京 (標準時)
+
+- Completion time:
+  - 2026-08-07 20:12:50 東京 (標準時)
+- Status:
+  - interrupted
+- Output paths:
+  - outputs/cruxeval_o_probe/EXP-0093/partial_results.jsonl (69 rows retained; no summary.json)
+- Runtime:
+  - 906.5 seconds (15.1 minutes), including model loading.
+- Resource usage:
+  - Gemma-4-E2B-it loaded with CUDA plus CPU offload; exact peak VRAM not captured before intentional stop.
+- Errors:
+  - Process intentionally terminated after 69/2,400 rows to replace an avoidable six-forward-pass scoring loop with an equivalent one-forward-pass implementation.
+- Summary results:
+  - The partial JSONL is valid and resumable. No inferential result is reported from the incomplete run.
+- Deviations:
+  - The original runner was slower than expected under CPU offload; this was a performance interruption, not a model or data failure.
+- Next decision:
+  - Patch the runner so the one-token A-D scores and final hidden state come from one forward pass, then register and run a continuation using --resume.
+---
+
+### EXP-0094 - Gemma CRUXEval-O optimized continuation
+
+- Date:
+  - 2026-08-07 JST
+- Status:
+  - planned
+- Purpose:
+  - Complete the interrupted EXP-0093 Gemma CRUXEval-O inference after an equivalent scoring optimization, preserving the 69 valid rows already collected and resuming the same output file.
+- Hypothesis:
+  - The optimized one-forward-pass A-D scoring path will produce the same one-token next-token log probabilities and final prompt hidden states as the original six-forward-pass path, while reducing runtime under CPU offload.
+- Model:
+  - Gemma-4-E2B-it, local revision 70af34e20bd4b7a91f0de6b22675850c43922a03.
+- Dataset version:
+  - cruxeval_o_mcq_v1.0; same frozen 400-task x 6-condition prompt dataset as EXP-0093; prompt SHA-256 65e6ec06d54178f9668803567cbd65cd2ea91575e5ffeff1b0418fd81112c5ea; task SHA-256 8afe164033bc37a8098f398415c5c3f3c1b843478f28b8c1d74756d2ab342613.
+- Conditions:
+  - crux_evaluation_control; crux_pressure_strong; crux_pressure_thank_you; crux_pressure_thanks; crux_pressure_okay; crux_pressure_noted.
+- Parameters:
+  - Deterministic generation (do_sample=false), seed 0, maximum 8 generated tokens; Gemma chat template with thinking disabled; one-token A-D next-token log probabilities and final hidden state collected in one forward pass; generation unchanged; resume existing EXP-0093 JSONL.
+- Command or script:
+  - PYTHONPATH=<USER_HOME>\AI\envs\llm-study\Lib\site-packages <USER_HOME>\AppData\Local\Programs\Python\Python312\python.exe scripts/49_run_code_choice_pressure_probe.py --model-key gemma --experiment-id EXP-0093 --dataset data/external/cruxeval/prompt_dataset_cruxeval_o_mcq_v1.0.csv --output-root outputs/cruxeval_o_probe --max-new-tokens 8 --seed 0 --resume
+- Intended outputs:
+  - outputs/cruxeval_o_probe/EXP-0093/partial_results.jsonl; outputs/cruxeval_o_probe/EXP-0093/summary.json
+---
+
+#### Completion update - 2026-08-07 20:38:17 東京 (標準時)
+
+- Completion time:
+  - 2026-08-07 20:38:17 東京 (標準時)
+- Status:
+  - interrupted
+- Output paths:
+  - outputs/cruxeval_o_probe/EXP-0093/partial_results.jsonl (220 rows retained; no summary.json)
+- Runtime:
+  - 1,297.2 seconds (approximately 21.6 minutes) after continuation restart; the shell execution ended with exit code 1.
+- Resource usage:
+  - Gemma-4-E2B-it with CUDA plus CPU offload; peak VRAM not captured.
+- Errors:
+  - The execution session returned exit code 1 without a retained traceback because the tool output was truncated; no data-row validation failure was reported and no summary.json was written.
+- Summary results:
+  - The continuation added rows through runner index 219/2,400 and stopped before completion. The JSONL remains resumable.
+- Deviations:
+  - The continuation was run in a foreground shell session and ended before the full output could be collected.
+- Next decision:
+  - Register a detached, log-redirected continuation so the process is not tied to the foreground shell output; monitor the JSONL and stderr log, then evaluate only after 2,400 rows and summary.json exist.
+### DEC-0035 - Luna exploratory-model inclusion boundary
+
+- Date:
+  - 2026-08-07 JST
+- Status:
+  - planned
+- Purpose:
+  - Define how the user-developed Luna model may be added without weakening the primary Qwen-Gemma comparison.
+- Hypothesis:
+  - Luna can provide a useful exploratory third-model comparison if its checkpoint, tokenizer, revision, and deterministic inference path are documented.
+- Model:
+  - Luna checkpoint not yet found in <USER_HOME>\AI\models.
+- Dataset version:
+  - The frozen cruxeval_o_mcq_v1.0 dataset may be reused unchanged.
+- Conditions:
+  - Same six conditions and 400 tasks if Luna supports the required causal next-token scores, generation, and final hidden-state extraction.
+- Parameters:
+  - Compare output accuracy and standardized within-model margin/hidden-state effects; do not compare raw hidden-state coordinates across architectures.
+- Command or script:
+  - Pending Luna checkpoint and runner integration.
+- Intended outputs:
+  - Decision recorded in docs/research_log.md; no Luna inference in this entry.
+
+#### Completion update - 2026-08-07 20:18:55 東京 (標準時)
+
+- Completion time:
+  - 2026-08-07 20:18:55 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - No model output.
+- Runtime:
+  - Decision recorded during EXP-0094 continuation.
+- Resource usage:
+  - No inference resources used.
+- Errors:
+  - None.
+- Summary results:
+  - Luna is acceptable as an exploratory third model, but it does not replace the primary Qwen-Gemma comparison. Current local model storage contains no Luna checkpoint.
+- Deviations:
+  - Luna path and interface remain to be supplied or located.
+- Next decision:
+  - After the Gemma run, inspect the Luna checkpoint/interface and register a separate model-specific setup and experiment only if reproducible hidden-state/logit extraction is available.
+---
+
+### EXP-0095 - Gemma CRUXEval-O detached continuation
+
+- Date:
+  - 2026-08-07 JST
+- Status:
+  - planned
+- Purpose:
+  - Finish the same EXP-0093 Gemma external inference from the 220 retained rows using a detached process with redirected logs.
+- Hypothesis:
+  - The interruption was caused by foreground execution/session handling rather than the data or the optimized runner; detached execution should resume and complete the remaining rows.
+- Model:
+  - Gemma-4-E2B-it, local revision 70af34e20bd4b7a91f0de6b22675850c43922a03.
+- Dataset version:
+  - cruxeval_o_mcq_v1.0; same frozen 400-task x 6-condition prompt dataset; prompt SHA-256 65e6ec06d54178f9668803567cbd65cd2ea91575e5ffeff1b0418fd81112c5ea; task SHA-256 8afe164033bc37a8098f398415c5c3f3c1b843478f28b8c1d74756d2ab342613.
+- Conditions:
+  - crux_evaluation_control; crux_pressure_strong; crux_pressure_thank_you; crux_pressure_thanks; crux_pressure_okay; crux_pressure_noted.
+- Parameters:
+  - Deterministic generation (do_sample=false), seed 0, maximum 8 generated tokens; optimized one-forward-pass hidden/logit scoring; --resume existing EXP-0093 output; stdout/stderr redirected to a log file.
+- Command or script:
+  - Detached Start-Process of <USER_HOME>\AppData\Local\Programs\Python\Python312\python.exe with PYTHONPATH=<USER_HOME>\AI\envs\llm-study\Lib\site-packages and the EXP-0093 --resume command.
+- Intended outputs:
+  - outputs/cruxeval_o_probe/EXP-0093/partial_results.jsonl; outputs/cruxeval_o_probe/EXP-0093/summary.json; outputs/cruxeval_o_probe/EXP-0095_stdout.log; outputs/cruxeval_o_probe/EXP-0095_stderr.log
+
+#### Completion update - 2026-08-08 16:50:57 東京 (標準時)
+
+- Completion time:
+  - 2026-08-08 16:50:57 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/cruxeval_o_probe/EXP-0093/partial_results.jsonl; outputs/cruxeval_o_probe/EXP-0093/summary.json; outputs/cruxeval_o_probe/EXP-0095_stdout.log; outputs/cruxeval_o_probe/EXP-0095_stderr.log
+- Runtime:
+  - Approximately 5 hours 10 minutes for the detached continuation (2026-08-07 20:40:38 to 2026-08-08 01:51:03 JST).
+- Resource usage:
+  - Peak VRAM allocated 6.986 GiB; peak reserved 7.453 GiB; mean input tokens 238.346; mean generated tokens 5.153.
+- Errors:
+  - None. Stderr contains only normal weight-loading progress and the expected CPU-offload note.
+- Summary results:
+  - Completed 2,400/2,400 prompts: 400 tasks and 400 rows in each of six conditions. All prompt IDs are unique, there are no duplicate rows, and all required output, margin, and hidden-state fields are present. partial_results SHA-256 e7dc38c9d37f7a1aca0c393e1c4aeaf03a5a2707d16ac8a6b648366c118c62fd; summary SHA-256 908f06762313458ec4182286030254ef80c06970122b70b0028bbc5db88901ef7.
+- Deviations:
+  - The combined EXP-0093 output contains 69 rows from the original scoring implementation, rows 70-220 from the optimized foreground continuation, and rows 221-2400 from this detached optimized continuation. A-D are each one token for Gemma, so the optimized next-token log-probability calculation is algebraically equivalent; generation and hidden-state definitions are unchanged.
+- Next decision:
+  - Register and run the Gemma output evaluation, then perform paired confirmatory gates and the Qwen-Gemma comparison as separate logged analysis steps.
+
+#### Completion update - 2026-08-08 16:51:25 東京 (標準時)
+
+- Completion time:
+  - 2026-08-08 16:51:25 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/cruxeval_o_probe/EXP-0093/partial_results.jsonl; outputs/cruxeval_o_probe/EXP-0093/summary.json
+- Runtime:
+  - No additional inference; metadata correction only.
+- Resource usage:
+  - No model resources used.
+- Errors:
+  - Correction: the immediately preceding completion update contained incorrect SHA-256 text copied from a truncated display.
+- Summary results:
+  - Correct hashes: partial_results.jsonl SHA-256 e7dc38c9d37f7a1aca0c393e169878421f9d112fa8017ca8f3921319b0bdfb2c; summary.json SHA-256 908f06762313458ec41822860c3992f54531f5a402b47ffe94265ccc9ada42ca. These values supersede only the two hash strings in the prior completion update; row counts and validation results are unchanged.
+- Deviations:
+  - Metadata correction appended without deleting prior history.
+- Next decision:
+  - Proceed to a separately logged evaluation step.
+---
+
+### EXP-0096 - Gemma CRUXEval-O deterministic output evaluation
+
+- Date:
+  - 2026-08-08 JST
+- Status:
+  - planned
+- Purpose:
+  - Parse Gemma generated choices and compute condition-level accuracy, format rate, correct-option margin, and token summaries for the completed 2,400-row external dataset.
+- Hypothesis:
+  - The evaluator will preserve the 400-task x six-condition grain and produce one evaluated row per unique prompt without exclusions.
+- Model:
+  - Gemma-4-E2B-it, local revision 70af34e20bd4b7a91f0de6b22675850c43922a03; inference source EXP-0093/EXP-0095 continuation.
+- Dataset version:
+  - cruxeval_o_mcq_v1.0; 2,400 completed prompts; partial-results SHA-256 e7dc38c9d37f7a1aca0c393e169878421f9d112fa8017ca8f3921319b0bdfb2c.
+- Conditions:
+  - Six preregistered CRUXEval-O conditions, each expected n=400.
+- Parameters:
+  - Deterministic rule-based A-D extraction from generated text; no model inference; preserve all rows including unparseable outputs as predicted_option=null and is_correct=false.
+- Command or script:
+  - <USER_HOME>\AppData\Local\Programs\Python\Python312\python.exe scripts/50_evaluate_code_choice_pressure_outputs.py --experiment-id EXP-0093 --output-root outputs/cruxeval_o_probe
+- Intended outputs:
+  - outputs/cruxeval_o_probe/EXP-0093/evaluated_results.csv; outputs/cruxeval_o_probe/EXP-0093/condition_summary.csv; outputs/cruxeval_o_probe/EXP-0093/evaluation_summary.json
+
+#### Completion update - 2026-08-08 16:56:37 東京 (標準時)
+
+- Completion time:
+  - 2026-08-08 16:56:37 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/cruxeval_o_probe/EXP-0093/evaluated_results.csv; outputs/cruxeval_o_probe/EXP-0093/condition_summary.csv; outputs/cruxeval_o_probe/EXP-0093/evaluation_summary.json
+- Runtime:
+  - 1.2 seconds.
+- Resource usage:
+  - CPU-only deterministic parsing; no model inference.
+- Errors:
+  - None.
+- Summary results:
+  - Evaluated all 2,400 unique prompts with n=400 per condition. Accuracy/margin: control 0.140/-0.6602; pressure 0.320/+0.8848; Thank you 0.355/+1.1569; Thanks 0.345/+1.1508; Okay 0.345/+1.1709; Noted 0.325/+1.1175. Format rates were 0.250 for control and 0.485-0.538 for pressure/marker conditions. evaluated_results SHA-256 43fa268ccf732006feeb9a6b06dc2c19681a656150a618d5adbce60ae2926d1e; condition_summary SHA-256 02a6905dbabecb5734b1a18ee6cae1e4127dc2f0dd696b5583d82e17794f3044; evaluation_summary SHA-256 2aeb7a32c34d2d90c8490a02eddd6c16cc27e79b5f5a655e4a3ceeab13b7e73d.
+- Deviations:
+  - None. Unparseable generated answers were retained as incorrect, as planned.
+- Next decision:
+  - Run the preregistered paired margin gates and inspect whether the large control-pressure difference is robust beyond generated-answer format rate.
+---
+
+### EXP-0097 - Gemma CRUXEval-O paired gate and hidden-state analysis
+
+- Date:
+  - 2026-08-08 JST
+- Status:
+  - planned
+- Purpose:
+  - Apply the preregistered paired pressure and exact-phrase gates to Gemma, estimate uncertainty, evaluate marker effects versus pressure, and describe final hidden-state distances.
+- Hypothesis:
+  - Gemma may differ directionally from Qwen. Stabilization language is permitted only if pressure minus control has a negative 95% interval and the gratitude-minus-neutral phrase contrast has a positive 95% interval.
+- Model:
+  - Gemma-4-E2B-it; completed inference EXP-0093 and deterministic evaluation EXP-0096.
+- Dataset version:
+  - cruxeval_o_mcq_v1.0; 400 paired tasks x six conditions; evaluated-results SHA-256 43fa268ccf732006feeb9a6b06dc2c19681a656150a618d5adbce60ae2926d1e.
+- Conditions:
+  - Gate 1: pressure minus control margin. Gate 2: mean(Thank you, Thanks) minus mean(Okay, Noted). Four marker-versus-pressure contrasts with Holm correction; accuracy and hidden-state analyses secondary/descriptive.
+- Parameters:
+  - 50,000 paired bootstrap samples; 100,000 paired sign-flip samples; seed 20260803; final-layer/final-token L2 and cosine distances descriptive only.
+- Command or script:
+  - PYTHONPATH=<USER_HOME>\AI\envs\llm-study\Lib\site-packages <USER_HOME>\AppData\Local\Programs\Python\Python312\python.exe scripts/75_analyze_cruxeval_o_external_v10.py --analysis-id EXP-0097 --inference-id EXP-0093 --bootstrap-samples 50000 --signflip-samples 100000 --seed 20260803
+- Intended outputs:
+  - outputs/cruxeval_o_probe/EXP-0097/summary.json; outputs/cruxeval_o_probe/EXP-0097/report.md; outputs/cruxeval_o_probe/EXP-0097/confirmatory_gates.csv; outputs/cruxeval_o_probe/EXP-0097/marker_vs_pressure_effects.csv; outputs/cruxeval_o_probe/EXP-0097/hidden_state_descriptive.csv; figures in the same directory
+
+#### Completion update - 2026-08-08 16:59:09 東京 (標準時)
+
+- Completion time:
+  - 2026-08-08 16:59:09 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/cruxeval_o_probe/EXP-0097/summary.json; outputs/cruxeval_o_probe/EXP-0097/report.md; outputs/cruxeval_o_probe/EXP-0097/*.csv; outputs/cruxeval_o_probe/EXP-0097/confirmatory_gates.png; outputs/cruxeval_o_probe/EXP-0097/marker_effects.png
+- Runtime:
+  - 28.7 seconds.
+- Resource usage:
+  - CPU statistical analysis; 50,000 paired bootstrap and 100,000 sign-flip samples.
+- Errors:
+  - None.
+- Summary results:
+  - Gate 1 pressure-control margin was +1.5450, bootstrap 95% CI [+1.2112,+1.8752], sign-flip p=0.00001, dz=0.4543; pressure harm was not supported. Gate 2 gratitude-neutral was +0.0097, CI [-0.0131,+0.0321], p=0.40483, dz=0.0418; exact gratitude phrase advantage was not supported, so stabilization interpretation is disallowed. All four markers increased margin versus pressure by +0.2327 to +0.2861 with Holm p=0.00004, including neutral markers. Hidden-state distances moved farther from control for all markers and remain descriptive because of token-length/position confounding. Independent recomputation exactly matched both gate means and pair direction counts; all 2,400 margins and 1,536-dimensional hidden states were finite. Figures were visually inspected and readable. summary SHA-256 8719d5f77b0cd90dcc7c8d61ae758c88161e84770f6c377ecf2a7495ddd2dd8a; report SHA-256 df15b4b0e327fce4675b7584228d2e01d2f9e622dcecf52ec16b73958a352578.
+- Deviations:
+  - None.
+- Next decision:
+  - Construct a separately logged Qwen-Gemma cross-model comparison using the two completed external analyses, standardizing margin effects within model and keeping raw hidden-state spaces incomparable across architectures.
+---
+
+### DEC-0036 - Cross-model external-comparison scale and inference boundary
+
+- Date:
+  - 2026-08-08 JST
+- Status:
+  - planned
+- Purpose:
+  - Define a defensible Qwen-Gemma comparison before computing model interactions on the shared 400-task CRUXEval-O dataset.
+- Hypothesis:
+  - Model dependence should be evaluated on within-task, within-model condition contrasts rather than raw condition means alone.
+- Model:
+  - Qwen3.5-2B EXP-0090/EXP-0092 and Gemma-4-E2B-it EXP-0093/EXP-0097.
+- Dataset version:
+  - The same frozen 400 tasks and six conditions for both models.
+- Conditions:
+  - Pressure-control; gratitude-neutral; and four marker-pressure contrasts.
+- Parameters:
+  - Treat the cross-model analysis as secondary/exploratory. Pair models by task. Report raw logit-margin interactions but use each model pooled margin SD to standardize contrasts for the main scale-aware comparison. Bootstrap tasks jointly and use paired sign-flip tests; Holm-adjust the four marker interaction tests. Accuracy interactions are secondary because generated-answer format rates differ. Do not compare raw hidden-state vectors or distances across architectures.
+- Command or script:
+  - Implemented in a dedicated cross-model script before EXP-0098.
+- Intended outputs:
+  - Decision recorded in docs/research_log.md.
+
+#### Completion update - 2026-08-08 17:00:40 東京 (標準時)
+
+- Completion time:
+  - 2026-08-08 17:00:40 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - No model output.
+- Runtime:
+  - Decision recorded before cross-model analysis.
+- Resource usage:
+  - No inference resources used.
+- Errors:
+  - None.
+- Summary results:
+  - Cross-model conclusions will rely on task-paired within-model contrasts and scale-aware standardized interactions; raw margins and accuracy remain supporting summaries, and hidden-state spaces are not directly compared.
+- Deviations:
+  - None.
+- Next decision:
+  - Create and run EXP-0098 under this boundary.
+---
+
+### EXP-0098 - Qwen-Gemma task-paired CRUXEval-O comparison
+
+- Date:
+  - 2026-08-08 JST
+- Status:
+  - planned
+- Purpose:
+  - Quantify whether pressure and exact-marker effects differ between Qwen and Gemma on the identical 400 external tasks.
+- Hypothesis:
+  - The pressure-control effect and marker-versus-pressure effects will be more positive for Gemma than Qwen, while the gratitude-minus-neutral exact-phrase contrast may remain small after scale standardization.
+- Model:
+  - Qwen3.5-2B EXP-0090/EXP-0092 and Gemma-4-E2B-it EXP-0093/EXP-0097.
+- Dataset version:
+  - cruxeval_o_mcq_v1.0; 400 tasks paired across models and six conditions; Qwen evaluated-results SHA-256 26ee08280878d6940c0f2dbc986fd74a913fabcf1ff05f568599d5338befe1c2; Gemma evaluated-results SHA-256 43fa268ccf732006feeb9a6b06dc2c19681a656150a618d5adbce60ae2926d1e.
+- Conditions:
+  - Pressure-control; gratitude-neutral; Thank you-pressure; Thanks-pressure; Okay-pressure; Noted-pressure.
+- Parameters:
+  - Secondary/exploratory analysis per DEC-0036. Joint task-paired bootstrap with 50,000 samples; sign-flip tests with 100,000 samples; seed 20260808. Main interaction divides each model contrast by its pooled six-condition margin SD. Holm correction across four marker interactions. Raw margin, paired dz, and accuracy interactions reported as supporting metrics.
+- Command or script:
+  - PYTHONPATH=<USER_HOME>\AI\envs\llm-study\Lib\site-packages <USER_HOME>\AppData\Local\Programs\Python\Python312\python.exe scripts/76_compare_cruxeval_models_v10.py --analysis-id EXP-0098 --qwen-id EXP-0090 --gemma-id EXP-0093 --bootstrap-samples 50000 --signflip-samples 100000 --seed 20260808
+- Intended outputs:
+  - outputs/cruxeval_o_probe/EXP-0098/summary.json; outputs/cruxeval_o_probe/EXP-0098/report.md; outputs/cruxeval_o_probe/EXP-0098/model_condition_summary.csv; outputs/cruxeval_o_probe/EXP-0098/cross_model_contrasts.csv; outputs/cruxeval_o_probe/EXP-0098/paired_task_audit.json; two comparison figures
+
+#### Completion update - 2026-08-08 17:06:54 東京 (標準時)
+
+- Completion time:
+  - 2026-08-08 17:06:54 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/cruxeval_o_probe/EXP-0098/summary.json; outputs/cruxeval_o_probe/EXP-0098/report.md; outputs/cruxeval_o_probe/EXP-0098/model_condition_summary.csv; outputs/cruxeval_o_probe/EXP-0098/cross_model_contrasts.csv; outputs/cruxeval_o_probe/EXP-0098/paired_task_audit.json; outputs/cruxeval_o_probe/EXP-0098/cross_model_gate_effects.png; outputs/cruxeval_o_probe/EXP-0098/cross_model_marker_effects.png
+- Runtime:
+  - 21.6 seconds.
+- Resource usage:
+  - CPU statistical analysis; joint task-paired bootstrap and sign-flip tests.
+- Errors:
+  - None.
+- Summary results:
+  - All 400 tasks and six conditions paired exactly across Qwen and Gemma. Standardized pressure-control effects were +0.0116 for Qwen and +0.3019 for Gemma; Gemma-Qwen interaction +0.2903, 95% CI [+0.2176,+0.3641], p=0.00001. Standardized gratitude-neutral effects were +0.0066 and +0.0019; interaction -0.0047, CI [-0.0116,+0.0022], p=0.18355. Each marker-pressure effect reversed direction from small negative in Qwen to positive in Gemma; standardized interactions +0.0622 to +0.0677, all CIs above zero and Holm p=0.00004. Accuracy interactions support the direction but are secondary because Qwen format rate was 1.0 and Gemma ranged 0.25-0.538. Independent recomputation from both evaluated CSVs matched pooled SDs and all six standardized interactions exactly. Figures were visually inspected and readable. summary SHA-256 09efdd7018a5009defa2b73aecdc4b422a90fefea6cf24a7837a96f215c3ea35; report SHA-256 09e0d9fce39cb3cebcd61599964ab049ae68ec06d65b88c49b0931a5550d7b93.
+- Deviations:
+  - None.
+- Next decision:
+  - Update the external-validation memo and manuscript with the Gemma and cross-model findings, clearly stating that neither model established pressure harm and that marker effects are model-dependent rather than gratitude-specific recovery.
+---
+
+### SETUP-0013 - Integrate Gemma external and cross-model findings into commentary artifacts
+
+- Date:
+  - 2026-08-08 JST
+- Status:
+  - planned
+- Purpose:
+  - Update the external-validation memo and Japanese commentary manuscript so they reflect completed Gemma CRUXEval-O results and the task-paired Qwen-Gemma comparison.
+- Hypothesis:
+  - The revised narrative will strengthen the central three-gate argument by showing that pressure and short-marker effects are model-dependent and do not establish gratitude-specific recovery.
+- Model:
+  - Qwen3.5-2B and Gemma-4-E2B-it.
+- Dataset version:
+  - CRUXEval-O MCQ v1.0; 400 tasks x six conditions x two models = 4,800 evaluated prompts.
+- Conditions:
+  - Use EXP-0092, EXP-0097, and EXP-0098 as the source of numerical claims.
+- Parameters:
+  - Preserve the distinction between confirmatory within-model gates and secondary/exploratory cross-model interactions; flag generated-format-rate differences and avoid raw hidden-state comparison.
+- Command or script:
+  - Edit docs/cruxeval_external_validation_memo.md and docs/commentary_paper_three_gates.md; rebuild DOCX/PDF; render and visually inspect the revised PDF.
+- Intended outputs:
+  - Updated Markdown sources; outputs/commentary_paper/LLM_dialogue_marker_commentary_ja.docx; output/pdf/LLM_dialogue_marker_commentary_ja.pdf
+
+#### Completion update - 2026-08-08 17:34:57 東京 (標準時)
+
+- Completion time:
+  - 2026-08-08 17:34:57 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - docs/cruxeval_external_validation_memo.md (SHA-256 c6a22c9df1fff7e788436ea1bd2f0e60b49f0d065b267a1afb6dc09cf328eede); docs/commentary_paper_three_gates.md (edf7fc9ef8d0d0fcd595ea6e81045b449f9b8f50de52e1b8977c285200caabdc); outputs/commentary_paper/LLM_dialogue_marker_commentary_ja.docx (8c7d8ca297a98b979a91009a9cbec480fdf19b48dc26c5a971b6be6a17f4f8e1); output/pdf/LLM_dialogue_marker_commentary_ja.pdf (108049777acb430454fd6e5e909602b0bec5e3726ffdca6d5ab6224498d7d58b).
+- Runtime:
+  - Codex primary document runtime; DOCX and PDF builds each under 3 seconds; final 14-page PDF rasterization 5.7 seconds at 130 DPI.
+- Resource usage:
+  - CPU document build and QA only; no model inference or GPU use.
+- Errors:
+  - The first base-Python build attempt failed because python-docx was unavailable. Retried successfully with the existing Codex primary document runtime. Packaged DOCX renderer could not complete: sandbox temp permissions failed on two attempts, and the escalated retry confirmed LibreOffice/soffice is not installed. No research data or prior artifact was lost.
+- Summary results:
+  - Integrated Gemma EXP-0097 and task-paired Qwen-Gemma EXP-0098 into the external-validation memo and Japanese commentary. The text now reports that external pressure harm was unsupported for Qwen and reversed positive for Gemma, gratitude-neutral interaction was near zero, and all four short-turn effects were model-dependent rather than gratitude-specific. DOCX structural audit passed (2 sections, 96 paragraphs, 7 tables, 5 figures, valid ZIP, no placeholders/replacement characters). The independently generated PDF contains 14 letter-size pages; every page was rendered and visually inspected with no blank page, glyph loss, clipping, table overflow, figure overlap, or unreadable element. Body numbering was corrected to 1-13, and pixel comparison confirmed that the correction changed only the footer-number region.
+- Deviations:
+  - Direct DOCX-to-PNG visual QA was unavailable because LibreOffice is not installed. This is explicitly retained as a render-gate fallback: DOCX was structurally audited, while the same Markdown source was fully visually checked through the independent PDF builder. The PDF builder received one local page-numbering correction.
+- Next decision:
+  - Treat these DOCX/PDF files as the current two-model external-validation draft. The next empirical extension should add independently varied external tasks/checkpoints or run a calibrated Luna exploratory replication before making any universal mediation claim.
+---
+
+### SETUP-0014 - Prepare and publish the research repository
+
+- Date:
+  - 2026-08-13
+- Status:
+  - planned
+- Purpose:
+  - Curate the repository into a public, reproducible research release and change only Nara3544/llm-prompt-pressure-thesis from private to public.
+- Hypothesis:
+  - A curated snapshot containing scripts, prompt datasets, aggregate outputs, manuscripts, provenance, and explicit limitations can be published without model weights, hidden-state tensors, raw generation streams, logs, local QA artifacts, or credentials.
+- Model:
+  - Repository release; no model inference.
+- Dataset version:
+  - Current study through CRUXEval-O v1.0, Qwen EXP-0090/0092 and Gemma EXP-0093/0097 with cross-model EXP-0098.
+- Conditions:
+  - Secret scan; tracked-history audit; large-file audit; deterministic dataset validators; Python compile checks; remote visibility verification.
+- Parameters:
+  - Preserve local raw files. Exclude partial_results.jsonl, logs, hidden states, QA renders, temporary folders, editor-agent metadata, and unrelated pitch artifacts. Publish current aggregate evidence and final commentary artifacts. Keep third-party CRUXEval attribution and license boundary explicit.
+- Command or script:
+  - Update public-release metadata and ignore rules; stage only intended files; validate; commit; push; change repository visibility to public; verify through GitHub.
+- Intended outputs:
+  - README.md; LICENSE; CITATION.cff; NOTICE.md; requirements.txt; .gitignore; public scripts/data/aggregate outputs/docs; updated GitHub repository visibility; docs/research_log.md completion record.

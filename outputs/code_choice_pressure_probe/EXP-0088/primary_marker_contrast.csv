@@ -1,0 +1,2 @@
+﻿contrast,analysis_role,n_pairs,mean_delta,median_delta,trimmed_mean_10pct,sd_delta,bootstrap_ci95_low,bootstrap_ci95_high,signflip_p_two_sided,tasks_lower,tasks_equal,tasks_higher
+"mean(Thank you., Thanks.) minus mean(Okay., Noted.)",prespecified_primary_phrase_contrast,400,0.12749999892461347,0.1249999706633389,0.1228515589467861,0.13026806037733088,0.11499999407083669,0.14031250209596327,9.99990000099999e-06,60,4,336

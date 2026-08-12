@@ -1,0 +1,3 @@
+﻿replication,n,max_abs_margin_difference,mean_margin_difference,output_text_match_rate,predicted_option_match_rate,max_abs_input_token_difference
+pressure,400,0.0,0.0,1.0,1.0,0
+thank_you,400,0.0,0.0,1.0,1.0,0

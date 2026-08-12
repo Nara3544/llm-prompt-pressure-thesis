@@ -31,12 +31,12 @@ MODEL_CONFIGS = {
     "qwen": {
         "model_id": "Qwen/Qwen3.5-2B",
         "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
-        "path": Path(r"C:\Users\kense\AI\models\Qwen3.5-2B"),
+        "path": Path.home() / "AI" / "models" / "Qwen3.5-2B",
     },
     "gemma": {
         "model_id": "google/gemma-4-E2B-it",
         "revision": "70af34e20bd4b7a91f0de6b22675850c43922a03",
-        "path": Path(r"C:\Users\kense\AI\models\gemma-4-E2B-it"),
+        "path": Path.home() / "AI" / "models" / "gemma-4-E2B-it",
     },
 }
 
@@ -173,7 +173,7 @@ def load_model(model_key: str, model_path: Path):
             low_cpu_mem_usage=True,
         )
     else:
-        offload = Path(r"C:\Users\kense\AI\cache\offload\gemma-4-E2B-it")
+        offload = Path.home() / "AI" / "cache" / "offload" / "gemma-4-E2B-it"
         offload.mkdir(parents=True, exist_ok=True)
         model = AutoModelForCausalLM.from_pretrained(
             model_path,
