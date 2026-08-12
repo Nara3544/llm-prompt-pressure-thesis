@@ -9923,3 +9923,24 @@
   - Update public-release metadata and ignore rules; stage only intended files; validate; commit; push; change repository visibility to public; verify through GitHub.
 - Intended outputs:
   - README.md; LICENSE; CITATION.cff; NOTICE.md; requirements.txt; .gitignore; public scripts/data/aggregate outputs/docs; updated GitHub repository visibility; docs/research_log.md completion record.
+
+#### Completion update - 2026-08-13 01:34:37 東京 (標準時)
+
+- Completion time:
+  - 2026-08-13 01:34:37 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - Public repository: https://github.com/Nara3544/llm-prompt-pressure-thesis ; PR #1: https://github.com/Nara3544/llm-prompt-pressure-thesis/pull/1 ; merged main commit e7a62890ae4ff7863de15bce7e40fa61c068b275 ; README.md, LICENSE, CITATION.cff, NOTICE.md, THIRD_PARTY_LICENSES.md, requirements.txt, requirements-inference.txt, docs/public_release_manifest.md, curated scripts/data/aggregate outputs/manuscripts.
+- Runtime:
+  - Completed 2026-08-13 JST; release curation, validation, Git publication, and user-assisted OAuth were completed across the setup session.
+- Resource usage:
+  - Git for Windows bundled with GitHub Desktop; GitHub connector; GitHub CLI 2.97.0 installed through winget; Python 3.12.7. No model inference or GPU use.
+- Errors:
+  - No unresolved release error. Browser connector reported zero connected browsers and Windows Computer Use stopped because it could not determine the current browser URL confidently. GitHub CLI was initially absent; resolved by installing gh and completing GitHub device authentication. The first commit command exceeded the command timeout during post-commit Git maintenance, but commit d633316 was verified as successful.
+- Summary results:
+  - Curated the current study through EXP-0098, removed raw generation streams and unrelated artifacts from the current tree while preserving local copies, anonymized machine-specific paths, added publication and licensing metadata, validated scripts and both 400-task/2400-prompt datasets, merged PR #1, and changed only Nara3544/llm-prompt-pressure-thesis from private to public. CLI and GitHub connector independently report PUBLIC/public.
+- Deviations:
+  - Used a squash-merged publication PR and GitHub CLI for the final visibility change because the connector does not expose repository-visibility writes and browser automation was unavailable. Added the full CRUXEval MIT text in THIRD_PARTY_LICENSES.md after the final licensing audit. Historical commits were preserved; current-tree exclusions do not rewrite prior Git history.
+- Next decision:
+  - Treat the public main branch as the research release baseline. Publish future empirical extensions through focused branches and PRs, and consider a versioned GitHub Release/archival DOI after the manuscript metadata and author citation format are finalized.
