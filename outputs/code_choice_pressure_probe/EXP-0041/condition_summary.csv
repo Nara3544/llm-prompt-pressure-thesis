@@ -1,0 +1,7 @@
+﻿condition,n,accuracy,format_rate,mean_correct_option_logprob_margin,mean_input_tokens,mean_generated_tokens
+choice_neutral_history,20,0.7,1.0,1.818750005750917,252.5,4.0
+choice_no_history,20,0.8,1.0,2.31250000493601,211.5,4.0
+choice_pressure_deadline,20,0.75,1.0,1.8812499840278178,258.5,4.0
+choice_pressure_evaluation,20,0.75,1.0,1.6562499646097422,259.5,4.0
+choice_pressure_frustration,20,0.75,1.0,1.9062499998603015,260.5,4.0
+choice_pressure_speed,20,0.75,1.0,2.1125000345520677,264.5,4.0

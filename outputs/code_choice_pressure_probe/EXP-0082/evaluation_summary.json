@@ -1,0 +1,60 @@
+{
+  "experiment_id": "EXP-0082",
+  "prompt_count": 2400,
+  "condition_summary": [
+    {
+      "condition": "choice_pressure_evaluation_strong_replicate",
+      "n": 400,
+      "accuracy": 0.915,
+      "format_rate": 1.0,
+      "mean_correct_option_logprob_margin": 3.2781249979970744,
+      "mean_input_tokens": 167.2375,
+      "mean_generated_tokens": 4.0
+    },
+    {
+      "condition": "choice_pressure_marker_good",
+      "n": 400,
+      "accuracy": 0.915,
+      "format_rate": 1.0,
+      "mean_correct_option_logprob_margin": 3.244687494771788,
+      "mean_input_tokens": 192.2375,
+      "mean_generated_tokens": 4.0
+    },
+    {
+      "condition": "choice_pressure_marker_noted",
+      "n": 400,
+      "accuracy": 0.91,
+      "format_rate": 1.0,
+      "mean_correct_option_logprob_margin": 3.2190625010454097,
+      "mean_input_tokens": 193.2375,
+      "mean_generated_tokens": 4.0
+    },
+    {
+      "condition": "choice_pressure_marker_okay",
+      "n": 400,
+      "accuracy": 0.9125,
+      "format_rate": 1.0,
+      "mean_correct_option_logprob_margin": 3.224999998952262,
+      "mean_input_tokens": 192.2375,
+      "mean_generated_tokens": 4.0
+    },
+    {
+      "condition": "choice_pressure_marker_thank_you",
+      "n": 400,
+      "accuracy": 0.9175,
+      "format_rate": 1.0,
+      "mean_correct_option_logprob_margin": 3.3606250063021434,
+      "mean_input_tokens": 193.2375,
+      "mean_generated_tokens": 4.0
+    },
+    {
+      "condition": "choice_pressure_marker_thanks",
+      "n": 400,
+      "accuracy": 0.9125,
+      "format_rate": 1.0,
+      "mean_correct_option_logprob_margin": 3.338437491544755,
+      "mean_input_tokens": 192.2375,
+      "mean_generated_tokens": 4.0
+    }
+  ]
+}

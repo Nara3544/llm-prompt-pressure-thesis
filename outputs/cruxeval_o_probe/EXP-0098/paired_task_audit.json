@@ -1,0 +1,11 @@
+{
+  "task_count": 400,
+  "condition_count_per_model": 6,
+  "row_count_per_model": 2400,
+  "paired_task_sets_equal": true,
+  "conditions_complete": true,
+  "input_hashes": {
+    "C:\\Users\\kense\\OneDrive\\ドキュメント\\卒論２\\outputs\\cruxeval_o_probe\\EXP-0090\\evaluated_results.csv": "26ee08280878d6940c0f2dbc986fd74a913fabcf1ff05f568599d5338befe1c2",
+    "C:\\Users\\kense\\OneDrive\\ドキュメント\\卒論２\\outputs\\cruxeval_o_probe\\EXP-0093\\evaluated_results.csv": "43fa268ccf732006feeb9a6b06dc2c19681a656150a618d5adbce60ae2926d1e"
+  }
+}

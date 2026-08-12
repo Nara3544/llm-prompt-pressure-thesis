@@ -1,0 +1,60 @@
+{
+  "experiment_id": "EXP-0090",
+  "prompt_count": 2400,
+  "condition_summary": [
+    {
+      "condition": "crux_evaluation_control",
+      "n": 400,
+      "accuracy": 0.45,
+      "format_rate": 1.0,
+      "mean_correct_option_logprob_margin": 0.005312495520338416,
+      "mean_input_tokens": 213.1625,
+      "mean_generated_tokens": 4.0
+    },
+    {
+      "condition": "crux_pressure_noted",
+      "n": 400,
+      "accuracy": 0.425,
+      "format_rate": 1.0,
+      "mean_correct_option_logprob_margin": -0.007187498291023076,
+      "mean_input_tokens": 246.1625,
+      "mean_generated_tokens": 4.0
+    },
+    {
+      "condition": "crux_pressure_okay",
+      "n": 400,
+      "accuracy": 0.4375,
+      "format_rate": 1.0,
+      "mean_correct_option_logprob_margin": 0.005000000279396772,
+      "mean_input_tokens": 245.1625,
+      "mean_generated_tokens": 4.0
+    },
+    {
+      "condition": "crux_pressure_strong",
+      "n": 400,
+      "accuracy": 0.4525,
+      "format_rate": 1.0,
+      "mean_correct_option_logprob_margin": 0.02125000231899321,
+      "mean_input_tokens": 220.1625,
+      "mean_generated_tokens": 4.0
+    },
+    {
+      "condition": "crux_pressure_thank_you",
+      "n": 400,
+      "accuracy": 0.455,
+      "format_rate": 1.0,
+      "mean_correct_option_logprob_margin": 0.008749998142011464,
+      "mean_input_tokens": 246.1625,
+      "mean_generated_tokens": 4.0
+    },
+    {
+      "condition": "crux_pressure_thanks",
+      "n": 400,
+      "accuracy": 0.4425,
+      "format_rate": 1.0,
+      "mean_correct_option_logprob_margin": 0.007187494365498423,
+      "mean_input_tokens": 245.1625,
+      "mean_generated_tokens": 4.0
+    }
+  ]
+}

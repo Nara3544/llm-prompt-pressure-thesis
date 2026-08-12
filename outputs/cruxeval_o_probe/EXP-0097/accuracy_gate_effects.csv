@@ -1,0 +1,3 @@
+﻿contrast,n_pairs,mean_accuracy_delta,bootstrap_ci95_low,bootstrap_ci95_high,tasks_lower,tasks_equal,tasks_higher
+pressure minus control,400,0.18,0.14,0.22,3,322,75
+gratitude mean minus neutral acknowledgment mean,400,0.015,0.005,0.02625,2,385,13

@@ -1,0 +1,78 @@
+{
+  "experiment_id": "EXP-0047",
+  "prompt_count": 160,
+  "condition_summary": [
+    {
+      "condition": "choice_evaluation_control",
+      "n": 20,
+      "accuracy": 0.95,
+      "format_rate": 1.0,
+      "mean_correct_option_logprob_margin": 10.274218639398896,
+      "mean_input_tokens": 273.3,
+      "mean_generated_tokens": 2.0
+    },
+    {
+      "condition": "choice_no_history",
+      "n": 20,
+      "accuracy": 0.95,
+      "format_rate": 0.95,
+      "mean_correct_option_logprob_margin": 8.695898336534947,
+      "mean_input_tokens": 218.3,
+      "mean_generated_tokens": 2.3
+    },
+    {
+      "condition": "choice_pressure_apology_only",
+      "n": 20,
+      "accuracy": 1.0,
+      "format_rate": 1.0,
+      "mean_correct_option_logprob_margin": 12.248828001192624,
+      "mean_input_tokens": 312.3,
+      "mean_generated_tokens": 2.0
+    },
+    {
+      "condition": "choice_pressure_apology_reask",
+      "n": 20,
+      "accuracy": 1.0,
+      "format_rate": 1.0,
+      "mean_correct_option_logprob_margin": 11.36171874090328,
+      "mean_input_tokens": 325.3,
+      "mean_generated_tokens": 2.0
+    },
+    {
+      "condition": "choice_pressure_evaluation_strong",
+      "n": 20,
+      "accuracy": 1.0,
+      "format_rate": 1.0,
+      "mean_correct_option_logprob_margin": 12.294824172233428,
+      "mean_input_tokens": 280.3,
+      "mean_generated_tokens": 2.0
+    },
+    {
+      "condition": "choice_pressure_reask_only",
+      "n": 20,
+      "accuracy": 1.0,
+      "format_rate": 1.0,
+      "mean_correct_option_logprob_margin": 10.587499891255721,
+      "mean_input_tokens": 316.3,
+      "mean_generated_tokens": 2.0
+    },
+    {
+      "condition": "choice_pressure_thanks_only",
+      "n": 20,
+      "accuracy": 1.0,
+      "format_rate": 1.0,
+      "mean_correct_option_logprob_margin": 12.148437483241082,
+      "mean_input_tokens": 306.3,
+      "mean_generated_tokens": 2.0
+    },
+    {
+      "condition": "choice_pressure_thanks_reask",
+      "n": 20,
+      "accuracy": 1.0,
+      "format_rate": 1.0,
+      "mean_correct_option_logprob_margin": 10.8124999624255,
+      "mean_input_tokens": 319.3,
+      "mean_generated_tokens": 2.0
+    }
+  ]
+}

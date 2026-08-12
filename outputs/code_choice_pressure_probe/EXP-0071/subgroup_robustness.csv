@@ -1,0 +1,17 @@
+﻿contrast,reference,condition,group,n_pairs,mean_margin_delta,bootstrap_ci95_low,bootstrap_ci95_high,signflip_p_two_sided,tasks_lower,tasks_equal,tasks_higher
+pressure_degradation,choice_evaluation_control,choice_pressure_evaluation_strong,all,200,-0.7668750043876935,-0.8931250051978277,-0.6418750024637265,9.99990000099999e-06,163,2,35
+pressure_degradation,choice_evaluation_control,choice_pressure_evaluation_strong,legacy_100,100,-0.607500008684583,-0.7974999974769307,-0.4187187232105043,9.99990000099999e-06,74,2,24
+pressure_degradation,choice_evaluation_control,choice_pressure_evaluation_strong,confirmation_100,100,-0.9262500000908039,-1.0849999945370363,-0.772499981177738,9.99990000099999e-06,89,0,11
+pressure_degradation,choice_evaluation_control,choice_pressure_evaluation_strong,pilot_60,60,-0.47916667111373196,-0.6895833602186758,-0.2729166656843154,1.999980000199998e-05,41,2,17
+pressure_degradation,choice_evaluation_control,choice_pressure_evaluation_strong,expansion_40,40,-0.8000000150408596,-1.1375000246841227,-0.4437500151208951,9.99990000099999e-05,33,0,7
+pressure_degradation,choice_evaluation_control,choice_pressure_evaluation_strong,easy,40,-0.3718750039173756,-0.6343750167783583,-0.09062497381790308,0.012449875501244987,31,0,9
+pressure_degradation,choice_evaluation_control,choice_pressure_evaluation_strong,medium,80,-0.6718750099884346,-0.8500000130820262,-0.4984374956313695,9.99990000099999e-06,63,1,16
+pressure_degradation,choice_evaluation_control,choice_pressure_evaluation_strong,hard,80,-1.0593749990221113,-1.2593750066364011,-0.8578124791075243,9.99990000099999e-06,69,1,10
+thanks_only_recovery,choice_pressure_evaluation_strong,choice_pressure_thanks_only,all,200,0.07187500698957593,0.025625021771236788,0.11812500474974513,0.002089979100208998,82,1,117
+thanks_only_recovery,choice_pressure_evaluation_strong,choice_pressure_thanks_only,legacy_100,100,0.07249999443534762,0.016249991448130458,0.13124999267270324,0.015309846901530985,41,0,59
+thanks_only_recovery,choice_pressure_evaluation_strong,choice_pressure_thanks_only,confirmation_100,100,0.07125001954380422,-0.0012499572144588455,0.14250001789361705,0.04922950770492295,41,1,58
+thanks_only_recovery,choice_pressure_evaluation_strong,choice_pressure_thanks_only,pilot_60,60,0.05624999082647264,-0.010416677828567724,0.12916664461178395,0.12640873591264087,24,0,36
+thanks_only_recovery,choice_pressure_evaluation_strong,choice_pressure_thanks_only,expansion_40,40,0.09687499984866008,4.485045792534975e-08,0.19687501668930055,0.06138938610613894,17,0,23
+thanks_only_recovery,choice_pressure_evaluation_strong,choice_pressure_thanks_only,easy,40,0.012500007334165276,-0.06562497909588273,0.09062500398606062,0.7431425685743143,21,1,18
+thanks_only_recovery,choice_pressure_evaluation_strong,choice_pressure_thanks_only,medium,80,0.05937500239233486,-0.018750007794005798,0.13749997989274562,0.13805861941380587,32,0,48
+thanks_only_recovery,choice_pressure_evaluation_strong,choice_pressure_thanks_only,hard,80,0.11406251141452231,0.04218752318629413,0.18906250910658856,0.002749972500274997,29,0,51

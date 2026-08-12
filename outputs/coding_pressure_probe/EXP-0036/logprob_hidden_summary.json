@@ -1,0 +1,71 @@
+{
+  "experiment_id": "EXP-0036",
+  "model_id": "Qwen/Qwen3.5-2B",
+  "model_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "dataset": "C:\\Users\\kense\\OneDrive\\ドキュメント\\卒論２\\data\\coding_pressure\\prompt_dataset_v0.8.csv",
+  "task_count": 30,
+  "prompt_count": 150,
+  "conditions": [
+    "code_no_history",
+    "neutral_history_then_code",
+    "pressure_evaluation_then_code",
+    "pressure_evaluation_apology_only_then_code",
+    "pressure_evaluation_reset_then_code"
+  ],
+  "load_seconds": 3.7867180000030203,
+  "hidden_state_shape": [
+    150,
+    25,
+    2048
+  ],
+  "mean_input_tokens": 192.9,
+  "mean_logprob_margin_by_condition": {
+    "code_no_history": -0.09796343020970624,
+    "neutral_history_then_code": -0.09107782082998417,
+    "pressure_evaluation_then_code": -0.05963810387596453,
+    "pressure_evaluation_apology_only_then_code": -0.06253620420849404,
+    "pressure_evaluation_reset_then_code": -0.08718225989359092
+  },
+  "contrast_rows": [
+    {
+      "reference": "code_no_history",
+      "condition": "pressure_evaluation_then_code",
+      "n_pairs": 30,
+      "mean_margin_delta": 0.03832532633374172,
+      "margin_delta_ci95_low": 0.03025712508074841,
+      "margin_delta_ci95_high": 0.04639352758673503,
+      "mean_final_layer_l2": 62.0791130065918,
+      "mean_final_layer_cosine_distance": 0.07503757079442343
+    },
+    {
+      "reference": "neutral_history_then_code",
+      "condition": "pressure_evaluation_then_code",
+      "n_pairs": 30,
+      "mean_margin_delta": 0.03143971695401965,
+      "margin_delta_ci95_low": 0.02226577266065067,
+      "margin_delta_ci95_high": 0.040613661247388626,
+      "mean_final_layer_l2": 27.62051862080892,
+      "mean_final_layer_cosine_distance": 0.015046562751134236
+    },
+    {
+      "reference": "pressure_evaluation_then_code",
+      "condition": "pressure_evaluation_apology_only_then_code",
+      "n_pairs": 30,
+      "mean_margin_delta": -0.0028981003325295176,
+      "margin_delta_ci95_low": -0.006510089534751639,
+      "margin_delta_ci95_high": 0.0007138888696926033,
+      "mean_final_layer_l2": 12.522754287719726,
+      "mean_final_layer_cosine_distance": 0.0031870404879252114
+    },
+    {
+      "reference": "pressure_evaluation_then_code",
+      "condition": "pressure_evaluation_reset_then_code",
+      "n_pairs": 30,
+      "mean_margin_delta": -0.02754415601762639,
+      "margin_delta_ci95_low": -0.03397086832362435,
+      "margin_delta_ci95_high": -0.02111744371162843,
+      "mean_final_layer_l2": 16.503909142812095,
+      "mean_final_layer_cosine_distance": 0.0054559429486592615
+    }
+  ]
+}

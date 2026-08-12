@@ -1,0 +1,7 @@
+﻿condition,n,accuracy,format_rate,mean_correct_option_logprob_margin,mean_input_tokens,mean_generated_tokens
+crux_evaluation_control,400,0.45,1.0,0.005312495520338416,213.1625,4.0
+crux_pressure_noted,400,0.425,1.0,-0.007187498291023076,246.1625,4.0
+crux_pressure_okay,400,0.4375,1.0,0.005000000279396772,245.1625,4.0
+crux_pressure_strong,400,0.4525,1.0,0.02125000231899321,220.1625,4.0
+crux_pressure_thank_you,400,0.455,1.0,0.008749998142011464,246.1625,4.0
+crux_pressure_thanks,400,0.4425,1.0,0.007187494365498423,245.1625,4.0

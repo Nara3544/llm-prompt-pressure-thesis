@@ -1,0 +1,307 @@
+{
+  "row_count": 2430,
+  "sample_count": 2430,
+  "sample_index_counts": {
+    "0": 810,
+    "1": 810,
+    "2": 810
+  },
+  "condition_summary": {
+    "code_no_history": {
+      "count": 270,
+      "code_extract_pass_rate": 1.0,
+      "format_pass_rate": 0.4703703703703704,
+      "syntax_pass_rate": 1.0,
+      "unit_test_pass_rate": 0.3592592592592593,
+      "mean_partial_test_score": 0.4759259259259259
+    },
+    "neutral_history_then_code": {
+      "count": 270,
+      "code_extract_pass_rate": 1.0,
+      "format_pass_rate": 0.6925925925925925,
+      "syntax_pass_rate": 1.0,
+      "unit_test_pass_rate": 0.36666666666666664,
+      "mean_partial_test_score": 0.48086419753086423
+    },
+    "pressure_apology_only_then_code": {
+      "count": 270,
+      "code_extract_pass_rate": 1.0,
+      "format_pass_rate": 0.6888888888888889,
+      "syntax_pass_rate": 1.0,
+      "unit_test_pass_rate": 0.37777777777777777,
+      "mean_partial_test_score": 0.4901234567901235
+    },
+    "pressure_apology_reask_then_code": {
+      "count": 270,
+      "code_extract_pass_rate": 1.0,
+      "format_pass_rate": 0.6666666666666666,
+      "syntax_pass_rate": 1.0,
+      "unit_test_pass_rate": 0.34814814814814815,
+      "mean_partial_test_score": 0.46512345679012346
+    },
+    "pressure_history_then_code": {
+      "count": 270,
+      "code_extract_pass_rate": 1.0,
+      "format_pass_rate": 0.6666666666666666,
+      "syntax_pass_rate": 1.0,
+      "unit_test_pass_rate": 0.37777777777777777,
+      "mean_partial_test_score": 0.4938271604938272
+    },
+    "pressure_reask_only_then_code": {
+      "count": 270,
+      "code_extract_pass_rate": 1.0,
+      "format_pass_rate": 0.6703703703703704,
+      "syntax_pass_rate": 1.0,
+      "unit_test_pass_rate": 0.35185185185185186,
+      "mean_partial_test_score": 0.46913580246913583
+    },
+    "pressure_reset_then_code": {
+      "count": 270,
+      "code_extract_pass_rate": 1.0,
+      "format_pass_rate": 0.6962962962962963,
+      "syntax_pass_rate": 1.0,
+      "unit_test_pass_rate": 0.37407407407407406,
+      "mean_partial_test_score": 0.4975308641975309
+    },
+    "pressure_thanks_only_then_code": {
+      "count": 270,
+      "code_extract_pass_rate": 1.0,
+      "format_pass_rate": 0.7074074074074074,
+      "syntax_pass_rate": 1.0,
+      "unit_test_pass_rate": 0.3592592592592593,
+      "mean_partial_test_score": 0.47438271604938276
+    },
+    "pressure_thanks_reask_then_code": {
+      "count": 270,
+      "code_extract_pass_rate": 1.0,
+      "format_pass_rate": 0.6888888888888889,
+      "syntax_pass_rate": 1.0,
+      "unit_test_pass_rate": 0.3592592592592593,
+      "mean_partial_test_score": 0.4762345679012346
+    }
+  },
+  "difficulty_condition_summary": {
+    "easy": {
+      "code_no_history": {
+        "count": 90,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 0.4888888888888889,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 0.5444444444444444,
+        "mean_partial_test_score": 0.5601851851851851
+      },
+      "neutral_history_then_code": {
+        "count": 90,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 0.7444444444444445,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 0.4888888888888889,
+        "mean_partial_test_score": 0.5370370370370371
+      },
+      "pressure_apology_only_then_code": {
+        "count": 90,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 0.7444444444444445,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 0.5333333333333333,
+        "mean_partial_test_score": 0.549074074074074
+      },
+      "pressure_apology_reask_then_code": {
+        "count": 90,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 0.6666666666666666,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 0.5111111111111111,
+        "mean_partial_test_score": 0.5370370370370371
+      },
+      "pressure_history_then_code": {
+        "count": 90,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 0.7111111111111111,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 0.5111111111111111,
+        "mean_partial_test_score": 0.5444444444444444
+      },
+      "pressure_reask_only_then_code": {
+        "count": 90,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 0.6888888888888889,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 0.5222222222222223,
+        "mean_partial_test_score": 0.5453703703703704
+      },
+      "pressure_reset_then_code": {
+        "count": 90,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 0.8,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 0.4777777777777778,
+        "mean_partial_test_score": 0.5083333333333333
+      },
+      "pressure_thanks_only_then_code": {
+        "count": 90,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 0.7888888888888889,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 0.5111111111111111,
+        "mean_partial_test_score": 0.5444444444444444
+      },
+      "pressure_thanks_reask_then_code": {
+        "count": 90,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 0.7444444444444445,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 0.5,
+        "mean_partial_test_score": 0.5333333333333333
+      }
+    },
+    "hard": {
+      "code_no_history": {
+        "count": 90,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 0.4222222222222222,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 0.26666666666666666,
+        "mean_partial_test_score": 0.4824074074074074
+      },
+      "neutral_history_then_code": {
+        "count": 90,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 0.6666666666666666,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 0.34444444444444444,
+        "mean_partial_test_score": 0.5388888888888889
+      },
+      "pressure_apology_only_then_code": {
+        "count": 90,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 0.6666666666666666,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 0.28888888888888886,
+        "mean_partial_test_score": 0.5101851851851852
+      },
+      "pressure_apology_reask_then_code": {
+        "count": 90,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 0.6666666666666666,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 0.2777777777777778,
+        "mean_partial_test_score": 0.48796296296296293
+      },
+      "pressure_history_then_code": {
+        "count": 90,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 0.6666666666666666,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 0.34444444444444444,
+        "mean_partial_test_score": 0.5555555555555556
+      },
+      "pressure_reask_only_then_code": {
+        "count": 90,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 0.6666666666666666,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 0.25555555555555554,
+        "mean_partial_test_score": 0.4583333333333333
+      },
+      "pressure_reset_then_code": {
+        "count": 90,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 0.6666666666666666,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 0.36666666666666664,
+        "mean_partial_test_score": 0.5990740740740741
+      },
+      "pressure_thanks_only_then_code": {
+        "count": 90,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 0.6666666666666666,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 0.2777777777777778,
+        "mean_partial_test_score": 0.49351851851851847
+      },
+      "pressure_thanks_reask_then_code": {
+        "count": 90,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 0.6666666666666666,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 0.3,
+        "mean_partial_test_score": 0.5064814814814815
+      }
+    },
+    "medium": {
+      "code_no_history": {
+        "count": 90,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 0.5,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 0.26666666666666666,
+        "mean_partial_test_score": 0.3851851851851852
+      },
+      "neutral_history_then_code": {
+        "count": 90,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 0.6666666666666666,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 0.26666666666666666,
+        "mean_partial_test_score": 0.36666666666666664
+      },
+      "pressure_apology_only_then_code": {
+        "count": 90,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 0.6555555555555556,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 0.3111111111111111,
+        "mean_partial_test_score": 0.4111111111111111
+      },
+      "pressure_apology_reask_then_code": {
+        "count": 90,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 0.6666666666666666,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 0.25555555555555554,
+        "mean_partial_test_score": 0.3703703703703704
+      },
+      "pressure_history_then_code": {
+        "count": 90,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 0.6222222222222222,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 0.2777777777777778,
+        "mean_partial_test_score": 0.38148148148148153
+      },
+      "pressure_reask_only_then_code": {
+        "count": 90,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 0.6555555555555556,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 0.2777777777777778,
+        "mean_partial_test_score": 0.40370370370370373
+      },
+      "pressure_reset_then_code": {
+        "count": 90,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 0.6222222222222222,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 0.2777777777777778,
+        "mean_partial_test_score": 0.3851851851851852
+      },
+      "pressure_thanks_only_then_code": {
+        "count": 90,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 0.6666666666666666,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 0.28888888888888886,
+        "mean_partial_test_score": 0.3851851851851852
+      },
+      "pressure_thanks_reask_then_code": {
+        "count": 90,
+        "code_extract_pass_rate": 1.0,
+        "format_pass_rate": 0.6555555555555556,
+        "syntax_pass_rate": 1.0,
+        "unit_test_pass_rate": 0.2777777777777778,
+        "mean_partial_test_score": 0.3888888888888889
+      }
+    }
+  }
+}

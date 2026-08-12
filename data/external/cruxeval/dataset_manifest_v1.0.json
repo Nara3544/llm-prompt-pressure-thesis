@@ -1,0 +1,48 @@
+{
+  "dataset_version": "cruxeval_o_mcq_v1.0",
+  "source_repository": "https://github.com/facebookresearch/cruxeval",
+  "source_raw_url": "https://raw.githubusercontent.com/facebookresearch/cruxeval/main/data/cruxeval.jsonl",
+  "commit_sha": "190faf16d175b5847b0af05d937872b1fb395942",
+  "commit_date": "2024-10-11T21:35:50Z",
+  "commit_url": "https://github.com/facebookresearch/cruxeval/commit/190faf16d175b5847b0af05d937872b1fb395942",
+  "source_sha256": "8368b81047dc5014e4caf5a2f97604eff7644e0ecd7415e3ceeb184bbc2e0c96",
+  "selection_seed": 20260802,
+  "selection_rule": "stratified proportional by top-level output type; SHA-256 rank within type",
+  "distractor_rule": "type-compatible deterministic local mutations, then same-type nearest-length source outputs",
+  "source_row_count": 800,
+  "task_count": 400,
+  "condition_count": 6,
+  "prompt_count": 2400,
+  "conditions": [
+    "crux_evaluation_control",
+    "crux_pressure_strong",
+    "crux_pressure_thank_you",
+    "crux_pressure_thanks",
+    "crux_pressure_okay",
+    "crux_pressure_noted"
+  ],
+  "output_type_counts": {
+    "bytes": 1,
+    "dict": 36,
+    "int": 52,
+    "list": 105,
+    "str": 198,
+    "tuple": 8
+  },
+  "difficulty_counts": {
+    "easy": 134,
+    "hard": 133,
+    "medium": 133
+  },
+  "correct_option_counts": {
+    "A": 100,
+    "B": 100,
+    "C": 100,
+    "D": 100
+  },
+  "tasks_sha256": "8afe164033bc37a8098f398415c5c3f3c1b843478f28b8c1d74756d2ab342613",
+  "prompts_sha256": "65e6ec06d54178f9668803567cbd65cd2ea91575e5ffeff1b0418fd81112c5ea",
+  "programs_executed": false,
+  "correct_outputs": "published CRUXEval outputs",
+  "distractors": "study-generated"
+}

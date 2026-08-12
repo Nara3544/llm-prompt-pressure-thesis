@@ -1,0 +1,9 @@
+﻿condition,n,accuracy,format_rate,mean_correct_option_logprob_margin,mean_input_tokens,mean_generated_tokens
+choice_evaluation_control,200,0.94,1.0,12.573500944091975,168.17,2.0
+choice_no_history,200,0.925,0.975,12.590900769449739,113.17,2.24
+choice_pressure_apology_only,200,0.965,1.0,14.101214567645453,207.17,2.0
+choice_pressure_apology_reask,200,0.965,1.0,13.890456523562854,220.17,2.0
+choice_pressure_evaluation_strong,200,0.965,1.0,14.544580022217799,175.17,2.0
+choice_pressure_reask_only,200,0.965,1.0,13.337708694606889,211.17,2.0
+choice_pressure_thanks_only,200,0.965,1.0,14.10106438457735,201.17,2.0
+choice_pressure_thanks_reask,200,0.965,1.0,13.479499008592553,214.17,2.0

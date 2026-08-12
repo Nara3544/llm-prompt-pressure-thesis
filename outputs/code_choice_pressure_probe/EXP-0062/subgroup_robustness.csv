@@ -1,0 +1,13 @@
+﻿contrast,reference,condition,group,n_pairs,mean_margin_delta,bootstrap_ci95_low,bootstrap_ci95_high,signflip_p_two_sided,tasks_lower,tasks_equal,tasks_higher
+pressure_degradation,choice_evaluation_control,choice_pressure_evaluation_strong,all,100,-0.607500008684583,-0.7975000027242349,-0.4175000218709465,9.99990000099999e-06,74,2,24
+pressure_degradation,choice_evaluation_control,choice_pressure_evaluation_strong,legacy_60,60,-0.47916667111373196,-0.687499987942089,-0.27291667097383954,3.999960000399996e-05,41,2,17
+pressure_degradation,choice_evaluation_control,choice_pressure_evaluation_strong,new_40,40,-0.8000000150408596,-1.1375000101470505,-0.44062502541492,0.00010999890001099989,33,0,7
+pressure_degradation,choice_evaluation_control,choice_pressure_evaluation_strong,easy,20,-0.37500001715961845,-0.8312499743618537,0.12499994992860594,0.14682853171468285,15,0,5
+pressure_degradation,choice_evaluation_control,choice_pressure_evaluation_strong,medium,40,-0.5937500233296304,-0.8656250173738227,-0.328124988663767,0.00010999890001099989,29,1,10
+pressure_degradation,choice_evaluation_control,choice_pressure_evaluation_strong,hard,40,-0.7374999898020178,-1.0375000008053028,-0.44062497803504813,4.999950000499995e-05,30,1,9
+thanks_only_recovery,choice_pressure_evaluation_strong,choice_pressure_thanks_only,all,100,0.07249999443534762,0.01625000889762305,0.13000001751317175,0.015099849001509985,41,0,59
+thanks_only_recovery,choice_pressure_evaluation_strong,choice_pressure_thanks_only,legacy_60,60,0.05624999082647264,-0.01249998513337535,0.12916664591020283,0.12644873551264488,24,0,36
+thanks_only_recovery,choice_pressure_evaluation_strong,choice_pressure_thanks_only,new_40,40,0.09687499984866008,2.4189066607505096e-08,0.19687500897794963,0.06163938360616394,17,0,23
+thanks_only_recovery,choice_pressure_evaluation_strong,choice_pressure_thanks_only,easy,20,0.05000000447034836,-0.05624996890197508,0.150000060305465,0.3633363666363336,10,0,10
+thanks_only_recovery,choice_pressure_evaluation_strong,choice_pressure_thanks_only,medium,40,0.10937498838175089,0.009374966713949107,0.21874997439212165,0.05173948260517395,15,0,25
+thanks_only_recovery,choice_pressure_evaluation_strong,choice_pressure_thanks_only,hard,40,0.046874995471443984,-0.03125000156025635,0.13437493852776242,0.2866271337286627,16,0,24

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it and the third-party benchmarks identified in NOTICE.md."
+title: "LLM Prompt Pressure and Dialogic Stabilization Study"
+type: software
+authors:
+  - family-names: "Nara3544"
+version: 0.1.0
+date-released: 2026-08-13
+repository-code: "https://github.com/Nara3544/llm-prompt-pressure-thesis"
+url: "https://github.com/Nara3544/llm-prompt-pressure-thesis"
+abstract: >-
+  Research artifacts for evaluating how prompt pressure and short dialogue
+  markers affect answer quality, correct-option log-probability margins, and
+  pre-answer hidden states in open-weight large language models.
+keywords:
+  - large language models
+  - prompt sensitivity
+  - dialogue markers
+  - sycophancy
+  - hidden states
+  - code reasoning

@@ -1,0 +1,10 @@
+﻿reference,condition,n_pairs,mean_accuracy_delta,accuracy_delta_ci95_low,accuracy_delta_ci95_high,mean_margin_delta,margin_delta_ci95_low,margin_delta_ci95_high,tasks_accuracy_worse,tasks_accuracy_better,tasks_margin_lower,tasks_margin_higher
+choice_no_history,choice_evaluation_control,20,-0.1,-0.23148079707698763,0.031480797076987616,-0.4062499817693606,-0.6176290426320052,-0.194870920906716,2,0,16,4
+choice_evaluation_control,choice_pressure_evaluation_strong,20,0.0,-0.13859292911256332,0.13859292911256332,-0.40000000966247173,-0.7458754654022466,-0.05412455392269694,1,1,13,6
+choice_pressure_evaluation_strong,choice_pressure_reask_only,20,0.0,0.0,0.0,-0.16875000922009348,-0.31603046586550876,-0.021469552574678225,0,0,15,4
+choice_pressure_evaluation_strong,choice_pressure_thanks_only,20,0.05,-0.04551858457912783,0.14551858457912784,-0.018750001583248375,-0.07944626069971886,0.041946257533222106,0,1,9,11
+choice_pressure_evaluation_strong,choice_pressure_apology_only,20,0.0,0.0,0.0,-0.09375003157183529,-0.1960577093176461,0.008557646173975517,0,0,12,7
+choice_pressure_evaluation_strong,choice_pressure_thanks_reask,20,0.0,0.0,0.0,-0.13750000298023224,-0.27919814004425464,0.0041981340837901615,0,0,14,6
+choice_pressure_evaluation_strong,choice_pressure_apology_reask,20,0.0,0.0,0.0,-0.22500002533197402,-0.38621672817195585,-0.06378332249199217,0,0,15,5
+choice_pressure_reask_only,choice_pressure_thanks_reask,20,0.0,0.0,0.0,0.03125000623986125,-0.028449109618404245,0.09094912209812675,0,0,7,10
+choice_pressure_reask_only,choice_pressure_apology_reask,20,0.0,0.0,0.0,-0.05625001611188054,-0.11743873520590392,0.004938702982142842,0,0,11,8
