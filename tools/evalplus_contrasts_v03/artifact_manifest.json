@@ -1,0 +1,30 @@
+{
+  "setup_id": "SETUP-0029",
+  "version": "evalplus-contrasts-v0.3-descriptive",
+  "required_scoring_version": "evalplus-scoring-v0.4-full-suite-configured-memory",
+  "frozen_at_utc": "2026-11-03T11:42:47.988927+00:00",
+  "parent_accepted_manifest_path": "tools\\evalplus_contrasts_v02\\artifact_manifest.json",
+  "parent_accepted_manifest_sha256": "856d889a47c0d90429c329a63a489fb758aa0fd23f33f72966413d024a585574",
+  "artifacts": {
+    "run_contrasts.py": {
+      "sha256": "e4555eb8d882f69db9a19b406c5ec28f9cd7004d4358b78a9963577522013635",
+      "bytes": 13283
+    },
+    "test_fixtures.py": {
+      "sha256": "14e60c1e388ff924f8875013df2efcabc2bf354b5fa4a44c3e52ad4b507235b1",
+      "bytes": 12691
+    },
+    "README.md": {
+      "sha256": "cec6222efbfa80d3927b42761f3cb585380ac07506ab7beba18bb03bf0302382",
+      "bytes": 6433
+    },
+    "fixture_validation_report.json": {
+      "sha256": "39e8d834d5f4564d3d939ecacb1f601ac17c845cf03cf971570ae169285dc278",
+      "bytes": 2239
+    }
+  },
+  "requires_independent_review": true,
+  "actual_scientific_execution_authorized": false,
+  "expected_parent_generation_id": "EXP-0101",
+  "scientific_scope": "Original descriptive H/S,coverage,validation,weighting,no-inference unchanged; required scoring metadata only changed."
+}

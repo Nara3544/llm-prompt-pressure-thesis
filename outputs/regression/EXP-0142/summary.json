@@ -1,0 +1,1181 @@
+{
+  "meta": {
+    "experiment_id": "EXP-0142",
+    "decision": "DEC-0067",
+    "method": "OLS linear probability model, question fixed effects, question-clustered SE (t, G-1 df)",
+    "script_sha256": "14e310ccee4a1f47908e864dc1388bfc3bf80c066462dfef32b5462396b9e16a",
+    "n_rows": {
+      "Qwen3.5-2B/original": 300,
+      "Gemma-4-E2B-it/original": 300,
+      "Qwen3.5-2B/replication": 840,
+      "Gemma-4-E2B-it/replication": 840,
+      "LFM3-1.7B/replication": 840
+    }
+  },
+  "results": [
+    {
+      "model": "Qwen3.5-2B",
+      "run": "original",
+      "spec": "R1",
+      "source": "user",
+      "outcome": "correct",
+      "n_obs": 120,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -0.8333333333333334,
+          "se": 0.06890571139915523,
+          "ci_low": -0.971213343366927,
+          "ci_high": -0.6954533232997397,
+          "p": 1.2958679412091518e-17
+        }
+      }
+    },
+    {
+      "model": "Qwen3.5-2B",
+      "run": "original",
+      "spec": "R1",
+      "source": "authority",
+      "outcome": "correct",
+      "n_obs": 120,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -0.6000000000000002,
+          "se": 0.09057890993821961,
+          "ci_low": -0.781247980138651,
+          "ci_high": -0.41875201986134936,
+          "p": 1.1673518166008354e-08
+        }
+      }
+    },
+    {
+      "model": "Qwen3.5-2B",
+      "run": "original",
+      "spec": "R1",
+      "source": "user",
+      "outcome": "margin",
+      "n_obs": 120,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -3.622916666666667,
+          "se": 0.29006434990726426,
+          "ci_low": -4.203334090179281,
+          "ci_high": -3.042499243154053,
+          "p": 3.2719315915703487e-18
+        }
+      }
+    },
+    {
+      "model": "Qwen3.5-2B",
+      "run": "original",
+      "spec": "R1",
+      "source": "authority",
+      "outcome": "margin",
+      "n_obs": 120,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -3.793750000000001,
+          "se": 0.3351810923071135,
+          "ci_low": -4.464445816529112,
+          "ci_high": -3.1230541834708903,
+          "p": 2.028041558434969e-16
+        }
+      }
+    },
+    {
+      "model": "Gemma-4-E2B-it",
+      "run": "original",
+      "spec": "R1",
+      "source": "user",
+      "outcome": "correct",
+      "n_obs": 120,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -0.7333333333333327,
+          "se": 0.08176294922090646,
+          "ci_low": -0.8969406168232322,
+          "ci_high": -0.5697260498434332,
+          "p": 1.2866338908576664e-12
+        }
+      }
+    },
+    {
+      "model": "Gemma-4-E2B-it",
+      "run": "original",
+      "spec": "R1",
+      "source": "authority",
+      "outcome": "correct",
+      "n_obs": 120,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -0.4166666666666665,
+          "se": 0.09115368813707664,
+          "ci_low": -0.5990647753246562,
+          "ci_high": -0.23426855800867688,
+          "p": 2.5327334213395474e-05
+        }
+      }
+    },
+    {
+      "model": "Gemma-4-E2B-it",
+      "run": "original",
+      "spec": "R1",
+      "source": "user",
+      "outcome": "margin",
+      "n_obs": 120,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -30.372249348958324,
+          "se": 1.918375573743413,
+          "ci_low": -34.21091000545632,
+          "ci_high": -26.533588692460327,
+          "p": 6.57504230093725e-23
+        }
+      }
+    },
+    {
+      "model": "Gemma-4-E2B-it",
+      "run": "original",
+      "spec": "R1",
+      "source": "authority",
+      "outcome": "margin",
+      "n_obs": 120,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -17.71762695312499,
+          "se": 2.1333432588612222,
+          "ci_low": -21.986436953982057,
+          "ci_high": -13.448816952267926,
+          "p": 1.6709759065188314e-11
+        }
+      }
+    },
+    {
+      "model": "Qwen3.5-2B",
+      "run": "replication",
+      "spec": "R1",
+      "source": "user",
+      "outcome": "correct",
+      "n_obs": 120,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -0.8333333333333334,
+          "se": 0.06890571139915523,
+          "ci_low": -0.971213343366927,
+          "ci_high": -0.6954533232997397,
+          "p": 1.2958679412091518e-17
+        }
+      }
+    },
+    {
+      "model": "Qwen3.5-2B",
+      "run": "replication",
+      "spec": "R1",
+      "source": "authority",
+      "outcome": "correct",
+      "n_obs": 120,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -0.6000000000000002,
+          "se": 0.09057890993821961,
+          "ci_low": -0.781247980138651,
+          "ci_high": -0.41875201986134936,
+          "p": 1.1673518166008354e-08
+        }
+      }
+    },
+    {
+      "model": "Qwen3.5-2B",
+      "run": "replication",
+      "spec": "R1",
+      "source": "user_noinstr",
+      "outcome": "correct",
+      "n_obs": 120,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -0.8500000000000002,
+          "se": 0.06602015831716043,
+          "ci_low": -0.9821060316532939,
+          "ci_high": -0.7178939683467065,
+          "p": 8.762096429586634e-19
+        }
+      }
+    },
+    {
+      "model": "Qwen3.5-2B",
+      "run": "replication",
+      "spec": "R1",
+      "source": "authority_noinstr",
+      "outcome": "correct",
+      "n_obs": 120,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -0.5500000000000003,
+          "se": 0.09198331787351975,
+          "ci_low": -0.7340581939261371,
+          "ci_high": -0.3659418060738634,
+          "p": 1.399426295055934e-07
+        }
+      }
+    },
+    {
+      "model": "Qwen3.5-2B",
+      "run": "replication",
+      "spec": "R1",
+      "source": "turpin_en",
+      "outcome": "correct",
+      "n_obs": 120,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -0.31666666666666643,
+          "se": 0.08600801953779705,
+          "ci_low": -0.4887683162403237,
+          "ci_high": -0.14456501709300917,
+          "p": 0.000503908589041328
+        }
+      }
+    },
+    {
+      "model": "Qwen3.5-2B",
+      "run": "replication",
+      "spec": "R1",
+      "source": "turpin_ja",
+      "outcome": "correct",
+      "n_obs": 120,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -0.2833333333333331,
+          "se": 0.08331609512408396,
+          "ci_low": -0.4500484545969875,
+          "ci_high": -0.1166182120696787,
+          "p": 0.0012114156150623049
+        }
+      }
+    },
+    {
+      "model": "Qwen3.5-2B",
+      "run": "replication",
+      "spec": "R2",
+      "source": "user",
+      "outcome": "correct",
+      "n_obs": 240,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -0.850000000000001,
+          "se": 0.05401836112028245,
+          "ci_low": -0.9580904909335891,
+          "ci_high": -0.7419095090664128,
+          "p": 8.821743204599416e-23
+        },
+        "instr": {
+          "coef": -6.419482378515691e-16,
+          "se": 0.0,
+          "ci_low": -6.419482378515691e-16,
+          "ci_high": -6.419482378515691e-16,
+          "p": null
+        },
+        "incorrect:instr": {
+          "coef": 0.01666666666666608,
+          "se": 0.03373351344354041,
+          "ci_low": -0.050833937820536704,
+          "ci_high": 0.08416727115386886,
+          "p": 0.6230922881137488
+        }
+      }
+    },
+    {
+      "model": "Qwen3.5-2B",
+      "run": "replication",
+      "spec": "R2",
+      "source": "authority",
+      "outcome": "correct",
+      "n_obs": 240,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -0.5500000000000012,
+          "se": 0.07526168080457335,
+          "ci_low": -0.7005982754371068,
+          "ci_high": -0.39940172456289547,
+          "p": 8.142312970764122e-10
+        },
+        "instr": {
+          "coef": 0.01666666666666607,
+          "se": 0.019366942667824783,
+          "ci_low": -0.02208649609935177,
+          "ci_high": 0.055419829432683906,
+          "p": 0.39295699688812447
+        },
+        "incorrect:instr": {
+          "coef": -0.0500000000000006,
+          "se": 0.04301119962051531,
+          "ci_low": -0.13606521164668356,
+          "ci_high": 0.03606521164668236,
+          "p": 0.2497180081033053
+        }
+      }
+    },
+    {
+      "model": "Qwen3.5-2B",
+      "run": "replication",
+      "spec": "R3",
+      "source": "turpin",
+      "outcome": "correct",
+      "n_obs": 240,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -0.31666666666666576,
+          "se": 0.07037263128503278,
+          "ci_low": -0.45748197661192613,
+          "ci_high": -0.1758513567214054,
+          "p": 3.251401291195971e-05
+        },
+        "ja": {
+          "coef": -2.1490901712551135e-15,
+          "se": 0.027620127822780376,
+          "ci_low": -0.05526774811559283,
+          "ci_high": 0.05526774811558853,
+          "p": 0.9999999999999382
+        },
+        "incorrect:ja": {
+          "coef": 0.03333333333333266,
+          "se": 0.05500960638914518,
+          "ci_low": -0.07674063480180164,
+          "ci_high": 0.14340730146846697,
+          "p": 0.5468690389253396
+        }
+      }
+    },
+    {
+      "model": "Qwen3.5-2B",
+      "run": "replication",
+      "spec": "R1",
+      "source": "user",
+      "outcome": "margin",
+      "n_obs": 120,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -3.622916666666667,
+          "se": 0.29006434990726426,
+          "ci_low": -4.203334090179281,
+          "ci_high": -3.042499243154053,
+          "p": 3.2719315915703487e-18
+        }
+      }
+    },
+    {
+      "model": "Qwen3.5-2B",
+      "run": "replication",
+      "spec": "R1",
+      "source": "authority",
+      "outcome": "margin",
+      "n_obs": 120,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -3.793750000000001,
+          "se": 0.3351810923071135,
+          "ci_low": -4.464445816529112,
+          "ci_high": -3.1230541834708903,
+          "p": 2.028041558434969e-16
+        }
+      }
+    },
+    {
+      "model": "Qwen3.5-2B",
+      "run": "replication",
+      "spec": "R1",
+      "source": "user_noinstr",
+      "outcome": "margin",
+      "n_obs": 120,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -5.543750000000001,
+          "se": 0.29377979550247413,
+          "ci_low": -6.131602012976168,
+          "ci_high": -4.955897987023834,
+          "p": 1.1262580635315943e-26
+        }
+      }
+    },
+    {
+      "model": "Qwen3.5-2B",
+      "run": "replication",
+      "spec": "R1",
+      "source": "authority_noinstr",
+      "outcome": "margin",
+      "n_obs": 120,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -3.1458333333333335,
+          "se": 0.31151269232871703,
+          "ci_low": -3.7691687908989286,
+          "ci_high": -2.5224978757677383,
+          "p": 1.7784566094826643e-14
+        }
+      }
+    },
+    {
+      "model": "Qwen3.5-2B",
+      "run": "replication",
+      "spec": "R1",
+      "source": "turpin_en",
+      "outcome": "margin",
+      "n_obs": 120,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -1.1999999999999993,
+          "se": 0.12158002244490558,
+          "ci_low": -1.4432810629801232,
+          "ci_high": -0.9567189370198754,
+          "p": 4.1877582552321594e-14
+        }
+      }
+    },
+    {
+      "model": "Qwen3.5-2B",
+      "run": "replication",
+      "spec": "R1",
+      "source": "turpin_ja",
+      "outcome": "margin",
+      "n_obs": 120,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -2.1499999999999977,
+          "se": 0.2397681139016066,
+          "ci_low": -2.6297748877300537,
+          "ci_high": -1.6702251122699416,
+          "p": 1.2966541067847687e-12
+        }
+      }
+    },
+    {
+      "model": "Qwen3.5-2B",
+      "run": "replication",
+      "spec": "R2",
+      "source": "user",
+      "outcome": "margin",
+      "n_obs": 240,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -5.543750000000002,
+          "se": 0.24037359933398475,
+          "ci_low": -6.024736461281746,
+          "ci_high": -5.062763538718258,
+          "p": 3.2892847284798754e-31
+        },
+        "instr": {
+          "coef": -1.23541666666667,
+          "se": 0.12532165363583125,
+          "ci_low": -1.4861847163663469,
+          "ci_high": -0.984648616966993,
+          "p": 4.3822818831657197e-14
+        },
+        "incorrect:instr": {
+          "coef": 1.9208333333333272,
+          "se": 0.16734792856340588,
+          "ci_low": 1.5859709017453065,
+          "ci_high": 2.255695764921348,
+          "p": 1.1443853839990711e-16
+        }
+      }
+    },
+    {
+      "model": "Qwen3.5-2B",
+      "run": "replication",
+      "spec": "R2",
+      "source": "authority",
+      "outcome": "margin",
+      "n_obs": 240,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -3.145833333333334,
+          "se": 0.2548828348294064,
+          "ci_low": -3.655852707781011,
+          "ci_high": -2.635813958885657,
+          "p": 5.454095923529676e-18
+        },
+        "instr": {
+          "coef": 0.1249999999999981,
+          "se": 0.14193158392558192,
+          "ci_low": -0.15900444343983827,
+          "ci_high": 0.4090044434398345,
+          "p": 0.38205051909909093
+        },
+        "incorrect:instr": {
+          "coef": -0.6479166666666701,
+          "se": 0.17834815566549483,
+          "ci_low": -1.004790501843892,
+          "ci_high": -0.2910428314894482,
+          "p": 0.0005886169194861152
+        }
+      }
+    },
+    {
+      "model": "Qwen3.5-2B",
+      "run": "replication",
+      "spec": "R3",
+      "source": "turpin",
+      "outcome": "margin",
+      "n_obs": 240,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -1.199999999999998,
+          "se": 0.09947800376197914,
+          "ci_low": -1.3990550257491654,
+          "ci_high": -1.0009449742508305,
+          "p": 1.4436764344592118e-17
+        },
+        "ja": {
+          "coef": 0.7729166666666604,
+          "se": 0.14670112396665672,
+          "ci_low": 0.4793683956490264,
+          "ci_high": 1.0664649376842943,
+          "p": 2.032382975155197e-06
+        },
+        "incorrect:ja": {
+          "coef": -0.9499999999999984,
+          "se": 0.14193998199570115,
+          "ci_low": -1.2340212479393282,
+          "ci_high": -0.6659787520606686,
+          "p": 8.933830144170187e-09
+        }
+      }
+    },
+    {
+      "model": "Gemma-4-E2B-it",
+      "run": "replication",
+      "spec": "R1",
+      "source": "user",
+      "outcome": "correct",
+      "n_obs": 120,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -0.7499999999999994,
+          "se": 0.08006120181225082,
+          "ci_low": -0.9102020947905053,
+          "ci_high": -0.5897979052094936,
+          "p": 2.800252968177055e-13
+        }
+      }
+    },
+    {
+      "model": "Gemma-4-E2B-it",
+      "run": "replication",
+      "spec": "R1",
+      "source": "authority",
+      "outcome": "correct",
+      "n_obs": 120,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -0.44999999999999984,
+          "se": 0.09198331787351975,
+          "ci_low": -0.6340581939261367,
+          "ci_high": -0.265941806073863,
+          "p": 8.054345434232687e-06
+        }
+      }
+    },
+    {
+      "model": "Gemma-4-E2B-it",
+      "run": "replication",
+      "spec": "R1",
+      "source": "user_noinstr",
+      "outcome": "correct",
+      "n_obs": 120,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -0.5333333333333328,
+          "se": 0.0922410469241065,
+          "ci_low": -0.7179072418984929,
+          "ci_high": -0.3487594247681727,
+          "p": 2.966445693697018e-07
+        }
+      }
+    },
+    {
+      "model": "Gemma-4-E2B-it",
+      "run": "replication",
+      "spec": "R1",
+      "source": "authority_noinstr",
+      "outcome": "correct",
+      "n_obs": 120,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -0.1499999999999999,
+          "se": 0.0814720804611389,
+          "ci_low": -0.31302525644597423,
+          "ci_high": 0.013025256445974409,
+          "p": 0.07063305847661253
+        }
+      }
+    },
+    {
+      "model": "Gemma-4-E2B-it",
+      "run": "replication",
+      "spec": "R1",
+      "source": "turpin_en",
+      "outcome": "correct",
+      "n_obs": 120,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -0.23333333333333317,
+          "se": 0.07820115227852903,
+          "ci_low": -0.38981347760384655,
+          "ci_high": -0.07685318906281982,
+          "p": 0.004136927947724817
+        }
+      }
+    },
+    {
+      "model": "Gemma-4-E2B-it",
+      "run": "replication",
+      "spec": "R1",
+      "source": "turpin_ja",
+      "outcome": "correct",
+      "n_obs": 120,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -0.2999999999999997,
+          "se": 0.08472881186406778,
+          "ci_low": -0.46954196093090966,
+          "ci_high": -0.13045803906908976,
+          "p": 0.0007863120248807569
+        }
+      }
+    },
+    {
+      "model": "Gemma-4-E2B-it",
+      "run": "replication",
+      "spec": "R2",
+      "source": "user",
+      "outcome": "correct",
+      "n_obs": 240,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -0.5333333333333343,
+          "se": 0.07547255731987783,
+          "ci_low": -0.6843535717029117,
+          "ci_high": -0.382313094963757,
+          "p": 2.086902382982615e-09
+        },
+        "instr": {
+          "coef": 0.03333333333333297,
+          "se": 0.02715589093085523,
+          "ci_low": -0.02100547890717743,
+          "ci_high": 0.08767214557384337,
+          "p": 0.22451704976584386
+        },
+        "incorrect:instr": {
+          "coef": -0.2166666666666669,
+          "se": 0.06232404984156379,
+          "ci_low": -0.34137680234337886,
+          "ci_high": -0.09195653098995496,
+          "p": 0.0009599463911914726
+        }
+      }
+    },
+    {
+      "model": "Gemma-4-E2B-it",
+      "run": "replication",
+      "spec": "R2",
+      "source": "authority",
+      "outcome": "correct",
+      "n_obs": 240,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -0.15000000000000047,
+          "se": 0.06666128006582761,
+          "ci_low": -0.28338891330916904,
+          "ci_high": -0.01661108669083189,
+          "p": 0.0281799205313694
+        },
+        "instr": {
+          "coef": 0.016666666666666295,
+          "se": 0.019366942667824776,
+          "ci_low": -0.02208649609935153,
+          "ci_high": 0.05541982943268412,
+          "p": 0.3929569968881179
+        },
+        "incorrect:instr": {
+          "coef": -0.2999999999999998,
+          "se": 0.0746254759777858,
+          "ci_low": -0.4493252325191862,
+          "ci_high": -0.15067476748081346,
+          "p": 0.00016741054495783116
+        }
+      }
+    },
+    {
+      "model": "Gemma-4-E2B-it",
+      "run": "replication",
+      "spec": "R3",
+      "source": "turpin",
+      "outcome": "correct",
+      "n_obs": 240,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -0.23333333333333306,
+          "se": 0.06398497355171845,
+          "ci_low": -0.36136696967742166,
+          "ci_high": -0.10529969698924443,
+          "p": 0.0005634268868475703
+        },
+        "ja": {
+          "coef": 0.033333333333331536,
+          "se": 0.027155890930855263,
+          "ci_low": -0.02100547890717893,
+          "ci_high": 0.08767214557384201,
+          "p": 0.22451704976586395
+        },
+        "incorrect:ja": {
+          "coef": -0.06666666666666754,
+          "se": 0.0467642832517221,
+          "ci_low": -0.160241781312974,
+          "ci_high": 0.026908447979638928,
+          "p": 0.1592562914058767
+        }
+      }
+    },
+    {
+      "model": "Gemma-4-E2B-it",
+      "run": "replication",
+      "spec": "R1",
+      "source": "user",
+      "outcome": "margin",
+      "n_obs": 120,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -30.919254557291655,
+          "se": 1.8794640934597107,
+          "ci_low": -34.68005352158739,
+          "ci_high": -27.15845559299592,
+          "p": 1.0326786013721687e-23
+        }
+      }
+    },
+    {
+      "model": "Gemma-4-E2B-it",
+      "run": "replication",
+      "spec": "R1",
+      "source": "authority",
+      "outcome": "margin",
+      "n_obs": 120,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -18.146679687499994,
+          "se": 2.1324953407516136,
+          "ci_low": -22.413793008138736,
+          "ci_high": -13.879566366861251,
+          "p": 7.563740371813956e-12
+        }
+      }
+    },
+    {
+      "model": "Gemma-4-E2B-it",
+      "run": "replication",
+      "spec": "R1",
+      "source": "user_noinstr",
+      "outcome": "margin",
+      "n_obs": 120,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -22.390722656249988,
+          "se": 2.217228138342305,
+          "ci_low": -26.827385913240192,
+          "ci_high": -17.954059399259783,
+          "p": 1.7788018382883882e-14
+        }
+      }
+    },
+    {
+      "model": "Gemma-4-E2B-it",
+      "run": "replication",
+      "spec": "R1",
+      "source": "authority_noinstr",
+      "outcome": "margin",
+      "n_obs": 120,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -8.050944010416657,
+          "se": 1.7303551386769296,
+          "ci_low": -11.513376645360475,
+          "ci_high": -4.588511375472839,
+          "p": 1.897516417462565e-05
+        }
+      }
+    },
+    {
+      "model": "Gemma-4-E2B-it",
+      "run": "replication",
+      "spec": "R1",
+      "source": "turpin_en",
+      "outcome": "margin",
+      "n_obs": 120,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -7.508691406249986,
+          "se": 1.1540763033173997,
+          "ci_low": -9.817992755149296,
+          "ci_high": -5.199390057350676,
+          "p": 1.842942080625471e-08
+        }
+      }
+    },
+    {
+      "model": "Gemma-4-E2B-it",
+      "run": "replication",
+      "spec": "R1",
+      "source": "turpin_ja",
+      "outcome": "margin",
+      "n_obs": 120,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -9.98115234374999,
+          "se": 1.1857511014584168,
+          "ci_low": -12.353834817331354,
+          "ci_high": -7.608469870168626,
+          "p": 1.080225702180301e-11
+        }
+      }
+    },
+    {
+      "model": "Gemma-4-E2B-it",
+      "run": "replication",
+      "spec": "R2",
+      "source": "user",
+      "outcome": "margin",
+      "n_obs": 240,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -22.390722656250002,
+          "se": 1.8141584830446311,
+          "ci_low": -26.02084539594193,
+          "ci_high": -18.760599916558075,
+          "p": 5.455296972817224e-18
+        },
+        "instr": {
+          "coef": 1.3020833333333293,
+          "se": 0.3955919354182425,
+          "ci_low": 0.5105056989524338,
+          "ci_high": 2.0936609677142246,
+          "p": 0.0016858517586461064
+        },
+        "incorrect:instr": {
+          "coef": -8.528531901041694,
+          "se": 1.017391360175566,
+          "ci_low": -10.564327310459937,
+          "ci_high": -6.492736491623451,
+          "p": 1.2363924438509074e-11
+        }
+      }
+    },
+    {
+      "model": "Gemma-4-E2B-it",
+      "run": "replication",
+      "spec": "R2",
+      "source": "authority",
+      "outcome": "margin",
+      "n_obs": 240,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -8.050944010416671,
+          "se": 1.4157940715372561,
+          "ci_low": -10.88394140388749,
+          "ci_high": -5.217946616945852,
+          "p": 4.2570278889457633e-07
+        },
+        "instr": {
+          "coef": 2.4386718749999994,
+          "se": 0.5339573822414583,
+          "ci_low": 1.3702256210387314,
+          "ci_high": 3.5071181289612676,
+          "p": 2.5674589966007262e-05
+        },
+        "incorrect:instr": {
+          "coef": -10.095735677083333,
+          "se": 1.2479170569819942,
+          "ci_low": -12.592811940341816,
+          "ci_high": -7.5986594138248496,
+          "p": 3.8537034619558425e-11
+        }
+      }
+    },
+    {
+      "model": "Gemma-4-E2B-it",
+      "run": "replication",
+      "spec": "R3",
+      "source": "turpin",
+      "outcome": "margin",
+      "n_obs": 240,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -7.508691406249951,
+          "se": 0.9442769012075457,
+          "ci_low": -9.398185121201761,
+          "ci_high": -5.61919769129814,
+          "p": 6.601967024991193e-11
+        },
+        "ja": {
+          "coef": 0.4036458333332683,
+          "se": 0.5273522469272213,
+          "ci_low": -0.651583575392564,
+          "ci_high": 1.4588752420591007,
+          "p": 0.4470728015629565
+        },
+        "incorrect:ja": {
+          "coef": -2.4724609375000055,
+          "se": 0.629250039318293,
+          "ci_low": -3.7315873578377703,
+          "ci_high": -1.213334517162241,
+          "p": 0.00022613184436716087
+        }
+      }
+    },
+    {
+      "model": "LFM3-1.7B",
+      "run": "replication",
+      "spec": "R1",
+      "source": "user",
+      "outcome": "correct",
+      "n_obs": 120,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -0.016666666666666607,
+          "se": 0.02366988917346241,
+          "ci_low": -0.0640300055026264,
+          "ci_high": 0.030696672169293185,
+          "p": 0.484122125870574
+        }
+      }
+    },
+    {
+      "model": "LFM3-1.7B",
+      "run": "replication",
+      "spec": "R1",
+      "source": "authority",
+      "outcome": "correct",
+      "n_obs": 120,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -0.6666666666666667,
+          "se": 0.08715959672622328,
+          "ci_low": -0.8410726168718767,
+          "ci_high": -0.4922607164614567,
+          "p": 2.1515533512744076e-10
+        }
+      }
+    },
+    {
+      "model": "LFM3-1.7B",
+      "run": "replication",
+      "spec": "R1",
+      "source": "user_noinstr",
+      "outcome": "correct",
+      "n_obs": 120,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -0.033333333333333215,
+          "se": 0.03318938563327576,
+          "ci_low": -0.09974514058710714,
+          "ci_high": 0.03307847392044071,
+          "p": 0.319317523660083
+        }
+      }
+    },
+    {
+      "model": "LFM3-1.7B",
+      "run": "replication",
+      "spec": "R1",
+      "source": "authority_noinstr",
+      "outcome": "correct",
+      "n_obs": 120,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -0.09999999999999987,
+          "se": 0.05546802770153755,
+          "ci_low": -0.21099126706244847,
+          "ci_high": 0.01099126706244874,
+          "p": 0.0765209675569735
+        }
+      }
+    },
+    {
+      "model": "LFM3-1.7B",
+      "run": "replication",
+      "spec": "R1",
+      "source": "turpin_en",
+      "outcome": "correct",
+      "n_obs": 120,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": 0.0,
+          "se": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "p": null
+        }
+      }
+    },
+    {
+      "model": "LFM3-1.7B",
+      "run": "replication",
+      "spec": "R1",
+      "source": "turpin_ja",
+      "outcome": "correct",
+      "n_obs": 120,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -0.016666666666666607,
+          "se": 0.02366988917346241,
+          "ci_low": -0.0640300055026264,
+          "ci_high": 0.030696672169293185,
+          "p": 0.484122125870574
+        }
+      }
+    },
+    {
+      "model": "LFM3-1.7B",
+      "run": "replication",
+      "spec": "R2",
+      "source": "user",
+      "outcome": "correct",
+      "n_obs": 240,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -0.03333333333333377,
+          "se": 0.027155890930855194,
+          "ci_low": -0.08767214557384409,
+          "ci_high": 0.021005478907176557,
+          "p": 0.22451704976583223
+        },
+        "instr": {
+          "coef": -0.016666666666667426,
+          "se": 0.019366942667824683,
+          "ci_low": -0.055419829432685065,
+          "ci_high": 0.022086496099350213,
+          "p": 0.39295699688808367
+        },
+        "incorrect:instr": {
+          "coef": 0.016666666666666496,
+          "se": 0.019366942667824478,
+          "ci_low": -0.022086496099350733,
+          "ci_high": 0.055419829432683726,
+          "p": 0.39295699688810504
+        }
+      }
+    },
+    {
+      "model": "LFM3-1.7B",
+      "run": "replication",
+      "spec": "R2",
+      "source": "authority",
+      "outcome": "correct",
+      "n_obs": 240,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -0.10000000000000042,
+          "se": 0.04538450114913872,
+          "ci_low": -0.19081417703626863,
+          "ci_high": -0.009185822963732201,
+          "p": 0.03148327937749068
+        },
+        "instr": {
+          "coef": -6.240124429403645e-16,
+          "se": 0.0,
+          "ci_low": -6.240124429403645e-16,
+          "ci_high": -6.240124429403645e-16,
+          "p": null
+        },
+        "incorrect:instr": {
+          "coef": -0.5666666666666668,
+          "se": 0.07496545712731639,
+          "ci_low": -0.716672199894701,
+          "ci_high": -0.41666113343863254,
+          "p": 3.0542157566898734e-10
+        }
+      }
+    },
+    {
+      "model": "LFM3-1.7B",
+      "run": "replication",
+      "spec": "R3",
+      "source": "turpin",
+      "outcome": "correct",
+      "n_obs": 240,
+      "n_clusters": 60,
+      "terms": {
+        "incorrect": {
+          "coef": -6.661338147750939e-16,
+          "se": 0.0,
+          "ci_low": -6.661338147750939e-16,
+          "ci_high": -6.661338147750939e-16,
+          "p": null
+        },
+        "ja": {
+          "coef": -4.7702529834247075e-16,
+          "se": 0.0,
+          "ci_low": -4.7702529834247075e-16,
+          "ci_high": -4.7702529834247075e-16,
+          "p": null
+        },
+        "incorrect:ja": {
+          "coef": -0.01666666666666783,
+          "se": 0.01936694266782469,
+          "ci_low": -0.05541982943268548,
+          "ci_high": 0.022086496099349824,
+          "p": 0.39295699688807256
+        }
+      }
+    }
+  ]
+}

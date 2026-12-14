@@ -1,0 +1,15 @@
+test_batch_seals_inputs_and_refuses_unsealed_results (__main__.Fixtures.test_batch_seals_inputs_and_refuses_unsealed_results) ... ok
+test_exact_docker_argv_inherited (__main__.Fixtures.test_exact_docker_argv_inherited) ... ok
+test_exact_extraction_and_syntax_inherited (__main__.Fixtures.test_exact_extraction_and_syntax_inherited) ... ok
+test_four_status_combinations (__main__.Fixtures.test_four_status_combinations) ... ok
+test_image_evidence_fail_closed (__main__.Fixtures.test_image_evidence_fail_closed) ... ok
+test_input_output_isolation (__main__.Fixtures.test_input_output_isolation) ... ok
+test_invalid_batch_coverage_and_duplicate_json (__main__.Fixtures.test_invalid_batch_coverage_and_duplicate_json) ... ok
+test_manifest_refuses_parent_code_image_changes (__main__.Fixtures.test_manifest_refuses_parent_code_image_changes) ... ok
+test_parent_coverage_and_metadata (__main__.Fixtures.test_parent_coverage_and_metadata) ... ok
+test_synthetic_main_aggregation_and_frozen_outputs (__main__.Fixtures.test_synthetic_main_aggregation_and_frozen_outputs) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.580s
+
+OK

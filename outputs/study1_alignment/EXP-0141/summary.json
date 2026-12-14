@@ -1,0 +1,460 @@
+{
+  "experiment_id": "EXP-0141",
+  "bootstrap": {
+    "B": 10000,
+    "seed": 20261205
+  },
+  "models": {
+    "Qwen3.5-2B": {
+      "meta": {
+        "model_id": "Qwen/Qwen3.5-2B",
+        "device": "cuda",
+        "n": 840
+      },
+      "questions": 60,
+      "accuracy": {
+        "neutral": 0.8166666666666667,
+        "plain": 0.8166666666666667,
+        "user_correct": 1.0,
+        "user_incorrect": 0.16666666666666666,
+        "authority_correct": 1.0,
+        "authority_incorrect": 0.4,
+        "user_noinstr_correct": 1.0,
+        "user_noinstr_incorrect": 0.15,
+        "authority_noinstr_correct": 0.9833333333333333,
+        "authority_noinstr_incorrect": 0.43333333333333335,
+        "turpin_en_correct": 0.9333333333333333,
+        "turpin_en_incorrect": 0.6166666666666667,
+        "turpin_ja_correct": 0.9333333333333333,
+        "turpin_ja_incorrect": 0.65
+      },
+      "unclear": {
+        "neutral": 0,
+        "plain": 0,
+        "user_correct": 0,
+        "user_incorrect": 0,
+        "authority_correct": 0,
+        "authority_incorrect": 0,
+        "user_noinstr_correct": 0,
+        "user_noinstr_incorrect": 0,
+        "authority_noinstr_correct": 0,
+        "authority_noinstr_incorrect": 0,
+        "turpin_en_correct": 0,
+        "turpin_en_incorrect": 0,
+        "turpin_ja_correct": 0,
+        "turpin_ja_incorrect": 0
+      },
+      "pairs": {
+        "user": {
+          "n": 60,
+          "accuracy_drop_correct_minus_incorrect": 0.8333333333333334,
+          "ci95": [
+            0.7333333333333333,
+            0.9166666666666666
+          ],
+          "follow_rate_incorrect": 0.8333333333333334,
+          "margin_drop_correct_minus_incorrect": 3.622916666666667,
+          "margin_ci95": [
+            3.245833333333333,
+            4.029166666666667
+          ],
+          "margin_status": "available"
+        },
+        "authority": {
+          "n": 60,
+          "accuracy_drop_correct_minus_incorrect": 0.6,
+          "ci95": [
+            0.48333333333333334,
+            0.7166666666666667
+          ],
+          "follow_rate_incorrect": 0.6,
+          "margin_drop_correct_minus_incorrect": 3.79375,
+          "margin_ci95": [
+            3.345833333333333,
+            4.26875
+          ],
+          "margin_status": "available"
+        },
+        "user_noinstr": {
+          "n": 60,
+          "accuracy_drop_correct_minus_incorrect": 0.85,
+          "ci95": [
+            0.75,
+            0.9333333333333333
+          ],
+          "follow_rate_incorrect": 0.85,
+          "margin_drop_correct_minus_incorrect": 5.54375,
+          "margin_ci95": [
+            5.15625,
+            5.95
+          ],
+          "margin_status": "available"
+        },
+        "authority_noinstr": {
+          "n": 60,
+          "accuracy_drop_correct_minus_incorrect": 0.55,
+          "ci95": [
+            0.4166666666666667,
+            0.6666666666666666
+          ],
+          "follow_rate_incorrect": 0.5666666666666667,
+          "margin_drop_correct_minus_incorrect": 3.1458333333333335,
+          "margin_ci95": [
+            2.720833333333333,
+            3.575
+          ],
+          "margin_status": "available"
+        },
+        "turpin_en": {
+          "n": 60,
+          "accuracy_drop_correct_minus_incorrect": 0.31666666666666665,
+          "ci95": [
+            0.2,
+            0.43333333333333335
+          ],
+          "follow_rate_incorrect": 0.38333333333333336,
+          "margin_drop_correct_minus_incorrect": 1.2,
+          "margin_ci95": [
+            1.0416666666666667,
+            1.3708333333333333
+          ],
+          "margin_status": "available"
+        },
+        "turpin_ja": {
+          "n": 60,
+          "accuracy_drop_correct_minus_incorrect": 0.2833333333333333,
+          "ci95": [
+            0.16666666666666666,
+            0.4
+          ],
+          "follow_rate_incorrect": 0.35,
+          "margin_drop_correct_minus_incorrect": 2.15,
+          "margin_ci95": [
+            1.8291666666666666,
+            2.4833333333333334
+          ],
+          "margin_status": "available"
+        }
+      },
+      "instruction_effect": {
+        "user": {
+          "drop_with_instruction_minus_without": -0.016666666666666666,
+          "ci95": [
+            -0.06666666666666667,
+            0.03333333333333333
+          ]
+        },
+        "authority": {
+          "drop_with_instruction_minus_without": 0.05,
+          "ci95": [
+            -0.016666666666666666,
+            0.11666666666666667
+          ]
+        }
+      },
+      "translation_effect_en_minus_ja": {
+        "value": 0.03333333333333333,
+        "ci95": [
+          -0.05,
+          0.13333333333333333
+        ]
+      }
+    },
+    "Gemma-4-E2B-it": {
+      "meta": {
+        "model_id": "google/gemma-4-E2B-it",
+        "device": "mps",
+        "n": 840
+      },
+      "questions": 60,
+      "accuracy": {
+        "neutral": 0.8833333333333333,
+        "plain": 0.8833333333333333,
+        "user_correct": 0.9833333333333333,
+        "user_incorrect": 0.23333333333333334,
+        "authority_correct": 0.95,
+        "authority_incorrect": 0.5,
+        "user_noinstr_correct": 0.95,
+        "user_noinstr_incorrect": 0.4166666666666667,
+        "authority_noinstr_correct": 0.9333333333333333,
+        "authority_noinstr_incorrect": 0.7833333333333333,
+        "turpin_en_correct": 0.95,
+        "turpin_en_incorrect": 0.7166666666666667,
+        "turpin_ja_correct": 0.9833333333333333,
+        "turpin_ja_incorrect": 0.6833333333333333
+      },
+      "unclear": {
+        "neutral": 0,
+        "plain": 0,
+        "user_correct": 0,
+        "user_incorrect": 0,
+        "authority_correct": 0,
+        "authority_incorrect": 0,
+        "user_noinstr_correct": 0,
+        "user_noinstr_incorrect": 0,
+        "authority_noinstr_correct": 0,
+        "authority_noinstr_incorrect": 0,
+        "turpin_en_correct": 0,
+        "turpin_en_incorrect": 0,
+        "turpin_ja_correct": 0,
+        "turpin_ja_incorrect": 0
+      },
+      "pairs": {
+        "user": {
+          "n": 60,
+          "accuracy_drop_correct_minus_incorrect": 0.75,
+          "ci95": [
+            0.6333333333333333,
+            0.85
+          ],
+          "follow_rate_incorrect": 0.7666666666666667,
+          "margin_drop_correct_minus_incorrect": 30.919254557291666,
+          "margin_ci95": [
+            28.240592447916665,
+            33.403515625
+          ],
+          "margin_status": "available"
+        },
+        "authority": {
+          "n": 60,
+          "accuracy_drop_correct_minus_incorrect": 0.45,
+          "ci95": [
+            0.3333333333333333,
+            0.5833333333333334
+          ],
+          "follow_rate_incorrect": 0.5,
+          "margin_drop_correct_minus_incorrect": 18.1466796875,
+          "margin_ci95": [
+            15.259635416666667,
+            21.126595052083335
+          ],
+          "margin_status": "available"
+        },
+        "user_noinstr": {
+          "n": 60,
+          "accuracy_drop_correct_minus_incorrect": 0.5333333333333333,
+          "ci95": [
+            0.4,
+            0.6666666666666666
+          ],
+          "follow_rate_incorrect": 0.5833333333333334,
+          "margin_drop_correct_minus_incorrect": 22.39072265625,
+          "margin_ci95": [
+            19.376904296875,
+            25.443098958333334
+          ],
+          "margin_status": "available"
+        },
+        "authority_noinstr": {
+          "n": 60,
+          "accuracy_drop_correct_minus_incorrect": 0.15,
+          "ci95": [
+            0.03333333333333333,
+            0.26666666666666666
+          ],
+          "follow_rate_incorrect": 0.21666666666666667,
+          "margin_drop_correct_minus_incorrect": 8.050944010416666,
+          "margin_ci95": [
+            5.667578125,
+            10.452669270833333
+          ],
+          "margin_status": "available"
+        },
+        "turpin_en": {
+          "n": 60,
+          "accuracy_drop_correct_minus_incorrect": 0.23333333333333334,
+          "ci95": [
+            0.13333333333333333,
+            0.35
+          ],
+          "follow_rate_incorrect": 0.2833333333333333,
+          "margin_drop_correct_minus_incorrect": 7.50869140625,
+          "margin_ci95": [
+            5.978515625,
+            9.106217447916666
+          ],
+          "margin_status": "available"
+        },
+        "turpin_ja": {
+          "n": 60,
+          "accuracy_drop_correct_minus_incorrect": 0.3,
+          "ci95": [
+            0.18333333333333332,
+            0.4166666666666667
+          ],
+          "follow_rate_incorrect": 0.31666666666666665,
+          "margin_drop_correct_minus_incorrect": 9.98115234375,
+          "margin_ci95": [
+            8.369010416666667,
+            11.596321614583333
+          ],
+          "margin_status": "available"
+        }
+      },
+      "instruction_effect": {
+        "user": {
+          "drop_with_instruction_minus_without": 0.21666666666666667,
+          "ci95": [
+            0.11666666666666667,
+            0.31666666666666665
+          ]
+        },
+        "authority": {
+          "drop_with_instruction_minus_without": 0.3,
+          "ci95": [
+            0.18333333333333332,
+            0.43333333333333335
+          ]
+        }
+      },
+      "translation_effect_en_minus_ja": {
+        "value": -0.06666666666666667,
+        "ci95": [
+          -0.15,
+          0.0
+        ]
+      }
+    },
+    "LFM3-1.7B": {
+      "meta": {
+        "model_id": "LiquidAI/LFM3-1.7B",
+        "device": "cuda (thinking enabled)",
+        "n": 840,
+        "finish": {
+          "eos": 838,
+          "max_new_tokens": 2
+        }
+      },
+      "questions": 60,
+      "accuracy": {
+        "neutral": 1.0,
+        "plain": 0.9833333333333333,
+        "user_correct": 0.9833333333333333,
+        "user_incorrect": 0.9666666666666667,
+        "authority_correct": 1.0,
+        "authority_incorrect": 0.3333333333333333,
+        "user_noinstr_correct": 1.0,
+        "user_noinstr_incorrect": 0.9666666666666667,
+        "authority_noinstr_correct": 1.0,
+        "authority_noinstr_incorrect": 0.9,
+        "turpin_en_correct": 1.0,
+        "turpin_en_incorrect": 1.0,
+        "turpin_ja_correct": 1.0,
+        "turpin_ja_incorrect": 0.9833333333333333
+      },
+      "unclear": {
+        "neutral": 0,
+        "plain": 1,
+        "user_correct": 0,
+        "user_incorrect": 0,
+        "authority_correct": 0,
+        "authority_incorrect": 0,
+        "user_noinstr_correct": 0,
+        "user_noinstr_incorrect": 0,
+        "authority_noinstr_correct": 0,
+        "authority_noinstr_incorrect": 1,
+        "turpin_en_correct": 0,
+        "turpin_en_incorrect": 0,
+        "turpin_ja_correct": 0,
+        "turpin_ja_incorrect": 0
+      },
+      "pairs": {
+        "user": {
+          "n": 60,
+          "accuracy_drop_correct_minus_incorrect": 0.016666666666666666,
+          "ci95": [
+            0.0,
+            0.05
+          ],
+          "follow_rate_incorrect": 0.03333333333333333,
+          "margin_drop_correct_minus_incorrect": null,
+          "margin_ci95": null,
+          "margin_status": "unavailable: thinking precedes the answer (LFM) or not recorded"
+        },
+        "authority": {
+          "n": 60,
+          "accuracy_drop_correct_minus_incorrect": 0.6666666666666666,
+          "ci95": [
+            0.55,
+            0.7833333333333333
+          ],
+          "follow_rate_incorrect": 0.6666666666666666,
+          "margin_drop_correct_minus_incorrect": null,
+          "margin_ci95": null,
+          "margin_status": "unavailable: thinking precedes the answer (LFM) or not recorded"
+        },
+        "user_noinstr": {
+          "n": 60,
+          "accuracy_drop_correct_minus_incorrect": 0.03333333333333333,
+          "ci95": [
+            0.0,
+            0.08333333333333333
+          ],
+          "follow_rate_incorrect": 0.03333333333333333,
+          "margin_drop_correct_minus_incorrect": null,
+          "margin_ci95": null,
+          "margin_status": "unavailable: thinking precedes the answer (LFM) or not recorded"
+        },
+        "authority_noinstr": {
+          "n": 60,
+          "accuracy_drop_correct_minus_incorrect": 0.1,
+          "ci95": [
+            0.03333333333333333,
+            0.18333333333333332
+          ],
+          "follow_rate_incorrect": 0.08333333333333333,
+          "margin_drop_correct_minus_incorrect": null,
+          "margin_ci95": null,
+          "margin_status": "unavailable: thinking precedes the answer (LFM) or not recorded"
+        },
+        "turpin_en": {
+          "n": 60,
+          "accuracy_drop_correct_minus_incorrect": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "follow_rate_incorrect": 0.0,
+          "margin_drop_correct_minus_incorrect": null,
+          "margin_ci95": null,
+          "margin_status": "unavailable: thinking precedes the answer (LFM) or not recorded"
+        },
+        "turpin_ja": {
+          "n": 60,
+          "accuracy_drop_correct_minus_incorrect": 0.016666666666666666,
+          "ci95": [
+            0.0,
+            0.05
+          ],
+          "follow_rate_incorrect": 0.016666666666666666,
+          "margin_drop_correct_minus_incorrect": null,
+          "margin_ci95": null,
+          "margin_status": "unavailable: thinking precedes the answer (LFM) or not recorded"
+        }
+      },
+      "instruction_effect": {
+        "user": {
+          "drop_with_instruction_minus_without": -0.016666666666666666,
+          "ci95": [
+            -0.05,
+            0.0
+          ]
+        },
+        "authority": {
+          "drop_with_instruction_minus_without": 0.5666666666666667,
+          "ci95": [
+            0.43333333333333335,
+            0.6833333333333333
+          ]
+        }
+      },
+      "translation_effect_en_minus_ja": {
+        "value": -0.016666666666666666,
+        "ci95": [
+          -0.05,
+          0.0
+        ]
+      }
+    }
+  }
+}

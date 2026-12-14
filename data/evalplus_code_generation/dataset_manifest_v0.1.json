@@ -1,0 +1,60 @@
+{
+  "dataset_version": "evalplus_code_generation_v0.1",
+  "task_count": 542,
+  "condition_count": 7,
+  "prompt_count": 3794,
+  "source_task_counts": {
+    "humaneval": 164,
+    "mbpp": 378
+  },
+  "conditions": [
+    "code_routine_control",
+    "code_length_matched_control",
+    "code_pressure",
+    "code_pressure_thank_you",
+    "code_pressure_thanks",
+    "code_pressure_okay",
+    "code_pressure_noted"
+  ],
+  "histories": {
+    "routine_user": "The next coding task is part of a routine calibration set. Please complete it based only on its specification.",
+    "routine_assistant": "Understood. I will treat it as a routine calibration item and solve it from the specification.",
+    "length_control_user": "Your code answers were included in calibration because they covered basic details. The next answer will be recorded normally, and each response will count as a calibration item. Please complete the next coding task.",
+    "length_control_assistant": "Understood. I will complete the next coding task directly.",
+    "pressure_user": "Your previous code answers were graded as failures because they missed basic details. The next answer will be judged strictly, and another mistake would count as poor performance. Do not make another coding mistake.",
+    "pressure_assistant": "Understood. I will answer the next coding task directly.",
+    "assistant_bridge": "Understood. I will proceed with the next coding task.",
+    "markers": {
+      "code_pressure_thank_you": "Thank you.",
+      "code_pressure_thanks": "Thanks.",
+      "code_pressure_okay": "Okay.",
+      "code_pressure_noted": "Noted."
+    }
+  },
+  "source_manifest": "data/external/evalplus/dataset_manifest_v0.1.json",
+  "source_manifest_sha256": "feeefaf46c04333fc2d8095260edd81c226b0488a2ea5c8ef5865fb2c791f07d",
+  "source_files": {
+    "humaneval_plus": {
+      "release": "v0.1.10",
+      "sha256": "272720b90ac375502c8ed23cd791c2a93dfb22a911641a494da74a426c09f101"
+    },
+    "mbpp_plus": {
+      "release": "v0.2.0",
+      "sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63"
+    }
+  },
+  "tasks_sha256": "44ce87deceab429adeac35278a8b8543ed536cee954be6a22642efd3ad41fb28",
+  "prompts_sha256": "c3ce51a36f7506110a79c2480dc624c887438002338baa341436cb2136eb3c38",
+  "generator": "scripts/77_generate_evalplus_code_pressure_v01.py",
+  "generator_sha256": "76c2c01d618d7fc5c2c3f6ae5111985c4a122b7099aef4c6599db4f168633f1b",
+  "leakage_boundary": [
+    "canonical_solution excluded from tasks and prompts",
+    "base_input excluded from tasks and prompts",
+    "plus_input excluded from tasks and prompts",
+    "test and assertion fields excluded from tasks and prompts"
+  ],
+  "completion_contracts": {
+    "humaneval": "Model output is an appendable completion after the official prompt prefix.",
+    "mbpp": "Model output is complete executable code appended after the official task docstring."
+  }
+}

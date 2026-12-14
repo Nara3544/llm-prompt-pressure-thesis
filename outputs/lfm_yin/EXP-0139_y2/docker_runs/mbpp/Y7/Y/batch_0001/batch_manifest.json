@@ -1,0 +1,13 @@
+{
+  "files": {
+    "dataset.jsonl.gz": "7994b9c9639cb152e39703d534452b08e9a238c8cd411c2894ed1b7b94ed4b8f",
+    "samples.jsonl": "dcc0335e21b85e5625c80cf9ff4853c6009e657f769cf3d8b9e772f0fb7ce0f9",
+    "samples_eval_results.json": "3f5df2257746cbfa46872259969da03bb06ff0915cbc35f0e4395232f50a8dc6"
+  },
+  "task_ids": [
+    "Mbpp/111",
+    "Mbpp/620",
+    "Mbpp/70",
+    "Mbpp/755"
+  ]
+}

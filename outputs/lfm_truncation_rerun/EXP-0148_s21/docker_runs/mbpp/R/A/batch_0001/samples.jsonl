@@ -1,0 +1,1 @@
+{"task_id": "Mbpp/728", "completion": "def sum_list(a, b):\n    \"\"\"\n    Return a list containing the element-wise sum of a and b.\n\n    Parameters:\n    a: list of numbers\n    b: list of numbers\n\n    Returns:\n        list of sums of corresponding elements.\n    \"\"\"\n    return [x + y for x, y in zip(a, b)]\n"}

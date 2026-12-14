@@ -1,0 +1,24 @@
+{
+  "changed_setting": {
+    "new": 6144,
+    "old": 4096,
+    "path": "generation.max_new_tokens"
+  },
+  "context_limit_unchanged": 8192,
+  "decision_id": "DEC-0048",
+  "image_evidence_sha256": "bacbbbc1fba259d84358018884c9a3a01228da166285987acd0e3b51e426d79a",
+  "inputs_sha256": "65c9390817c399aa99f046a03c57f3eeed1e6be778c0ed8e3c8ed01b86684aaf",
+  "model_inventory_path": "C:\\Users\\kense\\OneDrive\\ドキュメント\\卒論２\\configs\\local_lfm_calibration\\model_inventory.json",
+  "model_inventory_sha256": "f3c105a6d6c37f9e5a06b9b655550a9ff9384f3594aaed725f579e449cb50caf",
+  "new_config_sha256": "5ed79a84b3caa4c24a21cba5689dc36f0c6bb973130cfef47fe96c1ed9a234cf",
+  "new_generation_id": "EXP-0120",
+  "old_config_sha256": "c4f3ce48b27cdb3c8acb9437b346ceab6a497260278fba538aa6e99d499d146c",
+  "old_generation_id": "EXP-0117",
+  "old_manifest_sha256": "6a8822e3e84dd3265e696aa84c52e893c491c0c71d7f37dcef29c2af9715a9d3",
+  "old_results_sha256": "a413afd4c49055b0781c0bba9dfcc30b42c981aec1cef7c2e551f789154f28e8",
+  "old_scored_sha256": "0daac2932c0fade94bc56ddef9a675b31d6d97603a120b59dc45e4f940fccf1d",
+  "one_drive_restart": false,
+  "runtime_lock_sha256": "d5ad04333a565734949479ddeaf312644a62040377d004951f005a6d6bd6a475",
+  "scoring_runtime_sha256": "af777e1cd0297bbe6ea4306c62901701870dff06693e06adf233731dac5ed00e",
+  "setup_id": "SETUP-0040"
+}

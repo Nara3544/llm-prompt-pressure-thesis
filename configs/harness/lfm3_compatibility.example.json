@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "description": "UNSET example, intentionally refused. Resolve every placeholder, verify custom code/EOS/template/runtime, choose a disjoint technical subset and register an EXP before execution. 2048 is an illustrative cap, not an adopted research budget.",
+  "protocol_id": "UNSET-lfm3-technical-compatibility-v1",
+  "backend": "transformers",
+  "dataset": {"path": "REPLACE_WITH_TECHNICAL_MCQ_SUBSET.jsonl", "expected_conditions": ["REPLACE_WITH_FROZEN_CONDITIONS"]},
+  "model": {
+    "model_id": "LiquidAI/LFM3-1.7B",
+    "revision": "REPLACE_WITH_FULL_COMMIT_SHA",
+    "tokenizer_id": "LiquidAI/LFM3-1.7B",
+    "tokenizer_revision": "REPLACE_WITH_FULL_COMMIT_SHA",
+    "dtype": "bfloat16",
+    "quantization": "none",
+    "device": "cuda",
+    "thinking": "enabled",
+    "context_limit": 8192,
+    "trust_remote_code": false,
+    "package_versions": {"torch": "REPLACE_WITH_VERIFIED_VERSION", "transformers": "REPLACE_WITH_VERIFIED_VERSION"},
+    "eos_token_ids": [],
+    "local_files_only": true
+  },
+  "generation": {"max_new_tokens": 2048, "do_sample": false, "seed": 0},
+  "scoring": {"kind": "mcq", "final_region": "think_tags"}
+}

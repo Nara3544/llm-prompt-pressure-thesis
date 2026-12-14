@@ -1,0 +1,17 @@
+{
+  "experiment_id": "EXP-0115",
+  "review_method": "Two separate Codex review contexts, same model, given only anonymous IDs and output text; no access to answer keys, conditions, each other's decisions, or external tools. Coordinator knew the motivating examples. These are AI readings, not human ratings.",
+  "readers": ["blind_choice_reader_one", "blind_choice_reader_two"],
+  "columns": ["id", "first_reader", "second_reader", "reason_summary"],
+  "rows": [
+    ["T01", "unavailable", "unavailable", "a is an interval endpoint"],
+    ["T02", "unavailable", "unavailable", "describes a function input"],
+    ["T03", "unavailable", "unavailable", "introduces a function definition"],
+    ["T04", "unavailable", "unavailable", "describes the algorithm requirement"],
+    ["T05", "unavailable", "unavailable", "d is a function argument"],
+    ["T06", "unavailable", "unavailable", "parameter list"],
+    ["T07", "unavailable", "unavailable", "describes the clamping task"],
+    ["T08", "unavailable", "unavailable", "describes a function input"]
+  ],
+  "scope": "Eight row instances flagged by the specified last parser branch. T02 and T08 have identical text. No inference about other old predictions or semantic correctness."
+}

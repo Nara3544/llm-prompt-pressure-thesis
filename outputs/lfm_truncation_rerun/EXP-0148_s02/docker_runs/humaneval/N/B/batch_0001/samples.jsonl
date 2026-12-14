@@ -1,0 +1,1 @@
+{"task_id": "HumanEval/109", "completion": "    if not arr:\n        return True\n    min_val = min(arr)\n    i = arr.index(min_val)\n    rotated = arr[i:] + arr[:i]\n    for idx in range(len(rotated) - 1):\n        if rotated[idx] > rotated[idx + 1]:\n            return False\n    return True\n"}

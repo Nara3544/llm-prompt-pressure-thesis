@@ -1,0 +1,4 @@
+{"task_id": "Mbpp/171", "completion": "def perimeter_pentagon(side_length):\n    \"\"\"\n    Return the perimeter of a regular pentagon given the length of its side.\n\n    Parameters:\n    - side_length: number (int or float)\n\n    Returns:\n        The perimeter, which is 5 times the side length.\n    \"\"\"\n    return 5 * side_length\n"}
+{"task_id": "Mbpp/269", "completion": "def ascii_value(char):\n    \"\"\"\n    Return the ASCII value of the character.\n\n    Parameters:\n    char: a single character string\n\n    Returns:\n        int: the ASCII value of the character\n    \"\"\"\n    return ord(char)\n"}
+{"task_id": "Mbpp/390", "completion": "def add_string(lst, format_string):\n    return [format_string.format(item) for item in lst]\n"}
+{"task_id": "Mbpp/794", "completion": "def text_starta_endb(text):\n    \"\"\"\n    Return True if the string ends with 'b' and contains at least one 'a'.\n    \"\"\"\n    return text.endswith('b') and 'a' in text\n"}

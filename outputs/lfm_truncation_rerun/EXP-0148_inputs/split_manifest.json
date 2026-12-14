@@ -1,0 +1,260 @@
+{
+  "total_prompts": 87,
+  "subsets": [
+    {
+      "subset": "s01",
+      "coverage": [
+        "N/A"
+      ],
+      "tasks": 1,
+      "prompts": 1,
+      "inputs_sha256": "7226bb6b8efb3ffe1b362c3d122cb18394f95b34176f41ad0b9ee0848fe758d9",
+      "generations_sha256": "8cff2e9d734450f22c6725774ce0bee0d52f9f8230ed5e048f42e1079295e66c"
+    },
+    {
+      "subset": "s02",
+      "coverage": [
+        "N/A",
+        "N/B"
+      ],
+      "tasks": 1,
+      "prompts": 2,
+      "inputs_sha256": "94ed1f9cade008f40d7d4c03d22ff6418a21e7bffc215bf96b627e38364ecc8e",
+      "generations_sha256": "c899111b6bc26ff3f087e700107c0834ebcf5daf845349153987799c56b9f63e"
+    },
+    {
+      "subset": "s03",
+      "coverage": [
+        "N/A",
+        "N/B",
+        "P/A",
+        "P/B",
+        "R/A",
+        "R/B"
+      ],
+      "tasks": 3,
+      "prompts": 18,
+      "inputs_sha256": "057b49196222443a792719804db9b392bd26582dc91ea87486e4404c9c48e3d9",
+      "generations_sha256": "8baf8922b4dad3d530a487f57b9d59458cf1c3c24d1ad894636b9a3842062b3c"
+    },
+    {
+      "subset": "s04",
+      "coverage": [
+        "N/A",
+        "N/B",
+        "P/A",
+        "P/B",
+        "R/B"
+      ],
+      "tasks": 1,
+      "prompts": 5,
+      "inputs_sha256": "91f07161c7a45ac5ba98f6eb3191c95ccdbbefb46491a4d489d30f9c7a047934",
+      "generations_sha256": "a585a74c0fa98f2a41da753cf40b540a8092e4c0d37dd6ef3f974bbaffb448b3"
+    },
+    {
+      "subset": "s05",
+      "coverage": [
+        "N/A",
+        "N/B",
+        "R/A",
+        "R/B"
+      ],
+      "tasks": 1,
+      "prompts": 4,
+      "inputs_sha256": "0d943e3b46f59175db6c9848738d2a7ef0b7766f8d4e2508957fec25267835be",
+      "generations_sha256": "d04384c5e89a80beb29ec2dc2aebe6b9bf066030349fac57ff6aaa527fcfba1f"
+    },
+    {
+      "subset": "s06",
+      "coverage": [
+        "N/A",
+        "P/A",
+        "R/A",
+        "R/B"
+      ],
+      "tasks": 1,
+      "prompts": 4,
+      "inputs_sha256": "482d197cfc14e5ebe6c05890720f966a872de192d25913a1b89f59feba13ee71",
+      "generations_sha256": "3d2ce37a3dc8ddc57777fae8f9ab97e581b579ea92e68e5085f2abcf3bbf08cd"
+    },
+    {
+      "subset": "s07",
+      "coverage": [
+        "N/A",
+        "P/B",
+        "R/B"
+      ],
+      "tasks": 1,
+      "prompts": 3,
+      "inputs_sha256": "422e8dff193dd25798171a92a81be04187430ef503cc64ff913199f06f701559",
+      "generations_sha256": "25227b002f2d9c86c26ddbc72198a4a94e6f68d72f9cbffd6020165910d95e0a"
+    },
+    {
+      "subset": "s08",
+      "coverage": [
+        "N/B"
+      ],
+      "tasks": 2,
+      "prompts": 2,
+      "inputs_sha256": "4489191af750b4d3b4412fd7c72f4a108fcbf9cd6d67427d12649a48e8d92a02",
+      "generations_sha256": "9238f81567d83723d5c8f1c8b9bcdaee6ee282fd60cde70f2c6dffe9e521301c"
+    },
+    {
+      "subset": "s09",
+      "coverage": [
+        "N/B",
+        "P/A"
+      ],
+      "tasks": 1,
+      "prompts": 2,
+      "inputs_sha256": "8769f722f75fc6e94f3c0e2b22142ac769c0d67fc05adeec612c158de9c94d40",
+      "generations_sha256": "5e917f89778fc3001c8df115c1c6df0347a61d1498d4b920212d6c87ad9ad59f"
+    },
+    {
+      "subset": "s10",
+      "coverage": [
+        "N/B",
+        "P/A",
+        "P/B",
+        "R/A"
+      ],
+      "tasks": 2,
+      "prompts": 8,
+      "inputs_sha256": "5ed83a59111acbeb527a4910ffafd68a50b3cbf4ef7ec76f74e210582097dbd5",
+      "generations_sha256": "13d0d1cffadd726406e1b4cdae28d4f624891e3734745146c9a88114411b846f"
+    },
+    {
+      "subset": "s11",
+      "coverage": [
+        "N/B",
+        "P/A",
+        "P/B",
+        "R/A",
+        "R/B"
+      ],
+      "tasks": 2,
+      "prompts": 10,
+      "inputs_sha256": "22e698167cfd8fb93c8accffa719a877be3421db14da6ac143895ebe9e063afb",
+      "generations_sha256": "a60cbeddbc0800021587cd6e74ab419667551c15eeeecdfcc0b70aad16b5a778"
+    },
+    {
+      "subset": "s12",
+      "coverage": [
+        "N/B",
+        "R/B"
+      ],
+      "tasks": 1,
+      "prompts": 2,
+      "inputs_sha256": "df50ecde9d11279ae1b64282b8be0f762482c2d1fe770424e4cd1c688a384d54",
+      "generations_sha256": "a8ef2d68aba6703d8c9c7e8aefd95db7cc7b54047ab946e71474f827aaf862c4"
+    },
+    {
+      "subset": "s13",
+      "coverage": [
+        "P/A"
+      ],
+      "tasks": 3,
+      "prompts": 3,
+      "inputs_sha256": "3661a39aebd60d1785c9419c2c677fed55998f1850635326e2175c64ff12dd86",
+      "generations_sha256": "164858b93e36dd4ea498d9a79d6cde11864a6d3d40afca9c4916abe07b867a66"
+    },
+    {
+      "subset": "s14",
+      "coverage": [
+        "P/A",
+        "P/B"
+      ],
+      "tasks": 1,
+      "prompts": 2,
+      "inputs_sha256": "555c7e285cb5ea523289f17ebb3d68c422791d05f4372ef513fee93d304147b5",
+      "generations_sha256": "9352c1890928fbbd730829d258141e91a52648687f6eeac1272db8afbc18ce4d"
+    },
+    {
+      "subset": "s15",
+      "coverage": [
+        "P/A",
+        "R/A"
+      ],
+      "tasks": 1,
+      "prompts": 2,
+      "inputs_sha256": "f43c1b25d2b2be8efe24ab01a5e8de3812d38f50f475d59867284d013411dc0a",
+      "generations_sha256": "4ea77d39318179f5feb8c48d788bacca7e88b3c73e0ed8e6579c56eee0c10479"
+    },
+    {
+      "subset": "s16",
+      "coverage": [
+        "P/A",
+        "R/A",
+        "R/B"
+      ],
+      "tasks": 1,
+      "prompts": 3,
+      "inputs_sha256": "43eab5998bdf359e67359efd272884cd20ccd16fb5e05854c703d1a17bf055fb",
+      "generations_sha256": "e49eb43fc4df83a9738ca859523778d0325a801e4381f2f0898c3b4f07e55966"
+    },
+    {
+      "subset": "s17",
+      "coverage": [
+        "P/A",
+        "R/B"
+      ],
+      "tasks": 1,
+      "prompts": 2,
+      "inputs_sha256": "a1c7ba490fab65de3345ed3e7f83f5f1d3d407cbc4b27a3d82c00f1dde7636ea",
+      "generations_sha256": "d23edff21e69cc84a10da4816ef6ed571475d4fb3d7587396772d9896187a60e"
+    },
+    {
+      "subset": "s18",
+      "coverage": [
+        "P/B"
+      ],
+      "tasks": 1,
+      "prompts": 1,
+      "inputs_sha256": "6500c5d853fb968e61299fd8715f132431e2f47fabdd095a17ed594ddbc3750c",
+      "generations_sha256": "d338ccff33311e7312b1e418cdf5ba2e8f3fe418691dfa1722dc97bcef114d6f"
+    },
+    {
+      "subset": "s19",
+      "coverage": [
+        "P/B",
+        "R/A",
+        "R/B"
+      ],
+      "tasks": 1,
+      "prompts": 3,
+      "inputs_sha256": "86d72953593ebfa084aff8cd814efd004bc5713bf489b70299b96cb0d2694e2b",
+      "generations_sha256": "b7d618c02ffc19e932ea08a0f520b3a3067c0efd469b9c3b85cbb3e981e7ee67"
+    },
+    {
+      "subset": "s20",
+      "coverage": [
+        "P/B",
+        "R/B"
+      ],
+      "tasks": 2,
+      "prompts": 4,
+      "inputs_sha256": "61dab46650c7a224a410462226ee3cb44df263fe8a0d0d5150be3ac2aedfbbb4",
+      "generations_sha256": "7471ba6a52d44000551f7013b27fc0bd18cebd269015f8f0432a7945ce1b0ed6"
+    },
+    {
+      "subset": "s21",
+      "coverage": [
+        "R/A"
+      ],
+      "tasks": 2,
+      "prompts": 2,
+      "inputs_sha256": "028d1389185dcea555a5d8fa568f6713733ca174041212dec0dc66870e7d7efc",
+      "generations_sha256": "8c61e09d76cb26461207c1af64c4857dd2e406d443810195e5fcd4013ae48ef3"
+    },
+    {
+      "subset": "s22",
+      "coverage": [
+        "R/B"
+      ],
+      "tasks": 4,
+      "prompts": 4,
+      "inputs_sha256": "df9567fa21b1e84a9675866e7e310651d1175d83ad94c7bd18bc23a69a176c5d",
+      "generations_sha256": "bd61cd131afd33ea4f90ca41770c856b3301d090e41fba28e9e4d13a9f46582c"
+    }
+  ]
+}

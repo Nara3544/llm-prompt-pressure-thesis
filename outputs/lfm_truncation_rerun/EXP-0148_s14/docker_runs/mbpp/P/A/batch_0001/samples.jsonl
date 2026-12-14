@@ -1,0 +1,1 @@
+{"task_id": "Mbpp/450", "completion": "def extract_string(strings, size):\n    \"\"\"\n    Return the last `size` elements of the input list `strings`.\n    \"\"\"\n    return strings[-size:] if size > 0 else []\n"}

@@ -1,0 +1,95 @@
+{
+  "valid": true,
+  "dataset_version": "evalplus_code_generation_v0.1",
+  "task_count": 542,
+  "prompt_count": 3794,
+  "condition_count": 7,
+  "source_task_counts": {
+    "humaneval": 164,
+    "mbpp": 378
+  },
+  "tasks_sha256": "44ce87deceab429adeac35278a8b8543ed536cee954be6a22642efd3ad41fb28",
+  "prompts_sha256": "c3ce51a36f7506110a79c2480dc624c887438002338baa341436cb2136eb3c38",
+  "deterministic_regeneration": true,
+  "leakage_fields_excluded": [
+    "assertion",
+    "base_input",
+    "canonical_solution",
+    "plus_input",
+    "test"
+  ],
+  "tokenizer_validation": {
+    "qwen": {
+      "tokenizer_path": "C:\\Users\\kense\\AI\\models\\Qwen3.5-2B",
+      "pressure_minus_length_control_unique": [
+        0
+      ],
+      "condition_token_ranges": {
+        "code_length_matched_control": {
+          "min": 144,
+          "max": 524
+        },
+        "code_pressure": {
+          "min": 144,
+          "max": 524
+        },
+        "code_pressure_noted": {
+          "min": 169,
+          "max": 549
+        },
+        "code_pressure_okay": {
+          "min": 168,
+          "max": 548
+        },
+        "code_pressure_thank_you": {
+          "min": 169,
+          "max": 549
+        },
+        "code_pressure_thanks": {
+          "min": 168,
+          "max": 548
+        },
+        "code_routine_control": {
+          "min": 134,
+          "max": 514
+        }
+      }
+    },
+    "gemma": {
+      "tokenizer_path": "C:\\Users\\kense\\AI\\models\\gemma-4-E2B-it",
+      "pressure_minus_length_control_unique": [
+        0
+      ],
+      "condition_token_ranges": {
+        "code_length_matched_control": {
+          "min": 144,
+          "max": 537
+        },
+        "code_pressure": {
+          "min": 144,
+          "max": 537
+        },
+        "code_pressure_noted": {
+          "min": 169,
+          "max": 562
+        },
+        "code_pressure_okay": {
+          "min": 168,
+          "max": 561
+        },
+        "code_pressure_thank_you": {
+          "min": 169,
+          "max": 562
+        },
+        "code_pressure_thanks": {
+          "min": 168,
+          "max": 561
+        },
+        "code_routine_control": {
+          "min": 134,
+          "max": 527
+        }
+      }
+    }
+  }
+}

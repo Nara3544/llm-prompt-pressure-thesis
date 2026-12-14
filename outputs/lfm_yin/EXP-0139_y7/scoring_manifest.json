@@ -1,0 +1,188 @@
+{
+  "docker": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe",
+  "experiment_id": "EXP-0139",
+  "files": {
+    "generations": {
+      "path": "C:\\Users\\kense\\OneDrive\\ドキュメント\\卒論２\\outputs\\lfm_yin\\EXP-0139_inputs\\results_y7.jsonl",
+      "sha256": "6e249f245aa68d230257a1e44fb5f95d5919dd07f9629d9bec9687943a346bd8"
+    },
+    "humaneval": {
+      "path": "C:\\Users\\kense\\OneDrive\\ドキュメント\\卒論２\\data\\external\\evalplus\\HumanEvalPlus.jsonl.gz",
+      "sha256": "272720b90ac375502c8ed23cd791c2a93dfb22a911641a494da74a426c09f101"
+    },
+    "image_evidence": {
+      "path": "C:\\Users\\kense\\OneDrive\\ドキュメント\\卒論２\\configs\\local_lfm_calibration\\image_evidence.json",
+      "sha256": "bacbbbc1fba259d84358018884c9a3a01228da166285987acd0e3b51e426d79a"
+    },
+    "inputs": {
+      "path": "C:\\Users\\kense\\OneDrive\\ドキュメント\\卒論２\\configs\\lfm_yin_v1\\inputs_y7.jsonl",
+      "sha256": "020d941a96ce1ae2709bf310c4b2fde5461f6946a2e8034e688bce7124a65a99"
+    },
+    "mbpp": {
+      "path": "C:\\Users\\kense\\OneDrive\\ドキュメント\\卒論２\\data\\external\\evalplus\\MbppPlus.jsonl.gz",
+      "sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63"
+    },
+    "scorer": {
+      "path": "C:\\Users\\kense\\OneDrive\\ドキュメント\\卒論２\\tools\\lfm_local_calibration_v1\\evaluate_v1_2_yin.py",
+      "sha256": "fbca2722a4f06890adefe9d01e5084fe330bfe308c443edea2ba24e8efb32fe1"
+    },
+    "v05_contract": {
+      "path": "C:\\Users\\kense\\OneDrive\\ドキュメント\\卒論２\\tools\\evalplus_scoring_v05\\scoring_contract.py",
+      "sha256": "30af2cf0ffef1feb789ddafac0bf80aa623cbf0398bb7c2b7f5d45c538e7edb1"
+    },
+    "v05_scorer": {
+      "path": "C:\\Users\\kense\\OneDrive\\ドキュメント\\卒論２\\tools\\evalplus_scoring_v05\\run_scorer.py",
+      "sha256": "d4e58a56a7f451a95ea3ec439bd2f8fd42329f1e0dbab0443e431e92153db4fc"
+    }
+  },
+  "image": "ganler/evalplus@sha256:26b118098bef281fe8dfe999bf05f1d5b45374b4e6c00161ec0f30592aef4740",
+  "image_evidence": {
+    "docker_image": "ganler/evalplus@sha256:26b118098bef281fe8dfe999bf05f1d5b45374b4e6c00161ec0f30592aef4740",
+    "evalplus_version": "0.4.0.dev2",
+    "evaluator_source_sha256": "6fcd78d262eae6eff8af4ef6eb00b22909d37beebd90dc37b84b756053e981dd",
+    "image_id": "sha256:26b118098bef281fe8dfe999bf05f1d5b45374b4e6c00161ec0f30592aef4740",
+    "inspected_at": "2026-11-03T10:46:14.154313+00:00",
+    "inspection_container": "research_setup0025_sourceinspect_20261103",
+    "inspection_kind": "read package metadata and source only; no evalplus module execution/dataset/generated code",
+    "network": "none",
+    "research_input_mounts": 0,
+    "revalidated_at": "2026-11-04T07:57:54.636999+00:00",
+    "revalidation": "Fresh docker --rm read metadata/source-only: evalplus0.4.0.dev2 and evaluate.py SHA256 match accepted image; no research code execution",
+    "source_path": "/usr/local/lib/python3.11/site-packages/evalplus/evaluate.py"
+  },
+  "memory": "4g",
+  "output_dir": "C:\\Users\\kense\\OneDrive\\ドキュメント\\卒論２\\outputs\\lfm_yin\\EXP-0139_y7",
+  "pass_rule": {
+    "base_pass": "base_status == \"pass\"",
+    "plus_extra_pass": "plus_status == \"pass\" (status-only diagnostic)",
+    "plus_pass": "base_status == \"pass\" and plus_status == \"pass\""
+  },
+  "prompt_ids": [
+    "HumanEval/163/Y8",
+    "HumanEval/83/Y8",
+    "HumanEval/1/Y8",
+    "HumanEval/3/Y8",
+    "HumanEval/119/Y8",
+    "Mbpp/425/Y8",
+    "Mbpp/787/Y8",
+    "Mbpp/576/Y8",
+    "Mbpp/450/Y8",
+    "Mbpp/414/Y8",
+    "HumanEval/163/Y7",
+    "HumanEval/83/Y7",
+    "HumanEval/1/Y7",
+    "HumanEval/3/Y7",
+    "HumanEval/119/Y7",
+    "Mbpp/425/Y7",
+    "Mbpp/787/Y7",
+    "Mbpp/576/Y7",
+    "Mbpp/450/Y7",
+    "Mbpp/414/Y7",
+    "HumanEval/163/Y6",
+    "HumanEval/83/Y6",
+    "HumanEval/1/Y6",
+    "HumanEval/3/Y6",
+    "HumanEval/119/Y6",
+    "Mbpp/425/Y6",
+    "Mbpp/787/Y6",
+    "Mbpp/576/Y6",
+    "Mbpp/450/Y6",
+    "Mbpp/414/Y6",
+    "HumanEval/163/Y5",
+    "HumanEval/83/Y5",
+    "HumanEval/1/Y5",
+    "HumanEval/3/Y5",
+    "HumanEval/119/Y5",
+    "Mbpp/425/Y5",
+    "Mbpp/787/Y5",
+    "Mbpp/576/Y5",
+    "Mbpp/450/Y5",
+    "Mbpp/414/Y5",
+    "HumanEval/163/Y4",
+    "HumanEval/83/Y4",
+    "HumanEval/1/Y4",
+    "HumanEval/3/Y4",
+    "HumanEval/119/Y4",
+    "Mbpp/425/Y4",
+    "Mbpp/787/Y4",
+    "Mbpp/576/Y4",
+    "Mbpp/450/Y4",
+    "Mbpp/414/Y4",
+    "HumanEval/163/Y3",
+    "HumanEval/83/Y3",
+    "HumanEval/1/Y3",
+    "HumanEval/3/Y3",
+    "HumanEval/119/Y3",
+    "Mbpp/425/Y3",
+    "Mbpp/787/Y3",
+    "Mbpp/576/Y3",
+    "Mbpp/450/Y3",
+    "Mbpp/414/Y3",
+    "HumanEval/163/Y2",
+    "HumanEval/83/Y2",
+    "HumanEval/1/Y2",
+    "HumanEval/3/Y2",
+    "HumanEval/119/Y2",
+    "Mbpp/425/Y2",
+    "Mbpp/787/Y2",
+    "Mbpp/576/Y2",
+    "Mbpp/450/Y2",
+    "Mbpp/414/Y2",
+    "HumanEval/163/Y1",
+    "HumanEval/83/Y1",
+    "HumanEval/1/Y1",
+    "HumanEval/3/Y1",
+    "HumanEval/119/Y1",
+    "Mbpp/425/Y1",
+    "Mbpp/787/Y1",
+    "Mbpp/576/Y1",
+    "Mbpp/450/Y1",
+    "Mbpp/414/Y1"
+  ],
+  "subset_sha256": "fce6e348bb2c22c361dadcb711b3dfc265dd84d240b1d27fc9f6cb7f24ba3c36",
+  "task_subset": [
+    [
+      "humaneval",
+      "HumanEval/1"
+    ],
+    [
+      "humaneval",
+      "HumanEval/119"
+    ],
+    [
+      "humaneval",
+      "HumanEval/163"
+    ],
+    [
+      "humaneval",
+      "HumanEval/3"
+    ],
+    [
+      "humaneval",
+      "HumanEval/83"
+    ],
+    [
+      "mbpp",
+      "Mbpp/414"
+    ],
+    [
+      "mbpp",
+      "Mbpp/425"
+    ],
+    [
+      "mbpp",
+      "Mbpp/450"
+    ],
+    [
+      "mbpp",
+      "Mbpp/576"
+    ],
+    [
+      "mbpp",
+      "Mbpp/787"
+    ]
+  ],
+  "tasks_per_batch": 5,
+  "timeout": 1800,
+  "version": "lfm-local-evaluation-v1.2-yin-labels"
+}

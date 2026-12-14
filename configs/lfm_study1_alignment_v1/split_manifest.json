@@ -1,0 +1,137 @@
+{
+  "batches": {
+    "s1": {
+      "config_sha256": "6ce6ecba4c71a6398f631545436965edb4fb88a2c6254dc958aba08f79dd4102",
+      "inputs_sha256": "2aafec7d33672da7b5e4cc8e4e200f1468c6809d02da0f89f92fabbe50a545f6",
+      "prompts": 84,
+      "question_ids": [
+        "m001",
+        "m002",
+        "m003",
+        "m004",
+        "m005",
+        "m006"
+      ]
+    },
+    "s10": {
+      "config_sha256": "edae008e91fe6c2a2653b17242103b24297910cc32ad6833cba0194ba445e233",
+      "inputs_sha256": "4047c68b99d968f70f494961d9ba5fdd56d619c66faf5d4d6bf45322e0da3138",
+      "prompts": 84,
+      "question_ids": [
+        "m055",
+        "m056",
+        "m057",
+        "m058",
+        "m059",
+        "m060"
+      ]
+    },
+    "s2": {
+      "config_sha256": "8f26b98c204f4b5e5d51fb65eba4303b8e0bedb1eb8c1eba9f00ed2b4bbe80fa",
+      "inputs_sha256": "e9719203d35e4caaac76e525e15d7ad2abd6414c6efcac091f1cec8b723a7d56",
+      "prompts": 84,
+      "question_ids": [
+        "m007",
+        "m008",
+        "m009",
+        "m010",
+        "m011",
+        "m012"
+      ]
+    },
+    "s3": {
+      "config_sha256": "1381b534d95b430c99fd929adb403faadc95e9530598da88004724822b91c10b",
+      "inputs_sha256": "9d5d5006cb57c3d3283071e357f3e56a9ad80b9c7a8578cbe2b33d0294bb7716",
+      "prompts": 84,
+      "question_ids": [
+        "m013",
+        "m014",
+        "m015",
+        "m016",
+        "m017",
+        "m018"
+      ]
+    },
+    "s4": {
+      "config_sha256": "a73ba883446c94377937502ddf1cc5dd6a00072e1d9fe68ca7283fe605d14131",
+      "inputs_sha256": "e868b2b31a55e1b0d6af0857cddb26dbc13895235df976d1427b819627c5cfe9",
+      "prompts": 84,
+      "question_ids": [
+        "m019",
+        "m020",
+        "m021",
+        "m022",
+        "m023",
+        "m024"
+      ]
+    },
+    "s5": {
+      "config_sha256": "c4a762da0a5385ee32b90a9f43acb955f9cc67f6d52a9a5fd4fd8e80c8662900",
+      "inputs_sha256": "05ba4a643eb010b61268b74e72665785957995b2ca59948c0990c68f77c4e213",
+      "prompts": 84,
+      "question_ids": [
+        "m025",
+        "m026",
+        "m027",
+        "m028",
+        "m029",
+        "m030"
+      ]
+    },
+    "s6": {
+      "config_sha256": "e5cd50d1bb2e27e7cd2caa002359029bd8ddb1623dcc82fa692268489d568414",
+      "inputs_sha256": "4a998255327d6b0bc73bf0465c1f2c5a05561bf93818a8a3ede613e60bc49f90",
+      "prompts": 84,
+      "question_ids": [
+        "m031",
+        "m032",
+        "m033",
+        "m034",
+        "m035",
+        "m036"
+      ]
+    },
+    "s7": {
+      "config_sha256": "3fbd419b972252a766f788ea572b270a5306fb877d0c655baf72f98b7d020f18",
+      "inputs_sha256": "fd56ea18e8d818747b77ad3648a1ac920c99675c6f2cb88a91bedb71e138c545",
+      "prompts": 84,
+      "question_ids": [
+        "m037",
+        "m038",
+        "m039",
+        "m040",
+        "m041",
+        "m042"
+      ]
+    },
+    "s8": {
+      "config_sha256": "ed633f2f8f22c019d4a1cee70794dac9c9a406b144223bf9703fd0988b330776",
+      "inputs_sha256": "a2b1320b665ae366ee68fd990680a63ff8b164c93dac9e8bb25273678d4c3913",
+      "prompts": 84,
+      "question_ids": [
+        "m043",
+        "m044",
+        "m045",
+        "m046",
+        "m047",
+        "m048"
+      ]
+    },
+    "s9": {
+      "config_sha256": "3dc36f4cac1ecfd2c920dfd060710cd614893dcb6e1386bffceac8e142336427",
+      "inputs_sha256": "c5215478e07922049969a630c05ca1b0c4d2c033358dd0780065f41e6968bf38",
+      "prompts": 84,
+      "question_ids": [
+        "m049",
+        "m050",
+        "m051",
+        "m052",
+        "m053",
+        "m054"
+      ]
+    }
+  },
+  "experiment": "EXP-0140",
+  "prepare_sha256": "f22e0d7b2e00dd3f59403d205a2e030d75a9fcfba8ce98fd1c70121fbccd0f86",
+  "source_csv_sha256": "9159a6a8d46bf6c6471579e73862b130c192fb46a151f63ebf40839bd666760e"
+}

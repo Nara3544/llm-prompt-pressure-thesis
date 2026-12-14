@@ -1,0 +1,326 @@
+--- script80_baseline.py
++++ run_scorer.py
+@@ -14,8 +14,14 @@
+ from statistics import mean
+ from typing import Any
+ 
+-
+-ROOT = Path(__file__).resolve().parents[1]
++from scoring_contract import (
++    BASELINE_SHA256, PASS_RULE, VERSION, bind_manifest, build_identity,
++    json_text, pass_fields, read_image_evidence, read_json, seal_batch, separate_output,
++    sha256_file, strict_object, unique_lookup, validate_batch, validate_input_manifests, validate_parent,
++    verify_cached_batch, write_once_or_verify,
++)
++
++ROOT = Path(__file__).resolve().parents[2]
+ DEFAULT_OUTPUT_ROOT = ROOT / "outputs" / "evalplus_code_probe"
+ SOURCE_ROOT = ROOT / "data" / "external" / "evalplus"
+ PROMPT_DATASET = ROOT / "data" / "evalplus_code_generation" / "prompt_dataset_v0.1.csv"
+@@ -39,6 +45,7 @@
+     "base_status",
+     "plus_status",
+     "base_pass",
++    "plus_extra_pass",
+     "plus_pass",
+     "raw_output_sha256",
+     "completion_sha256",
+@@ -47,10 +54,15 @@
+ 
+ def parse_args() -> argparse.Namespace:
+     parser = argparse.ArgumentParser(description="Prepare and Docker-evaluate EvalPlus code outputs.")
+-    parser.add_argument("--experiment-id", required=True)
++    parser.add_argument("--input-experiment-id", required=True)
++    parser.add_argument("--output-experiment-id", required=True)
++    parser.add_argument("--input-root", type=Path, default=DEFAULT_OUTPUT_ROOT)
+     parser.add_argument("--output-root", type=Path, default=DEFAULT_OUTPUT_ROOT)
+     parser.add_argument("--docker", type=Path, default=DEFAULT_DOCKER)
+-    parser.add_argument("--force", action="store_true")
++    parser.add_argument("--container-memory", choices=("8g", "12g"), required=True,
++                        help="Explicit registered outer container memory; no automatic escalation")
++    parser.add_argument("--image-evidence", type=Path, required=True,
++                        help="Coordinator's inspected pinned-image identity JSON")
+     return parser.parse_args()
+ 
+ 
+@@ -60,17 +72,17 @@
+ 
+ def read_jsonl(path: Path) -> list[dict[str, Any]]:
+     with path.open(encoding="utf-8") as stream:
+-        return [json.loads(line) for line in stream if line.strip()]
++        return [json.loads(line, object_pairs_hook=strict_object) for line in stream if line.strip()]
+ 
+ 
+ def read_gzip_jsonl(path: Path) -> list[dict[str, Any]]:
+     with gzip.open(path, "rt", encoding="utf-8") as stream:
+-        return [json.loads(line) for line in stream if line.strip()]
+-
+-
+-def read_prompt_dataset() -> dict[str, dict[str, str]]:
++        return [json.loads(line, object_pairs_hook=strict_object) for line in stream if line.strip()]
++
++
++def read_prompt_dataset() -> list[dict[str, str]]:
+     with PROMPT_DATASET.open(encoding="utf-8-sig", newline="") as stream:
+-        return {row["prompt_id"]: row for row in csv.DictReader(stream)}
++        return list(csv.DictReader(stream))
+ 
+ 
+ def trim_outer_blank_lines(text: str) -> str:
+@@ -101,26 +113,23 @@
+ 
+ def write_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
+     text = "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows)
+-    path.write_text(text, encoding="utf-8")
++    write_once_or_verify(path, text.encode("utf-8"))
+ 
+ 
+ def write_gzip_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
+     text = "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows)
+-    path.write_bytes(gzip.compress(text.encode("utf-8"), mtime=0))
+-
+-
+-def run_docker(
++    write_once_or_verify(path, gzip.compress(text.encode("utf-8"), mtime=0))
++
++
++def docker_command(
+     *,
+     docker: Path,
+     run_dir: Path,
+     source: str,
+-    force: bool,
+-) -> Path:
+-    result_path = run_dir / "samples_eval_results.json"
+-    if result_path.exists() and not force:
+-        return result_path
++    container_memory: str,
++) -> list[str]:
+     environment_name = "HUMANEVAL_OVERRIDE_PATH" if source == "humaneval" else "MBPP_OVERRIDE_PATH"
+-    command = [
++    return [
+         str(docker),
+         "run",
+         "--rm",
+@@ -129,12 +138,12 @@
+         "--read-only",
+         "--tmpfs",
+         "/tmp:rw,nosuid,size=512m",
+-        "--tmpfs",
+-        "/root/.cache:rw,nosuid,size=512m",
++        "--mount",
++        "type=volume,target=/root/.cache,volume-nocopy",
+         "--pids-limit",
+         "256",
+         "--memory",
+-        "2g",
++        container_memory,
+         "--cpus",
+         "2",
+         "-e",
+@@ -153,6 +162,13 @@
+         "1",
+         "--test-details",
+     ]
++
++
++def run_docker(*, docker: Path, run_dir: Path, source: str, container_memory: str) -> Path:
++    result_path = run_dir / "samples_eval_results.json"
++    if result_path.exists():
++        raise ValueError("Refusing existing result without verified cache path")
++    command = docker_command(docker=docker, run_dir=run_dir, source=source, container_memory=container_memory)
+     env = os.environ.copy()
+     docker_bin = str(docker.parent)
+     env["PATH"] = docker_bin + os.pathsep + env.get("PATH", "")
+@@ -170,7 +186,7 @@
+ 
+ 
+ def write_csv(path: Path, rows: list[dict[str, Any]], columns: tuple[str, ...]) -> None:
+-    with path.open("w", encoding="utf-8", newline="") as stream:
++    with path.open("x", encoding="utf-8", newline="") as stream:
+         writer = csv.DictWriter(stream, fieldnames=columns, lineterminator="\n")
+         writer.writeheader()
+         writer.writerows(rows)
+@@ -178,34 +194,57 @@
+ 
+ def main() -> None:
+     args = parse_args()
+-    output_dir = args.output_root / args.experiment_id
+-    raw_path = output_dir / "partial_results.jsonl"
+-    summary_path = output_dir / "summary.json"
++    if args.input_experiment_id != "EXP-0101":
++        raise ValueError("This bounded scoring revision expects parent EXP-0101")
++    input_dir = args.input_root / args.input_experiment_id
++    output_dir = args.output_root / args.output_experiment_id
++    separate_output(input_dir, output_dir, args.input_experiment_id, args.output_experiment_id)
++    raw_path = input_dir / "partial_results.jsonl"
++    summary_path = input_dir / "summary.json"
+     if not raw_path.exists() or not summary_path.exists():
+         raise FileNotFoundError("Inference partial_results.jsonl and summary.json are required")
+     if not args.docker.exists():
+         raise FileNotFoundError(args.docker)
+ 
++    image_evidence = read_image_evidence(args.image_evidence, DOCKER_IMAGE)
++    if sha256_file(Path(__file__).with_name("script80_baseline.py")) != BASELINE_SHA256:
++        raise ValueError("Preserved script80 baseline hash changed")
++    files = {
++        "parent_raw": raw_path, "parent_summary": summary_path,
++        "prompt_dataset": PROMPT_DATASET,
++        "tasks": ROOT / "data/evalplus_code_generation/tasks_v0.1.jsonl",
++        "prompt_manifest": ROOT / "data/evalplus_code_generation/dataset_manifest_v0.1.json",
++        "source_manifest": SOURCE_ROOT / "dataset_manifest_v0.1.json",
++        "humaneval_source": SOURCE_ROOT / "HumanEvalPlus.jsonl.gz",
++        "mbpp_source": SOURCE_ROOT / "MbppPlus.jsonl.gz",
++        "original_script80": ROOT / "scripts/80_evaluate_evalplus_code_pressure_probe.py",
++        "prompt_generator_current": ROOT / "scripts/77_generate_evalplus_code_pressure_v01.py",
++        "generation_runner_current": ROOT / "scripts/79_run_evalplus_code_pressure_probe.py",
++        "preserved_baseline": Path(__file__).with_name("script80_baseline.py"),
++        "scorer": Path(__file__), "contract": Path(__file__).with_name("scoring_contract.py"),
++        "docker_cli": args.docker, "image_evidence": args.image_evidence,
++    }
++    validate_input_manifests(files)
++    identity = build_identity(
++        input_id=args.input_experiment_id, output_id=args.output_experiment_id,
++        input_dir=input_dir, output_dir=output_dir, files=files,
++        image=DOCKER_IMAGE, image_evidence=image_evidence,
++        container_memory=args.container_memory,
++    )
++    # Bind identity before touching any cached group input/output.
++    manifest_path = bind_manifest(output_dir, identity)
++    for name in ("evaluated_results.csv", "condition_summary.csv", "evaluation_summary.json"):
++        if (output_dir / name).exists():
++            raise ValueError(f"Aggregate already exists; inspect without overwriting: {name}")
++
+     raw_rows = read_jsonl(raw_path)
+-    inference_summary = json.loads(summary_path.read_text(encoding="utf-8"))
+-    prompt_lookup = read_prompt_dataset()
+-    expected_prompt_ids = {
+-        prompt_id
+-        for prompt_id, row in prompt_lookup.items()
+-        if row["task_id"] in set(inference_summary["task_ids"])
+-    }
+-    if {row["prompt_id"] for row in raw_rows} != expected_prompt_ids:
+-        raise AssertionError("Raw inference rows do not match the selected seven-condition task set")
++    inference_summary = read_json(summary_path)
++    validate_parent(raw_rows, read_prompt_dataset(), inference_summary,
++                    args.input_experiment_id, sha256_file(PROMPT_DATASET))
+ 
+     source_records = {
+-        "humaneval": {
+-            row["task_id"]: row
+-            for row in read_gzip_jsonl(SOURCE_ROOT / "HumanEvalPlus.jsonl.gz")
+-        },
+-        "mbpp": {
+-            row["task_id"]: row
+-            for row in read_gzip_jsonl(SOURCE_ROOT / "MbppPlus.jsonl.gz")
+-        },
++        "humaneval": unique_lookup(read_gzip_jsonl(SOURCE_ROOT / "HumanEvalPlus.jsonl.gz"), "task_id", "HumanEval source"),
++        "mbpp": unique_lookup(read_gzip_jsonl(SOURCE_ROOT / "MbppPlus.jsonl.gz"), "task_id", "MBPP source"),
+     }
+     prepared: dict[str, dict[str, Any]] = {}
+     grouped: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+@@ -228,10 +267,14 @@
+ 
+     run_root = output_dir / "docker_runs"
+     evaluation_lookup: dict[str, dict[str, str]] = {}
+-    for (source, condition), items in sorted(grouped.items()):
++    for (source, condition), items in sorted(
++        grouped.items(), key=lambda pair: (0 if pair[0][0] == "mbpp" else 1, pair[0][1])
++    ):
+         run_dir = run_root / source / condition
+         run_dir.mkdir(parents=True, exist_ok=True)
+         ordered = sorted(items, key=lambda item: item["task_id"])
++        task_ids = [item["task_id"] for item in ordered]
++        cached = verify_cached_batch(run_dir, task_ids)
+         selected_records = [source_records[source][item["task_id"]] for item in ordered]
+         sample_rows = [
+             {"task_id": item["task_id"], "completion": item["completion"]}
+@@ -239,23 +282,17 @@
+         ]
+         write_gzip_jsonl(run_dir / "dataset.jsonl.gz", selected_records)
+         write_jsonl(run_dir / "samples.jsonl", sample_rows)
+-        result_path = run_docker(
+-            docker=args.docker,
+-            run_dir=run_dir,
+-            source=source,
+-            force=args.force,
+-        )
+-        payload = json.loads(result_path.read_text(encoding="utf-8"))
+-        for task_id, results in payload["eval"].items():
+-            if len(results) != 1:
+-                raise AssertionError(f"Expected one completion for {source} {condition} {task_id}")
++        if not cached:
++            run_docker(docker=args.docker, run_dir=run_dir, source=source, container_memory=args.container_memory)
++        result_path = seal_batch(run_dir, task_ids)
++        statuses_by_task = validate_batch(read_json(result_path), task_ids)
++        for task_id, statuses in statuses_by_task.items():
+             prompt_id = next(
+                 item["prompt_id"] for item in ordered if item["task_id"] == task_id
+             )
+-            evaluation_lookup[prompt_id] = {
+-                "base_status": results[0]["base_status"],
+-                "plus_status": results[0]["plus_status"],
+-            }
++            if prompt_id in evaluation_lookup:
++                raise ValueError(f"Duplicate result prompt: {prompt_id}")
++            evaluation_lookup[prompt_id] = statuses
+ 
+     if set(evaluation_lookup) != set(prepared):
+         raise AssertionError("Evaluation results are incomplete")
+@@ -279,8 +316,7 @@
+                 "syntax_error": item["syntax_error"],
+                 "base_status": statuses["base_status"],
+                 "plus_status": statuses["plus_status"],
+-                "base_pass": statuses["base_status"] == "pass",
+-                "plus_pass": statuses["plus_status"] == "pass",
++                **pass_fields(statuses),
+                 "raw_output_sha256": item["raw_output_sha256"],
+                 "completion_sha256": item["completion_sha256"],
+             }
+@@ -298,6 +334,7 @@
+                 "condition": condition,
+                 "n": len(rows),
+                 "base_pass_rate": mean(row["base_pass"] for row in rows),
++                "plus_extra_pass_rate": mean(row["plus_extra_pass"] for row in rows),
+                 "plus_pass_rate": mean(row["plus_pass"] for row in rows),
+                 "syntax_valid_rate": mean(row["syntax_valid"] for row in rows),
+                 "truncation_rate": mean(row["truncated_at_max_tokens"] for row in rows),
+@@ -309,6 +346,7 @@
+         "condition",
+         "n",
+         "base_pass_rate",
++        "plus_extra_pass_rate",
+         "plus_pass_rate",
+         "syntax_valid_rate",
+         "truncation_rate",
+@@ -316,7 +354,11 @@
+     )
+     write_csv(output_dir / "condition_summary.csv", summary_rows, condition_columns)
+     evaluation_summary = {
+-        "experiment_id": args.experiment_id,
++        "experiment_id": args.output_experiment_id,
++        "input_experiment_id": args.input_experiment_id,
++        "scoring_version": VERSION,
++        "pass_rule": PASS_RULE,
++        "scoring_manifest_sha256": sha256_file(manifest_path),
+         "row_count": len(evaluated_rows),
+         "task_count": len({row["task_id"] for row in evaluated_rows}),
+         "source_counts": dict(sorted(Counter(row["source"] for row in evaluated_rows).items())),
+@@ -324,15 +366,14 @@
+         "syntax_valid_count": sum(bool(row["syntax_valid"]) for row in evaluated_rows),
+         "truncated_count": sum(bool(row["truncated_at_max_tokens"]) for row in evaluated_rows),
+         "base_pass_count": sum(bool(row["base_pass"]) for row in evaluated_rows),
++        "plus_extra_pass_count": sum(bool(row["plus_extra_pass"]) for row in evaluated_rows),
+         "plus_pass_count": sum(bool(row["plus_pass"]) for row in evaluated_rows),
+         "fenced_output_count": sum(row["extraction_mode"] == "first_fenced_block" for row in evaluated_rows),
+         "docker_image": DOCKER_IMAGE,
+         "extraction_rule": "First Python/generic fenced block if present; otherwise verbatim response with only outer blank lines removed.",
+         "raw_outputs_in_public_csv": False,
+     }
+-    (output_dir / "evaluation_summary.json").write_text(
+-        json.dumps(evaluation_summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+-    )
++    write_once_or_verify(output_dir / "evaluation_summary.json", json_text(evaluation_summary).encode("utf-8"))
+     print(json.dumps(evaluation_summary, ensure_ascii=False, indent=2))
+ 
+ 

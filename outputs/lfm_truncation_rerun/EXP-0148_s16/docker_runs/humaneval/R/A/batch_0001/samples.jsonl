@@ -1,0 +1,1 @@
+{"task_id": "HumanEval/141", "completion": "    if file_name.count('.') != 1:\n        return 'No'\n    before, after = file_name.split('.')\n    if not before or not before[0].isalpha():\n        return 'No'\n    if after not in ('txt', 'exe', 'dll'):\n        return 'No'\n    if sum(c.isdigit() for c in file_name) > 3:\n        return 'No'\n    return 'Yes'\n"}

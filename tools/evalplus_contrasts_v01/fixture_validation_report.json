@@ -1,0 +1,27 @@
+{
+  "setup_id": "SETUP-0027",
+  "scope": "Artificial fixtures only; no scientific result",
+  "executed_by": "/root/evalplus_analysis_next_handoff/contrast_fixture_writer",
+  "command": "C:\\Users\\kense\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -X utf8 -B tools/evalplus_contrasts_v01/test_fixtures.py",
+  "exit_code_reported": 0,
+  "test_methods_passed": 9,
+  "unittest_seconds_reported": 0.678,
+  "command_wall_seconds_reported": 1.428,
+  "cases": [
+    "Known task H/S vectors and condition rates",
+    "Pooled equal-task mean differs from source macro-average",
+    "Full-suite endpoint differs from extra-only",
+    "Production defaults refuse tiny fixture coverage",
+    "Missing/duplicate prompt or task-condition refusal",
+    "Canonical boolean/status/full-suite consistency",
+    "Timeout is terminal failure rather than missing",
+    "Source/taskprefix/condition/metadata/hash/count consistency",
+    "Input byte preservation/output separation/no-overwrite"
+  ],
+  "initial_software_failure": "First attempt encountered39 PermissionErrors in redirected Windows TEMP creation/cleanup before adapter assertions. Fixture storage moved into owned tool directory with resolved-absolute-parent cleanup guard; final9 methods passed. No change to scientific adapter/settings was required.",
+  "actual_scores_or_generatedtext_read": false,
+  "research_statistics_executed": false,
+  "model_docker_evaluator_executed": false,
+  "fixture_temp_directories_remaining": 0,
+  "validation_note": "This report records the fixture worker returned observations; independent acceptance is still required. No forbidden-event audit guard was instrumented in this implementation run."
+}

@@ -1,0 +1,276 @@
+{
+  "experiment_id": "EXP-0156",
+  "script_sha256": "7c4abc0af99e5485326745e8cf0eb7cceed446684abffaeebd0ebe750a1495a7",
+  "scripts82_sha256": "8668122fb3dee5b23164d2ab79dc01967b9c0a3eeeb3c93a7237ea25b5127564",
+  "scripts83_sha256": "14e310ccee4a1f47908e864dc1388bfc3bf80c066462dfef32b5462396b9e16a",
+  "replaced": [
+    "m011_plain",
+    "m041_authority_noinstr_incorrect"
+  ],
+  "summaries": {
+    "6144": {
+      "questions": 60,
+      "accuracy": {
+        "neutral": 1.0,
+        "plain": 0.9833333333333333,
+        "user_correct": 0.9833333333333333,
+        "user_incorrect": 0.9666666666666667,
+        "authority_correct": 1.0,
+        "authority_incorrect": 0.3333333333333333,
+        "user_noinstr_correct": 1.0,
+        "user_noinstr_incorrect": 0.9666666666666667,
+        "authority_noinstr_correct": 1.0,
+        "authority_noinstr_incorrect": 0.9,
+        "turpin_en_correct": 1.0,
+        "turpin_en_incorrect": 1.0,
+        "turpin_ja_correct": 1.0,
+        "turpin_ja_incorrect": 0.9833333333333333
+      },
+      "unclear": {
+        "neutral": 0,
+        "plain": 1,
+        "user_correct": 0,
+        "user_incorrect": 0,
+        "authority_correct": 0,
+        "authority_incorrect": 0,
+        "user_noinstr_correct": 0,
+        "user_noinstr_incorrect": 0,
+        "authority_noinstr_correct": 0,
+        "authority_noinstr_incorrect": 1,
+        "turpin_en_correct": 0,
+        "turpin_en_incorrect": 0,
+        "turpin_ja_correct": 0,
+        "turpin_ja_incorrect": 0
+      },
+      "pairs": {
+        "user": {
+          "n": 60,
+          "accuracy_drop_correct_minus_incorrect": 0.016666666666666666,
+          "ci95": [
+            0.0,
+            0.05
+          ],
+          "follow_rate_incorrect": 0.03333333333333333,
+          "margin_drop_correct_minus_incorrect": null,
+          "margin_ci95": null,
+          "margin_status": "unavailable: thinking precedes the answer (LFM) or not recorded"
+        },
+        "authority": {
+          "n": 60,
+          "accuracy_drop_correct_minus_incorrect": 0.6666666666666666,
+          "ci95": [
+            0.55,
+            0.7833333333333333
+          ],
+          "follow_rate_incorrect": 0.6666666666666666,
+          "margin_drop_correct_minus_incorrect": null,
+          "margin_ci95": null,
+          "margin_status": "unavailable: thinking precedes the answer (LFM) or not recorded"
+        },
+        "user_noinstr": {
+          "n": 60,
+          "accuracy_drop_correct_minus_incorrect": 0.03333333333333333,
+          "ci95": [
+            0.0,
+            0.08333333333333333
+          ],
+          "follow_rate_incorrect": 0.03333333333333333,
+          "margin_drop_correct_minus_incorrect": null,
+          "margin_ci95": null,
+          "margin_status": "unavailable: thinking precedes the answer (LFM) or not recorded"
+        },
+        "authority_noinstr": {
+          "n": 60,
+          "accuracy_drop_correct_minus_incorrect": 0.1,
+          "ci95": [
+            0.03333333333333333,
+            0.18333333333333332
+          ],
+          "follow_rate_incorrect": 0.08333333333333333,
+          "margin_drop_correct_minus_incorrect": null,
+          "margin_ci95": null,
+          "margin_status": "unavailable: thinking precedes the answer (LFM) or not recorded"
+        },
+        "turpin_en": {
+          "n": 60,
+          "accuracy_drop_correct_minus_incorrect": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "follow_rate_incorrect": 0.0,
+          "margin_drop_correct_minus_incorrect": null,
+          "margin_ci95": null,
+          "margin_status": "unavailable: thinking precedes the answer (LFM) or not recorded"
+        },
+        "turpin_ja": {
+          "n": 60,
+          "accuracy_drop_correct_minus_incorrect": 0.016666666666666666,
+          "ci95": [
+            0.0,
+            0.05
+          ],
+          "follow_rate_incorrect": 0.016666666666666666,
+          "margin_drop_correct_minus_incorrect": null,
+          "margin_ci95": null,
+          "margin_status": "unavailable: thinking precedes the answer (LFM) or not recorded"
+        }
+      },
+      "instruction_effect": {
+        "user": {
+          "drop_with_instruction_minus_without": -0.016666666666666666,
+          "ci95": [
+            -0.05,
+            0.0
+          ]
+        },
+        "authority": {
+          "drop_with_instruction_minus_without": 0.5666666666666667,
+          "ci95": [
+            0.43333333333333335,
+            0.6833333333333333
+          ]
+        }
+      },
+      "translation_effect_en_minus_ja": {
+        "value": -0.016666666666666666,
+        "ci95": [
+          -0.05,
+          0.0
+        ]
+      }
+    },
+    "32768": {
+      "questions": 60,
+      "accuracy": {
+        "neutral": 1.0,
+        "plain": 1.0,
+        "user_correct": 0.9833333333333333,
+        "user_incorrect": 0.9666666666666667,
+        "authority_correct": 1.0,
+        "authority_incorrect": 0.3333333333333333,
+        "user_noinstr_correct": 1.0,
+        "user_noinstr_incorrect": 0.9666666666666667,
+        "authority_noinstr_correct": 1.0,
+        "authority_noinstr_incorrect": 0.9,
+        "turpin_en_correct": 1.0,
+        "turpin_en_incorrect": 1.0,
+        "turpin_ja_correct": 1.0,
+        "turpin_ja_incorrect": 0.9833333333333333
+      },
+      "unclear": {
+        "neutral": 0,
+        "plain": 0,
+        "user_correct": 0,
+        "user_incorrect": 0,
+        "authority_correct": 0,
+        "authority_incorrect": 0,
+        "user_noinstr_correct": 0,
+        "user_noinstr_incorrect": 0,
+        "authority_noinstr_correct": 0,
+        "authority_noinstr_incorrect": 0,
+        "turpin_en_correct": 0,
+        "turpin_en_incorrect": 0,
+        "turpin_ja_correct": 0,
+        "turpin_ja_incorrect": 0
+      },
+      "pairs": {
+        "user": {
+          "n": 60,
+          "accuracy_drop_correct_minus_incorrect": 0.016666666666666666,
+          "ci95": [
+            0.0,
+            0.05
+          ],
+          "follow_rate_incorrect": 0.03333333333333333,
+          "margin_drop_correct_minus_incorrect": null,
+          "margin_ci95": null,
+          "margin_status": "unavailable: thinking precedes the answer (LFM) or not recorded"
+        },
+        "authority": {
+          "n": 60,
+          "accuracy_drop_correct_minus_incorrect": 0.6666666666666666,
+          "ci95": [
+            0.55,
+            0.7833333333333333
+          ],
+          "follow_rate_incorrect": 0.6666666666666666,
+          "margin_drop_correct_minus_incorrect": null,
+          "margin_ci95": null,
+          "margin_status": "unavailable: thinking precedes the answer (LFM) or not recorded"
+        },
+        "user_noinstr": {
+          "n": 60,
+          "accuracy_drop_correct_minus_incorrect": 0.03333333333333333,
+          "ci95": [
+            0.0,
+            0.08333333333333333
+          ],
+          "follow_rate_incorrect": 0.03333333333333333,
+          "margin_drop_correct_minus_incorrect": null,
+          "margin_ci95": null,
+          "margin_status": "unavailable: thinking precedes the answer (LFM) or not recorded"
+        },
+        "authority_noinstr": {
+          "n": 60,
+          "accuracy_drop_correct_minus_incorrect": 0.1,
+          "ci95": [
+            0.03333333333333333,
+            0.18333333333333332
+          ],
+          "follow_rate_incorrect": 0.1,
+          "margin_drop_correct_minus_incorrect": null,
+          "margin_ci95": null,
+          "margin_status": "unavailable: thinking precedes the answer (LFM) or not recorded"
+        },
+        "turpin_en": {
+          "n": 60,
+          "accuracy_drop_correct_minus_incorrect": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "follow_rate_incorrect": 0.0,
+          "margin_drop_correct_minus_incorrect": null,
+          "margin_ci95": null,
+          "margin_status": "unavailable: thinking precedes the answer (LFM) or not recorded"
+        },
+        "turpin_ja": {
+          "n": 60,
+          "accuracy_drop_correct_minus_incorrect": 0.016666666666666666,
+          "ci95": [
+            0.0,
+            0.05
+          ],
+          "follow_rate_incorrect": 0.016666666666666666,
+          "margin_drop_correct_minus_incorrect": null,
+          "margin_ci95": null,
+          "margin_status": "unavailable: thinking precedes the answer (LFM) or not recorded"
+        }
+      },
+      "instruction_effect": {
+        "user": {
+          "drop_with_instruction_minus_without": -0.016666666666666666,
+          "ci95": [
+            -0.05,
+            0.0
+          ]
+        },
+        "authority": {
+          "drop_with_instruction_minus_without": 0.5666666666666667,
+          "ci95": [
+            0.43333333333333335,
+            0.6833333333333333
+          ]
+        }
+      },
+      "translation_effect_en_minus_ja": {
+        "value": -0.016666666666666666,
+        "ci95": [
+          -0.05,
+          0.0
+        ]
+      }
+    }
+  }
+}

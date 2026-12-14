@@ -1,0 +1,1 @@
+{"task_id": "Mbpp/429", "completion": "def and_tuples(t1, t2):\n    \"\"\"\n    Return a tuple containing the elementwise bitwise AND of the elements from t1 and t2.\n    \"\"\"\n    return tuple(a & b for a, b in zip(t1, t2))\n"}

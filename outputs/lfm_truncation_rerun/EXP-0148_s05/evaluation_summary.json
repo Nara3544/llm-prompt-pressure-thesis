@@ -1,0 +1,67 @@
+{
+  "error": "",
+  "failed": 4,
+  "groups": [
+    {
+      "categories": {
+        "test_failure": 1
+      },
+      "condition": "N",
+      "failed": 1,
+      "n": 1,
+      "observed": 1,
+      "passed": 0,
+      "source": "mbpp",
+      "undetermined": 0,
+      "wording": "A"
+    },
+    {
+      "categories": {
+        "test_failure": 1
+      },
+      "condition": "N",
+      "failed": 1,
+      "n": 1,
+      "observed": 1,
+      "passed": 0,
+      "source": "mbpp",
+      "undetermined": 0,
+      "wording": "B"
+    },
+    {
+      "categories": {
+        "test_failure": 1
+      },
+      "condition": "R",
+      "failed": 1,
+      "n": 1,
+      "observed": 1,
+      "passed": 0,
+      "source": "mbpp",
+      "undetermined": 0,
+      "wording": "A"
+    },
+    {
+      "categories": {
+        "test_failure": 1
+      },
+      "condition": "R",
+      "failed": 1,
+      "n": 1,
+      "observed": 1,
+      "passed": 0,
+      "source": "mbpp",
+      "undetermined": 0,
+      "wording": "B"
+    }
+  ],
+  "interpretation": "Technical calibration only; no tone-effect inference or regression.",
+  "observed": 4,
+  "passed": 0,
+  "row_count": 4,
+  "status": "completed",
+  "task_count": 1,
+  "undetermined": 0,
+  "updated_at": "2026-12-07T01:51:23.585443+00:00",
+  "version": "lfm-local-evaluation-v1.1-timeout"
+}

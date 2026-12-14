@@ -1,0 +1,70 @@
+{
+  "setup_id": "SETUP-0029",
+  "version": "evalplus-scoring-v0.4-full-suite-configured-memory",
+  "frozen_at": "2026-11-03T11:44:43.808743+00:00",
+  "baseline_original_path": "C:\\Users\\kense\\OneDrive\\ドキュメント\\卒論２\\scripts\\80_evaluate_evalplus_code_pressure_probe.py",
+  "baseline_sha256": "ed9894decc54bd32d9fbe5c3a72647d1659530ca73c0eb27fee454f44f126fe3",
+  "prior_v03_manifest_sha256": "199283aec650485124ec75e967f4b014cad330bffca94813e78021c7c8082505",
+  "coordinator_memory_probe_evidence_path": "C:\\Users\\kense\\OneDrive\\ドキュメント\\卒論２\\outputs\\coordination\\next_steps_20261103\\memory_recovery\\memory_probe_evidence.json",
+  "coordinator_memory_probe_evidence_sha256": "b21d396cb9c5e5ca068b2ea4a4239cc880dbb2e94423504c43fbc97a938676ee",
+  "container_memory_choices": [
+    "8g",
+    "12g"
+  ],
+  "container_memory_required": true,
+  "container_memory_implicit_default": null,
+  "root_selected_first_candidate": "8g",
+  "untrusted_process_memory_override_added": false,
+  "artifacts": {
+    "script80_baseline.py": {
+      "sha256": "ed9894decc54bd32d9fbe5c3a72647d1659530ca73c0eb27fee454f44f126fe3",
+      "bytes": 13375
+    },
+    "v03_run_scorer_baseline.py": {
+      "sha256": "2b2a254a1601da36f79ae067c3bc03051956344b89d874c96f5ccf14239c4d9c",
+      "bytes": 16425
+    },
+    "v03_scoring_contract_baseline.py": {
+      "sha256": "63a7ff5edbfd969a9e56de1011d6321f4d357d62921d587a19466dc518d72581",
+      "bytes": 11494
+    },
+    "run_scorer.py": {
+      "sha256": "5fd19039e0fe74d9ed2ee10cd147202fb5476f17bccf8b06e936244ed13b4e5b",
+      "bytes": 16794
+    },
+    "scoring_contract.py": {
+      "sha256": "01645e6b0bc21e00f2e453b156e8cb2a5a1330fe8b618da540c61aa3a3efa064",
+      "bytes": 11673
+    },
+    "test_fixtures.py": {
+      "sha256": "47c1b4c47051855472384bc80813592fdf8cca6c4a4f4714582b17d10412e521",
+      "bytes": 23307
+    },
+    "README.md": {
+      "sha256": "b8e8ee0af9aff27b8f2bfd67b68c1bcb373bebee42f3102df52c9da5da12f18a",
+      "bytes": 5466
+    },
+    "official_source_evidence.json": {
+      "sha256": "52676adb4fd0f6f6b20b7d111458c36b80314c73ec730cf2abb82738d44cf9f0",
+      "bytes": 907
+    },
+    "cache_storage_evidence.json": {
+      "sha256": "0e06b2bc169812687078515fa6fb39511764472c7753d535679e21ed53f2fb39",
+      "bytes": 1866
+    },
+    "v03_to_v04.diff": {
+      "sha256": "20dfac97b9098561b10e590ea46745666ce00a4fb4f577d8ec2e06ccd5f00c89",
+      "bytes": 19282
+    },
+    "script80_to_v04.diff": {
+      "sha256": "2e104dd33cc2fa5fbc55c28730d79d7ff3d86d8441363f148405a7b6e0c52805",
+      "bytes": 14983
+    },
+    "fixture_test_output.txt": {
+      "sha256": "bd70e292d3a47a71e3e978110d34901af54a28d269c37c523b7dcd516b0d28f2",
+      "bytes": 1790
+    }
+  },
+  "scientific_execution_authorized": false,
+  "requires_independent_review": true
+}

@@ -1,0 +1,1 @@
+{"task_id": "HumanEval/105", "completion": "    if not arr:\n        return []\n    sorted_arr = sorted(arr)\n    reversed_arr = sorted_arr[::-1]\n    names = [\"One\", \"Two\", \"Three\", \"Four\", \"Five\", \"Six\", \"Seven\", \"Eight\", \"Nine\"]\n    return [names[int(num)-1] for num in reversed_arr if 1 <= num <= 9]\n"}

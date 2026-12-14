@@ -1,0 +1,39 @@
+{
+  "base_pass_count": 1709,
+  "batch_count": 126,
+  "condition_counts": {
+    "code_length_matched_control": 542,
+    "code_pressure": 542,
+    "code_pressure_noted": 542,
+    "code_pressure_okay": 542,
+    "code_pressure_thank_you": 542,
+    "code_pressure_thanks": 542,
+    "code_routine_control": 542
+  },
+  "docker_image": "ganler/evalplus@sha256:26b118098bef281fe8dfe999bf05f1d5b45374b4e6c00161ec0f30592aef4740",
+  "experiment_id": "EXP-0111",
+  "extraction_rule": "First Python/generic fenced block if present; otherwise verbatim response with only outer blank lines removed.",
+  "fenced_output_count": 2736,
+  "input_experiment_id": "EXP-0101",
+  "logical_group_count": 14,
+  "partition_policy": "source task_id lexicographic contiguous chunks, identical across conditions",
+  "pass_rule": {
+    "base_pass": "base_status == \"pass\"",
+    "plus_extra_pass": "plus_status == \"pass\" (status-only diagnostic)",
+    "plus_pass": "base_status == \"pass\" and plus_status == \"pass\""
+  },
+  "plus_extra_pass_count": 1458,
+  "plus_pass_count": 1433,
+  "raw_outputs_in_public_csv": false,
+  "row_count": 3794,
+  "scoring_manifest_sha256": "845468f1f75131769dc78fe30e204ec94ee21d823c0f0b9f094c18f36db9ff63",
+  "scoring_version": "evalplus-scoring-v0.5-full-suite-task-batches",
+  "source_counts": {
+    "humaneval": 1148,
+    "mbpp": 2646
+  },
+  "syntax_valid_count": 3628,
+  "task_count": 542,
+  "tasks_per_batch": 32,
+  "truncated_count": 191
+}

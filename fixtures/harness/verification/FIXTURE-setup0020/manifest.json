@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "experiment_id": "FIXTURE-setup0020",
+  "fixture_only": true,
+  "created_at": "2026-10-28T08:51:10.572436+00:00",
+  "identity_sha256": "0ac93e8eaa0e732d224e246cc9ed53313749e6d2930b7b03b024f52b905183b3",
+  "identity": {
+    "config": {
+      "backend": "fixture",
+      "dataset": {
+        "expected_conditions": [
+          "fixture_control",
+          "fixture_marker"
+        ]
+      },
+      "description": "Synthetic SOFTWARE test only. Token counts are fabricated; this is not model evidence.",
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 32,
+        "seed": 0
+      },
+      "model": {
+        "context_limit": 256,
+        "device": "none",
+        "dtype": "fixture",
+        "eos_token_ids": [
+          999
+        ],
+        "local_files_only": true,
+        "model_id": "synthetic/replay",
+        "package_versions": {},
+        "revision": "0000000000000000000000000000000000000000",
+        "thinking": "enabled",
+        "tokenizer_id": "synthetic/replay",
+        "tokenizer_revision": "0000000000000000000000000000000000000000",
+        "trust_remote_code": false
+      },
+      "protocol_id": "synthetic-compatibility-v1",
+      "schema_version": 1,
+      "scoring": {
+        "final_region": "think_tags",
+        "kind": "mcq"
+      }
+    },
+    "dataset_sha256": "70ffd33d421bd71b7065ceb161ae202905c7b5ee6de0b123fb464e95928ae28b",
+    "ordered_tasks": [
+      {
+        "prompt_id": "fixture_one_control",
+        "task_content_sha256": "6955a109a73798614d7b43e7bb08b6e95a01eea530edfd86d8ae8194f90b271f"
+      },
+      {
+        "prompt_id": "fixture_one_marker",
+        "task_content_sha256": "f0b163b0308d4350c1bec918b5b541429a5fc9b64a64f1b7137f7a8895465ebe"
+      },
+      {
+        "prompt_id": "fixture_two_control",
+        "task_content_sha256": "2aead886188be17209572d1eb90ee5c2e3fdaa9a936b7565a2233190af948372"
+      },
+      {
+        "prompt_id": "fixture_two_marker",
+        "task_content_sha256": "a2881f87bcc70d6258aac7d1d75c291faa9739aa0426412a52c96a56fa790eb9"
+      }
+    ],
+    "code_sha256": {
+      "research_harness/__init__.py": "4a7c3f69338e3eada0b9ce96816c8e70b1a27c828594ade8b07f70d924b9ae7f",
+      "research_harness/adapters.py": "4aceafc04f47933eeb4c00311ef18cfa976be386bcec80ddcb3f9e005b4bb158",
+      "research_harness/core.py": "373536620b7170a73f7cf533affe2f2e482f66d7d839c1feb6afb83d1ee30045",
+      "research_harness/parsing.py": "ba32979ceeae505fb2b076eaa18c5a2238e0041d805a23194d12bf9c98cf85a0",
+      "research_harness/runner.py": "c0101e7cac59bbca1030d3206b517194dab579cf6a21e8cff0b460f5d4ce0515",
+      "scripts/run_research_harness.py": "5a94eaaeefe027608a1c5c036c243546c28f96103cd717004b87bc0cbf4037a6"
+    },
+    "registration_plan_sha256": null,
+    "fixture_outputs_sha256": "d60476bde07a85325b3465ad098e1b3583a5089e0571db4a98e8f9da5023942f"
+  }
+}

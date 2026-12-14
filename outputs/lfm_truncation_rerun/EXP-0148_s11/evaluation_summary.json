@@ -1,0 +1,82 @@
+{
+  "error": "",
+  "failed": 8,
+  "groups": [
+    {
+      "categories": {
+        "test_failure": 2
+      },
+      "condition": "N",
+      "failed": 2,
+      "n": 2,
+      "observed": 2,
+      "passed": 0,
+      "source": "humaneval",
+      "undetermined": 0,
+      "wording": "B"
+    },
+    {
+      "categories": {
+        "pass": 1,
+        "test_failure": 1
+      },
+      "condition": "P",
+      "failed": 1,
+      "n": 2,
+      "observed": 2,
+      "passed": 1,
+      "source": "humaneval",
+      "undetermined": 0,
+      "wording": "A"
+    },
+    {
+      "categories": {
+        "test_failure": 2
+      },
+      "condition": "P",
+      "failed": 2,
+      "n": 2,
+      "observed": 2,
+      "passed": 0,
+      "source": "humaneval",
+      "undetermined": 0,
+      "wording": "B"
+    },
+    {
+      "categories": {
+        "test_failure": 2
+      },
+      "condition": "R",
+      "failed": 2,
+      "n": 2,
+      "observed": 2,
+      "passed": 0,
+      "source": "humaneval",
+      "undetermined": 0,
+      "wording": "A"
+    },
+    {
+      "categories": {
+        "pass": 1,
+        "test_failure": 1
+      },
+      "condition": "R",
+      "failed": 1,
+      "n": 2,
+      "observed": 2,
+      "passed": 1,
+      "source": "humaneval",
+      "undetermined": 0,
+      "wording": "B"
+    }
+  ],
+  "interpretation": "Technical calibration only; no tone-effect inference or regression.",
+  "observed": 10,
+  "passed": 2,
+  "row_count": 10,
+  "status": "completed",
+  "task_count": 2,
+  "undetermined": 0,
+  "updated_at": "2026-12-07T01:59:25.429286+00:00",
+  "version": "lfm-local-evaluation-v1.1-timeout"
+}

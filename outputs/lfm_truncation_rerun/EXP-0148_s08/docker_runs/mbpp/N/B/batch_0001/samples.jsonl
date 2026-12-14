@@ -1,0 +1,1 @@
+{"task_id": "Mbpp/70", "completion": "def get_equal(tuples_list):\n    if not tuples_list:\n        return True\n    reference_length = len(tuples_list[0])\n    return all(len(tup) == reference_length for tup in tuples_list)\n"}

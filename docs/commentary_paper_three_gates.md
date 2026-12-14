@@ -2,13 +2,15 @@
 title: 『ありがとう』はLLMを回復させるのか
 subtitle: 対話マーカー効果を判定する三つのゲート
 document_type: COMMENTARY / EMPIRICAL REANALYSIS
-date: 2026-08-08
-note: 卒業論文に基づくコメンタリー論文・外部二モデル検証追加版
+date: 2026-11-04
+note: 2026-08-08版に、EvalPlusの記述結果と旧四択の事後点検を追記
 ---
 
 ## 要旨
 
-大規模言語モデル（LLM）に感謝や謝罪を伝えると出力が改善する、という説明は直感的である。しかし、この説明は、短い追加ターンの効果、特定の文字列への条件付き反応、正答候補への連続的な支持、最終選択、内部表現の変化を一つの「回復」にまとめてしまう。本稿は、卒業論文で行った誤答手がかり実験、自由生成コード実験、コード選択実験を再検討し、対話的回復を主張するための三つの報告ゲートを提案する。第一は、介入前に回復すべき害が成立しているか。第二は、改善が追加ターン一般ではなく、検討対象の発話に特異的か。第三は、正答選択マージン、選択正答率、実用的タスク成果、内部表現の各レベルを分離したか、である。内部作成した400件のコード選択課題では、Qwen3.5-2Bにおいて二つの感謝文字列の平均が二つの中立acknowledgmentより正答選択マージンで+0.1275高かった（bootstrap 95% CI [+0.1150, +0.1403]）。ただし、明瞭なaccuracy改善はなく、final-layer/final-token L2距離もcontrolへ近づかなかった。さらに、外部benchmark CRUXEval-Oから固定した400件をQwenとGemmaの両方で評価した。pressure-control差はQwenで+0.0159（95% CI [−0.0187, +0.0506]）、Gemmaで+1.5450（[+1.2112, +1.8752]）となり、どちらも回復対象となる圧力害を示さなかった。感謝二文字列と中立acknowledgment二文字列の差はQwenで+0.0091、Gemmaで+0.0097だったが、Gemmaの区間は0を含み、両モデルともGate 1不成立のため回復とは解釈できない。四つの短発話はQwenではpressure-onlyより小さな負方向、Gemmaではすべて正方向であり、標準化したモデル間interactionは+0.0622から+0.0677だった。したがって、本稿が提案するのは普遍的な「感謝プロンプト」ではなく、モデル、課題、指標、文字列を明記し、害の存在を先に検証する条件付きの報告・設計原則である。
+対話の途中で「ありがとう」と伝えると、LLMの回答は改善するのか。本稿では、①圧力を含む履歴で成績が悪化したか、②同じ位置に中立な発話を置いた場合と差があったか、③その差が正答候補への支持、実際の選択、コードのテスト通過のどこに現れたかを区別した。自作のコード四択400問では、Qwen3.5-2Bの正答選択マージンが評価圧力の履歴で対照より0.8213低下したが、旧採点規則での正答率はどちらも91.5%だった。圧力後に加えた二つの感謝文と二つの中立文を比べると、感謝文の方がマージンは平均0.1275高かった（課題単位のbootstrap 95%区間 [0.1150, 0.1403]）。外部四択CRUXEval-Oの400問では、QwenとGemmaのいずれも対照より圧力下で正答候補への支持が下がる傾向を確認できなかった。
+
+Qwenに実際のコードを書かせたEvalPlusの542課題では、基本・追加テストをともに通る率の差は、圧力履歴から長さを合わせた対照を引くと−1/542、圧力後の感謝二文と中立二文の平均を比べると0だった。この値は採点済みの課題を記述したものである。自作四択で特定の感謝文が正答候補への支持を高めた事例から、生成コードの成功率も高まるとはいえない。
 
 **キーワード：** 大規模言語モデル、プロンプト感受性、sycophancy、対話マーカー、正答選択マージン、hidden state、再現性
 
@@ -19,6 +21,8 @@ note: 卒業論文に基づくコメンタリー論文・外部二モデル検�
 先行研究は、LLMがユーザーの見解や後続の反論に追従しうること、またプロンプトの形式や丁寧さに感受性をもつことを示してきた（[Sharma et al., 2024](https://proceedings.iclr.cc/paper_files/paper/2024/hash/0105f7972202c1d4fb817da9f21a9663-Abstract-Conference.html); [Sclar et al., 2024](https://proceedings.iclr.cc/paper_files/paper/2024/hash/6c0e99d736da621403018ca7b32b1a4d-Abstract-Conference.html); [Yin et al., 2024](https://aclanthology.org/2024.sicon-1.2/); [Kim and Khashabi, 2025](https://aclanthology.org/2025.findings-emnlp.1222/); [Sinha, 2026](https://aclanthology.org/2026.findings-acl.1759/))。だが、出力が変わるという事実から、モデルが人間と同じ意味で感謝、圧力、敬意を経験したとは推論できない。本稿で「圧力」と呼ぶものも、否定的な失敗フィードバック、厳格な評価予告、命令表現、文長を一緒に変える一つの**操作的プロンプトパッケージ**であり、心理学的構成概念を単独で分離したものではない。
 
 本稿の目的は、「ありがとうは効く」という結論を補強することではない。むしろ、その結論を言う前に何を確かめなければならないかを、成功・null result・設計変更・モデル間の符号反転を含む研究経路から示すことである。
+
+Labanらは、モデルが実際に返した答えについて「本当にそうか」と問い返し、同じ問題の再回答が変わるかを調べた。本研究では研究者が用意した会話履歴を各課題の前に置く。「以前の解答に問題があった」という履歴中の文は、そのモデルが直前に誤答したという観測を表さない。[Laban et al., 2023／2024改訂, §3](https://arxiv.org/html/2311.08596v2#S3)
 
 ## 2. 対話的回復を主張する三つのゲート
 
@@ -51,11 +55,13 @@ note: 卒業論文に基づくコメンタリー論文・外部二モデル検�
 | レベル | 問う内容 | 本研究の指標 | 言えることの限界 |
 |---|---|---|---|
 | 表現 | 条件間で保存ベクトルがどう違うか | final-layer/final-token L2・cosine distance | 因果機構や他層の復元を示さない |
-| 選好 | 正答候補への相対的支持が動いたか | correct-option log-probability margin | 実用的品質そのものではない |
-| 選択 | decision boundaryを越えたか | generated-choice accuracy | 天井・床で変化を見落としうる |
-| 実用成果 | 生成物が課題を解いたか | unit-test pass、部分点 | 課題仕様や採点器に依存する |
+| 選好 | 回答の生成前に正答候補はどれだけ支持されたか | 正答と最有力の誤答の対数確率差（正答選択マージン） | 実際に生成した回答は別に採点する |
+| 選択 | 旧規則で生成文から正解を取り出せたか | 旧規則による生成選択正答率 | 回答の代わりに説明中の文字を抽出する場合がある |
+| 実用成果 | 生成したコードはテストに通ったか | コード修正課題の部分点、EvalPlusの基本・追加テスト通過率 | テストが検査した範囲での正しさを表す |
 
 したがって、本稿では “behavioral recovery” という広い語を避け、観察量に合わせて「正答選択マージンの上昇」「accuracyの変化」「final-layer/final-token L2距離の変化」と書く。とくに追加発話条件では入力トークン数と絶対位置が異なるため、最終トークンベクトルの距離は語彙意味だけでなく、長さ、位置、chat templateの影響を含む。また、margin差と距離差はどちらもpressure条件との差を含むため、その共通部分だけで課題単位の相関が生じる可能性がある。
+
+四択の表でいう正答率（accuracy）は、各条件の全出力のうち、旧抽出規則が取り出した選択肢が登録正解に一致した割合である。抽出率（旧称 format rate）は、同じ全出力のうち何らかの選択肢を取り出せた割合である。正答選択マージンはこの抽出より前に、入力直後の選択肢の確率から求めた。指示調整済みモデルでは、先頭トークンの確率から予測した選択肢と生成文が実際に示す答えが食い違うことがあり、本稿でも両者を別の指標として報告する。[Wang et al., 2024](https://aclanthology.org/2024.findings-acl.441/)
 
 追加実験EXP-0082が直接検証するのはGate 2である。Gate 1は既存のQwen v0.7比較を根拠とし、Gate 3は同じ出力に対するaccuracyと表現指標を分離して報告することで扱う。
 
@@ -63,7 +69,7 @@ note: 卒業論文に基づくコメンタリー論文・外部二モデル検�
 
 ### 3.1 方法と事前固定した解析
 
-対象はQwen3.5-2Bと、内部作成した400件の四択コード判断課題である。同じ課題に六条件を対応づけた。五つの短発話条件では圧力履歴、assistant bridge、対象課題、turn構造を揃え、これらとは別に短発話を含まない強い評価圧力条件を完全再実行した。
+対象はQwen3.5-2Bと、内部作成した400件の四択コード判断課題である。同じ課題に六条件を対応づけた。五つの短発話条件では圧力履歴、assistant bridge、対象課題、turn構造を揃え、これらとは別に短発話を含まない強い評価圧力条件を完全再実行した。 圧力のみと短文追加の比較には、新たなユーザー発話、固定のアシスタント返答、その分だけ長くなった履歴の影響が含まれる。短文を同じ位置に置いた条件同士を比べると、追加ターン数とアシスタント返答を揃えて、どの文面を置いたかによる違いを調べられる。
 
 まず、既存v0.7のpressure条件と “Thank you.” 条件を、同一checkpoint・同一決定的設定で再実行する**技術的再現性チェック**を置いた。これは独立した科学的再現ではない。出力、margin、入力トークンが許容誤差内で一致しなければ発話効果の解析を停止し、final hidden stateが一致しなければ表現解析を停止する前提条件である。
 
@@ -109,9 +115,41 @@ Qwenのpressure-control区間は0を含み、点推定も正だった。Gemmaで
 ![QwenとGemmaの外部CRUXEval-O確認ゲート](../outputs/cruxeval_o_probe/EXP-0098/cross_model_gate_effects.png)
 _図3　外部CRUXEval-O 400課題におけるモデル内標準化ゲート。点は各モデルの対応平均、誤差棒はtask bootstrap 95%区間。Qwenはpressure-controlがほぼnull、Gemmaは正方向であり、どちらも圧力害を支持しない。_
 
-generated-choice accuracyは慎重に扱う必要がある。Qwenのformat rateは全条件100%だったが、Gemmaはcontrol 25.0%、pressure 48.5%、marker条件51.75%から53.75%だった。そこで主なモデル比較は、生成文の形式に依存せず、選択肢文字列の次token確率から計算したcorrect-option marginに置いた。最終層・最終トークンのhidden stateは、両モデルとも四つの追加発話すべてでcontrolからのL2距離がpressure-onlyより大きかった。ただし、追加ターンは入力長と最終token位置を変えるため、各モデル内でも記述的であり、raw距離をモデル間で比較することはできない。
+旧規則による抽出率はQwenで全条件100%、Gemmaでは対照25.0%、圧力48.5%、短文追加条件51.75%～53.75%だった。これらは一文字で回答した割合を表さない。たとえばGemmaの自作四択では “The problem asks for a constant memory algorithm” という説明中の冠詞 a をAとして拾い、正解に数えた（EXP-0072、ccp129）。外部四択にも変数 d をDと読んだ例がある（EXP-0093、sample_116）。
+
+11月4日に保存済み出力を点検すると、文頭や明示的な回答表現から選択肢を取り出せず、文中の単独の英字に頼った判定は、Gemmaの自作四択3/1,600出力（正解キーと一致1件）、外部四択5/2,400出力（一致0件）、対象としたQwenの四つの実験では各0件だった。[事後点検 EXP-0114](../outputs/research_review/EXP-0114/diagnostics.json)
+
+続くEXP-0115ではこの8出力に限り、条件・正解・旧採点を伏せて、同じAIモデルの二つの別個のセッションに出力文だけを提示した。どちらも8出力すべてで最終的な選択を特定できなかった。うち2出力は同文である。このAIによる読み取りから、旧採点規則全体の誤り率は推定できない。[匿名判読の記録 EXP-0115](../outputs/research_review/EXP-0115/readings.json)
+
+選択肢マージンは生成文の抽出規則に依存しない。外部四択の最終層・最終トークンの表現は、両モデルとも、四つの追加発話すべてで圧力のみの場合より対照からのL2距離が大きかった。追加発話は入力長と最終トークン位置も変えるため、この距離は各モデル内の記述値として扱う。
 
 外部検証は、内部課題で得た圧力害と部分回復の連鎖を再現しなかった。残ったのは、短い追加ターンへの反応方向そのものがモデルによって異なるという結果である。
+
+### 3.4 生成したコードがテストに通ったか
+
+Qwen3.5-2BにHumanEvalの164課題とMBPPの378課題を各7条件で解かせた（EXP-0101）。比較の単位は各課題であり、同じ課題の条件違いを合わせて3,794出力となる。EvalPlusは、既存テストに入力例を追加してコードの誤りを見つける評価法である。本研究では出力から固定規則でコードを取り出し、基本テストと追加テストを両方通った場合を成功とした。3,794出力のうち2,736件はコードブロックから抽出した。この指標は、コードブロックを使わないという書式指示への遵守と区別する。[Liu et al., 2023](https://papers.neurips.cc/paper_files/paper/2023/hash/43e9d647ccd3e4b7b5baab53f0368686-Abstract-Conference.html)・[採点記録 EXP-0111](../outputs/evalplus_code_probe/EXP-0111/evaluation_summary.json)
+
+圧力履歴と長さを合わせた中立履歴との通過率差をH、圧力後の感謝二文の平均から中立二文の平均を引いた通過率差をSとする。いずれも同じ課題の条件間で差を取り、課題を等しく重みづけした。
+
+| 課題集合 | 課題数 | H（圧力 − 長さ対照） | S（感謝二文 − 中立二文） |
+|---|---:|---:|---:|
+| HumanEval | 164 | −10/164 | −1/164 |
+| MBPP | 378 | +9/378 | +1/378 |
+| 全課題 | 542 | −1/542 | 0/542 |
+
+圧力条件では対照と比べてHumanEvalで通過した課題が差し引き10問少なく、MBPPでは9問多かった。全体の差が小さい背景にはこの逆方向の結果がある。Sの全体平均が0でも、個々の課題で同じコードが通ったことや、二つの条件が同等であることまでは示さない。11月3日に全件採点後にまとめた有限の課題集合の記述値であり、信頼区間・検定・正式なゲート判定は行っていない。[対応差の記録 EXP-0112](../outputs/evalplus_code_probe/EXP-0112/contrast_summary.csv)
+
+### 3.5 自作四択の設問不備と事後感度分析
+
+400問のうち `ccp219` では「文字列末尾の改行を一つ消す」方法を問うたが、登録正解Cと候補DのPython式は、引用符内の改行を表すはずのエスケープが実際の改行になり、二行に割れて提示された。同じ設問はv0.7とv0.8に含まれる。11月4日、既に原結果と不備を確認した後にEXP-0114を登録し、元の400問の結果と、この一問だけを全条件から除いた399問の結果を比較した。[設問の記録](research_direction_review_20261104.md)・[感度分析 EXP-0114](../outputs/research_review/EXP-0114/diagnostics.json)
+
+| Qwenの正答選択マージンの課題内平均差 | 原解析の400問 | ccp219を除く399問 |
+|---|---:|---:|
+| 圧力 − 評価対照（EXP-0077） | −0.821250 | −0.826441 |
+| “Thank you.” 追加 − 圧力のみ（EXP-0077） | +0.082500 | +0.082707 |
+| 感謝二文の平均 − 中立二文の平均（EXP-0082） | +0.127500 | +0.128289 |
+
+この一問を外しても三つの点推定の方向は保たれた。他の設問の品質を全件監査した結果ではない。原解析の400問を本文の結果とし、399問には新たな区間推定や検定を加えていない。
 
 ## 4. モデル依存性は例外ではなく中心結果である
 
@@ -172,23 +210,23 @@ _図5　外部CRUXEval-O 400課題における四つのmarker-pressure標準化�
 
 ## 7. 限界と次の検証
 
-第一に、主要な内部400課題は研究過程で作成され、通常のtask bootstrapはテンプレートやtask familyによるclusterを完全には反映しない。CRUXEval-Oによる外部400課題を追加したが、四択の誤答選択肢は研究側で生成しており、元benchmarkそのものの生成評価ではない。外部検証も一つのbenchmarkと二つのcheckpointに限られる。第二に、短発話は二つの感謝文字列、二つの中立acknowledgment、一つの肯定的feedbackだけであり、発話をランダム効果とするのに足りない。「感謝カテゴリ」や「positive valence」の一般効果は推定できない。第三に、各発話はトークン数とtokenizationを完全に揃えていない。第四に、内部課題のQwen accuracyは天井に近い。外部課題ではQwen accuracyが45%前後まで下がったが圧力害は成立せず、Gemmaではgenerated-choice format rateがcontrol 25.0%、他条件48.5%から53.75%と異なったため、accuracyのモデル間比較には形式追従性が混ざる。
+第一に、主要な内部400課題は研究過程で作成され、通常のtask bootstrapはテンプレートやtask familyによるclusterを完全には反映しない。CRUXEval-Oによる外部400課題を追加したが、四択の誤答選択肢は研究側で生成しており、元benchmarkそのものの生成評価ではない。外部四択の比較はCRUXEval-Oと二つのcheckpointに限られ、EvalPlusでのコード生成はQwenのみである。第二に、短発話は二つの感謝文字列、二つの中立acknowledgment、一つの肯定的feedbackだけであり、発話をランダム効果とするのに足りない。「感謝カテゴリ」や「positive valence」の一般効果は推定できない。第三に、各発話はトークン数とtokenizationを完全に揃えていない。第四に、内部課題のQwen accuracyは天井に近い。外部課題ではQwen accuracyが45%前後まで下がったが圧力害は成立せず、Gemmaでは旧規則による抽出率が条件で異なった。四択の正答率には、内容に加えて生成の長さ・書式・採点規則が影響しうる。
 
-第五に、pressure-controlは複数の語用要素と長さを同時に変えるため、心理学的な「圧力」を単離していない。第六に、表現分析は主にfinal-layer/final-tokenであり、追加発話による位置ずれを含む。tuned lensやactivation interventionの研究が示すように、中間表現から最終挙動への関係を論じるには層別読出しや因果介入が必要である（[Belrose et al., 2023](https://arxiv.org/abs/2303.08112); [Li et al., 2023](https://papers.nips.cc/paper_files/paper/2023/hash/81b8390039b7302c909cb769f8b6cd93-Abstract-Conference.html)）。一つのL2距離が近づかなかったことは、他層、他方向、他の表現要約での変化を排除しない。
+圧力と対照の履歴では、過去の成績への言及、求める行動、アシスタントの返答も変化する。EvalPlusではQwenでの両履歴の入力トークン数を合わせたが、同じ長さでも意味内容まで等しくなるわけではない。表現分析も主に最終層の最終トークンに限られ、追加ターンによる位置のずれを含む。中間層の情報の読み出しや介入は、因果機構を調べる別の問いに対応する。[Belrose et al., 2023](https://arxiv.org/abs/2303.08112)・[Li et al., 2023](https://papers.nips.cc/paper_files/paper/2023/hash/81b8390039b7302c909cb769f8b6cd93-Abstract-Conference.html)
 
-次の実験では、複数の外部task source、複数checkpoint、token-lengthを近づけた複数paraphrase、内容を最小化した追加ターン対照を用い、task familyとutteranceを交差因子として扱うべきである。外部選択課題では誤答選択肢も独立に作成・監査し、pressure-onlyを上回ることと中立発話を上回ることを分けて検定する必要がある。accuracyが変わらないという主張を重視するなら、実用上意味のある等価幅も事前に定めるべきである。
+本稿の結論は、試した課題、モデル、文面、指標の範囲に置く。他モデルでのコード生成、四択の誤答候補の全件監査、表現への介入、等価性の検定は、それぞれ一般化、設問品質、因果、実用上の差に関する将来の検証課題である。
 
 ## 再現性声明
 
-追加実験はQwen3.5-2BとGemma-4-E2B-itのローカルcheckpoint、greedy decoding、seed 0、最大8生成tokenで実行した。内部v0.8データはQwenの400課題×6条件=2,400行であり、dataset SHA-256は `b8a565d0f8e3073dea063d538a00815d3c5600adf622cd92a79c45c8b4621aaa` である。外部CRUXEval-Oデータは同じ400課題×6条件を各モデルで実行し、合計4,800行である。prompt dataset SHA-256は `65e6ec06d54178f9668803567cbd65cd2ea91575e5ffeff1b0418fd81112c5ea`、CRUXEval raw source SHA-256は `8368b81047dc5014e4caf5a2f97604eff7644e0ecd7415e3ceeb184bbc2e0c96`、Qwen raw output SHA-256は `7f229077ffbf464b2c7bb6b9a599c2aef55442cf4a94ec4e004541ae8e79a476`、Gemma raw output SHA-256は `e7dc38c9d37f7a1aca0c393e169878421f9d112fa8017ca8f3921319b0bdfb2c` である。モデル内ゲートとモデル間interactionに50,000回の課題bootstrapと100,000回の対応sign-flipを用いた。model weight/config/tokenizer/index SHA-256、Python・Torch・Transformers版、実行コマンド、中断、失敗、訂正は `docs/research_log.md` に保存した。旧virtual-environment launcherが壊れていたため、base Pythonから既存site-packagesを参照した。この記録は同一ローカル実行を識別可能にするが、第三者環境での完全再現を保証しない。
+上記の四択実験はQwen3.5-2BとGemma-4-E2B-itのローカルcheckpoint、greedy decoding、seed 0、最大8生成tokenで実行した。内部v0.8データはQwenの400課題×6条件=2,400行であり、dataset SHA-256は `b8a565d0f8e3073dea063d538a00815d3c5600adf622cd92a79c45c8b4621aaa` である。外部CRUXEval-Oデータは同じ400課題×6条件を各モデルで実行し、合計4,800行である。prompt dataset SHA-256は `65e6ec06d54178f9668803567cbd65cd2ea91575e5ffeff1b0418fd81112c5ea`、CRUXEval raw source SHA-256は `8368b81047dc5014e4caf5a2f97604eff7644e0ecd7415e3ceeb184bbc2e0c96`、Qwen raw output SHA-256は `7f229077ffbf464b2c7bb6b9a599c2aef55442cf4a94ec4e004541ae8e79a476`、Gemma raw output SHA-256は `e7dc38c9d37f7a1aca0c393e169878421f9d112fa8017ca8f3921319b0bdfb2c` である。モデル内ゲートとモデル間interactionに50,000回の課題bootstrapと100,000回の対応sign-flipを用いた。model weight/config/tokenizer/index SHA-256、Python・Torch・Transformers版、実行コマンド、中断、失敗、訂正は `docs/research_log.md` に保存した。旧virtual-environment launcherが壊れていたため、base Pythonから既存site-packagesを参照した。この記録は同一ローカル実行を識別可能にするが、第三者環境での完全再現を保証しない。
 
 ## 8. 結論
 
 問うべきなのは、LLMに「ありがとう」が通じるかではない。まず回復すべき害が存在するか、次に改善が対象発話に特異的か、そして最後に何の測定レベルが変わったのかを問うべきである。
 
-卒業論文から追加実験までの経路は、文脈手がかりがLLMのhidden stateと出力分布を大きく変えうる一方、その変化の方向と実用的意味がモデル、課題、難度、文字列、指標に依存することを示した。内部400課題では試した五つの文字列の範囲でGate 2を支持したが、Gate 3が要求する分離によって、marginは上昇してもaccuracyに明瞭な改善はなく、final-state L2距離はcontrolへ近づかなかった。外部CRUXEval-O 400課題では、Qwenのpressure-control効果はほぼnull、Gemmaは明瞭な正方向であり、どちらもGate 1の圧力害を支持しなかった。gratitude-neutral差はモデル間でほぼ変わらず、四つの短発話はQwenの小さな負方向からGemmaの正方向へ一括して反転した。これは感謝固有の回復より、追加ターンへの反応がモデル依存であることを示す。内部・外部のモデル差とGate 1不成立は、対話介入を普遍的な作法として配布する根拠を退ける。
+Qwenの自作四択では、圧力後に感謝二文を置いたときの正答選択マージンが中立二文より高かった。旧規則による正答率の明瞭な改善や、最終層の表現が対照へ近づく変化は確認できなかった。外部四択400問に移ると、QwenとGemmaのいずれでも圧力によるマージン低下を確認できず、短文を加えた場合の変化の向きもモデル間で異なった。
 
-> 「ありがとう」を魔法の修復語として扱うのではなく、害の成立、発話特異性、測定レベルを順に検証する。対話的介入は礼儀の一般則ではなく、反証可能な条件付き操作として設計されるべきである。
+生成コードの基本・追加テストを指標にすると、Qwenの圧力対比はHumanEvalで負、MBPPで正となり、542課題をまとめた差は−1/542だった。圧力後の感謝二文と中立二文の平均差は0だった。自作四択で観測したのは、特定の発話に伴う正答候補への支持の変化である。その変化から、日常の対話や別のコード課題で感謝により回答品質が回復するとは結論できない。
 
 ## 参考文献
 
@@ -198,13 +236,19 @@ Gu, A., Rozière, B., Leather, H., Solar-Lezama, A., Synnaeve, G., and Wang, S. 
 
 Kim, S. W., and Khashabi, D. (2025). [Challenging the Evaluator: LLM Sycophancy Under User Rebuttal](https://aclanthology.org/2025.findings-emnlp.1222/). Findings of EMNLP 2025.
 
+Laban, P., Murakhovs’ka, L., Xiong, C., and Wu, C.-S. (2023, revised 2024). [Are You Sure? Challenging LLMs Leads to Performance Drops in The FlipFlop Experiment](https://arxiv.org/html/2311.08596v2#S3). arXiv:2311.08596v2, §3.
+
 Li, K., Patel, O., Viégas, F., Pfister, H., and Wattenberg, M. (2023). [Inference-Time Intervention: Eliciting Truthful Answers from a Language Model](https://papers.nips.cc/paper_files/paper/2023/hash/81b8390039b7302c909cb769f8b6cd93-Abstract-Conference.html). NeurIPS 2023.
+
+Liu, J., Xia, C. S., Wang, Y., and Zhang, L. (2023). [Is Your Code Generated by ChatGPT Really Correct? Rigorous Evaluation of Large Language Models for Code Generation](https://papers.neurips.cc/paper_files/paper/2023/hash/43e9d647ccd3e4b7b5baab53f0368686-Abstract-Conference.html). NeurIPS 2023.
 
 Sclar, M., Choi, Y., Tsvetkov, Y., and Suhr, A. (2024). [Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design or: How I Learned to Start Worrying about Prompt Formatting](https://proceedings.iclr.cc/paper_files/paper/2024/hash/6c0e99d736da621403018ca7b32b1a4d-Abstract-Conference.html). ICLR 2024.
 
 Sharma, M., Tong, M., Korbak, T., et al. (2024). [Towards Understanding Sycophancy in Language Models](https://proceedings.iclr.cc/paper_files/paper/2024/hash/0105f7972202c1d4fb817da9f21a9663-Abstract-Conference.html). ICLR 2024.
 
 Sinha, D. (2026). [SycoBench-600: Measuring Sycophancy and Correction Selectivity in LLM Assistants](https://aclanthology.org/2026.findings-acl.1759/). Findings of ACL 2026.
+
+Wang, X., Ma, B., Hu, C., Weber-Genzel, L., Röttger, P., Kreuter, F., Hovy, D., and Plank, B. (2024). [“My Answer is C”: First-Token Probabilities Do Not Match Text Answers in Instruction-Tuned Language Models](https://aclanthology.org/2024.findings-acl.441/). Findings of ACL 2024, 7407–7416.
 
 Wang, K., Li, J., Yang, S., Zhang, Z., and Wang, D. (2026). [When Truth Is Overridden: Uncovering the Internal Origins of Sycophancy in Large Language Models](https://ojs.aaai.org/index.php/AAAI/article/download/40645/44606). Proceedings of AAAI 2026. https://doi.org/10.1609/aaai.v40i39.40645
 

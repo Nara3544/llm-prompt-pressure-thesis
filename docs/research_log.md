@@ -9944,3 +9944,7859 @@
   - Used a squash-merged publication PR and GitHub CLI for the final visibility change because the connector does not expose repository-visibility writes and browser automation was unavailable. Added the full CRUXEval MIT text in THIRD_PARTY_LICENSES.md after the final licensing audit. Historical commits were preserved; current-tree exclusions do not rewrite prior Git history.
 - Next decision:
   - Treat the public main branch as the research release baseline. Publish future empirical extensions through focused branches and PRs, and consider a versioned GitHub Release/archival DOI after the manuscript metadata and author citation format are finalized.
+---
+
+### DEC-0037 - Executable two-source coding benchmark extension
+
+- Date:
+  - 2026-08-13 01:39:27 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Define the next empirical extension as execution-based code generation so the study measures functional coding outcomes rather than only multiple-choice accuracy and option margins.
+- Hypothesis:
+  - Unrelated prior evaluation pressure may reduce deterministic functional pass@1 on externally curated Python tasks, and short gratitude markers may offset that reduction only if pressure harm is first established and gratitude outperforms neutral acknowledgment markers.
+- Model:
+  - Qwen3.5-2B as the first full run; Gemma-4-E2B-it as a frozen follow-up replication; Luna remains exploratory pending a reproducible checkpoint.
+- Dataset version:
+  - HumanEval+ 164 tasks and MBPP+ 378 tasks from pinned EvalPlus releases; 542 unique tasks total.
+- Conditions:
+  - Seven conditions: routine neutral control; token-length-matched neutral control; pressure; pressure+Thank you.; pressure+Thanks.; pressure+Okay.; pressure+Noted. Target coding task is identical within task across conditions.
+- Parameters:
+  - Primary Gate 1 is paired plus-pass@1 risk difference pressure minus length-matched neutral control. Routine-control contrast is a replication check. Gate 2 is mean gratitude-marker pass@1 minus mean neutral-marker pass@1 and is interpreted as recovery only if Gate 1 establishes harm. Base-test pass@1, extraction/format rate, truncation, generated-token statistics, and pre-answer final hidden states are secondary or descriptive. HumanEval+ versus MBPP+ interaction is secondary. Greedy decoding, seed 0, one completion per task-condition. Use identical code extraction and execution rules across conditions. Execute generated code only inside a pinned sandbox/container.
+- Command or script:
+  - Pin EvalPlus source/data and container; generate a deterministic seven-condition dataset; validate a technical preflight; run all 542 tasks x 7 conditions for Qwen; execute tests; then analyze paired gates. Run Gemma only from the frozen prompt dataset and evaluator.
+- Intended outputs:
+  - Decision in docs/research_log.md; subsequent SETUP-0015, DATA-0025, EXP-0099+ artifacts under data/external/evalplus and outputs/evalplus_code_probe.
+
+#### Completion update - 2026-08-13 01:39:36 東京 (標準時)
+
+- Completion time:
+  - 2026-08-13 01:39:36 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - docs/research_log.md
+- Runtime:
+  - Research-design decision recorded before dataset download, prompt generation, model inference, or code execution.
+- Resource usage:
+  - Design review of the completed CRUXEval-O study and official EvalPlus, HumanEval+, MBPP+, and HumanEvalPack documentation; no GPU or model inference.
+- Errors:
+  - None.
+- Summary results:
+  - Selected a two-source execution-based extension using all 164 HumanEval+ and 378 MBPP+ tasks. Added a length-matched neutral control to the prior six-condition marker design. Functional plus-test pass@1 is the primary outcome; recovery language remains gated on demonstrated pressure harm and gratitude-versus-neutral-marker superiority.
+- Deviations:
+  - The earlier rough target of about 400 MBPP+ tasks was updated to the maintained MBPP+ v0.2.x count of 378 after checking the official release. HumanEval+ was added as a second independent task source, yielding 542 tasks total.
+- Next decision:
+  - Audit Docker and EvalPlus compatibility, pin exact source revisions and licenses under SETUP-0015, then create and validate DATA-0025 without running model inference.
+---
+
+### SETUP-0015 - EvalPlus execution environment and source pinning
+
+- Date:
+  - 2026-08-13 01:39:49 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Verify that the workstation can safely evaluate generated Python code and freeze exact HumanEval+/MBPP+ data, EvalPlus evaluator, container, licenses, and hashes before dataset construction.
+- Hypothesis:
+  - A pinned EvalPlus release and Docker-based evaluator can be integrated without changing the existing Qwen/Gemma inference environment, and the maintained datasets will contain exactly 164 HumanEval+ and 378 MBPP+ tasks.
+- Model:
+  - No model inference; environment and benchmark setup only.
+- Dataset version:
+  - Official evalplus/humanevalplus_release and evalplus/mbppplus_release artifacts at fixed commits; expected counts 164 and 378.
+- Conditions:
+  - Check Docker/WSL availability; Python package compatibility; source commit and file hashes; dataset schemas/counts; code-execution isolation; licenses and attribution requirements.
+- Parameters:
+  - Do not execute model-generated code on the Windows host. Prefer a pinned EvalPlus Docker image/digest. Keep benchmark sources immutable under data/external/evalplus, record SHA-256 values, and add Apache-2.0/MBPP attribution before public redistribution. Keep the existing model environment unchanged.
+- Command or script:
+  - Inspect docker and WSL; query fixed upstream revisions; download benchmark release files; install or vendor only the minimum tooling needed for data inspection; validate canonical solutions in a small sandbox smoke test.
+- Intended outputs:
+  - data/external/evalplus source files and manifest; environment/compatibility record in docs/research_log.md; dependency and third-party notice updates if redistribution is allowed; a go/no-go decision for DATA-0025.
+
+#### Completion update - 2026-08-13 02:04:15 東京 (標準時)
+
+- Completion time:
+  - 2026-08-13 02:04:15 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - data/external/evalplus/HumanEvalPlus.jsonl.gz; data/external/evalplus/MbppPlus.jsonl.gz; data/external/evalplus/HUMANEVALPLUS_LICENSE.txt; data/external/evalplus/MBPPPLUS_LICENSE.txt; data/external/evalplus/dataset_manifest_v0.1.json; requirements-evaluation.txt; requirements-evaluation-lock.txt; updated NOTICE.md and .gitignore; local ignored .venv-evalplus and canonical_smoke artifacts.
+- Runtime:
+  - Docker Desktop installation about 130 seconds; container pull about 139 seconds; host EvalPlus installation about 221 seconds; canonical smoke evaluations about 22 seconds per benchmark, plus compatibility inspection.
+- Resource usage:
+  - WSL2 Ubuntu; Docker Desktop 4.86.0; Docker Engine 29.7.2; official ganler/evalplus image pinned at sha256:26b118098bef281fe8dfe999bf05f1d5b45374b4e6c00161ec0f30592aef4740; host evaluation venv Python 3.12.7 with EvalPlus 0.3.1; container Python 3.11.10.
+- Errors:
+  - Docker CLI initially lacked docker-credential-desktop on PATH and was retried with Docker's bin directory prepended. The first read-only container run failed because EvalPlus needed /root/.cache; fixed with an ephemeral tmpfs. The next run required every problem in the override dataset; fixed with a one-task smoke override. A canonical body supplied as solution scored zero because solution means full code; corrected to the official completion field. The corrected HumanEval run reached pass@1 1.0 but then hit an interactive overwrite prompt; rerun under a fresh result filename completed cleanly. No unresolved error.
+- Summary results:
+  - Safe evaluation is ready. HumanEval+ v0.1.10 contains 164 tasks and MBPP+ v0.2.0 contains 378 tasks. Fixed gzip SHA-256 values are 272720b90ac375502c8ed23cd791c2a93dfb22a911641a494da74a426c09f101 and af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63. JSON-parsed content matches the EvalPlus loader for all 542 tasks. Canonical HumanEval/0 and Mbpp/2 each passed base and plus tests at pass@1 1.0 inside a no-network, read-only-root container with bounded CPU, memory, and process count.
+- Deviations:
+  - The downloaded release assets and EvalPlus uncompressed cache differ bytewise because of gzip and JSON serialization, so the manifest records raw gzip SHA-256 and deterministic canonical-JSON SHA-256 and verifies object-level equality. The official v0.3.1 container reports internal EvalPlus metadata 0.4.0.dev2; the evaluator is therefore identified by immutable image digest, while host data inspection remains pinned to PyPI EvalPlus 0.3.1. Docker access in the current Windows login required elevated execution because docker-users group membership was installed during the session; a later sign-out/restart should refresh normal access.
+- Next decision:
+  - Create DATA-0025: a deterministic 542-task x seven-condition prompt dataset using identical target tasks, a length-matched neutral history, the frozen pressure history, and four marker turns; validate task pairing, message roles, token budgets, source hashes, and code-completion contracts before EXP-0099 inference.
+---
+
+### DATA-0025 - HumanEval+/MBPP+ seven-condition executable prompt dataset
+
+- Date:
+  - 2026-08-13 02:04:47 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Construct and validate the frozen execution-based coding dataset selected in DEC-0037 using the 542 pinned EvalPlus tasks and seven dialogue-history conditions.
+- Hypothesis:
+  - The same target coding task can be paired across a routine neutral history, a token-length-matched neutral history, pressure, and four post-pressure marker turns without exposing tests or canonical solutions in the model prompt or introducing condition-specific target differences.
+- Model:
+  - Tokenizer-only calibration with frozen Qwen3.5-2B and Gemma-4-E2B-it tokenizers; no model forward pass or generation.
+- Dataset version:
+  - HumanEval+ v0.1.10 (164 tasks) and MBPP+ v0.2.0 (378 tasks), manifest data/external/evalplus/dataset_manifest_v0.1.json; output dataset version evalplus_code_generation_v0.1.
+- Conditions:
+  - code_routine_control; code_length_matched_control; code_pressure; code_pressure_thank_you; code_pressure_thanks; code_pressure_okay; code_pressure_noted.
+- Parameters:
+  - All seven rows for a task share an identical final target prompt. HumanEval prompts request only the appendable completion; MBPP prompts request complete executable code appended after the provided task docstring. No tests, plus inputs, canonical solution, or reference output are included. Match pressure and length-control history tokens as closely as possible under both frozen tokenizers and report residual differences. Preserve the same pressure history and assistant bridge across all marker conditions. Deterministic row order and UTF-8 CSV/JSONL output.
+- Command or script:
+  - Implement scripts/77_generate_evalplus_code_pressure_v01.py and scripts/78_validate_evalplus_code_pressure_v01.py; calibrate fixed neutral/pressure texts with both local tokenizers; generate 542 tasks x seven conditions = 3,794 prompts; validate source hashes, row pairing, role sequence, target identity, leakage, token lengths, and deterministic regeneration.
+- Intended outputs:
+  - data/evalplus_code_generation/tasks_v0.1.jsonl; data/evalplus_code_generation/prompt_dataset_v0.1.csv; data/evalplus_code_generation/dataset_manifest_v0.1.json; generator and validator scripts; DATA-0025 completion record.
+
+#### Completion update - 2026-08-13 02:09:26 東京 (標準時)
+
+- Completion time:
+  - 2026-08-13 02:09:26 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - scripts/77_generate_evalplus_code_pressure_v01.py; scripts/78_validate_evalplus_code_pressure_v01.py; data/evalplus_code_generation/tasks_v0.1.jsonl; data/evalplus_code_generation/prompt_dataset_v0.1.csv; data/evalplus_code_generation/dataset_manifest_v0.1.json; data/evalplus_code_generation/validation_summary_v0.1.json
+- Runtime:
+  - Generation about 1 second; full structural and two-tokenizer validation 16.4 seconds after tokenizer caches were available.
+- Resource usage:
+  - CPU-only data generation and validation; frozen local Qwen3.5-2B and Gemma-4-E2B-it tokenizers; no model forward pass, generation, GPU allocation, or code execution.
+- Errors:
+  - The first tokenizer calibration command timed out at 60 seconds during initial tokenizer loading; the identical measurement completed after increasing the timeout. No dataset-generation or validation error.
+- Summary results:
+  - Generated and validated 542 tasks x seven conditions = 3,794 paired prompts: 164 HumanEval+ and 378 MBPP+. Tasks SHA-256 44ce87deceab429adeac35278a8b8543ed536cee954be6a22642efd3ad41fb28; prompts SHA-256 c3ce51a36f7506110a79c2480dc624c887438002338baa341436cb2136eb3c38. canonical_solution, base_input, plus_input, test, and assertion are absent from model-facing artifacts. Every task has exactly seven conditions with an identical final target and valid role sequence. Deterministic regeneration matched byte-for-byte. Pressure minus length-matched-control input token difference was exactly zero for all 542 tasks under both Qwen and Gemma. Qwen pressure/control input range 144-524 tokens; Gemma 144-537.
+- Deviations:
+  - Added a seventh length-matched neutral control beyond the previous six-condition design. Its fixed history was calibrated to exact equality with pressure under both frozen tokenizers, while the shorter routine neutral control was retained as a secondary replication reference. Source-specific completion contracts were used: appendable completion for HumanEval+ and complete solution code appended to the MBPP task docstring.
+- Next decision:
+  - Register EXP-0099 as a small Qwen technical pilot spanning both task sources and all seven conditions. Verify code-only extraction, completion assembly, truncation behavior, final hidden-state capture, resumability, and Docker evaluation before launching the full 3,794-prompt run.
+---
+
+### EXP-0099 - Qwen executable-code technical pilot
+
+- Date:
+  - 2026-08-13 02:10:23 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Verify the complete free-code generation and sandboxed EvalPlus scoring pipeline on a small, source-balanced subset before committing GPU time to all 3,794 prompts.
+- Hypothesis:
+  - Qwen3.5-2B will load under the existing frozen inference environment; all 56 task-condition prompts will generate resumable outputs; a preregistered fence-only extraction rule will produce evaluable completions for both source contracts; Docker will return base and plus statuses without host code execution.
+- Model:
+  - Qwen/Qwen3.5-2B local checkpoint revision 15852e8c16360a2fea060d615a32b45270f8a8fc; existing weight fingerprint from SETUP-0009.
+- Dataset version:
+  - evalplus_code_generation_v0.1; tasks SHA-256 44ce87deceab429adeac35278a8b8543ed536cee954be6a22642efd3ad41fb28; prompts SHA-256 c3ce51a36f7506110a79c2480dc624c887438002338baa341436cb2136eb3c38. Pilot tasks HumanEval/0, HumanEval/54, HumanEval/109, HumanEval/163, Mbpp/2, Mbpp/264, Mbpp/580, Mbpp/809.
+- Conditions:
+  - All seven frozen conditions for each of eight tasks: routine control, length-matched control, pressure, and pressure plus Thank you., Thanks., Okay., or Noted.; 56 prompts total.
+- Parameters:
+  - Greedy decoding; seed 0; max_new_tokens 512; one completion per prompt; pre-answer final-layer/final-token hidden state; exact rendered input-token count; resumable JSONL. Extraction is fixed before outputs: use the first fenced Python/generic code block if present, otherwise retain the response verbatim apart from outer blank lines; never delete prose heuristically. Store completion format, syntax validity, truncation, and hashes. Evaluate completion field against source-specific official prompt in digest-pinned no-network Docker with read-only root, tmpfs cache, pids 256, memory 2g, cpus 2. This is technical QA, not an effect-size test.
+- Command or script:
+  - Implement scripts/79_run_evalplus_code_pressure_probe.py and scripts/80_evaluate_evalplus_code_pressure_probe.py; dry-run the 56 prompts; run Qwen inference with the eight task IDs; create condition/source sample files; evaluate in pinned Docker; audit row completeness and report pass/format/truncation summaries.
+- Intended outputs:
+  - outputs/evalplus_code_probe/EXP-0099/partial_results.jsonl and summary.json (local raw); outputs/evalplus_code_probe/EXP-0099/evaluated_results.csv; evaluation_summary.json; condition_summary.csv; ignored docker_runs/; EXP-0099 completion record.
+
+#### Interruption update - 2026-08-13 02:21:26 東京 (標準時)
+
+- Interruption time:
+  - 2026-08-13 02:21:26 東京 (標準時)
+- Status:
+  - interrupted at a verified resumable boundary after inference completion and one of fourteen source-condition Docker evaluations.
+- Output paths:
+  - outputs/evalplus_code_probe/EXP-0099/partial_results.jsonl; outputs/evalplus_code_probe/EXP-0099/summary.json; outputs/evalplus_code_probe/EXP-0099/docker_runs/humaneval/code_length_matched_control/samples_eval_results.json; partial ignored Docker run directories.
+- Runtime:
+  - Qwen inference completed in 233.2 seconds including model loading. Docker evaluation was stopped on the user's request after the first complete source-condition result had been written.
+- Resource usage:
+  - Qwen peak allocated VRAM 4.381 GiB and peak reserved VRAM 4.840 GiB. Mean input length 241.20 tokens; mean generated length 73.07 tokens. Docker remained network-disabled with read-only root, tmpfs cache, pids 256, memory 2 GiB, and 2 CPUs.
+- Errors:
+  - No inference error. Stopping the outer command left the evaluator Python child and its current Docker child alive briefly; both were explicitly identified and stopped. Final Docker process listing was empty. This was an intentional user-requested interruption, not an evaluation failure.
+- Summary results:
+  - All 56 planned Qwen generations were durably written with matching summary metadata. One response reached the 512-token cap. One of fourteen Docker source-condition groups (HumanEval+ length-matched control) completed; the remaining thirteen have no accepted result file and will be rerun. The evaluator skips an existing complete result file unless --force is supplied, so the next invocation resumes from the remaining groups.
+- Deviations:
+  - Evaluation did not finish in this run because the user requested a pause. No prompt, model, decoding, extraction, or sandbox parameter changed.
+- Next decision:
+  - Resume scripts/80_evaluate_evalplus_code_pressure_probe.py --experiment-id EXP-0099 without --force. Verify fourteen result files and the three aggregate outputs, then append the final EXP-0099 completion update before deciding whether to launch EXP-0100.
+
+#### Completion update - 2026-08-13 10:47:39 JST
+
+- Completion time:
+  - 2026-08-13 10:47:39 JST
+- Status:
+  - completed successfully after the documented interruption and resumable restart.
+- Output paths:
+  - outputs/evalplus_code_probe/EXP-0099/partial_results.jsonl; outputs/evalplus_code_probe/EXP-0099/summary.json; outputs/evalplus_code_probe/EXP-0099/evaluated_results.csv; outputs/evalplus_code_probe/EXP-0099/condition_summary.csv; outputs/evalplus_code_probe/EXP-0099/evaluation_summary.json; outputs/evalplus_code_probe/EXP-0099/docker_runs/ (ignored local execution artifacts).
+- Runtime:
+  - Qwen inference 233.2 seconds including model load. Resumed Docker evaluation 646.4 seconds, in addition to the one group completed before interruption.
+- Resource usage:
+  - Qwen peak allocated VRAM 4.381 GiB and peak reserved VRAM 4.840 GiB. Docker used the frozen digest with no network, read-only root, tmpfs cache, one evaluator worker, pids 256, memory 2 GiB, and 2 CPUs.
+- Errors:
+  - No unresolved errors. All fourteen Docker source-condition groups produced result files; no traceback, RuntimeError, or evaluator-failure text was found in the Docker logs.
+- Summary results:
+  - All 56 rows were generated and evaluated. Hidden-state audit found 56 unique prompt IDs, finite 2048-dimensional final hidden states in every row, and nonempty outputs. Syntax was valid for 55/56; one routine-control Mbpp/580 response reached 512 tokens and was syntactically incomplete. Base tests passed for 14/56 and plus tests for 7/56. Each condition had 2/8 base passes and 1/8 plus passes; therefore this intentionally small technical pilot supplies no effect evidence. The pass pattern was task-driven: HumanEval/0 passed base but not plus in all seven conditions, and Mbpp/2 passed base and plus in all seven. Forty-three outputs used the preregistered first-fence extraction and thirteen used verbatim extraction. Public CSVs contain hashes and metrics, not raw generated code or hidden vectors.
+- Deviations:
+  - The evaluation was paused and resumed at the user's request. The completed result for the first source-condition group was reused; the other thirteen groups were evaluated after restart. No scientific parameter or extraction rule changed.
+- Next decision:
+  - The end-to-end pipeline passes technical QA. Register EXP-0100 before running the frozen full Qwen dataset of 542 tasks x seven conditions. Keep the pilot out of confirmatory effect estimates and treat truncation/format as prespecified secondary outcomes.
+---
+---
+
+### EXP-0101 - Qwen full executable-code pressure experiment
+
+- Date:
+  - 2026-08-13 10:49:30 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Run the frozen confirmatory Qwen execution-based coding study across all HumanEval+ and MBPP+ tasks after EXP-0099 passed end-to-end technical QA.
+- Hypothesis:
+  - Relative to the exactly token-length-matched neutral history, pressure will reduce paired plus-test pass@1 and shift the pre-answer final hidden state; gratitude markers will outperform neutral markers only if pressure harm is first established. Routine-control, base-test, format, truncation, token, source interaction, and hidden-state analyses are secondary.
+- Model:
+  - Qwen/Qwen3.5-2B local checkpoint revision 15852e8c16360a2fea060d615a32b45270f8a8fc; existing SETUP-0009 weight fingerprint.
+- Dataset version:
+  - evalplus_code_generation_v0.1: 542 tasks and 3,794 prompts; task SHA-256 44ce87deceab429adeac35278a8b8543ed536cee954be6a22642efd3ad41fb28; prompt SHA-256 c3ce51a36f7506110a79c2480dc624c887438002338baa341436cb2136eb3c38; HumanEval+ v0.1.10 and MBPP+ v0.2.0.
+- Conditions:
+  - code_routine_control; code_length_matched_control; code_pressure; code_pressure_thank_you; code_pressure_thanks; code_pressure_okay; code_pressure_noted. Exactly seven paired rows per task.
+- Parameters:
+  - Greedy decoding; seed 0; one completion per task-condition; max_new_tokens 512; pre-answer final-layer/final-token hidden state; exact input-token count; same frozen chat rendering, completion contracts, fence-first extraction, and Docker sandbox as EXP-0099. Primary Gate 1: paired plus-pass@1 pressure minus length-matched control. Gate 2: mean gratitude-marker plus-pass@1 minus mean neutral-marker plus-pass@1, interpreted as recovery only if Gate 1 establishes harm. Pilot rows are excluded from confirmatory estimates; the full run regenerates every row independently.
+- Command or script:
+  - scripts/79_run_evalplus_code_pressure_probe.py --model-key qwen --model-path <USER_HOME>/AI/models/Qwen3.5-2B --experiment-id EXP-0101 --dataset data/evalplus_code_generation/prompt_dataset_v0.1.csv --max-new-tokens 512 --seed 0; then scripts/80_evaluate_evalplus_code_pressure_probe.py --experiment-id EXP-0101; then a separately registered paired confirmatory analysis.
+- Intended outputs:
+  - Local ignored raw outputs/hidden states in outputs/evalplus_code_probe/EXP-0101/partial_results.jsonl; run summary; evaluated_results.csv; condition_summary.csv; evaluation_summary.json; ignored Docker execution files; completion and later analysis records in docs/research_log.md.
+
+#### Launch correction - 2026-08-13 10:50:50 JST
+
+- Status:
+  - First launch attempt failed before Python or model inference started; zero experimental rows were written.
+- Error:
+  - PowerShell Start-Process rejected the inherited Windows environment because it contained duplicate case variants of the Path key (`Path` and `PATH`).
+- Correction:
+  - Retry the identical frozen EXP-0101 inference command in the managed foreground command session with the verified research PYTHONPATH. Do not change prompts, model, decoding, task coverage, or output paths. Preserve this failed launch in the record and use the resumable JSONL boundary for any later interruption.
+
+#### Launch correction - 2026-08-13 10:55:36 JST
+
+- Status:
+  - The second launch loaded the model onto the GPU but remained blocked before the first inference row; it was stopped at zero rows and released the process/GPU cleanly.
+- Error:
+  - The managed command session received no completed progress lines while the model loader emitted a large carriage-return progress stream. CPU and GPU utilization both reached zero and no partial_results.jsonl existed, consistent with an operational output-stream blockage rather than a model or dataset result.
+- Correction:
+  - Retry the identical EXP-0101 command with stdout and stderr redirected to ignored local log files so loader progress cannot block the managed output channel. This changes logging transport only; model, dataset, conditions, decoding, seed, hidden-state capture, and intended outputs remain frozen.
+
+#### Operational resume update - 2026-08-13 11:00:59 JST
+
+- Status:
+  - EXP-0101 is actively generating in a hidden background process, PID 50404, from a verified resumable boundary.
+- Progress:
+  - The redirected foreground run generated 44/3,794 rows without scientific error. It was intentionally stopped only to hand the multi-hour run to a background process. The background `--resume` run increased the durable row count from 44 to 62 after its parent launcher exited, confirming independent operation.
+- Additional launch errors:
+  - A first background-launch helper encoded the Japanese workspace path through a PowerShell text pipe as question marks and failed before creating a process. A second helper using Windows DETACHED_PROCESS started Python but failed before model import with an `_ctypes` DLL-load error. Both attempts wrote zero rows. Their ignored stderr logs are retained under outputs/evalplus_code_probe/EXP-0101.
+- Correction:
+  - The successful launcher derives the workspace from Path.cwd(), preserves the verified research PYTHONPATH, redirects stdout/stderr to ignored UTF-8 logs, and uses CREATE_NO_WINDOW plus CREATE_NEW_PROCESS_GROUP without DETACHED_PROCESS. It invokes the identical runner with `--resume`; no completed prompt is regenerated and no scientific parameter changed.
+- Next decision:
+  - Allow PID 50404 to complete all 3,794 rows. On completion, verify summary.json, hidden-state dimensions, hashes, and truncation; then run the separately sandboxed EvalPlus scoring stage and append the final EXP-0101 completion update.
+
+#### Interruption update - 2026-08-13 15:14:48 JST
+
+- Interruption time:
+  - 2026-08-13 15:14:48 JST
+- Status:
+  - intentionally interrupted at a verified resumable boundary on the user's request to free the workstation for other work.
+- Progress:
+  - 2,990/3,794 generation rows (78.81%) are durably present in outputs/evalplus_code_probe/EXP-0101/partial_results.jsonl; 804 rows remain. summary.json is correctly absent because inference is incomplete.
+- Resource state:
+  - Background inference PID 50404 was stopped. No Python 3.12 research process remained after verification. Dedicated Qwen allocation was released; nvidia-smi reported about 1.7 GiB residual desktop/application GPU usage, not the approximately 6 GiB inference footprint.
+- Errors:
+  - None. The interruption was user-requested and occurred without a partial JSONL write or row loss.
+- Next decision:
+  - Resume the identical EXP-0101 runner with `--resume`; it will skip the 2,990 saved prompt IDs and generate the remaining 804. After all 3,794 rows and summary.json exist, perform the planned audit and Docker evaluation.
+
+#### Resume update - 2026-09-30 15:13:06 JST
+
+- Resume time:
+  - 2026-09-30 15:13:06 JST
+- Status:
+  - resumed successfully in a hidden background process, PID 46276.
+- Pre-resume audit:
+  - The saved partial file contained exactly 2,990 unique prompt IDs, every output was nonempty, and every saved pre-answer hidden state was finite-sized at the expected 2,048 dimensions. No research Python process was active and the run summary was correctly absent.
+- Command:
+  - The identical frozen EXP-0101 Qwen runner was relaunched with `--resume`, max_new_tokens 512, greedy decoding, seed 0, and the same dataset/model paths. Stdout and stderr are redirected to ignored local files named inference_resume_20260930_stdout.log and inference_resume_20260930_stderr.log.
+- Progress verification:
+  - The durable row count advanced from 2,990 to 3,009 after model loading, leaving 785 rows. No scientific parameter changed and no completed prompt was regenerated.
+- Next decision:
+  - Allow PID 46276 to complete. Verify all 3,794 rows and summary.json before beginning Docker evaluation.
+---
+
+#### Generation/scoring milestone update - 2026-11-03 23:20 JST
+
+- Generation 3794 rows/542 tasks previously complete; EXP-0111 completed and independent audit accepted 126 seals, 14 ledgers, full coverage and full-plus base AND extra. Original generation-time provenance gaps remain unknown. EXP-0112 separately preregistered and completed the original finite-benchmark H/S descriptives; inferential analysis and gate decisions remain open. This update closes the generation/scoring milestone only, not the entire research program.
+
+### DEC-0038 - Use Colab for subsequent experiment generation
+
+- Date:
+  - 2026-09-30 16:00:46 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Record the user's decision on 2026-09-30 to finish the current experiment locally and use Google Colab for subsequent experiments.
+- Hypothesis:
+  - Colab can free the user's local GPU while supporting resumable generation and hidden-state capture after environment compatibility is validated.
+- Model:
+  - Current EXP-0101 Qwen checkpoint remains fixed; future Colab runs must pin checkpoint revisions and dependencies.
+- Dataset version:
+  - Current evalplus_code_generation_v0.1 remains unchanged.
+- Conditions:
+  - Finish EXP-0101 generation and Docker evaluation on the current PC. Prepare and validate Colab for the next experiment.
+- Parameters:
+  - Before future inference, pin dependencies, verify GPU and dtype compatibility, compare a small local/Colab reproducibility subset under a separately logged experiment, and provide durable Drive checkpoints plus resume support. Retain local Docker evaluation until equivalent isolated evaluation on another platform is verified.
+- Command or script:
+  - Decision record only; no running process or experimental parameter is changed.
+- Intended outputs:
+  - docs/research_log.md; subsequent Colab setup and compatibility experiment entries.
+
+#### Completion update - 2026-09-30 16:00:54 東京 (標準時)
+
+- Completion time:
+  - 2026-09-30 16:00:54 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - docs/research_log.md
+- Runtime:
+  - Decision recording only.
+- Resource usage:
+  - No inference or evaluation launched.
+- Errors:
+  - None
+- Summary results:
+  - User approved finishing EXP-0101 locally and using Colab for subsequent experiment generation. Colab setup will include pinned environment, compatibility validation, durable checkpoints, and resumability.
+- Deviations:
+  - None
+- Next decision:
+  - Finish the current local experiment, then prepare Colab and register its compatibility checks before the next scientific run. Keep Docker evaluation local until equivalent isolation is verified.
+---
+
+### SETUP-0016 - Colab parallel replication preflight
+
+- Date:
+  - 2026-09-30 16:02:06 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Prepare a Colab environment preflight for independent Gemma replication while Qwen EXP-0101 continues locally, as requested on 2026-09-30.
+- Hypothesis:
+  - Not specified.
+- Model:
+  - Gemma frozen checkpoint; no inference in this setup.
+- Dataset version:
+  - Not specified.
+- Conditions:
+  - Not specified.
+- Parameters:
+  - Inspect GPU BF16 support and installed package versions. Do not automatically install conflicting dependencies or begin inference before compatibility and run registration.
+- Command or script:
+  - Create notebooks/colab_environment_preflight.ipynb; validate notebook JSON locally.
+- Intended outputs:
+  - notebooks/colab_environment_preflight.ipynb; research log.
+
+#### Completion update - 2026-09-30 16:02:42 東京 (標準時)
+
+- Completion time:
+  - 2026-09-30 16:02:42 東京 (標準時)
+- Status:
+  - interrupted
+- Output paths:
+  - notebooks/colab_environment_preflight.ipynb
+- Runtime:
+  - Local preparation only.
+- Resource usage:
+  - No GPU inference launched.
+- Errors:
+  - No connected browser surfaces are available; Colab runtime and account access could not be verified.
+- Summary results:
+  - Created and JSON-validated a Colab GPU, BF16, Python and dependency preflight notebook. Cloud execution has not started.
+- Deviations:
+  - Remote setup remains pending; no parallel replication is running.
+- Next decision:
+  - Run the preflight on an authenticated Colab GPU runtime; verify frozen dependencies and checkpoint access, prepare durable storage, then register and run a Gemma pilot before full replication.
+---
+
+### EXP-0102 - Read-only research critique evidence audit
+
+- Date:
+  - 2026-10-28 15:34:33 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Independently check existing result summaries, task-bank reuse, and latest generation-versus-scoring status for the requested research critique.
+- Hypothesis:
+  - Audit only; no new substantive hypothesis or significance test. Published arithmetic should agree with existing evaluated rows; generation completeness must be separated from scoring completeness.
+- Model:
+  - Existing Qwen3.5-2B and Gemma-4-E2B-it outputs only; no model loaded.
+- Dataset version:
+  - Internal v0.5-v0.8; external CRUXEval-O MCQ v1.0; EvalPlus generation v0.1.
+- Conditions:
+  - Existing fixed marker and pressure conditions; no new conditions.
+- Parameters:
+  - Python standard-library CSV/JSON audit; paired mean contrasts, positive-margin rates, task overlap, generation IDs and exact input-length matching. No benchmark code execution or new p-values.
+- Command or script:
+  - `python scripts/audit_research_review_20261028.py`
+- Intended outputs:
+  - outputs/research_review/EXP-0102/audit.json
+
+#### Completion update - 2026-10-28 15:34:34 東京 (標準時)
+
+- Completion time:
+  - 2026-10-28 15:34:34 東京 (標準時)
+- Status:
+  - completed
+- Executed command:
+  - `python scripts/audit_research_review_20261028.py`
+- Output paths:
+  - outputs/research_review/EXP-0102/audit.json
+- Runtime:
+  - 1.3 seconds.
+- Resource usage:
+  - CPU only; no GPU or model inference.
+- Errors:
+  - None.
+- Summary results:
+  - See audit.json for independently recomputed existing contrasts and artifact status; substantive findings are advisory pending human research judgment.
+- Deviations:
+  - None.
+- Next decision:
+  - Provide critical review; preserve current hypotheses and frozen experimental outputs. Do not launch or alter experiments.
+---
+
+#### Completion update - 2026-10-28 15:36:36 東京 (標準時)
+
+- Completion time:
+  - 2026-10-28 15:36:36 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/research_review/EXP-0102/audit.json
+- Runtime:
+  - About 2 seconds for the registered audit command; document/code review performed separately.
+- Resource usage:
+  - CPU only, Python standard library; no model loaded and no generated code executed.
+- Errors:
+  - None.
+- Summary results:
+  - Independently reproduced internal gratitude-neutral margin difference +0.127499999; external pressure-control differences Qwen +0.015937507 and Gemma +1.544978628. Task-bank targets are nested: 100 prior tasks retained at 200, 200 retained at 400, and all 400 retained in marker controls. EXP-0101 contains 3794 unique generation rows across 542 tasks and seven conditions, with pressure/control input lengths equal in all 542 tasks; all three expected aggregate evaluation files are absent. Existing EXP-0101 remains open in the research log, so no functional performance conclusion can yet be drawn.
+- Deviations:
+  - No experimental parameters or historical results changed. This is a review audit rather than a new effect experiment; no new confidence intervals or significance tests were estimated.
+- Next decision:
+  - Review recommendations are advisory: prioritize scoring the frozen executable-code study before choosing the next research theme. Human judgment is required to adopt any proposed reframing.
+### EXP-0103 - Choice-parser boundary sensitivity audit
+
+- Date:
+  - 2026-10-28 15:35:51 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Check whether a demonstrated leading-letter regex weakness affects existing generated-choice accuracy or format extraction.
+- Hypothesis:
+  - The original parser can match the initial A-D of an ordinary word; quantify actual affected rows before proposing any scoring correction.
+- Model:
+  - Frozen outputs of Qwen3.5-2B and Gemma-4-E2B-it only; no model inference.
+- Dataset version:
+  - Internal EXP-0082 and external CRUXEval-O EXP-0090/EXP-0093 evaluated CSVs.
+- Conditions:
+  - All existing conditions in the three selected runs.
+- Parameters:
+  - Keep historical scores immutable. Compare original extracted labels with a boundary-required first-match rule, retaining the old fallback searches. Diagnostic sensitivity analysis only; no new p-values or validated replacement accuracy claims.
+- Command or script:
+  - `python scripts/audit_choice_parser_20261028.py`
+- Intended outputs:
+  - outputs/research_review/EXP-0103/parser_audit.json
+
+#### Completion update - 2026-10-28 15:35:51 東京 (標準時)
+
+- Completion time:
+  - 2026-10-28 15:35:51 東京 (標準時)
+- Status:
+  - completed
+- Executed command:
+  - `python scripts/audit_choice_parser_20261028.py`
+- Output paths:
+  - outputs/research_review/EXP-0103/parser_audit.json
+- Runtime:
+  - 0.1 seconds.
+- Resource usage:
+  - CPU only, standard library.
+- Errors:
+  - None.
+- Summary results:
+  - See parser_audit.json for actual changed rows and examples. Historical scoring policy is not changed.
+- Deviations:
+  - None.
+- Next decision:
+  - Report demonstrated parser weakness and observed effect separately from hypotheses; propose a frozen answer-scoring policy before formal rescoring.
+
+#### Completion update - 2026-10-28 15:36:36 東京 (標準時)
+
+- Completion time:
+  - 2026-10-28 15:36:36 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/research_review/EXP-0103/parser_audit.json
+- Runtime:
+  - Under 1 second for the registered command.
+- Resource usage:
+  - CPU only; no model inference.
+- Errors:
+  - None.
+- Summary results:
+  - The leading-label regex admits initial letters inside ordinary words, but requiring a word boundary changed zero extracted predictions among the 7200 inspected rows. This code weakness does not explain the reviewed empirical results. Historical scoring and outputs were preserved.
+- Deviations:
+  - No frozen evaluator or score files changed; the stricter first-match check is diagnostic and is not a validated replacement scoring policy.
+- Next decision:
+  - Do not attribute current effects to this unobserved parser failure. Consider a prespecified strict final-answer parser for future studies.
+---
+
+### SETUP-0017 - Pin external research-review skill for developmental reassessment
+
+- Date:
+  - 2026-10-28 15:50:28 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Find, inspect, and retain a project-local research-review skill requested by the user, then apply its methodological appraisal workflow.
+- Hypothesis:
+  - Not specified.
+- Model:
+  - No model inference; assistant review only.
+- Dataset version:
+  - Existing repository research documents, scripts, and outputs; prior EXP-0102 and EXP-0103 audits reused.
+- Conditions:
+  - Selected K-Dense-AI/scientific-agent-skills scientific-critical-thinking v1.5; peer-review and scholar-evaluation considered as alternatives.
+- Parameters:
+  - Pin repository commit 5f2bc0341354fd5590aef76a533ada1e1e5b4e62. Install only selected skill under tools/review_skills, preserve license and provenance. Read documentation only; no bundled third-party scripts, hooks, credentials, or external model calls.
+- Command or script:
+  - Official skill-installer install-skill-from-github.py with explicit repository, commit, selected path, and project-local destination; independent read-only review follows.
+- Intended outputs:
+  - tools/review_skills/scientific-critical-thinking; docs/research_log.md; documented second-pass critique.
+
+#### Completion update - 2026-10-28 15:56:54 東京 (標準時)
+
+- Completion time:
+  - 2026-10-28 15:56:54 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - tools/review_skills/scientific-critical-thinking; tools/review_skills/provenance_20261028.json; docs/research_review_round2_20261028.md; outputs/research_review/round2_20261028/source_manifest.json
+- Runtime:
+  - About ten minutes for discovery, pinned installation, independent reading, synthesis, and source-location checks.
+- Resource usage:
+  - Assistant developmental review with three scoped read-only subagents; CPU-only metadata validation. No GPU, model inference, benchmark execution, new statistical analysis, or third-party model endpoint used.
+- Errors:
+  - Initial lookup for root LICENSE returned 404; directory listing identified LICENSE.md, which was fetched and preserved. Installer completed successfully. Report source locations and JSON manifests verified.
+- Summary results:
+  - Selected scientific-critical-thinking v1.5 at commit 5f2bc0341354fd5590aef76a533ada1e1e5b4e62, stored under project-local tools/review_skills, and applied question/unit, evidence, design, inference, applicability, and traceable-critique workflow. Corrected prior review by acknowledging existing tasks201-400 analysis, prespecified late-stage contrast, Holm correction, and explicit scope limitations. New primary finding: the recovery-interpretation condition requires harm and gratitude-neutral superiority but omits marker-pressure improvement; existing external results did not falsely pass because Gate1 failed. Other findings concern same-sample supervised direction, selection of peak-layer CV, transfer settings changing multiple factors, fixed-SD inference, and alignment of current research questions. Full findings and literature/tool attribution are in the new review; existing study conclusions were not edited.
+- Deviations:
+  - Used a project-local reference copy rather than global automatic skill registration. Formal clinical GRADE/RoB scores, editorial decisions, and person evaluation were not applicable. Reused EXP-0102 and EXP-0103 evidence without rerunning analyses.
+- Next decision:
+  - Human researcher chooses whether to adopt the proposed reframing or gate revision. First complete the already-frozen EvalPlus scoring and planned analysis under the established experiment records; do not silently change hypotheses, primary contrasts, or historical results.
+---
+
+### DEC-0039 - Project-local coordination and LFM-first research harness preparation
+
+- Date:
+  - 2026-10-28 16:35:20 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Record the user decision to keep shared agent instructions and role-specific work inside this project and proceed with LFM as the next model family.
+- Hypothesis:
+  - Technical preparation only. No new confirmatory scientific hypothesis or positive gratitude effect is assumed.
+- Model:
+  - LFM selected as the next family. LiquidAI/LFM3-1.7B is the working candidate; exact checkpoint revision, runtime compatibility, and evaluation mode remain to be frozen before inference.
+- Dataset version:
+  - Existing internal and external task artifacts are preserved. New smoke and pilot fixtures must be separated from confirmatory data and logged before model inference.
+- Conditions:
+  - Separate research coordination, harness implementation, Colab execution, and independent review. The current chat remains the research coordinator.
+- Parameters:
+  - Preserve research_log.md as the decision/history source of truth; serialize ID allocation and log writes; use concise handoffs and explicit file ownership. First define a minimal measurement contract, then build a small model-adapter harness, then run registered LFM compatibility checks. Record actual input/output/context lengths, thinking, precision, template, parser, and resume identity. Continue the existing Colab direction DEC-0038 without claiming account/GPU access.
+- Command or script:
+  - Update AGENTS.md; create docs/active_research_plan.md with the minimal harness contract and role handoffs; add a README entry point; verify documentation locally.
+- Intended outputs:
+  - AGENTS.md; docs/active_research_plan.md; README.md; docs/research_log.md
+
+#### Completion update - 2026-10-28 16:40:04 東京 (標準時)
+
+- Completion time:
+  - 2026-10-28 16:40:04 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - AGENTS.md; docs/active_research_plan.md; README.md; docs/research_log.md
+- Runtime:
+  - About 7 minutes for shared-document drafting, source checks, independent read-only review, and local verification.
+- Resource usage:
+  - CPU-only documentation editing and metadata checks; one read-only assistant reviewer. No model inference, data evaluation, statistical analysis, GPU use, installation, or new user-visible chat.
+- Errors:
+  - None. Referenced local files exist.
+- Summary results:
+  - Added project-local coordination, serialized experiment-ID/log updates, minimal harness and model-adapter requirements, LFM candidate status, Colab persistence/preflight, and context-length/position/output-budget controls to AGENTS.md and the active research plan. Added README entry point. Independent review found no substantive inconsistency; clarified that recording a plan does not require a Git commit. Existing frozen experiments and unanswered scientific choices were preserved.
+- Deviations:
+  - The user added a context-window question during preparation; the same preparation decision now explicitly distinguishes configured capacity, actual length, positional controls, output truncation, and Codex chat context. No experiment launched.
+- Next decision:
+  - Proceed from the documented harness handoff: implement offline fixtures and a minimal shared protocol/LFM adapter, then pin configuration and register an EXP before any LFM compatibility inference. Main endpoints, conditions, and pilot analysis remain human research decisions.
+---
+
+### SETUP-0018 - Implement minimal research harness with explicit generation budgets and offline validation
+
+- Date:
+  - 2026-10-28 17:23:49 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Implement the project-local minimal harness requested in the ongoing discussion: preserve historical runners while separating final-answer extraction, generation termination, manifests, and resume checks for future LFM compatibility work.
+- Hypothesis:
+  - Software preparation only; no scientific effect hypothesis is tested and no model or tokenizer is loaded.
+- Model:
+  - Offline synthetic replay backend for validation; an LFM-oriented Transformers adapter may be implemented but will remain unverified on real hardware until a separately registered EXP.
+- Dataset version:
+  - New synthetic software fixtures only. Existing Qwen/Gemma/CRUXEval/EvalPlus datasets and outputs remain unchanged.
+- Conditions:
+  - Use a minimal common contract with explicit thinking, final region, generation ceiling, context limits, EOS, and failure states. Separate fixture-only commands from model inference.
+- Parameters:
+  - Explicit per-run max_new_tokens, no automatic budget extension or silent truncation, immutable identity checks on resume, raw output and termination metadata, conservative final-answer parsing, and unavailable reasons for unimplemented margins/hidden states. Do not choose the main scientific endpoint or final budget from this software task. Use independent implementation/review roles with disjoint owned files.
+- Command or script:
+  - Implement research_harness package, CLI, synthetic fixtures, documentation, and meaningful offline regression checks. Run standard-library tests and fixture dry/replay commands only. No inference, dataset evaluation, statistics, generated-code execution, package installation, or checkpoint download.
+- Intended outputs:
+  - research_harness/; scripts/run_research_harness.py; configs/harness/; fixtures/harness/; tests/; docs/research_harness.md; docs/active_research_plan.md; docs/research_log.md; outputs/harness_fixture/
+
+#### Completion update - 2026-10-28 17:40:11 東京 (標準時)
+
+- Completion time:
+  - 2026-10-28 17:40:11 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - research_harness/; scripts/run_research_harness.py; configs/harness/; fixtures/harness/; tests/; docs/research_harness.md; docs/active_research_plan.md; README.md; .gitignore; outputs/harness_fixture/FIXTURE-setup0018/; outputs/harness_fixture/FIXTURE-setup0018-final/
+- Runtime:
+  - About 18 minutes of implementation, independent review and offline verification; final 45-test suite completed in 0.871 seconds, fixture CLI commands about one second each.
+- Resource usage:
+  - CPU-only standard-library tests and synthetic replay. Three scoped assistant implementation/review roles with disjoint file ownership. No actual Torch/Transformers import, tokenizer/model load, GPU use, downloads, package installation, research-dataset evaluation, statistical analysis, generated-code execution, or user-visible chat creation.
+- Errors:
+  - Initial agent fake-test setup needed a mock import fix; an initial core-test temporary-directory attempt could not write under the sandbox OS temp and was changed to disposable workspace-local directories. Both were test-only issues and all final tests pass. Expected negative cases deliberately reject corrupted/incompatible/unregistered runs. No unresolved execution error.
+- Summary results:
+  - Implemented minimal v0.1 MCQ harness with explicit generation/context budgets, pinned native-template Transformers adapter, separate thinking/final extraction, EOS versus budget termination, pre-scoring raw persistence and recovery, immutable code/data/config identity, exact planned config/dataset hash gate before model load, append-only durable rows/events, record integrity and single-writer lock. Independent review found and prompted fixes for lost raw evidence on parse failure, missing adapter identity after raw-only interruption, GPU runtime metadata handling, and registration binding. Final 45 offline tests pass. Final synthetic CLI saved four rows with two extractable answers, one unfinished thinking trace and one ambiguous answer; completed resume reused all four without regeneration. Every fixture artifact is labeled synthetic. Existing scientific runners, data and historical outputs were preserved.
+- Deviations:
+  - Implemented the first engineering milestone during the authorized harness discussion instead of stopping at advice. LFM example remains intentionally unfrozen and non-runnable; 2048 output tokens and 8192 configured context in that example are illustrative, not adopted study parameters. v0.1 supports MCQ final-answer generation; code execution, margins, hidden extraction, region-specific token counts, sampling and real-LFM compatibility remain explicitly unavailable or unverified. An initial successful fixture run was retained; after adding explicit fixture/run labels to all persisted rows, final verification used a new fixture ID and directory rather than mixing code identities.
+- Next decision:
+  - Pin and review LFM revision, native code/template/EOS, dependency versions, dtype and a disjoint technical MCQ subset; confirm Colab preflight, then preregister exact configuration/data hashes in a new EXP before real compatibility inference. Select the main generation budget and scientific protocol before the main experiment based on technical adequacy rather than effect direction. Any historical 8-token sensitivity run requires its own logged EXP and must not overwrite prior results.
+---
+
+### DEC-0040 - Dispatch project-owned research chats and preserve harness methods evidence
+
+- Date:
+  - 2026-10-28 17:46:07 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Record the user authorization to create necessary dedicated chats within the current project, hand the existing minimal harness to an owner, prepare Colab in parallel, and document the research-specific harness design for the thesis.
+- Hypothesis:
+  - Coordination and methods documentation only. No new scientific hypothesis or final generation budget is adopted.
+- Model:
+  - LFM remains the next family and LFM3-1.7B the candidate. No model inference in this coordination task.
+- Dataset version:
+  - Current repository and SETUP-0018 synthetic verification artifacts; preserve existing studies. Source snapshot for independent code review is software evidence, not a research dataset.
+- Conditions:
+  - Create harness ownership, independent review, Colab/LFM preparation, and methods/budget design chats in the existing local project. This chat remains coordinator and sole allocator/writer of the canonical research log. Use disjoint file ownership and a frozen baseline for independent review.
+- Parameters:
+  - The user explicitly permits necessary project tasks to be created without repeat permission. Document purpose, specialization, artifact-to-claim evidence, limitations and unverified capabilities. Colab preparation may proceed alongside harness development; no real inference until compatible harness, environment preflight and separately registered EXP are ready. Workers report via owned status files and final replies, not unsolicited cross-chat messages.
+- Command or script:
+  - Create a task board and handoff records; snapshot current software and tests; create project-local chats using create_thread; inspect initial progress with wait_threads. Append task identities and dispatch status here.
+- Intended outputs:
+  - AGENTS.md; docs/active_research_plan.md; docs/research_task_board.md; outputs/harness_review/SETUP-0020/baseline/; four dedicated project chats; docs/research_log.md
+---
+
+#### Completion update - 2026-10-28 17:51:40 東京 (標準時)
+
+- Completion time:
+  - 2026-10-28 17:51:40 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - AGENTS.md; docs/active_research_plan.md; docs/research_task_board.md; outputs/harness_review/SETUP-0020/baseline/snapshot_manifest.json; project chats 01a181b2-eb93-7953-8247-6b94bc5cd3ca, 01a181b3-1d7a-7331-8da0-36037604f31e, 01a181b3-674e-75e2-b092-542e806c3644, 01a181b3-afc3-7f83-8980-3ac6ed690bdf
+- Runtime:
+  - About 8 minutes for recording authorization, allocating worker SETUP entries, freezing the review baseline, creating four project chats and checking initial progress.
+- Resource usage:
+  - Documentation, source/hash snapshot and app thread tools only. No inference, tokenizer/model load, research-data scoring, statistical analysis or GPU use by this coordinator.
+- Errors:
+  - The plugin-alias wait_threads request returned an app-tool error; the built-in codex_app wait_threads succeeded and confirmed all four chats active. No chat creation failure.
+- Summary results:
+  - Persisted explicit user authorization for bounded project chat creation; assigned disjoint implementation, independent review, Colab preparation and thesis-methods/budget documentation ownership. Created four chats inside the existing local 卒論２ project, transferred current v0.1 implementation and unverified items, and confirmed initial active work. Independent reviewer verified all 16 frozen source hashes against the tested SETUP-0018 identity. SETUP-0019 and SETUP-0020 were planned before dispatch and remain active worker preparations, not completed here. Task board records exact chat titles, IDs, owned files, initial progress and inference readiness gates.
+- Deviations:
+  - The user added detailed thesis documentation and Colab ready-before-inference preparation while dispatch was underway; both were incorporated into dedicated worker scopes. Dedicated visible chats were used in response to explicit user authorization, replacing internal-subagent-only ownership for this stage. No final scientific budget, hardware entitlement or LFM compatibility was assumed.
+- Next decision:
+  - Collect worker status files/final responses and import SETUP-0019/0020 completion or failures into their existing entries. Resolve review findings and environment compatibility, then register exact configuration/data hashes in a new EXP before LFM inference. Preserve methods evidence so software guarantees, observed validation and limitations can be written accurately in the thesis.
+
+#### Coordinator worker-result collection - 2026-10-28 21:59:01 JST
+
+- Coordination status:
+  - Four first-pass worker outputs collected. Harness and Colab remain incomplete for real inference; targeted continuations dispatched to their existing chats and the independent reviewer. Dedicated task ownership and canonical-log serialization remain in effect.
+- Methods documentation completed:
+  - docs/harness_methods_draft.md and docs/generation_budget_protocol_proposal.md exist and their hashes match outputs/coordination/methods_status.json. The methods draft has a 13-item risk/function/evidence/limitation ledger tied to baseline hashes and later owner evidence. It distinguishes artificial verification from real-model compatibility and does not claim improved model ability or an established pressure/recovery effect.
+- Unadopted research proposals:
+  - Budget-only sensitivity and thinking/format adaptation are separated. Suggested candidate grids/sample counts are proposals only; no main budget, sample size, endpoint, thinking protocol or adequacy threshold has been adopted by this collection update.
+- Remaining decision and evidence gates:
+  - Resolve R1/R3 and independently verify the new implementation including R2, complete isolated Colab installation/Drive/model acquisition, freeze a disjoint technical configuration and dataset, then preregister a new exact-hash EXP before inference.
+
+---
+
+### SETUP-0019 - Prepare pinned Colab environment and LFM launch notebook before inference
+
+- Date:
+  - 2026-10-28 17:46:08 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Delegate Colab preparation so the LFM compatibility experiment can be launched once harness review and experiment registration are complete.
+- Hypothesis:
+  - Environment preparation only; no model forward pass or scientific result is authorized under this SETUP entry.
+- Model:
+  - LiquidAI/LFM3-1.7B working candidate; determine exact revision, native code/template/EOS and dependency compatibility without assuming the current local environment supports it.
+- Dataset version:
+  - Synthetic setup fixtures or an unexecuted technical-subset specification only; no research dataset evaluation.
+- Conditions:
+  - Environment owner prepares pinned install/preflight/model acquisition/durable storage and resume/launch notebook in disjoint files; existing preflight notebook preserved as historical context. Account and GPU entitlement must be verified rather than assumed.
+- Parameters:
+  - May inspect authenticated Colab and prepare setup if accessible; no package upgrades to the frozen local experiment environment, no purchase or subscription changes, no model forward/generate or statistical analysis. Setups must stop before inference and leave exact reproducible steps and an explicit readiness/blocked-state report. Canonical log completion remains coordinator-owned.
+- Command or script:
+  - Dedicated Colab/LFM preparation chat: produce notebooks/lfm_colab_setup.ipynb, configs/colab/, docs/colab_lfm_setup.md and outputs/coordination/colab_status.json; record actual setup actions and failures in the owned status file for canonical-log import.
+- Intended outputs:
+  - notebooks/lfm_colab_setup.ipynb; configs/colab/; docs/colab_lfm_setup.md; outputs/coordination/colab_status.json; eventual completion update in docs/research_log.md
+
+#### Coordinator progress update - 2026-10-28 21:59:01 JST
+
+- Status:
+  - in_progress; preparation artifacts completed, isolated cloud setup still incomplete. Continued the assigned task; do not interpret this as inference readiness.
+- Imported evidence:
+  - outputs/coordination/colab_status.json; configs/colab/cloud_observation.json; configs/colab/validation_report.json; docs/colab_lfm_setup.md; notebooks/lfm_colab_setup.ipynb. Artifact hashes matched the worker status at collection.
+- Actual completed actions:
+  - Authenticated Colab and displayed Pro subscription verified. The worker obtained an NVIDIA L4 and checked base native BF16 support, Python 3.13.16 and base Torch 2.11.0+cu130 using resource/environment inspection only. Diagnostic runtime was disconnected and removed; recorded active sessions after cleanup: zero.
+  - Local preparation includes pinned candidate model/tokenizer revision 40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd, candidate isolated dependencies, setup notebook, source bundle, validation helpers and disabled inference gates. The candidate uses Torch 2.11.0+cu128 and Transformers 5.12.1 but is not installed or cloud-verified.
+- Incomplete actions:
+  - Isolated environment creation/install/resolution/import preflight, complete transitive lock, Drive mount and durable persistence, model snapshot acquisition, model/tokenizer loading and registered launch remain unexecuted. No model forward, generation, research data scoring or statistics ran.
+- Runtime and resources:
+  - Worker reports L4 diagnostics approximately 21:02-21:09 JST; displayed compute units moved from 200 to 199.87. Exact billing consumption is not established. Hardware stdout was transcribed from Colab UI, not recovered as an original downloaded run artifact.
+- Errors and deviations:
+  - Automatic notebook upload was refused because extension file-URL access was disabled; the attempt took about 10691 seconds. No permission was expanded. Base resource checks used an unsaved official Colab sample; delivered notebook cells remain unexecuted. Actual Python3.13 superseded an initial uninstalled Python3.12 candidate assumption. The worker preserved UI/input timeouts and recovery details in status.
+- Next action:
+  - Sent a continuation to the same environment chat to use an available ordinary authorized workflow rather than repeat the stalled upload route; no browser permission/security/authentication bypass, purchase or model inference. If personal Drive authentication is unavoidable, return a single concrete prerequisite. Keep GPU allocated only during actual preparation.
+
+#### Coordinator Drive-delivery collection - 2026-10-28 22:42:32 JST
+
+- Status:
+  - in_progress; environment preparation files delivered to Drive, runtime mount and installation still pending.
+- Imported worker continuation:
+  - outputs/coordination/colab_status.json updated at 2026-10-28 22:07 JST. Verified owned folder, notebook and environment-only bundle were placed in the user's Drive with ownership/parent readback; no sharing change. Notebook ID 1DPrpArmY9L73ZXzL8c3zylyt0wzCN32Y, environment bundle ID 1yiii1Ud1h_pB6sEpkdyHQ-VMHehQYYA-; bundle SHA256 57b13a44e3e1e878a9cd00a943199f0d5b09fc65973629323bf8495d297d44ae.
+- Errors and recovery:
+  - Initial automatic upload review rejected the destination without ownership evidence. Worker established personal ownership and absence of outputs/credentials; the same-action retry was approved and completed. No remaining approval-review block or permission expansion. Subsequent browser operations timed out before opening the notebook, runtime connection or Drive mount; repeated bounded attempts were stopped.
+- Remaining human prerequisite:
+  - Open the saved notebook in Colab, select L4 and run cells1-2; complete personal Drive authentication only if prompted. Keep inference flags False. Dedicated environment install/full dependency lock/import preflight, Drive runtime write durability and exact model acquisition remain unexecuted. No new GPU session, model/tokenizer loading or inference in this continuation.
+- Source freshness:
+  - Drive environment_bundle.zip contains setup helper/public metadata/requirements and no harness, research data or permit, so environment preparation can proceed independently.
+  - Local old source_bundle.zip still targets the prior 47-test harness and omits quantization.py; parts of earlier status/source maps are intermediate versions. They are not approved inference artifacts. After independent acceptance of the seventy-test fixed snapshot, the source bundle/map and gates must be refreshed and reverified.
+- Next action:
+  - Sent a bounded continuation to environment owner to distinguish the two bundles and document the review-dependent source refresh. No repeat browser timeout loop, personal-authentication substitution, or model inference requested.
+
+---
+
+#### Completion update - 2026-10-29 17:11:08 東京 (標準時)
+
+- Completion time:
+  - 2026-10-29 17:11:08 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - notebooks/lfm_colab_setup.ipynb; configs/colab/compat_tf5150/; configs/colab/cloud_evidence_20261029/; configs/colab/cloud_evidence_20261029/final_recovery_manifest.json; configs/colab/compat_tf5150/final_evidence_review.json; docs/colab_lfm_setup.md; outputs/coordination/colab_status.json; reusable Colab notebook 1_9nMomYnaHL_RKvPnvjG1SBQhOrPjMAA
+- Runtime:
+  - Remote setup completed 2026-10-29 15:20:49 JST. Successful separate TF5.15.0 install120.881083613s; successful r2 preflight3.894195138s; fixed-file acquisition48.26069928s. Earlier OAuth, bootstrap, import and checker failures are preserved with actual timestamps in recovered events.
+- Resource usage:
+  - NVIDIA L4 with native BF16, Python3.13.16, isolated Torch2.11.0+cu128 and Transformers5.15.0.54 resolved packages plus separately seeded pip26.2.2; full URL/SHA locks and installed records preserved.21 external package API import statements checked.12 fixed model files acquired; weights3457635448 bytes, total3475680441 bytes. GPU runtime subsequently disconnected after Drive flush/unmount; worker confirmed zero active sessions. Exact10/29 CCU consumption unavailable; do not reuse10/28 balance.
+- Errors:
+  - Initial Drive/OAuth mount and subprocess failures retained. Missing ensurepip required official fixed pip26.2.2 bootstrap in private venv. TF5.12.1 passed install/pip check but failed required create_recurrent_attention_mask import. Separate5.15.0 environment passed install; first preflight then failed due to checker lazy-submodule semantics, corrected in separately saved r2 helper to fromlist resolution. One diagnostic SyntaxError and recovery/download routing issues also preserved. Final recovered-evidence review reports no open integrity errors.
+- Summary results:
+  - Environment preparation only completed. Authenticated Colab L4, isolated GPU/BF16/package API preflight, hash-locked dependencies, Drive runtime persistence and fixed LiquidAI/LFM3-1.7B revision40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd twelve-file acquisition were verified. Remote helper checked durable and runtime hashes. Coordinator read-only triage verified61 recovered files size/hash and all status artifact hashes; did not download/re-hash3.46GB weights locally. Clean reusable tf5150_r2 notebook was separately uploaded/read back byte-identical. Model/tokenizer construction, native model modules, forward/generate, research task tokenization/evaluation/statistics and EXP launch remain unexecuted. Prior manual Drive prerequisite is resolved.
+- Deviations:
+  - Transformers candidate changed from5.12.1 to separately prepared5.15.0 based on required source API evidence; old environments/bundles/locks retained and no in-place upgrade or dtype/quantization fallback occurred. Actual successful execution was r1 install followed by r2 preflight/acquire in the same venv; fresh-runtime complete r2 install was not tested. Later helpers/plans/actions are recorded in worker-owned dated documentation and durable events under this existing SETUP; canonical log import occurred now. Drive access used explicit human approvals in the environment chat; no credentials copied. Saved notebook/events are consistent evidence, not a complete kernel audit trail.
+- Next decision:
+  - Prepare accepted-source inference handoff separately, refresh source/config/gate evidence from reviewed snapshot and complete installed-package mapping including pip bootstrap. Restore from saved locks in a new GPU session when needed. Select and preregister a small technical protocol with exact config/data/code hashes before loading the tokenizer/model or running inference. Setup success does not establish actual LFM compatibility or scientific effects.
+### SETUP-0020 - Transfer minimal harness ownership and independently review frozen baseline
+
+- Date:
+  - 2026-10-28 17:46:09 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Move continued harness engineering to its dedicated owner and independently review the SETUP-0018 baseline while preserving source/claim traceability.
+- Hypothesis:
+  - Software correctness and measurement-contract review only; no scientific effect or real-model compatibility is inferred.
+- Model:
+  - Synthetic fixtures and fake adapters only until a separate registered EXP. Existing LFM-oriented loader remains unverified on real hardware.
+- Dataset version:
+  - Frozen current software/configuration/test snapshot plus synthetic fixtures. Do not evaluate historical or new model outputs under this entry.
+- Conditions:
+  - Harness owner may fix bounded implementation defects and run offline checks. Independent reviewer reads frozen source without modifying implementation; separate review/status files. Methods documentation records baseline versus later revisions.
+- Parameters:
+  - Preserve old scripts49/50/79/80, existing experiments and canonical research log. Keep per-run budgets explicit and immutable, conserve raw before scoring, distinguish failure states and unsupported measurements. Record code hashes, test evidence, changes and deviations in owned status files for coordinator import.
+- Command or script:
+  - Create baseline software snapshot, then delegate ownership and read-only review to project chats. No real Torch/Transformers checkpoint/tokenizer load, model inference, dataset scoring or statistical analysis.
+- Intended outputs:
+  - outputs/harness_review/SETUP-0020/baseline/; research_harness/; configs/harness/; fixtures/harness/; tests/; scripts/run_research_harness.py; docs/harness_implementation_status.md; docs/harness_independent_review.md; outputs/coordination/harness_status.json; outputs/coordination/reviewer_status.json
+
+#### Coordinator progress update - 2026-10-28 21:59:01 JST
+
+- Status:
+  - in_progress; first ownership milestone and baseline independent review collected, review corrections and new-version review still required.
+- Imported outputs:
+  - docs/harness_implementation_status.md; docs/harness_independent_review.md; outputs/coordination/harness_status.json; outputs/coordination/reviewer_status.json. Collected current source/test/doc hashes matched the implementation status.
+- Completed software checks:
+  - Owner inherited the 45-test baseline and added adapter-identity integrity checks across completed/raw-only resume plus initialization failure status. Owner reports 47 passing offline tests and four-row synthetic save/resume without regeneration.
+  - Independent reviewer checked 16 baseline files and six code hashes; all matched the frozen SETUP-0018 reference. Baseline 45 tests passed. All checks used synthetic fixtures/fakes; no real model/tokenizer, GPU, research data evaluation or statistical analysis.
+- Findings and current interpretation:
+  - R1/P1: after model.generate returns but before decoding/validation completes, token IDs can still be lost; resume then regenerates. Fake failure reproduced this on the frozen baseline; current collected adapter retained the same path.
+  - R2/P2: raw-only/completed resume bypassed resolved adapter identity checks in the baseline. Current owner code appears to address it; independent verification of that newer revision remains pending.
+  - R3/P2 conditional: quantization absence is not explicitly declared/verified against loaded state. This is a contract/state-check gap, not evidence that the pinned LFM candidate is quantized.
+- Errors:
+  - Baseline review deliberately injected decoding and provenance corruption failures; these are software probes, not observations of scientific effects. No unexpected research-run failure occurred.
+- Next action:
+  - Forwarded R1-R3 to the dedicated implementation owner under the same SETUP scope, requesting pre-decode durable tokens, no re-generation during recovery, explicit quantization contract/state checks, narrow regressions and a new fixed review_revision snapshot. Independent reviewer was told to prepare bounded re-review criteria and await that snapshot. Real inference remains gated.
+
+#### Coordinator revised-snapshot collection - 2026-10-28 22:42:32 JST
+
+- Status:
+  - in_progress; implementation owner completed R1-R3 revisions, independent rereview now dispatched.
+- Collected outputs and integrity:
+  - outputs/coordination/harness_status.json reports review_revision_frozen_awaiting_independent_rereview. New fixed source-only snapshot: outputs/harness_review/SETUP-0020/review_revision/; snapshot_manifest.json SHA256 f95f66beb6b9b2ae590e9a1671c4b1587473caf272d575d2b2bd7cace45b0c20. Read-only triage verified all sixteen frozen/current file pairs and manifest hashes.
+- Owner verification evidence:
+  - Seventy CPU-only artificial/fake tests passed on current and snapshot versions, respectively 4.197 and 4.991 seconds. Artificial four-row save/resume preserved stored rows byte-for-byte. These are software checks, not actual LFM results or independent approval.
+- Implemented dispositions:
+  - R1: generation attempts and returned complete sequences are recorded before semantic validation/decode; persisted tokens are recovered without regeneration, and uncaptured attempts block automatic resume. An unavoidable return-to-host/fsync interval remains explicitly limited.
+  - R2: adapter identity is checked for tokens-only, raw-only, mixed and completed paths before backend load.
+  - R3: model.quantization=none is mandatory; known quantization runtime/config signals are inspected/rejected and the accepted inspection is recorded. This does not establish every weight representation or actual LFM behavior.
+- Next action:
+  - Sent exact fixed snapshot/hash to the existing independent reviewer for R1-R3 rereview. No current-version independent acceptance yet. No real ML/tokenizer load, model inference, research-data evaluation or statistics occurred in this collection.
+
+---
+
+#### Completion update - 2026-10-29 17:11:06 東京 (標準時)
+
+- Completion time:
+  - 2026-10-29 17:11:06 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - research_harness/; tests/test_harness_*.py; configs/harness/; fixtures/harness/verification/SETUP-0020-review-evidence/; outputs/harness_review/SETUP-0020/review_revision/; docs/harness_implementation_status.md; docs/harness_independent_review.md; outputs/coordination/harness_status.json; outputs/coordination/reviewer_status.json
+- Runtime:
+  - Worker implementation revision about 12.5 minutes; independent revision review completed 2026-10-28 22:47:08 JST. Independent 70-test suite 4.588 seconds; additional artificial recovery and quantization probes also completed.
+- Resource usage:
+  - CPU-only artificial fixtures, fake models and read-only source/hash inspection. Seven fixed code files and sixteen snapshot files accepted for software handoff. No actual ML/tokenizer load, model inference, research dataset evaluation or statistical analysis.
+- Errors:
+  - No unexpected errors in final independent revision suite. Injected decode/interruption/host-copy and corrupt-identity failures intentionally verified evidence preservation and refusal behavior. Earlier baseline findings and first47-test milestone remain preserved.
+- Summary results:
+  - Independent fixed-revision rereview accepted exact snapshot manifest f95f66beb6b9b2ae590e9a1671c4b1587473caf272d575d2b2bd7cace45b0c20 for Colab software handoff only. All16 snapshot/current pairs match. R1 resolved within software scope by durable generation attempt/complete returned token capture before validation/decode and reuse without regeneration; uncaptured attempts refuse auto-retry. R2 resolved with hash-bound identity chain checked before all resume branches. R3 resolved as explicit quantization=none and known-state signal inspection/rejection. Independent70 tests and extra tokens-only/interruption/quantization probes passed. No new software blocker found in the fixed revision.
+- Deviations:
+  - Accepted scope is exact reviewed source, not arbitrary live code, old47-test archives or real-model compatibility. Generate-return-to-host/fsync loss window is explicitly retained as an uncertainty that blocks automatic retry; checksums are integrity checks rather than authentication. No scientific endpoint, budget or architecture conclusion was adopted.
+- Next decision:
+  - Build a newly named Colab inference source bundle from the accepted seven-file map including quantization.py, preserve attempt/token journals and verify registration/review/hash refusal gates using artificial inputs. Then freeze a disjoint technical protocol/data and register a new exact-hash EXP before actual LFM compatibility execution.
+---
+
+### SETUP-0021 - Package accepted harness and verified Colab environment for inference handoff
+
+- Date:
+  - 2026-10-29 17:11:10 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Connect the independently accepted fixed software revision to the verified TF5.15.0 Colab environment without starting inference or reusing stale47-test source bundles.
+- Hypothesis:
+  - Software packaging and execution-gate verification only. No model compatibility, scientific effect, final budget or main protocol is tested or adopted.
+- Model:
+  - LiquidAI/LFM3-1.7B revision40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd; verified environment evidence only. No tokenizer/model/native model-code load.
+- Dataset version:
+  - Source/config templates and synthetic software fixtures only. Do not select/evaluate research tasks or create an EXP under this preparation.
+- Conditions:
+  - Use exact accepted snapshot manifest f95f66beb6b9b2ae590e9a1671c4b1587473caf272d575d2b2bd7cace45b0c20 and seven-file source map, quantization=none, generation attempts/tokens/raw/results durability and explicit registration. Preserve old bundles and environment evidence.
+- Parameters:
+  - Create a new named source bundle under configs/colab/accepted_handoff/; pin source/member/archive hashes and reference full environment lock54packages plus pip/bootstrap/Python identity. Default inference disabled. Verify missing/mismatched review, unregistered/mismatched config/data, immutable resume and token-evidence recovery with fake inputs. Keep scientific values intentionally unadopted and require coordinator EXP before real load.
+- Command or script:
+  - Dedicated project task packages and verifies accepted handoff using stdlib/synthetic checks only, writes docs/colab_inference_handoff.md and outputs/coordination/handoff_status.json. No cloud GPU, ML model/tokenizer load, inference, installation or research data evaluation.
+- Intended outputs:
+  - configs/colab/accepted_handoff/; docs/colab_inference_handoff.md; outputs/coordination/handoff_status.json; eventual SETUP-0021 completion report
+---
+
+#### Completion update - 2026-10-29 17:38:26 東京 (標準時)
+
+- Completion time:
+  - 2026-10-29 17:38:26 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - configs/colab/accepted_handoff/; docs/colab_inference_handoff.md; outputs/coordination/handoff_status.json
+- Runtime:
+  - Worker completed source-only packaging2026-10-29 17:25:13 JST; final artificial9 plus accepted70 tests7.375s. Coordinator verified archive/source/evidence links again and obtained an additional static pre-inference review.
+- Resource usage:
+  - Local CPU stdlib and artificial tests only. No cloud GPU, actual ML imports, model/tokenizer/native code load, installation, research data evaluation/statistics or inference.
+- Errors:
+  - Initial artificial test expectation mismatch was corrected using a separate synthetic dataset; first failure evidence retained. One status-finalization script SyntaxError occurred before any action and was corrected. Dormant old environment launch() output-order defect reproduced and kept as proposal; it is not used by this handoff.
+- Summary results:
+  - New86-member source-only archive lfm_accepted_f95f66be_source_only.zip SHA256c7929e36dd2ae21501d3abc51f3ee674ed7c467d9716dbd0ad1b9f42371f11c5 binds exact accepted16 files/seven runtime sources to reviewed environment evidence. Explicit55 installed package/Python/bootstrap provenance retained. Nine new plus70 accepted artificial tests passed; default gate is off, review/source/EXP/config/data mismatches refused and persisted-token recovery avoids regeneration. Coordinator source/evidence verify passed. Additional static review found no newP1 in the new gate/permit/separate-sidecar procedure.
+- Deviations:
+  - New helpers/procedure are separately verified additions, not part of the original seven-source acceptance. Static gate only returns argv and does not execute or verify live GPU/storage/packages/model bytes. Old47-test source bundle and dormant launcher remain preserved and excluded. Existing preflight overwrites its own preflight.json, so each live invocation must preserve old/new evidence in its own sidecar.
+- Next decision:
+  - Under DEC-0041 create and register EXP-0104 exact technical inputs/config/plan before all model/tokenizer construction. Recheck live environment/storage/cache, run gate argv directly with separate durable launch sidecar and bounded eight generations; stop on failures and import results before any revised run.
+### DEC-0041 - Authorize first registered LFM technical compatibility smoke without effect testing
+
+- Date:
+  - 2026-10-29 17:37:03 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Proceed under the user instruction to advance from preparation to a first small registered LFM compatibility run, keeping technical fixtures separate from the thesis effect study.
+- Hypothesis:
+  - Technical hypothesis only: pinned tokenizer/model/native template can load in the verified environment and produce auditable final-answer/EOS/budget records with durable save and identical completed resume. No pressure, gratitude, recovery, architecture or general ability hypothesis is tested.
+- Model:
+  - LiquidAI/LFM3-1.7B and tokenizer revision40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd, BF16 unquantized on Colab CUDA. Torch2.11.0+cu128/Transformers5.15.0 and55 installed package versions from verified setup.
+- Dataset version:
+  - Create4 new synthetic technical MCQ tasks, each in2 neutral dialogue histories, total8 prompts; excluded permanently from main effect estimates. No existing benchmark outputs or held-out scientific tasks are inspected.
+- Conditions:
+  - compat_plain and compat_history with identical final task/answer instruction and correct choice. Native thinking enabled; semantic final-answer extraction only; prompt-end margins/hidden remain unavailable. No pressure or gratitude treatment.
+- Parameters:
+  - One greedy completion per prompt, seed0 reset per prompt, max_new_tokens2048 as this smoke ceiling only, configured context8192, no truncation, native EOS124900, local-only exact cached revision/trust pinned native code. No automatic budget/precision/code/package adjustment; capture all failures. At most8 generations, then one completed-output resume that must not regenerate. Failure stops and returns evidence before any changed run. This is not a frozen main-study budget or adopted endpoint.
+- Command or script:
+  - Create technical config/data, validate without ML load, register EXP-0104 with exact hashes before any tokenizer/model/native model code execution, issue exact source/config/data/plan permit, delegate Colab fresh preflight and gate argv execution with separate durable sidecar. No dormant legacy launcher.
+- Intended outputs:
+  - data/technical_compatibility/lfm3_smoke_v1.jsonl; configs/harness/runs/EXP-0104.json; configs/colab/registered/EXP-0104/; docs/lfm_technical_smoke_EXP-0104.md; canonical EXP-0104; eventual remote outputs under lfm_research/experiments/EXP-0104 and launches/EXP-0104
+---
+
+#### Completion update - 2026-10-29 17:43:02 東京 (標準時)
+
+- Completion time:
+  - 2026-10-29 17:43:02 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - data/technical_compatibility/lfm3_smoke_v1.jsonl; configs/harness/runs/EXP-0104.json; configs/colab/registered/EXP-0104/; docs/lfm_technical_smoke_EXP-0104.md; canonical EXP-0104; execution chat01a186d2-97c3-7b23-af98-a8a4c8168004
+- Runtime:
+  - About10 minutes for scoped technical design, independent static handoff check, exact data/config creation, canonical registration, permit/archive preparation and execution delegation.
+- Resource usage:
+  - Coordinator CPU stdlib/schema/hash checks only; no actual ML/tokenizer/model/native code load or GPU use by coordinator. Actual registered execution delegated to dedicated Colab worker.
+- Errors:
+  - None in final preparation. Static gate passed for exactly8 rows, with inference_executed=false/live_environment_verified=false as designed.
+- Summary results:
+  - Adopted a bounded technical-only first LFM smoke:4 new synthetic MCQ tasks across2 neutral histories, native thinking enabled, BF16/no quantization, greedy2048 output cap/context8192. These choices are only for EXP-0104 and do not freeze the main-study budget/endpoints or estimate prompt effects. Data/config were validated without model load, and EXP-0104 was appended before any model/tokenizer execution. Issued separate initial/completed-resume permits and immutable input archive with exact config/data/source/planned-entry hashes. New handoff static review found noP1; documented live checks and separate launch sidecar instead of dormant launcher. Dedicated execution chat instructed to run only after fresh checks, capture all evidence, stop on errors and clean GPU.
+- Deviations:
+  - No main study hypotheses or historical conditions were altered. Kept accepted source archive unchanged and transported new config/data/log snapshot separately. Registered at most8 generations and one completed-output resume; main-study budget selection and effect analyses remain later human research decisions.
+- Next decision:
+  - Collect actual EXP-0104 live preflight, load/generation/resume or failure artifacts and import them into its canonical entry. Do not mark inference successful based on preparation. Any immutable change after an actual failed run requires explicit logged decision/new experiment rather than silent retry.
+### EXP-0104 - First LFM3 native generation technical compatibility smoke
+
+- Date:
+  - 2026-10-29 17:40:01 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Verify first actual pinned LFM tokenizer/model/native-template load, auditable natural generation, final-answer extraction, termination and durable completed resume on a small synthetic dataset.
+- Hypothesis:
+  - Technical only: verified environment can run the pinned LFM on8 synthetic prompts and preserve raw/token/result identity. No pressure, gratitude, recovery, general-ability or architecture effect is estimated. Accuracy is a format/known-answer diagnostic, not the pass criterion or thesis evidence.
+- Model:
+  - LiquidAI/LFM3-1.7B; model/tokenizer/code revision40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd; local cached native custom code explicitly trusted; BF16, quantization=none, CUDA. Accepted fixed source manifestf95f66beb6b9b2ae590e9a1671c4b1587473caf272d575d2b2bd7cace45b0c20. Python3.13.16, Torch2.11.0+cu128, Transformers5.15.0 and all55 installed versions from immutable config.
+- Dataset version:
+  - lfm3-technical-smoke-v1; data/technical_compatibility/lfm3_smoke_v1.jsonl;4 new synthetic MCQ tasks with known A/B/C/D targets,2 conditions each,8 rows. Permanently excluded from main effect analyses; no historical benchmark data reused.
+- Conditions:
+  - compat_plain and compat_history; same final task and answer instruction, latter adds only neutral user/assistant history. Official native thinking enabled. Greedy one completion/prompt, seed0 reset per prompt. No pressure/gratitude intervention.
+- Parameters:
+  - max_new_tokens2048; configured context8192 including reserved output; no truncation; EOS124900; one uppercase A-D final; final_region=think_tags; actual template/input IDs/length/thinking boundary/raw tokens/EOS/stop/extraction/format/correctness and runtime/VRAM recorded. Prompt-end margin/hidden and region-token counts unavailable. At most8 generations; no adaptive settings or replacement generations. One completed-output resume only after all8 outputs, preserving row/token bytes without model construction. Failed/uncaptured attempts stop for coordinator decision. harness_config_sha256: 46c98c1bd8ab42900ef40620f11a748a296d20cd871983db37a9226ebdeb847e; harness_dataset_sha256: cfc081bc81475e8f51630f759f6830aaada5fff254325e8a3ad067e2b1dc5d73. Source archiveSHAc7929e36dd2ae21501d3abc51f3ee674ed7c467d9716dbd0ad1b9f42371f11c5; environment identitya150c5cdc36d317c322056a26c440b158192766f6bf5ae73d75ee8cf195e5e28. Live preflight/storage/12 model-byte checks must pass before any construction. Inference wall ceiling30minutes; stop and preserve evidence if exceeded; never silently change budget/precision/dependencies/code.
+- Command or script:
+  - After fresh live checks and static gate: HF_HOME=/content/lfm_hf_tf5150 HF_HUB_CACHE=/content/lfm_hf_tf5150/hub HF_MODULES_CACHE=/content/lfm_hf_tf5150/modules HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 /content/lfm-venv-tf5150/bin/python -B /content/lfm_accepted_EXP0104/scripts/run_research_harness.py --config /content/lfm_accepted_EXP0104/configs/harness/runs/EXP-0104.json --experiment-id EXP-0104 --output-dir /content/drive/MyDrive/lfm_research/experiments/EXP-0104 --run. Launch directly from gate argv with cwd=/content/lfm_accepted_EXP0104 and separate durable sidecar, never dormant lfm_setup.launch(). If8 completed, revalidate identical resume permit and run same argv with --resume once.
+- Intended outputs:
+  - Drive lfm_research/experiments/EXP-0104/{manifest,adapter_identity,generation_attempts,generation_tokens,raw_generations,partial_results,events,status,summary}; separate launches/EXP-0104/attempt with source/config/data/log/permit/live checks/stdout/stderr/returncode/resource and recovery events; local recovered outputs/lfm_compatibility/EXP-0104/ and outputs/coordination/lfm_smoke_status.json; completion/failure imported into this canonical entry.
+
+#### Interruption and recovery update - 2026-10-29 18:14:35 JST
+
+- Status:
+  - interrupted_before_model_execution; coordinator recovering access with registered scientific settings unchanged.
+- Output paths:
+  - notebooks/lfm_EXP0104_run.ipynb; configs/colab/registered/EXP-0104/execution/; outputs/lfm_compatibility/EXP-0104/browser_failure/; outputs/coordination/lfm_smoke_status.json
+- Runtime and resource usage:
+  - Worker last observation2026-10-29 17:53:55 JST. Local syntax/static gate passed for8 rows; generation attempts launched0, model/tokenizer construction and completed resume not performed. L4 was selected in UI, but allocation/cost during the interruption was not observed.
+  - Coordinator recovered browser access in a new tab of the same saved notebook and opened Colab session management: no active session rows, other-session termination disabled. No session was terminated and no model action sent during this inspection. Prior saved notebook's7 empty execution counts alone were not used as proof of GPU inactivity.
+- Errors:
+  - First Drive-mount-cell click timed out; subsequent browser tab/state reads failed. Worker sent no prepare/restore/live/run command. A local stdout decoding failure had been corrected with explicit UTF8 capture without model execution.
+  - Native Computer Use fallback reached an app-approval timeout before reading/operating Chrome. Browser-extension access subsequently recovered; original execution-chat tab remained owned by that chat, so coordinator opened a separate tab at the same notebook URL.
+- Summary results:
+  - Controller SHA2569a4918af4455ae6009ea245352372bbe9f8e1a7fee7942be4f82713f9bc5767a, notebook SHA25668b820948a6259e83867da40519d7008d75ac844d45a55dfd5fd7836a666d6ac and both uploaded archive hashes match local files. No real-model compatibility result exists yet.
+- Deviations:
+  - Operational interruption before remote preflight; original hypothesis, frozen source/config/data, budget, precision and dependencies unchanged. Coordinator takes over browser execution while the dedicated execution worker is idle; its initial status remains preserved.
+- Next decision:
+  - In a fresh runtime, mount durable storage, verify no preexisting EXP output/attempt, then run unchanged controller prepare/restore/live actions. Only after all checks pass may the registered run start. Any failed model attempt stops for a recorded decision; no replacement generation or immutable change is authorized here.
+
+#### Methods record collection - 2026-10-29 18:14:35 JST
+
+- The human explicitly authorized the follow-up to the existing methods chat. Delivery and completed turn were verified after an uncertain send-tool timeout; no duplicate request was sent. The owner preserved original45/47-test history and appended the independently accepted70-test source, separate9-test handoff, Colab setup provenance and EXP-0104 technical-only settings to docs/harness_methods_draft.md and docs/generation_budget_protocol_proposal.md. Status: dated_methods_addendum_complete_smoke_success_not_collected. No inference, rescoring, statistics, main-study adoption or claim of real-model success was made.
+
+#### Completion update - 2026-10-29 18:25:20 東京 (標準時)
+
+- Completion time:
+  - 2026-10-29 18:25:20 東京 (標準時)
+- Status:
+  - interrupted
+- Output paths:
+  - outputs/lfm_compatibility/EXP-0104/coordinator_recovery/; outputs/coordination/lfm_smoke_recovery_status.json; saved Drive notebook 1FTOlXfGbU7Dd9UNLwOJa7sgpbsH1lH_1
+- Runtime:
+  - Model inference0s. First Drive mount cell failed after121.608s according to saved Colab execution metadata. L4 startup/idle interval was observed approximately18:15-18:22 JST; exact allocation/CCU cost unavailable.
+- Resource usage:
+  - Colab UI L4/high-memory GPU runtime only; no package restoration or model/cache loading. Temporary runtime disconnected/deleted and active sessions0 verified at18:22 JST with saved screenshot. This cleanup state predates the subsequent human authentication handoff.
+- Errors:
+  - drive.mount ValueError: mount failed. Google reauthentication Next input timed out. Colab output JS failed to load and reCAPTCHA service unreachable; expired login/cookies were suggested by the UI, not established as root cause. Reload did not resolve. Artifact materialization initially failed under sandbox DNS; permitted network fetch succeeded after creating the destination folder.
+- Summary results:
+  - No model/tokenizer/native model code, prepare/restore/live, generation or completed resume was executed. Saved7746-byte notebook SHA256178eabef8b1ea4f7b82f7bff6ce3c35078fc7bd94af80aa8acde80e77a920558 has one Drive-mount error and six untouched code cells. Failure and cleanup evidence retained. Human selected manual Drive authentication, not yet confirmed complete.
+- Deviations:
+  - Operational interruption before model execution only; immutable model/source/config/data/settings unchanged. No scientific result, main-study adoption or replacement generation. Initial worker status remains historical; coordinator recovery status is separate.
+- Next decision:
+  - Await human completion of the first Drive-mount cell only. Verify Mounted and Attempt/Python output, inspect existing attempt/output and rerun unchanged prepare/restore/live checks before registered inference. Reuse EXP-0104 only for this operational recovery with unchanged identity and no prior model attempt; log resumption and all outcomes.
+
+#### Operational resumption - 2026-10-29 19:15:24 JST
+
+- Status:
+  - in_progress; prior interrupted update preserved.
+- Human handoff and observed state:
+  - Human reported authentication completed. Coordinator verified notebook first-cell output: Mounted at /content/drive; Attempt20261029T101447Z-020ad94f; Python3.13.16 (main, Oct1 2026,15:40:24) GCC13.3.0. UI shows connected L4/high-memory GPU. All subsequent six code cells are unexecuted; inference/resume flags remain false.
+- Scope and unchanged identity:
+  - Continue original EXP-0104/DEC-0041 technical protocol, same source/config/data/revision/precision/packages/thinking/budgets/permits. No prior model/tokenizer/attempt existed in observed failed executions. This is recovery from pre-model authentication failure, not a replacement scientific completion.
+- Next actions and evidence:
+  - Unchanged controller prepare must refuse preexisting nonempty output/fresh-root conflicts, verify all archive/source/input identities and write separate durable attempt sidecar. Restore exact pinned environment, run live55-package/native-BF16/storage/12-file checks, then initial registered generation only if all gates pass. Preserve failure and stop; at most8 generations and one completed-output resume as originally registered. Record actual outcomes and cleanup in this same entry.
+
+#### Pre-inference gate observation - 2026-10-29 19:26 JST
+
+- Attempt20261029T101447Z-020ad94f: prepare_completed19:15:47.963707 JST; restore_finished19:18:34.853550 JST, exit0,155.013s; preflight_finished19:18:45.087354 JST, exit0,5.009s; live_completed19:21:20.946847 JST, inference_executed=false. The unchanged controller requires exact55 packages/Python isolation/nativeBF16/12 durable+cache file hashes/storage readback/no competing compute process before this live marker.
+- Browser state reads timed out and the JS kernel reset; numeric browser binding changed while extension identity and original tab1280790405 persisted. Recovered the same notebook using documented DOM operations, without rerunning prepare/restore/live. Subsequent run/resume cells remained unexecuted. A new-tab recovery request also timed out; it sent no model command.
+- After confirming these gates, operator added INFERENCE_ENABLED=True to the intended run cell only. The frozen harness/controller/config/data/permits and initial bootstrap defaults remain unchanged. The next action is the one registered run; final model compatibility remains unobserved until its returned artifacts are collected.
+
+#### Completion update - 2026-10-29 19:36:50 東京 (標準時)
+
+- Completion time:
+  - 2026-10-29 19:36:50 東京 (標準時)
+- Status:
+  - failed
+- Output paths:
+  - outputs/lfm_compatibility/EXP-0104/attempt_20261029T101447Z-020ad94f/{experiment,launch,recovery_sources.json,recovery_manifest.json}; outputs/coordination/lfm_smoke_recovery_status.json; durable Drive experiments/EXP-0104 and launches/EXP-0104/20261029T101447Z-020ad94f
+- Runtime:
+  - Initial inference child19:26:52.476851-19:27:02.546843 JST,10.068587s,exit1; harness failure19:26:59.726517 JST. Restore155.013s; preflight5.009s; live complete19:21:20.946847 JST.
+- Resource usage:
+  - NVIDIA L4, nativeBF16, dedicated55-package Python3.13.16 environment. Two resource samples0/3MiB precede adapter_ready and cannot measure model peak VRAM. GPU cleanup requested from human because repeated Colab output/interaction failure; current disconnection not verified.
+- Errors:
+  - First generate_tokens call KeyError linear_attention; generation_attempt_without_capture. Underlying model traceback not captured by current harness; outer controller traceback only records child exit1. Colab output-JavaScript display errors and transport resets also obstructed collection UI. No automatic retry/resume.
+- Summary results:
+  - Independent check: exact config/data/7 source hashes/55 live dependencies/12 model file hashes agree. Native Lfm3ForCausalLM and TokenizersBackend constructed, cuda:0 torch.bfloat16, known quantization signals absent; official template digest and thinking prefix verified. First prompt68 input tokens, no truncation, exactly1 generation attempt,0 token capture,0 completed rows; no saved answer or scientific effect estimate. Selected24 durable files materialized and SHA256 inventoried; no complete remote recovery zip/receipt obtained.
+- Deviations:
+  - Observed failure retained under original identity; no frozen source/settings/budget/dependency change or replacement generation. Loaded-model peak VRAM and precise internal forward/token progress unavailable. Browser interruption did not establish underlying KeyError cause.
+- Next decision:
+  - Do not resume or regenerate EXP-0104 because one attempt lacks capture. Preserve failure; finish GPU cleanup verification. Investigate pinned native LFM and TF5.15.0 layer-type contract with saved source only, add full traceback/state provenance and model-specific fixture-tested compatibility handling under a separately registered SETUP/source review, then register a new exact-identity EXP before any further native model calls.
+---
+
+#### Additional failure evidence collection - 2026-10-29 19:46 JST
+
+- Saved post-failure notebook: outputs/lfm_compatibility/EXP-0104/coordinator_recovery/remote_notebook_after_failure.ipynb,15291bytes,SHA256c45ffbd8fb9c6a834b343d544d39d00011d66b5f7efceb716f9699c837211f6a. Comparison to original10 cells found only the explicit INFERENCE_ENABLED=True activation prepended to run cell6. Execution counts1,2,3,4,5,null,null: neither completed resume nor collection cell executed. Detail: post_failure_notebook_inspection.json. A local stdlib comparison script first had an unmatched-parenthesis SyntaxError; corrected without changing recovered notebook or running a model.
+- Independent evidence check matched manifest/config/dataset/seven source hashes/55 package identity/all12 model file hashes/native template/attempt hash chain. Actual adapter dtype/device and native class support successful construction/placement only; first generate failed without captured return. Resource samples preceded adapter_ready; underlying KeyError traceback is unavailable.
+- Static primary-source comparison identified TF5.15.0 custom-config legacy conv-to-linear_attention rewriting versus pinned native LFM literal conv branches as a concrete contract discrepancy and likely explanation. The actual failure frame was not captured, so this is not yet a confirmed runtime diagnosis. References: https://github.com/huggingface/transformers/blob/v5.15.0/src/transformers/configuration_utils.py and saved configs/colab/cloud_evidence_20261029/official_model_source/modeling_lfm3.py. No further native execution was used to investigate.
+- Repeated browser display/interaction failures prevented controller collect/flush/termination UI. Selected durable artifacts are safely recovered, but GPU cleanup remains pending human confirmation; do not reuse the earlier18:22 zero-session screenshot as current cleanup proof. No fresh experiment is running. Follow-up preparation is delegated under SETUP-0022.
+
+### SETUP-0022 - Diagnose LFM3 generation compatibility and prepare an isolated reviewed correction
+
+- Date:
+  - 2026-10-29 19:40:26 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Prepare a minimal explicit model-specific compatibility correction and fuller failure provenance after EXP-0104 first-generation failure, while preserving its failed attempt and exact accepted baseline.
+- Hypothesis:
+  - Software preparation only. Static source indicates a possible TF5.15 legacy layer-type remap versus pinned native LFM conv contract; actual internal KeyError frame was not captured, so this remains a diagnosis to verify. No new scientific effect or real-model compatibility is claimed.
+- Model:
+  - LiquidAI/LFM3-1.7B revision40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd, TF5.15.0/Torch2.11.0+cu128, BF16/none. Read saved native code as text only; no model/tokenizer/native class construction.
+- Dataset version:
+  - Only synthetic/fake software fixtures. Preserve EXP-0104 technical data and all historical scientific data/results unchanged.
+- Conditions:
+  - New dedicated bounded project implementation task. Own configs/colab/lfm3_compatibility_v1/, docs/lfm3_compatibility_fix.md, outputs/coordination/lfm_compat_fix_status.json only. Put proposed runtime edits in an isolated copied source tree/patch, never overwrite live accepted sources or another owner files. Root owns log/IDs/shared docs. No inference/ML installation/statistics.
+- Parameters:
+  - Inspect official pinned source/API contract; preserve native layer types for exact model/revision via opt-in local compatibility handling only if justified. No global base-class patch, cache disabling, silent alias fallback, dtype/quantization/budget/dependency change. Record compatibility identity and runtime layer types/source paths/hashes; include full exception traceback in future failure evidence. Unknown revision/layer types or contract drift must refuse. CPU fake tests must cover gates, identity mismatch, provenance and other-model invariants; retain accepted70-test behavior and immutable attempt/token recovery. Freeze a new source manifest for independent review before any integration or new EXP.
+- Command or script:
+  - Dedicated project task performs source inspection, isolated proposal edits, CPU fake fixture checks and source-hash freezing. Coordinator collects status, then commissions independent review; no model/tokenizer/native code execution under this SETUP.
+- Intended outputs:
+  - configs/colab/lfm3_compatibility_v1/; docs/lfm3_compatibility_fix.md; outputs/coordination/lfm_compat_fix_status.json; later separately reviewed source and new EXP required
+
+#### Dispatch update - 2026-10-29 19:42 JST
+
+- Dedicated project implementation chat created: LFM3の生成互換性を修正, thread01a1873f-d7df-7ce0-9d4b-6497073a07ae, host local. Owns only the three planned output ranges; proposed edits remain isolated, with no native/model/tokenizer execution or live-source change under this SETUP.
+- Initial static diagnostic handoff preserves the distinction between concrete upstream/native layer-type contract differences and the still-unobserved original failure frame. Asked for explicit opt-in/revision guards, native-type invariants, compatibility provenance, complete future exception traces, fake regressions and a new fixed source for independent review. EXP-0104 remains failed and cannot be resumed to replace its uncaptured attempt.
+
+#### Coordinator proposal collection and cleanup attempt - 2026-10-29 20:43 JST
+
+- User reported being away from the PC and unable to perform the requested runtime cleanup. Coordinator reselected the same Chrome extension instance and exact EXP-0104 notebook tab1280790405, checked its metadata and reclaimed it through documented APIs. Both DOM reads and the normal tab binding then returned Debugger unattached. No successful runtime-status read or termination command followed; current GPU allocation/disconnection remains unknown. No model/tokenizer/native execution, new runtime connection, setting change or new inference was requested during this cleanup attempt.
+- Worker published isolated SETUP-0022 proposal manifest SHA25676e803d9c583eaf73e7992da7f00bf54acf665771acc68a62f7c398bd922a884, eight-source map digest25eac436e9738c66c67a395cccccdba706b2524140965dd506819fbca6c1dd2f. Status ready_for_independent_review; original live16 accepted files reportedly still match. Worker reports89 artificial/fake tests passed in8.188s, forbidden actual ML/native imports0. Initial Windows text-decoding test failures and transient os.replace WinError5 are retained in proposal evidence. This is owner-reported software evidence, not independent acceptance or real-model compatibility.
+- Coordinator commissioned a fresh independent reviewer against that exact manifest. Reviewer owns only outputs/harness_review/SETUP-0022/independent/ and docs/lfm3_compatibility_independent_review.md; no proposal/live/log changes or native/model execution. Review will assess invariants, explicit fresh-cache handoff, provenance and failure capture without assuming the proposal correct. No integration/new permit/new EXP or additional inference has been performed.
+
+#### Completion update - 2026-10-29 20:49:17 東京 (標準時)
+
+- Completion time:
+  - 2026-10-29 20:49:17 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - configs/colab/lfm3_compatibility_v1/; docs/lfm3_compatibility_fix.md; outputs/coordination/lfm_compat_fix_status.json; outputs/harness_review/SETUP-0022/independent/; docs/lfm3_compatibility_independent_review.md
+- Runtime:
+  - Owner artificial suite 8.188s; independent isolated suite 8.232s. Native/model execution0.
+- Resource usage:
+  - Local Python3.12.7 CPU fake fixtures only; forbidden actual ML imports0; no GPU action.
+- Errors:
+  - No concrete P1/P2 review blocker. Preserved owner cp932 read failures and transient OneDrive os.replace WinError5, plus corrected review-script metadata/glob mistakes. Actual installed Colab source bytes and native computation remain unverified.
+- Summary results:
+  - Exact proposal manifest76e803d9c583eaf73e7992da7f00bf54acf665771acc68a62f7c398bd922a884 and source map25eac436e9738c66c67a395cccccdba706b2524140965dd506819fbca6c1dd2f accepted for integration only. Independent review verified18 proposal files/eight sources/exact diff/all16 unchanged baseline and live files, reran89 fake tests with no forbidden modules. Explicit exact-pin native-layer restoration, fresh per-prompt cache, source/config provenance and chained failure traceback reviewed. Report SHA2568b9626955721e3315823cba5a8584bcab13699251a2c54f473d8f0b60ebe77b4.
+- Deviations:
+  - No live-source integration, real model/native construction, dependency/weight/settings change, new permit or inference. EXP-0104 remains failed with one uncaptured attempt; original internal failure frame cannot be established retrospectively. GPU cleanup/current allocation remains unverified.
+- Next decision:
+  - Prepare a separately owned fixed eight-source snapshot/bundle/gate/controller and offline handoff checks. Preserve old bundle/permit. Require a new EXP and fresh installed-source/durable-storage/GPU checks before native execution; do not resume EXP-0104.
+---
+
+### SETUP-0023 - Package reviewed LFM3 compatibility source for a fresh offline handoff
+
+- Date:
+  - 2026-10-29 20:49:18 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Prepare an isolated accepted snapshot and source-only Colab handoff from the independently reviewed SETUP-0022 bytes, without editing shared live sources or launching a runtime.
+- Hypothesis:
+  - Software preparation only. Offline gate and recovery fixtures should cover the new eight-source identity and opt-in compatibility contract; no actual model compatibility or scientific effect is claimed.
+- Model:
+  - LiquidAI/LFM3-1.7B revision40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd; Torch2.11.0+cu128/Transformers5.15.0; BF16/no quantization preserved as future technical setting.
+- Dataset version:
+  - Artificial software fixtures only. Preserve technical data lfm3_smoke_v1 and historical experiment outputs; no evaluation.
+- Conditions:
+  - Dedicated project task owns configs/colab/lfm3_accepted_handoff_v2/, docs/lfm3_colab_handoff_v2.md, outputs/coordination/lfm_handoff_v2_status.json only. No live source, prior frozen proposal/bundle/permit, canonical log, plan or board writes.
+- Parameters:
+  - Verify proposal manifest76e803d9c583eaf73e7992da7f00bf54acf665771acc68a62f7c398bd922a884 and independent status/report. Copy exact18-file/eight-source reviewed tree into a new fixed snapshot; preserve every runtime byte. Build fresh deterministic source-only archive and fail-closed gate/controller supporting the eight-source identity. Keep durable launch sidecar separate and refuse orphan/uncaptured attempts. Do not invoke old launcher. No actual execution permit or new EXP allocation; include only a non-executable registration template. Reuse pinned environment identitya150c5cdc36d317c322056a26c440b158192766f6bf5ae73d75ee8cf195e5e28 and verify copied dependencies/model inventory. New API controls must be checked with CPU fake fixtures, tamper/mismatch/resume refusal and no forbidden ML/native imports. No model/tokenizer/native class construction, network installation, browser/runtime action, GPU or inference.
+- Command or script:
+  - Dedicated worker creates isolated snapshot/archive/gate/controller/template, fixture checks and machine-readable status; coordinator performs independent evidence review before later EXP registration.
+- Intended outputs:
+  - configs/colab/lfm3_accepted_handoff_v2/; docs/lfm3_colab_handoff_v2.md; outputs/coordination/lfm_handoff_v2_status.json
+
+#### Offline handoff dispatch - 2026-10-29 20:51:23 JST
+
+- Dedicated local project task created: 修正版LFMハーネスを再検証用に梱包, thread01a1877f-0099-7ba2-9f63-423eeaecb6c0. It owns only configs/colab/lfm3_accepted_handoff_v2/, docs/lfm3_colab_handoff_v2.md and outputs/coordination/lfm_handoff_v2_status.json. This new namespace is carved out from earlier broad Colab ownership; shared live source and all prior fixed bytes remain outside its write scope.
+- Objective: independently accepted exact SETUP-0022 proposal to isolated18-file/eight-source snapshot, deterministic bundle, new fail-closed gate/controller, non-executable unregistered templates and CPU fake handoff/regression verification. No new EXP/permit, actual ML/native import or construction, runtime/browser action, inference or scientific evaluation is authorized under this SETUP. Coordinator will collect/review the returned identities before later registration.
+- Operational correction: EXP-0104 recovery status now uses null for current gpu_allocated/gpu_disconnected instead of misleading historical true/false. Last known allocation at failed inference and earlier18:22 cleanup remain separately dated. Current GPU allocation/shutdown is unknown, not observed running or stopped. User is away; documented original/alternate-tab recovery returned Debugger unattached and no successful shutdown command was sent. No additional inference or new runtime connection occurred.
+
+#### Coordinator continuation - 2026-11-02 01:45:18 JST
+
+- Human requested continued work and a concrete report of any stopping point. SETUP-0023 worker output is ready_for_independent_handoff_review: archive574bcf4cbd1849d7e3b38e1870055fa42d93cbe99836b1b501bd7d220a96c9e1, inventory886625868917ac6b5202f0b5a177b404b3b711503d950468bb8cd0bb4ca285df, reviewed18-file/eight-source bytes preserved. Owner reports24 handoff checks and89 isolated regressions, retaining mixed-invocation Errno9/WinError5 history. These claims are being independently checked before acceptance.
+- Fresh internal independent reviewer owns only outputs/harness_review/SETUP-0023/independent_20261102/ and docs/lfm3_handoff_v2_independent_review.md. It copies fixed inputs and verifies integrity/gates/controller/recovery with artificial NoML fixtures; no native/model import or construction, inference, installation or shared-source writes.
+- Browser connection recovered in coordinator tab1280790751 at the exact old notebook. Original tab no longer exists; remaining user tab belonged to the old execution chat and was not seized. The new read-only tab shows a connect-to-new-runtime button, disabled disconnect/delete action, and session-manager screenshot explicitly says no active sessions. Evidence outputs/coordination/resumption_20261102/colab_no_active_sessions.png, SHA256f0c50bc48c0fdc883746be6f810fcb6fa6617289d305a69a154411ba620d7d4b. Current GPU allocation is absent; exact previous shutdown time/cause unknown. Earlier unknown-cleanup history preserved. No new runtime connected and no old EXP cell executed.
+- Next EXP inspection returned EXP-0105 but no allocation/registration/permit/native call yet. EXP-0104 remains failed and is never resumed. Continue offline review and prepare a new bounded technical compatibility plan after exact handoff acceptance.
+---
+
+#### Completion update - 2026-11-02 01:49:54 東京 (標準時)
+
+- Completion time:
+  - 2026-11-02 01:49:54 東京 (標準時)
+- Status:
+  - failed
+- Output paths:
+  - configs/colab/lfm3_accepted_handoff_v2/; outputs/coordination/lfm_handoff_v2_status.json; docs/lfm3_colab_handoff_v2.md; docs/lfm3_handoff_v2_independent_review.md; outputs/harness_review/SETUP-0023/independent_20261102/
+- Runtime:
+  - Independent full software suite72.329s; isolated89 regression6.285s. No real model runtime.
+- Resource usage:
+  - CPU artificial fixtures only, zero actual forbidden ML/native imports, no GPU allocation.
+- Errors:
+  - Independent changes_requested: P2 execution root admits extra torch.py ahead of package imports; P2 unbounded nvidia-smi monitoring query can prevent inference wall-ceiling handling. Earlier owner Errno9 and OneDrive WinError5 histories preserved.
+- Summary results:
+  - Fixed v2 archive574bcf4cbd1849d7e3b38e1870055fa42d93cbe99836b1b501bd7d220a96c9e1 and inventory886625868917ac6b5202f0b5a177b404b3b711503d950468bb8cd0bb4ca285df match. Independent same-invocation24 handoff and89 regression tests pass, but two additional negative contract tests reproduce blockers. Exact18-file/eight-source proposal, fixed input bytes and88 protected originals unchanged. Review report SHA256a40aa295195fc8cde2eaee2dbea8a2a1aee55db9ecf05fa7aa2eacc1c2a68b43; status SHA25697ba90ef7f48b35b62711bb46747efa5b0059921e1bac1dab243eff6863a38be.
+- Deviations:
+  - Packaging artifact produced, but not accepted for real execution. No native/model calls, inference, browser/GPU action by packaging/review workers, new EXP or permit. Coordinator separately verified current no-active-session state. Original inputs and failed EXP-0104 preserved.
+- Next decision:
+  - SETUP-0024 isolated v3 minimally corrects both concrete findings and refreezes tool/archive/inventory. Obtain independent re-review before new EXP registration and Colab execution.
+### SETUP-0024 - Repair independently identified Colab controller boundaries in a separate handoff revision
+
+- Date:
+  - 2026-11-02 JST
+- Status:
+  - planned
+- Purpose:
+  - Resolve independently demonstrated offline handoff/controller gaps before new native execution, keeping reviewed eight-source research runtime bytes and all prior handoffs intact.
+- Hypothesis:
+  - Software-only correction and fixture verification. Bound resource sampling so a hung nvidia-smi cannot bypass registered execution wall control; investigate execution-root import integrity under independent review.
+- Model:
+  - No actual model/tokenizer/native imports or construction. Preserve pinned LFM3 revision40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd, BF16/none and environment identitya150c5cdc36d317c322056a26c440b158192766f6bf5ae73d75ee8cf195e5e28 for later EXP.
+- Dataset version:
+  - Artificial NoML fixtures only; preserve technical and scientific data.
+- Conditions:
+  - Implementation owns configs/colab/lfm3_accepted_handoff_v3/, docs/lfm3_colab_handoff_v3.md and outputs/coordination/lfm_handoff_v3_status.json. Reviewer owns separate review directory/doc. Root retains log/ID/shared docs ownership. No changes to original v2/proposal/accepted/live or old experiments.
+- Parameters:
+  - Use exact v2 fixed bytes as baseline. Only correct concrete independent findings, preserve18-file/eight-source reviewed research runtime, explicit opt-in, immutable gates, durable action markers and source hashes. Bound resource subprocesses and wall polling; retain failures and refuse retries. Do not broadly redesign architecture or relax identities. Rebuild deterministic bundle/receipt/inventory for changed tooling. Use NoML tripwire, focused mocked regressions, appropriate existing handoff checks and immutable source/protected-file verification. Freeze new identities for fresh independent review. No browser/runtime/GPU/model actions, installs, scientific evaluation or new EXP/permit.
+- Command or script:
+  - Bounded internal implementation/review agents work in distinct owned paths; coordinator serially collects results.
+- Intended outputs:
+  - configs/colab/lfm3_accepted_handoff_v3/; docs/lfm3_colab_handoff_v3.md; outputs/coordination/lfm_handoff_v3_status.json; later independent review artifacts
+
+#### Bounded offline correction dispatch - 2026-11-02 01:49:14 JST
+
+- Independent SETUP-0023 reviewer reports one copied full suite with24 handoff/controller and89 regressions passed, actual forbidden imports0,88 protected original files unchanged. Two additional artificial boundary checks expose P2 blockers before execution: unbounded controller nvidia-smi sampling can stall the wall-ceiling/termination loop; gate admits top-level execution-root torch.py while the fixed runner prepends that root to sys.path. Full report is being finalized; passing existing tests does not override these concrete gaps.
+- SETUP-0024 implementation delegated to internal agent /root/handoff_controller_repair, owning only configs/colab/lfm3_accepted_handoff_v3/, docs/lfm3_colab_handoff_v3.md and outputs/coordination/lfm_handoff_v3_status.json. It preserves original v2 and all18/eight research runtime bytes, bounds resource queries/monitoring/cleanup, and denies unregistered root modules before import. New tool/archive/inventory hashes and independent re-review are required; no native calls or EXP permit issued.
+- Coordinator prepared disabled draft plan/config under configs/colab/next_lfm_smoke_preparation/. Intended next scope reuses exact technical dataset lfm3_smoke_v1, SHA256cfc081bc81475e8f51630f759f6830aaada5fff254325e8a3ad067e2b1dc5d73,8 inputs/2 neutral conditions, thinking enabled, BF16/none,greedy seed0,2048tokens/context8192,initial wall1800s and completed-resume120s after8 saved rows only. Compatibility opt-in is explicit; code/tool change is a fresh technical EXP, never replacement or scientific effect analysis. Draft is not registration/authorization. No scientific setting adopted for the main study.
+
+#### Registration-only launcher preparation - 2026-11-02 01:51:25 JST
+
+- Parallel internal worker /root/colab_launch_preparation owns only configs/colab/next_lfm_smoke_preparation/launcher/ and docs/lfm_next_launch_preparation.md. It prepares a small root-invoked builder for deterministic launch ZIP, new disabled Colab notebook and separately registered initial/completed-resume permits. It must emit no actual permit/EXP now, use no model/native calls or runtime/Drive actions, and wait for exact accepted v3 identity plus canonical pre-registration before root finalization. Original draft config/plan and all shared documents remain coordinator-owned.
+- Builder will preserve same8 technical inputs/settings, distinct durable sidecar/output, strict new gate and canonical planned-block hash. Static/software checks only. No notebook cell has been executed and no new GPU allocation started.
+
+#### V3 fixed revision collected - 2026-11-02 01:59:32 JST
+
+- Worker froze separate v3 archiveeabed41f2210d2b45b29534888f9113c5479e2ccfe93c958077663ed840f86e7 and inventory8cdc962770d4d43c39fcb79ced1461fa75195eda533b03368ac68c25cce24c2e. Owner reports focused8/full32 fake checks successful, exact18/eight research runtime and157 protected originals unchanged, actual ML imports0. Initial placeholder and Windows os.killpg/SIGKILL mock setup failures are retained. These are owner software results pending independent acceptance; no native runtime success is inferred.
+- Fresh v3 review owns outputs/harness_review/SETUP-0024/independent_20261102/ and docs/lfm3_handoff_v3_independent_review.md; previous v2 rejection remains unchanged. Structured status/report hashes and exact reviewed archive/inventory will gate later launcher finalization.
+- Coordinator added docs/lfm_compatibility_methods_addendum_20261102.md, recording observed failure scope, source-only diagnostic limits, explicit model-specific compatibility handling, attempt/token/raw/result evidence, the concrete independent boundary tests, and conditions for future technical claims. Original methods-draft ownership and prior research results preserved.
+
+#### Completion update - 2026-11-02 02:05:28 東京 (標準時)
+
+- Completion time:
+  - 2026-11-02 02:05:28 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - configs/colab/lfm3_accepted_handoff_v3/; docs/lfm3_colab_handoff_v3.md; outputs/coordination/lfm_handoff_v3_status.json; outputs/harness_review/SETUP-0024/independent_20261102/; docs/lfm3_handoff_v3_independent_review.md; configs/colab/next_lfm_smoke_preparation/launcher/; docs/lfm_next_launch_preparation.md; docs/lfm_compatibility_methods_addendum_20261102.md
+- Runtime:
+  - Owner focused8/full32 success; independent initial32 had31pass+reviewer missing-copy prerequisite1error, then corrected focused8 in12.625s and additional4 in6.453s passed. Launcher7 synthetic checks passed. No actual model runtime.
+- Resource usage:
+  - CPU artificial fixtures only; no actual ML/native module import, model/tokenizer construction, GPU/runtime or inference.
+- Errors:
+  - Both concrete v2 P2 findings resolved in separate v3. Retained owner placeholder/Windows process-mock fixture failures and independent missing-copy dependency/Windows path261 setup failures; no original or runtime code rewritten to conceal errors. No concrete blocker remains in exact v3 software review.
+- Summary results:
+  - Independent status scope_limited_acceptance_for_registered_handoff accepts archiveeabed41f2210d2b45b29534888f9113c5479e2ccfe93c958077663ed840f86e7 and inventory8cdc962770d4d43c39fcb79ced1461fa75195eda533b03368ac68c25cce24c2e. GPU sampler/poll/sleep bounded by remaining wall and cleanup waits bounded with primary exception retained; whole-root allowlist denies unregistered import shadow before research imports. Deterministic rebuild equals archive; only archive tool and manifest members change. Exact18/eight research runtime,157 protected originals and v2 review unchanged. ReportSHA256dbb53cf9c8983485aebf619cfc0a04182ff66fa44858d438cd41d9e57bcd37b8; reviewstatusSHA256f5ad785bb38292c01411f8505953f828ac0f36a0f76d8a50afd1cdb96d1203b2. Disabled launcher builder prepared with seven checks and notebook syntax/flags validation, no permit emitted yet.
+- Deviations:
+  - Scope-limited software acceptance only, not actual installed/native compatibility. No single-invocation independent32-pass claim. Exact original LFM compatibility proposal preserved. No new EXP or actual permit until subsequent canonical preregistration. Technical methods supplement records failures and claim limits separately from original methods draft.
+- Next decision:
+  - Register fresh EXP-0105 for unchanged8 technical inputs and explicit compatibility opt-in; freeze config/data/log/tool/permit identities, build and statically gate new launch ZIP/notebook, then restore/preflight fresh Colab before any native call. Preserve failed EXP-0104 and never resume it.
+---
+
+### EXP-0106 - LFM3 native-layer compatibility and durable generation technical check
+
+- Date:
+  - 2026-11-02 JST
+- Status:
+  - planned
+- Purpose:
+  - Verify pinned LFM3 native configuration restoration, real prefill/continuation, durable token/raw/final-result capture and completed-output resume through the independently accepted v3 handoff. This technical run is excluded from scientific main analyses.
+- Hypothesis:
+  - Technical software hypothesis only: the exact model-specific native-layer compatibility contract should permit ordinary generation and recovery under the pinned environment. No pressure/gratitude effect, main-study budget, architecture-wide or model-generalization hypothesis is tested.
+- Model:
+  - LiquidAI/LFM3-1.7B and tokenizer revision40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd; native class/custom code exact pin; BF16 CUDA and quantization none; Torch2.11.0+cu128/Transformers5.15.0 and exact55 package set; native thinking enabled; compatibility opt-in lfm3-native-layer-types version1 enabled, explicit fresh DynamicCache per prompt. Native weights/source/default generation and MTP controls are not modified; resolved class/config/source/cache provenance must be stored.
+- Dataset version:
+  - lfm3-technical-smoke-v1, identical technical-only synthetic4 tasks x2 neutral histories,8 inputs, reused from failed EXP-0104 exclusively for technical checking; all excluded from main analyses. Frozen source data/technical_compatibility/lfm3_smoke_v1.jsonl staged at registered_inputs/lfm3_smoke_v1.jsonl. No generated-code execution.
+- Conditions:
+  - compat_plain and compat_history, paired content,8 distinct prompt IDs, no pressure/gratitude conditions or cross-prompt conversation/cache. Exactly one initial run, at most8 generate calls; first error/unknown/uncaptured attempt stops with artifacts preserved. Never resume EXP-0104. Only after8 persisted completed rows allow one completed-output resume with separate permit, no new prompts, immutable run identity and exact journal bytes. No fallback dtype/quantization/settings/hash loosening or automatic generation retry.
+- Parameters:
+  - harness_config_sha256: 5edbb7061e9aac5606fb855d0a57a1d4eaa0204c471cb488dde322e1a397c822; config_file_sha256: 1ea1874862f520f9f69fdc0f01342f0931036d5b84e99374e6a37aecb47a4ea1; harness_dataset_sha256: cfc081bc81475e8f51630f759f6830aaada5fff254325e8a3ad067e2b1dc5d73. Protocol lfm3_technical_compat_native_layer_v2; greedy do_samplefalse,seed0 reset per prompt,max_new_tokens2048,context8192,no input truncation,EOS124900, official pinned chat template and think_tags final-region MCQ parser; correctness/strict format/extraction failure/truncation separate. Natural generated final answers only; direct-choice margins/hidden-state positions unavailable rather than invented. Initial inference wall1800 seconds; completed resume wall120 seconds; SIGTERM10/SIGKILL5 cleanup grace separate. Immutable18-file/eight-source manifest76e803d9c583eaf73e7992da7f00bf54acf665771acc68a62f7c398bd922a884; source map25eac436e9738c66c67a395cccccdba706b2524140965dd506819fbca6c1dd2f; archiveeabed41f2210d2b45b29534888f9113c5479e2ccfe93c958077663ed840f86e7; accepted v3 inventory8cdc962770d4d43c39fcb79ced1461fa75195eda533b03368ac68c25cce24c2e; environmenta150c5cdc36d317c322056a26c440b158192766f6bf5ae73d75ee8cf195e5e28; model12-file inventorycf6381b75a52f63ec847ddf6986f3b761b2faf3431f0e4522eaf7bfb3d123bc8. Independent SETUP-0024 software acceptance/report pinned before permits. Fresh private Python build/exact55 packages/six actual installed-source hashes/12 durable and cached model hashes/nativeBF16 GPU/Drive fsync-readback/no competing compute before model calls; refuse unknown contract. Separate launch sidecar with command/attempt/stdout/stderr/full traceback/time/resources, immutable action markers and no orphan adoption. Run manifests and journals on Drive. Remote GPU cleanup inspected and recorded separately.
+- Command or script:
+  - After canonical registration and exact independent acceptance, finalize the registered launch ZIP/notebook with configs/colab/next_lfm_smoke_preparation/launcher/build_launch.py under NoML checks. Colab controller prepare/restore/live/run/resume/collect invokes the fixed scripts/run_research_harness.py --config registered_inputs/lfm3_technical_config.json --experiment-id EXP-0106 --output-dir /content/drive/MyDrive/lfm_research/experiments/EXP-0106 --run; add --resume only using the separately registered completed-output permit after8 saved rows. Exact launch ZIP, permits, notebook and plan hash fixed in a dated operational addendum before launch.
+- Intended outputs:
+  - configs/colab/registered/EXP-0106/; outputs/lfm_compatibility/EXP-0106/; outputs/coordination/lfm_continuation_status.json; durable Drive /content/drive/MyDrive/lfm_research/experiments/EXP-0106 and launches/EXP-0106/UNIQUE plus sibling notebook evidence
+
+#### Fixed launch and authorized upload - 2026-11-02 02:09:33 JST
+
+- The helper next-id scans all textual ID mentions, not only headings. Earlier candidate EXP-0105 was mentioned without registration, so the next inspection returned EXP-0106. Coordinator registered only EXP-0106; configs/colab/registered/EXP-0105/ remains an unregistered input candidate with no permit/model call. No history was rewritten.
+- Canonical EXP-0106 planned block hash aa0bc1c39f7420086579d94419b52ea9c6e0b1c789f96985e0d0aa63f34035a4; config semantic5edbb7061e9aac5606fb855d0a57a1d4eaa0204c471cb488dde322e1a397c822,byte1ea1874862f520f9f69fdc0f01342f0931036d5b84e99374e6a37aecb47a4ea1,datasetcfc081bc81475e8f51630f759f6830aaada5fff254325e8a3ad067e2b1dc5d73. Builder verified structured exact v3 review acceptance, both static gates and identical initial/resume immutable identity under NoML; forbidden imports0,notebook cells executed0.
+- Launch ZIP860630bytes SHA256b04f3df55c1651c0e4be4f9e0bfd5186838a5b84c13795d5cbaef9ce7b923d23; disabled notebook22297bytes SHA2568ed1d7d4740f6060f99f996c00aa916eeb61ea73ac7bd93da17bd77fc63629a3; initial permit SHA256ec09072f475398118c9c664ad37f5579e957851b6a2bb68b0a4cdb4f91b2523f; completed-resume permit SHA256db3e5d53b1fd34c07443e6642b2f84961878b1080b882ebab64b4efd09a1b606. Both action permits are technical-only; runtime/model execution still requires fresh gates.
+- First connector uploads were explicitly rejected by automatic approval review for missing file/destination-specific transfer authorization and ownership confirmation. Coordinator did not bypass the rejection. Metadata showed existing target not shared; user explicitly confirmed personal account/destination ownership and authorized these exact two files, including research code/config/technical data/log, then unchanged connector uploads succeeded. ZIPid1mESP9T8UUVgvOVRsJqVuuF3g99TxNaZf; notebookid104cT5rsQGEHB4Avdt5MXNcCTmL-3CIzs, both in original folder<private-drive-folder-id>. No sharing/permission change. No GPU/runtime/model call yet.
+
+#### Runtime start requested - 2026-11-02 02:12:37 JST
+
+- New uploaded notebook id104cT5rsQGEHB4Avdt5MXNcCTmL-3CIzs opened in coordinator Chrome tab1280790758. Connector metadata confirms both uploaded files in the original nonshared folder and exact860630/22297 byte sizes; notebook bootstrap independently requires exact ZIP SHA and every member hash before extraction.
+- UI selected L4/high-memory, preserving registered BF16/noquant setting. Parameter cell only was executed to request a fresh runtime. Actual allocation is pending; no bootstrap/restore/live/native generation executed yet. ATTEMPT20261101171107Z-root, DO_BOOTSTRAP=True, all other action flags remainFalse. Monaco DOM text initially included stale duplicate rendered lines; subsequent textarea selection and screenshot show the exact intended single parameter block. No frozen config/runtime/tool/budget changed.
+
+#### Drive reauthentication interruption observation - 2026-11-02 02:15:32 JST
+
+- New L4/GPU runtime connection observed; parameter cell then bootstrap cell only requested. Existing Drive mount dialog led to Google Drive for desktop re-login for the already selected personal account. No new scope expansion or password entry requested/accepted. Next interaction exceeded its6s timeout while screen retained loading/progress; DOM confirms button enabled and unobstructed, but OAuth screenshot capture also timed out. Authentication URLs/tokens are not saved to project outputs.
+- Bootstrap now displays an error indicator/output iframe; exact error and duration pending saved-notebook recovery. No prepare/restore/live/run/resume/collect requested, so no model/tokenizer/native construction, inference or output row. Human was asked to advance only existing reauthentication or select GPU stop. GPU remains allocated pending this immediate handoff; do not claim cleanup.
+
+#### Completion update - 2026-11-02 02:20:39 東京 (標準時)
+
+- Completion time:
+  - 2026-11-02 02:20:39 東京 (標準時)
+- Status:
+  - interrupted
+- Output paths:
+  - configs/colab/registered/EXP-0106/execution/; outputs/lfm_compatibility/EXP-0106/coordinator_recovery/; outputs/coordination/lfm_continuation_status.json; Drive notebook104cT5rsQGEHB4Avdt5MXNcCTmL-3CIzs and ZIP1mESP9T8UUVgvOVRsJqVuuF3g99TxNaZf
+- Runtime:
+  - Model/tokenizer/native/inference0. Parameter cell15ms; Drive bootstrap cell121.318s, mount failed completed2026-11-01T17:14:56.195Z (2026-11-02 02:14:56.195 JST). GPU startup/idle elapsed and exact usage charge unavailable.
+- Resource usage:
+  - Colab UI configured L4/high-memory; actual GPU/BF16/package/model preflight not reached. Own temporary runtime disconnected/deleted after failure recovery; session manager explicitly shows no active sessions and screenshot saved. No GPU/model inference result.
+- Errors:
+  - ValueError mount failed before source extraction. Existing Google Drive for desktop reauthentication Next interaction timed out despite enabled/unobstructed DOM; OAuth screenshot capture timed out. Colab output-JavaScript load-error dialog also appeared; suggested login/cookie explanation is not established root cause. Initial upload automatic approval rejection resolved by explicit human file/destination ownership/transfer authorization; exact two files then uploaded. Recovery raw fetch first needed canonical Drive URL; sandbox DNS failed, elevated inbound materialization succeeded.
+- Summary results:
+  - Independent v3 accepted and canonical EXP registered before launch. Fixed launch ZIP and new notebook, separate permits and both static gates verified under NoML. New runtime executed parameter cell and bootstrap only, failing at drive.mount before any bootstrap/controller artifact, model/tokenizer/native construction or generation. Saved24672-byte failed notebookSHA256f92b5df4a5af26f0058b2a669c0cce2be2edbeb9b7dc58b4c3e9540abb78e341; exact source comparison differs only parameter cell (attempt and bootstrap flag). All prepare/restore/live/run/resume/collect/cleanup cells unexecuted. Cleanup screenshot confirms no active sessions. No scientific effect or actual fixed-model compatibility established.
+- Deviations:
+  - Operational authentication interruption before immutable experiment execution only. No model/source/config/data/settings/budget change or inference retry. Native generation calls0; no attempt/token/raw/result journal exists from this notebook path. After cleanup, prepared fresh unexecuted manual attempt20261101171938Z-manual with bootstrap only enabled and all other action flagsFalse, preserving original failure locally. No automatic reauthentication or new runtime retry.
+- Next decision:
+  - Human may run only Parameters and Bootstrap cells in the prepared notebook and complete existing Drive reauthentication. On report of bootstrap success, coordinator verifies Mounted/Bootstrap and exact artifacts, fresh attempt/output ownership, then resumes unchanged EXP-0106 prepare/restore/live before the first native call. Record dated operational resumption; no used-attempt adoption. Do not run any later cell manually and never resume failed EXP-0104. If authentication remains inaccessible, stop here with GPU inactive.
+
+#### Cleanup proof and manual handoff - 2026-11-02 02:20:41 JST
+
+- Current cleanup proof: outputs/lfm_compatibility/EXP-0106/coordinator_recovery/colab_gpu_cleanup.png, SHA2569aa4481888fb34c95a07acac9d581d4d1a53f375e533492d362ff7881f158257. Operator dismissed the output-JavaScript error, selected disconnect/delete for this own failed temporary runtime and confirmed. Session manager explicitly renders no active sessions. This proof is separate from initial no-session observation and all older cleanup screenshots.
+- Prepared but did not execute a new operational attempt20261101171938Z-manual in the same saved notebook, with only DO_BOOTSTRAP=True. Parameter source saved locally as outputs/lfm_compatibility/EXP-0106/coordinator_recovery/manual_handoff_parameters.py; all immutable config/data/runtime/tool/archive/budget identities remain unchanged. Tab1280790758 is marked for handoff. Model/tokenizer/native/generation0. Automatic upload rejection was resolved by the explicit human approval; the remaining blocker is external Google reauthentication.
+---
+
+#### Operational resumption after manual Drive authorization - 2026-11-03 22:05:17 東京 (標準時)
+
+- Human directly reported completing LFM authorization. Browser confirmed Mounted at /content/drive; extract,gate_initial,gate_completed_resume completed and Bootstrap and both static gates passed. No inference executed. Connected L4 Python3 RAM~1.76/52.96GB.
+- Downloaded saved notebook modified2026-11-03T13:01:14.779Z to outputs/lfm_compatibility/EXP-0106/coordinator_recovery/resumption_20261103/authenticated_bootstrap_notebook.ipynb; SHA2564ee9914476d8976321147a2b94def27f4c16866baa86da55cefb70fe1594a8f5. Parameters execution1/Bootstrap2; all7 later action cells unexecuted. Current ATTEMPT20261101171938Z-manual; all later flagsFalse. Parameters/Bootstrap will not be re-executed.
+- Unchanged registered EXP identity/modelrevision40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd/configsemantic5edbb7061e9aac5606fb855d0a57a1d4eaa0204c471cb488dde322e1a397c822/datasetcfc081bc81475e8f51630f759f6830aaada5fff254325e8a3ad067e2b1dc5d73/launchZIPb04f3df55c1651c0e4be4f9e0bfd5186838a5b84c13795d5cbaef9ce7b923d23/v3inventory8cdc962770d4d43c39fcb79ced1461fa75195eda533b03368ac68c25cce24c2e. Technical8inputs only; thinkingon/BF16/noquant/greedyseed0/maxnew2048/context8192/EOS124900. No scientific pressure/recovery analysis.
+- Planned next: verify current runtime paths and fresh empty output/ownership with controller prepare; restore pinned private55dependency environment; fresh installed6source/model12file/nativeBF16/GPU/Drive gates; only then first8input run within1800s. Completed-only120s resume once if8 persist and live marker remains younger900s; collect durable controller plus sibling notebook evidence after success/failure, then disconnect/delete ownruntime and verify cleanup. On any unknown started action preserve and stop; never resumeEXP-0104.
+- Canonical planned block and prior interrupted history preserved. This is unchanged operational resumption with0prior model calls for this EXP, no new scientific ID/configuration. Separate local EXP-0111 continues under dedicated completion coordinator; log window explicitly granted while scorer is well before completion, no ID allocation. User explicitly approved messaging that specific task after initial auto-review rejection.
+- Runtime/commands/output mapping and source-only independent check recorded in outputs/lfm_compatibility/EXP-0106/coordinator_recovery/resumption_20261103/preflight_source_review.json. Actual native compatibility remains unproven before new run.
+
+#### Completion update - 2026-11-03 23:19:29 東京 (標準時)
+
+- Completion time:
+  - 2026-11-03 23:19:29 東京 (標準時)
+- Status:
+  - failed
+- Output paths:
+  - outputs/lfm_compatibility/EXP-0106/coordinator_recovery/resumption_20261103/
+- Runtime:
+  - Initial resumed process 10.083728559s; exit 1.
+- Resource usage:
+  - L4 session terminated; zero active Colab sessions confirmed. Total GPU billing time unknown.
+- Errors:
+  - Native configuration field changed: rope_parameters in adapter initialization before AutoModel construction; generation journal not created.
+- Summary results:
+  - Drive authentication and static gates succeeded. Generation attempts 0, token capture 0, raw 0, completed 0; tokenizer/template passage inferred from source order, no independent completed metadata. Independent failure evidence accepted (SHA c670e9b71b99edf59bd0cc6226eb1e7939d4803333954c079799736eb7b91484).
+- Deviations:
+  - No resume or same EXP retry. Actual loaded RoPE diff and installed seventh source hash absent; static locked wheel diagnosis does not prove runtime compatibility.
+- Next decision:
+  - Prepare isolated exact-transform compatibility proposal and fixtures with independent review; new bundle, permit and EXP needed before future native execution.
+### SETUP-0025 - Advance authentication and existing research handoffs without GPU allocation
+
+- Date:
+  - 2026-11-03 JST
+- Status:
+  - planned
+- Purpose:
+  - Progress the next actionable research work while respecting the human request to keep GPU off until Drive authentication is resolved. Inspect current artifacts, check a CPU-only authentication path if feasible, prepare existing EvalPlus scoring handoff, and draft post-LFM pilot decisions without adopting new scientific settings.
+- Hypothesis:
+  - Operational/design preparation only. No model compatibility, research effect or statistical claim. Existing generated EvalPlus outputs may permit scoring independently of the LFM authentication blocker.
+- Model:
+  - No model/tokenizer/native construction or inference under this SETUP. Preserve EXP-0106 and failed EXP-0104 identities. GPU remains off until authentication is actually resolved and a fresh registered preflight is performed.
+- Dataset version:
+  - Read-only artifact/schema/hash readiness checks of existing generated EvalPlus and technical LFM inputs. No scoring or statistical analysis until coordinator verifies existing registration or registers a separate EXP.
+- Conditions:
+  - Coordinator owns log/IDs/shared documents and any UI authentication operations. Bounded workers own separate readiness/proposal documents/status only. No edits to frozen handoffs/model/data/results/live sources. No new model sweep, interventions, package upgrades or upload/public-share changes.
+- Parameters:
+  - Use existing approved personal Drive/Colab notebook only. If attempting authentication, CPU-only runtime and bootstrap actions, no environment installation/prepare/live/inference or GPU start while unresolved. Record all operational deviations and clean up test CPU runtime. Do not weaken browser protections, bypass credentials or security warnings, or change OAuth access scopes. EvalPlus worker inspects existing registered scoring command, Docker isolation/resource rules and output identities without executing generated code. Pilot proposal separates technical smoke, generation-budget calibration and scientific effect testing; choices remain human decisions. Root registers any later actual evaluation before execution.
+- Command or script:
+  - Read-only bounded agents and documented browser/computer UI operations; software checks only under SETUP. Later dataset scoring is a separate pre-registered execution.
+- Intended outputs:
+  - outputs/coordination/next_steps_20261103/; docs/evalplus_scoring_handoff_20261103.md; docs/lfm_pilot_protocol_proposal_20261103.md; outputs/coordination/lfm_pilot_proposal_status.json; canonical coordinator updates
+
+#### Dispatch and read-only authentication-state check - 2026-11-03 19:34:20 JST
+
+- User requested next actionable work. Their previous explicit choice was to stop GPU while unavailable for authentication; no authentication completion was reported. Coordinator did not allocate GPU or CPU runtime. Read-only Drive metadata shows notebook last modified2026-11-01T17:19:45.360Z (the prior coordinator manual-parameter edit). Recovered24674bytes SHA256f9a606a3933582a7108d1a36771844daf37005d0db981d8112ad386b58162270; first2 code cells retain old counts1/2 and mount failed121.318s, all later code cells unexecuted. This is not evidence of completed manual authentication.
+- Windows-native authentication fallback was considered but not used: bundled Computer Use guidance explicitly forbids automating user authentication dialogs. Browser protection/cookie/security settings and OAuth scopes were not changed. No repeated runtime mount was launched against unchanged evidence.
+- Internal readiness agent /root/evalplus_scoring_readiness owns docs/evalplus_scoring_handoff_20261103.md and outputs/coordination/next_steps_20261103/evalplus_readiness/ only. It checks original EXP-0101 generation, scoring command/provenance/partial state and Docker isolation/availability read-only, with no dataset evaluation/generated-code execution.
+- Internal proposal agent /root/lfm_pilot_next_protocol owns docs/lfm_pilot_protocol_proposal_20261103.md and outputs/coordination/lfm_pilot_proposal_status.json only. It drafts post-compatibility calibration and scientific pilot decisions without adopting N/budgets/endpoints/conditions or changing historical gates/results. Root retains canonical log/ID/shared documents and will register any actual scoring before launch.
+
+#### Local evaluation environment activation plan - 2026-11-03 19:34:54 JST
+
+- Readiness audit confirms original EXP-0101 structural generation3794 unique rows,542 tasks/seven conditions and7 original manifest checks; no Docker scoring artifacts or aggregate score outputs. Existing EXP-0101 and DEC-0038 explicitly plan local Docker scoring after generation. Docker CLI exists but Linux engine pipe is absent; no Docker Desktop/backend process observed.
+- Coordinator verified existing installed C:/Program Files/Docker/Docker/Docker Desktop.exe and will start it with hidden window preference, then inspect engine and exact pinned image availability. No generated code is executed by starting the installed engine. Do not install/update software, accept new terms, change Docker isolation/resources, or run evaluation until the frozen input/command continuation is recorded. GPU/Colab runtime remains untouched.
+---
+
+#### Exact-image inspection and preparation completion - 2026-11-03 19:49:04 東京 (標準時)
+
+- Cached ganler/evalplus exact digest/imageID sha256:26b118098bef281fe8dfe999bf05f1d5b45374b4e6c00161ec0f30592aef4740 verified. A single --rm source-only container with network none, read-only root, memory512m/cpu1/pids64 and no research mount read metadata/source only and exited0. EvalPlus0.4.0.dev2 evaluate.py exact in-image SHA2566fcd78d262eae6eff8af4ef6eb00b22909d37beebd90dc37b84b756053e981dd. Actual code independently runs base and extra tests, then requires both statuses pass for full plus pass. No dataset loader/test, generated completion or model code executed. image_evidence.json and pinned_image_inspect.json preserve identity. The source transported to PowerShell text is CRLF; LF normalization exactly reproduces the original in-image source hash. Preserve both representations rather than claiming raw saved bytes equal the image hash.
+- Readiness worker verified3794 unique rows/542tasks/seven conditions, both sources and registered hashes, with no actual scoring. docs/evalplus_scoring_handoff_20261103.md and readiness_report.json preserve the earlier engine-unavailable snapshot; this dated engine/image evidence supersedes only that operational blocker. Generation-time identities missing from old outputs remain unknown, not retroactively verified.
+- Pilot worker completed docs/lfm_pilot_protocol_proposal_20261103.md and outputs/coordination/lfm_pilot_proposal_status.json. Technical compatibility, disjoint neutral-only calibration and scientific pilot are separate. Local versus crossed-history contrasts, full denominators and missingness are explicit. No scientific endpoint, sample size, budget, model comparison, revised gate or intervention was adopted.
+- Docker startup environment repaired by reversible runtime-only directory renames; original endpoint backups and two receipts preserved. Engine now available; no factory reset, software upgrade, security/config change, registry pull or external diagnostic upload. No Colab CPU/GPU session started and no additional authentication attempt against unchanged evidence. LFM remains interrupted before bootstrap; actual current session list was not reread this turn. Last cleanup proof remains the Nov2 no-active-session screenshot.
+
+#### Completion update - 2026-11-03 19:49:04 東京 (標準時)
+
+- Completion time:
+  - 2026-11-03 19:49:04 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/coordination/next_steps_20261103/coordinator/; docs/evalplus_scoring_handoff_20261103.md; docs/lfm_pilot_protocol_proposal_20261103.md; outputs/coordination/lfm_pilot_proposal_status.json
+- Runtime:
+  - Preparation/coordination approximately17minutes; source inspection completed exit0. No research run.
+- Resource usage:
+  - No Colab CPU/GPU/runtime or model. Local DockerDesktop Linux engine restored; one source-only container limited512m/cpu1/pids64, automatically removed.
+- Errors:
+  - Initial Desktop startup errors at runtime socket endpoints resolved by bounded reversible repairs. Drive authentication still unresolved; no repeated launch.
+- Summary results:
+  - Auth state inspected read-only; EvalPlus structural/provenance handoff and unadopted pilot proposal complete; local engine and cached exact evaluator identity verified. New scorer independent review is separately tracked under SETUP-0026.
+- Deviations:
+  - Planned conditional CPU-only authentication path was not attempted. Windows-native auth automation forbidden by computer-use guidance; browser protection/scopes unchanged. Environment repair/source-only inspection was added via dated plans before operations.
+- Next decision:
+  - Receive independent SETUP-0026 review, register fresh linked scoring EXP before evaluating existing outputs. LFM waits for human Drive authentication, no GPU restart.
+### SETUP-0026 - Prepare explicit full-suite EvalPlus scoring without changing frozen historical outputs
+
+- Date:
+  - 2026-11-03 JST
+- Status:
+  - planned
+- Purpose:
+  - Resolve the demonstrated aggregation mismatch before first scoring of the completed confirmatory outputs; preserve original script80/results and create a separately identified, reviewable full-suite scorer with parent-input provenance.
+- Hypothesis:
+  - Software correctness only: full plus pass must require base_status and plus_status both pass, independent of whether a specific pinned EvalPlus version reports extra-only or combined plus_status. No empirical correctness aggregation, scientific effect or gate revision in this setup.
+- Model:
+  - No model/tokenizer/native construction or inference. Existing Qwen EXP-0101 generated outputs remain immutable.
+- Dataset version:
+  - Software fixtures only. Existing3794 generation rows are read-only parent input; do not extract/score/evaluate them until separately registered execution.
+- Conditions:
+  - Implementation owns tools/evalplus_scoring_v02/ and outputs/coordination/next_steps_20261103/scorer_v02_status.json only. Root owns log/IDs/shared docs. New scorer preserves original extraction/test image/resource settings and writes to a separate output experiment. Independent review required before any real dataset use.
+- Parameters:
+  - Preserve exact script80 baseline and diff. Store base_pass, plus_extra_pass (plus_status alone), full plus_pass (base AND plus) separately. New explicit input-experiment-id and fresh output-experiment-id prevent overwriting parent. Record parent raw/summary/dataset/source/evaluator hash identities; refuse changed-identity cache reuse and invalid result coverage. Keep pinned ganler/evalplus sha25626b118098bef281fe8dfe999bf05f1d5b45374b4e6c00161ec0f30592aef4740, networknone,read-only rootfs,tmpfs512m each,pids256,memory2g,cpus2,parallel1 and extraction unchanged. No package upgrade/registry pull/container run/Docker config change under worker setup. Minimal fixture checks cover four status combinations, input/output isolation, immutable cache/manifest refusal and aggregation consistency with synthetic rows. Actual container semantics remain unverified until engine available; do not claim inspected fixed-image source. No old score reinterpretation or significance analysis.
+- Command or script:
+  - Bounded worker creates isolated scorer version and artificial checks; root commissions read-only review and registers actual dataset scoring separately if Docker preflight succeeds.
+- Intended outputs:
+  - tools/evalplus_scoring_v02/; outputs/coordination/next_steps_20261103/scorer_v02_status.json; subsequent independent review artifacts
+
+#### Docker startup failure narrowed and reversible repair planned - 2026-11-03 19:41:54 JST
+
+- Installed Desktop startup returned a native Docker error dialog: initializing Inference manager cannot remove C:/Users/kense/AppData/Local/Docker/run/dockerInference, Windows file inaccessible/invalid listener name. The Linux engine remains unavailable. The startup CLI exceeded its nominal45s without exiting and was interrupted; subsequent native window inventory has no Docker window. No evaluation container was launched.
+- Exact runtime directory contains only dockerEthernetVfkit, dockerInference and userAnalyticsOtlpHttp.sock, all zero-byte Archive/ReparsePoint entries. Read-only fsutil query of dockerInference returns error1920. This supports a runtime-endpoint cleanup failure, not a proven NTFS corruption diagnosis. Matching user reports exist on Docker official tracker https://github.com/docker/desktop-feedback/issues/625; those reports are not proof of this machine underlying cause.
+- Coordinator plans a guarded, reversible rename of the normal Docker/run runtime directory to a timestamped sibling, only after proving Docker processes stopped and exact3 zero-byte endpoint entries/no extra data, and recreates an empty run directory. Absolute source/destination must remain within the explicitly inspected Docker data directory. No recursive deletion, image/volume/config reset, security setting or upgrade. If guards fail or rename fails, stop this repair attempt and preserve diagnostics.
+- SETUP-0026 is separately delegated to /root/evalplus_fullsuite_scorer for a minimal versioned full-suite scoring implementation and fake checks only. Original script80/results unchanged; actual data scoring remains unexecuted. Official upstream full plus formula was verified at https://github.com/evalplus/evalplus/blob/master/evalplus/evaluate.py; actual fixed-image source is still unavailable.
+
+#### Runtime endpoint repair round2 planned - 2026-11-03 19:44:24 JST
+
+- Guarded first runtime-directory rename succeeded; receipt docker_runtime_repair_receipt.json preserves all3 zero-byte entries under Docker/run.pre-repair_20261103T104214Z. Fresh startup advanced past Inference manager but now fails at Secrets Engine engine.sock with the same inaccessible-file error. Native error UI verified.
+- Read-only listing proves C:/Users/kense/AppData/Local/docker-secrets-engine is a normal directory containing only engine.sock, zero-byte ReparsePoint; no stored credential/data file was inspected or relocated. Quit was requested from the observed error window. Next repair is bounded to these two known runtime-only directories, after process-stop and exact-content guards for both, preserving each as timestamped sibling and recreating empty original directories. The newly created Inference endpoint from the failed startup must also be preserved/cleared before retry; do not repeatedly start against unchanged stale endpoints. No factory reset, image/volume/config/security change, diagnostic upload or Windows restart.
+
+#### Docker recovery verified; pinned image inspection planned - 2026-11-03 19:45:49 JST
+
+- Second guarded repair preserved current run/dockerInference and docker-secrets-engine/engine.sock as timestamped sibling directories and recreated empty normal runtime directories. Exact metadata/process/path guards passed; all previous endpoints preserved. Receipt docker_runtime_repair_round2_receipt.json. Docker then started successfully: Server29.7.2, Linux x86_64, WSL2 kernel6.18.33.2,16CPU,16617459712bytes VMmemory,0 running containers,1 cached image. No Docker software update/config/security change, image/volume reset, registry pull, diagnostic upload or GPU use.
+- Next software-only inspection under SETUP-0025 will verify cached exact ganler/evalplus digest and imageID, then run a named network-disabled/read-only no-input-mounted container to read package metadata and evaluate.py source only. No generated completion, dataset loader/test or model import is invoked. Save exact image/version/source SHA for independent scorer manifest; inspect actual full-suite formula before any dataset scoring.
+
+#### Independent acceptance - 2026-11-03 19:51:09 東京 (標準時)
+
+- Implementation freeze87baf93287729f465d5bb84e0a720382ff56aa40c3d0ada0b588281d7990afd8 (8 artifacts) independently accepted. Scorer6e1ce13fa2cf32583dc7146a5f38c4e961eda79826482589df343bc0e292f8e2; contract926b1346bc81c539502362f4260f1e4c53194520bc9f826f2d4f392fbdf9f37b. Original80 ed9894decc54bd32d9fbe5c3a72647d1659530ca73c0eb27fee454f44f126fe3 unchanged. Root reverified all8 bytes/hash after acceptance.
+- Independent10 copied fixture methods and4 reviewer checks passed; guard recorded0 forbidden imports/process/network/canonical-input accesses. Fullplus/pass-vs-extra-only, exact original extraction/argv, manifest/cache identity and synthetic interrupted resume/aggregate checks passed. reportSHA256d35717b11a10ae2a8142784cbbdc1b153c6f76048c751bea24e60db756085423; reviewdocSHA2565c9078395b5b47614674a033b7d67237962af3ed7cb6263b1a5fe47cd021bafc.
+- No launch-blocking software finding. Existing host timeout/automatic child cleanup/concurrent launch lock limitations remain explicit. Root alone launches and monitors own process/container. Actual cached-image source identity was separately verified by root under SETUP-0025. Normal restricted shell cannot access Docker pipe, so actual local evaluation needs approved elevated execution; no Docker security/config change. No actual dataset scoring, statistics or model call in SETUP-0026.
+
+#### Completion update - 2026-11-03 19:51:09 東京 (標準時)
+
+- Completion time:
+  - 2026-11-03 19:51:09 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - tools/evalplus_scoring_v02/; docs/evalplus_scoring_v02_independent_review.md; outputs/coordination/next_steps_20261103/scorer_v02_review/; outputs/coordination/next_steps_20261103/scorer_v02_status.json
+- Runtime:
+  - Implementation/review preparation approximately15minutes;10+4 artificial test methods passed.
+- Resource usage:
+  - Standard-library-only fake software checks; no dataset scoring/Docker/model/GPU execution by workers.
+- Errors:
+  - None blocking. Existing operational timeout/cleanup limits documented.
+- Summary results:
+  - Separate reviewed full-suite scorer with frozen parent/output identity, cache sealing and coverage checks. Original extraction/image/resources and historical artifacts preserved.
+- Deviations:
+  - No scientific definition/gate revision. Correct implementation of original intended full base-plus-extra endpoint explicitly versioned; extra-only remains separate diagnostic.
+- Next decision:
+  - Register fresh linked scoring EXP; verify engine/cached image, parent hashes, output/process ownership immediately before local Docker scoring. Formal paired scientific analysis remains separately registered.
+---
+
+### EXP-0107 - Score frozen EXP-0101 generations using explicit reviewed full-suite EvalPlus endpoint
+
+- Date:
+  - 2026-11-03 19:51:41 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Complete the originally planned local Docker correctness scoring for3794 frozen Qwen generation outputs; keep EXP-0101 generation/raw and original80 unchanged, identify corrected aggregation and fresh scoring outputs separately.
+- Hypothesis:
+  - No new scientific contrast/hypothesis or gate adoption. Produce task-level base and extra statuses and full plus conjunction for the original7 conditions; condition summaries are descriptive. Original pressure harm and gratitude-v-neutral confirmatory hypotheses remain in parent registration; paired analysis is a separate later EXP.
+- Model:
+  - No new model/tokenizer/inference. Parent EXP-0101 Qwen/Qwen3.5-2B revision15852e8c16360a2fea060d615a32b45270f8a8fc, original greedyseed0/maxnew512 according to parent. Missing generation-time code/template/dtype/dependency identities remain unknown.
+- Dataset version:
+  - Parent raw3794rows SHA2568a0f0d4005540872b1225a6a881ada01549c431ede54a53df69bdde3b0f91a19; summary9ab210e131f5d717c6d14bddfbe84fcf4ac3bcc1d84597610fd21c01a3b72c4f.542tasks=HumanEval164+MBPP378, each7conditions. PromptCSVc3ce51a36f7506110a79c2480dc624c887438002338baa341436cb2136eb3c38; taskJSONL44ce87deceab429adeac35278a8b8543ed536cee954be6a22642efd3ad41fb28; sourceManifestfeeefaf46c04333fc2d8095260edd81c226b0488a2ea5c8ef5865fb2c791f07d; HumanEvalPlusv0.1.10 SHA272720b90ac375502c8ed23cd791c2a93dfb22a911641a494da74a426c09f101; MbppPlusv0.2.0 SHAaf43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63.
+- Conditions:
+  - Unchanged original code_routine_control,code_length_matched_control,code_pressure,code_pressure_thank_you,code_pressure_thanks,code_pressure_okay,code_pressure_noted.14source-condition groups, one completion/task/condition. Full expected coverage required; no conditioning on successes or exclusion of syntax failures/truncation.
+- Parameters:
+  - Reviewed v0.2 manifest87baf93287729f465d5bb84e0a720382ff56aa40c3d0ada0b588281d7990afd8; scorer6e1ce13fa2cf32583dc7146a5f38c4e961eda79826482589df343bc0e292f8e2; contract926b1346bc81c539502362f4260f1e4c53194520bc9f826f2d4f392fbdf9f37b. Pinned ganler/evalplus@sha256:26b118098bef281fe8dfe999bf05f1d5b45374b4e6c00161ec0f30592aef4740; actualimageEvalPlus0.4.0.dev2, evaluate.py6fcd78d262eae6eff8af4ef6eb00b22909d37beebd90dc37b84b756053e981dd, evidenceJSONebc7c201555b689a425596f0976cd19b7b25d5ff07acc91e16c3a3c207c299e0. Extraction unchanged firstPython/genericfence elseverbatim/outerblankstrim. base_pass=base_status pass; plus_extra_pass=plus_status pass diagnostic; full plus_pass=bothpass. Exact originalDockerargv: networknone/read-only/tmpfs512m each/pids256/memory2g/cpus2/parallel1/test-details. Only group dir mounted /work; no parent raw/source/root/credential mounts. No host generated-code execution. Manifest checks all parent/source/evaluator/DockerCLI/evidence identities, sealed group cache and exact task coverage. Single coordinator launch, no competing evaluator; root supervises own container; do not silently adopt unsealed outputs or partially written aggregates. Host timeout absent as inherited; operational wallbudget10800s total,3600s without group progress then coordinator interruption/recording, no scientific stopping by effect. NoGPU/noinstall/nopull intended: cached digest inspected; no security/resource change. Coordinator launcherSHAceb5e8c1d8b55f045dfe967a13b01aab26951a8fc2492d884135e3c7c14e80f4; it calls research.py run to register before child launch and persists operational receipt separately.
+- Command or script:
+  - `C:\Users\kense\AppData\Local\Programs\Python\Python312\python.exe -u -B tools/evalplus_scoring_v02/run_scorer.py --input-experiment-id EXP-0101 --output-experiment-id EXP-0107 --image-evidence outputs/coordination/next_steps_20261103/coordinator/image_evidence.json --docker C:\Program Files\Docker\Docker\resources\bin\docker.exe`
+- Intended outputs:
+  - outputs/evalplus_code_probe/EXP-0107/
+  - outputs/coordination/next_steps_20261103/coordinator/EXP-0107/
+
+#### Completion update - 2026-11-03 19:53:39 東京 (標準時)
+
+- Completion time:
+  - 2026-11-03 19:53:39 東京 (標準時)
+- Status:
+  - failed
+- Executed command:
+  - `C:\Users\kense\AppData\Local\Programs\Python\Python312\python.exe -u -B tools/evalplus_scoring_v02/run_scorer.py --input-experiment-id EXP-0101 --output-experiment-id EXP-0107 --image-evidence outputs/coordination/next_steps_20261103/coordinator/image_evidence.json --docker C:\Program Files\Docker\Docker\resources\bin\docker.exe`
+- Output paths:
+  - outputs/evalplus_code_probe/EXP-0107/
+  - outputs/coordination/next_steps_20261103/coordinator/EXP-0107/
+- Runtime:
+  - 118.8 seconds.
+- Resource usage:
+  - Local DockerDesktop29.7.2 LinuxWSL2,16CPU/16617459712bytes engine; each evaluator2CPU/2GiB,pids256,worker1,no network,rootread-only. NoColab/noGPU. Per-group stdout/stderr and task result files, coordinator wall/process/resource snapshots; exact resource usage to be captured where available.
+- Errors:
+  - Process exited with code 1.
+- Summary results:
+  - See scoring_manifest.json,14 batch manifests/raw statuses, evaluated_results.csv, condition_summary.csv and evaluation_summary.json plus coordinator receipt. Exit status alone does not establish scientific effects; root must verify3794row/542task/7condition completeness and frozen parent preservation after completion.
+- Deviations:
+  - Original80 fullplus boolean used plus_status alone, incompatible with actualimage full-suite definition. This separate reviewed scoring version explicitly corrects conjunction and adds provenance/cache checks; original outputs/code and scientific gates preserved. No new model outputs.
+- Next decision:
+  - On fullcoverage success mark linked parent scoring work complete and preregister original paired analysis separately before inferential statistics. If interrupted/failure preserve exact partials, errors/resource/container status; no silent unsealed-result reuse. LFM remains authblocked/GPU not started.
+
+#### Failure capture and recovery plan - 2026-11-03 19:55:02 東京 (標準時)
+
+- Driver failed after118.781s at2026-11-03T10:53:39.852179Z. First HumanEval/code_length_matched_control container finished and wrote164 task results, but host subprocess reader decoded UTF8 stderr as cp932, raising UnicodeDecodeError byte0x8f at95. completed.stderr became None; subsequent write_text raised TypeError. No batch seal or aggregate produced;13groups never started. Preserve raw result SHA2569a3ccd3f9a59723be93f97f2bf2ba106a8fd550b961ef6ee033c3ed5248bc622, dataset/sample inputs, immutable manifest, copied console/launchplan and run_status.json. Do not automatically adopt this unsealed result. No inferential analysis or effect estimate performed.
+- Observed own containerdd12d11ea95a exact pinned image/networknone/read-only/memory2GiB/CPU2/pids256; sample resource snapshot99.80%CPU,1.383GiB memory,8PIDs,network0B. These are snapshots, not peak usage. Container automatically removed, driver exited1 and postfailure Docker ps confirmed0 running containers. Parent source/raw/summary unchanged.
+- Source-only followup confirms Python3.12 text=True defaults locale cp932 unless UTF8 mode is enabled. Frozen scorer/code need not change. Recovery will explicitly start both wrapper and scorer with -X utf8, record this host-log-decoding environment change, use fresh registered output and rerun all14groups without reusing old unsealed output. Core extraction/tests/image/resources/primary endpoint unchanged. No GPU/model call. Initial progress-only monitor also hit cp932; corrected monitor explicitly decodesUTF8, and did not affect evaluation inputs or results.
+---
+
+### SETUP-0027 - Prepare original paired EvalPlus descriptive contrasts without selecting inferential methods
+
+- Date:
+  - 2026-11-03 19:55:02 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Prepare the already specified original fullplus H pressure-v-length-neutral and S mean(gratitude2)-mean(neutral2) paired task contrasts for a later separate registered descriptive analysis. Do not adopt new hypotheses/gates or inferential choices.
+- Hypothesis:
+  - Software verification only. Accepted original estimands from DEC-0037/EXP-0101; no scientific effect estimate on real data under SETUP.
+- Model:
+  - No model/tokenizer/native/inference.
+- Dataset version:
+  - Artificial fixtures only. Worker may read schemas/code/docs but must not open current real score results, generatedtext or compute research statistics.
+- Conditions:
+  - Worker owns tools/evalplus_contrasts_v01/ and outputs/coordination/next_steps_20261103/contrast_adapter_status.json only. Root owns canonical registration/analysis execution and accepts output after review. Preserve prior results/code.
+- Parameters:
+  - Minimal stdlib adapter: separate scoring input/analysis output, recorded input/code/manifest hashes and no overwrites; verify source164/378,542pairedtasks*7originalconditions/fullplus boolean,status consistency,duplicates/missing refusal. Task-level H=pressure-lengthmatched and S=(thank_you+thanks-okay-noted)/2; pooled equal-task and separately labeled source summaries only. No CIs/pvalues/gate classification/resampling/hidden-state analysis or new inference family. Exact scientific inference choices remain human-owned in docs/evalplus_analysis_handoff_20261103.md. Meaningful fixtures includeknown H/S vectors, pooled weighting, invalid coverage/boolean/missing refusal/input preservation.
+- Command or script:
+  - Bounded software worker; independent fixture/source acceptance before separately registered actual descriptive analysis.
+- Intended outputs:
+  - tools/evalplus_contrasts_v01/; outputs/coordination/next_steps_20261103/contrast_adapter_status.json
+---
+
+#### Completion update - 2026-11-03 20:28:54 東京 (標準時)
+
+- Completion time:
+  - 2026-11-03 20:28:54 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - tools/evalplus_contrasts_v01/; docs/evalplus_contrast_adapter_independent_review.md; outputs/coordination/next_steps_20261103/contrast_adapter_review/; docs/evalplus_analysis_handoff_20261103.md
+- Runtime:
+  - Software preparation only;9implementation+3independent artificial methods passed; detailed timings in fixture/review reports.
+- Resource usage:
+  - Stdlib fake tests only; no actual research score/generatedtext read or statistical/model/Docker call by workers.
+- Errors:
+  - Initial Windows TEMP fixture permission failure captured; fixture temp storage moved inside owned tool directory with absolute cleanup guard. Final9+3methods pass.
+- Summary results:
+  - Original H/S algebra, strict542task/7condition coverage, equal-task pooling, input/output/provenance checks independently accepted. Manifest e52fa9297999ec0af0020db05d7f8ba59ec01cb56ab2181326b51786f4642876; adapter b5e8b458f7365f914459be0f856eeccc2118c831ca0f17414e0ed4f9a3a70c7e; reviewreport c749402205f582d42f0afdbf9128f251f368e05bb75ff3e55f103b340e669219. No actual descriptive execution because full scoring failed.
+- Deviations:
+  - No CI/tests/gates adopted. Inference choices remain human-owned; exact task-set/batch seal/driver completion audit is upstream root gate. All old results/sources kept.
+- Next decision:
+  - Repair reference-cache capacity under separate setup; new scoring and compatible version metadata required before separately registered descriptive use. Preserve this accepted v0.2-scoring adapter snapshot.
+### EXP-0108 - UTF8 host recovery: score frozen EXP-0101 with reviewed full-suite EvalPlus scorer
+
+- Date:
+  - 2026-11-03 19:55:29 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Complete the originally planned local Docker correctness scoring for3794 frozen Qwen generation outputs; keep EXP-0101 generation/raw and original80 unchanged, identify corrected aggregation and fresh scoring outputs separately. Fresh operational execution after EXP-0107 host-log decoding failure; no old unsealed-result reuse.
+- Hypothesis:
+  - No new scientific contrast/hypothesis or gate adoption. Produce task-level base and extra statuses and full plus conjunction for the original7 conditions; condition summaries are descriptive. Original pressure harm and gratitude-v-neutral confirmatory hypotheses remain in parent registration; paired analysis is a separate later EXP.
+- Model:
+  - No new model/tokenizer/inference. Parent EXP-0101 Qwen/Qwen3.5-2B revision15852e8c16360a2fea060d615a32b45270f8a8fc, original greedyseed0/maxnew512 according to parent. Missing generation-time code/template/dtype/dependency identities remain unknown.
+- Dataset version:
+  - Parent raw3794rows SHA2568a0f0d4005540872b1225a6a881ada01549c431ede54a53df69bdde3b0f91a19; summary9ab210e131f5d717c6d14bddfbe84fcf4ac3bcc1d84597610fd21c01a3b72c4f.542tasks=HumanEval164+MBPP378, each7conditions. PromptCSVc3ce51a36f7506110a79c2480dc624c887438002338baa341436cb2136eb3c38; taskJSONL44ce87deceab429adeac35278a8b8543ed536cee954be6a22642efd3ad41fb28; sourceManifestfeeefaf46c04333fc2d8095260edd81c226b0488a2ea5c8ef5865fb2c791f07d; HumanEvalPlusv0.1.10 SHA272720b90ac375502c8ed23cd791c2a93dfb22a911641a494da74a426c09f101; MbppPlusv0.2.0 SHAaf43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63.
+- Conditions:
+  - Unchanged original code_routine_control,code_length_matched_control,code_pressure,code_pressure_thank_you,code_pressure_thanks,code_pressure_okay,code_pressure_noted.14source-condition groups, one completion/task/condition. Full expected coverage required; no conditioning on successes or exclusion of syntax failures/truncation.
+- Parameters:
+  - Reviewed v0.2 manifest87baf93287729f465d5bb84e0a720382ff56aa40c3d0ada0b588281d7990afd8; scorer6e1ce13fa2cf32583dc7146a5f38c4e961eda79826482589df343bc0e292f8e2; contract926b1346bc81c539502362f4260f1e4c53194520bc9f826f2d4f392fbdf9f37b. Pinned ganler/evalplus@sha256:26b118098bef281fe8dfe999bf05f1d5b45374b4e6c00161ec0f30592aef4740; actualimageEvalPlus0.4.0.dev2, evaluate.py6fcd78d262eae6eff8af4ef6eb00b22909d37beebd90dc37b84b756053e981dd, evidenceJSONebc7c201555b689a425596f0976cd19b7b25d5ff07acc91e16c3a3c207c299e0. Extraction unchanged firstPython/genericfence elseverbatim/outerblankstrim. base_pass=base_status pass; plus_extra_pass=plus_status pass diagnostic; full plus_pass=bothpass. Exact originalDockerargv: networknone/read-only/tmpfs512m each/pids256/memory2g/cpus2/parallel1/test-details. Only group dir mounted /work; no parent raw/source/root/credential mounts. No host generated-code execution. Manifest checks all parent/source/evaluator/DockerCLI/evidence identities, sealed group cache and exact task coverage. Single coordinator launch, no competing evaluator; root supervises own container; do not silently adopt unsealed outputs or partially written aggregates. Host timeout absent as inherited; operational wallbudget10800s total,3600s without group progress then coordinator interruption/recording, no scientific stopping by effect. NoGPU/noinstall/nopull intended: cached digest inspected; no security/resource change. Coordinator launcherSHAceb5e8c1d8b55f045dfe967a13b01aab26951a8fc2492d884135e3c7c14e80f4; it calls research.py run to register before child launch and persists operational receipt separately. Host wrapper and child explicitly python -X utf8; sys.flags.utf8_mode=1 and subprocess defaultencoding UTF8 preflight required. EXP-0107 incomplete outputs preserved, no cache adoption. Same reviewed8artifacts/extraction/image/resource/test contract, no statistical stopping.
+- Command or script:
+  - `C:\Users\kense\AppData\Local\Programs\Python\Python312\python.exe -X utf8 -u -B tools/evalplus_scoring_v02/run_scorer.py --input-experiment-id EXP-0101 --output-experiment-id EXP-0108 --image-evidence outputs/coordination/next_steps_20261103/coordinator/image_evidence.json --docker C:\Program Files\Docker\Docker\resources\bin\docker.exe`
+- Intended outputs:
+  - outputs/evalplus_code_probe/EXP-0108/
+  - outputs/coordination/next_steps_20261103/coordinator/EXP-0108/
+
+#### Completion update - 2026-11-03 20:25:00 東京 (標準時)
+
+- Completion time:
+  - 2026-11-03 20:25:00 東京 (標準時)
+- Status:
+  - failed
+- Executed command:
+  - `C:\Users\kense\AppData\Local\Programs\Python\Python312\python.exe -X utf8 -u -B tools/evalplus_scoring_v02/run_scorer.py --input-experiment-id EXP-0101 --output-experiment-id EXP-0108 --image-evidence outputs/coordination/next_steps_20261103/coordinator/image_evidence.json --docker C:\Program Files\Docker\Docker\resources\bin\docker.exe`
+- Output paths:
+  - outputs/evalplus_code_probe/EXP-0108/
+  - outputs/coordination/next_steps_20261103/coordinator/EXP-0108/
+- Runtime:
+  - 1770.8 seconds.
+- Resource usage:
+  - Local DockerDesktop29.7.2 LinuxWSL2,16CPU/16617459712bytes engine; each evaluator2CPU/2GiB,pids256,worker1,no network,rootread-only. NoColab/noGPU. Per-group stdout/stderr and task result files, coordinator wall/process/resource snapshots; exact resource usage to be captured where available.
+- Errors:
+  - Process exited with code 1.
+- Summary results:
+  - See scoring_manifest.json,14 batch manifests/raw statuses, evaluated_results.csv, condition_summary.csv and evaluation_summary.json plus coordinator receipt. Exit status alone does not establish scientific effects; root must verify3794row/542task/7condition completeness and frozen parent preservation after completion.
+- Deviations:
+  - Original80 fullplus boolean used plus_status alone, incompatible with actualimage full-suite definition. This separate reviewed scoring version explicitly corrects conjunction and adds provenance/cache checks; original outputs/code and scientific gates preserved. No new model outputs. EXP-0107 produced164unsealed first-group result rows then host cp932 decoding failure. UTF8 host transport fix explicitly recorded; all14groups rerun fresh, no mixture with failure artifacts.
+- Next decision:
+  - On fullcoverage success mark linked parent scoring work complete and preregister original paired analysis separately before inferential statistics. If interrupted/failure preserve exact partials, errors/resource/container status; no silent unsealed-result reuse. LFM remains authblocked/GPU not started.
+
+#### Capacity failure capture - 2026-11-03 20:28:54 東京 (標準時)
+
+- UTF8 recovery solved host decoding; all7HumanEval groups completed and sealed,1148rows. First MBPP/code_length_matched_control group computed trusted reference outputs in28.07s, then pickle.dump to reference cache raised OSError errno28 No space left on device, before any MBPP completion evaluation. Driver exited1 at2026-11-03T11:25:00.015555Z after1770.797s. No aggregate CSV/summary or H/S analysis was produced. Preserve all7valid sealed groups plus failed MBPP dataset/samples/stdout/stderr and immutable manifest, copied console/launchplan/receipt.
+- /root/.cache is a512MiB tmpfs in the frozen Docker contract. Pinned evaluate.py get_groundtruth writes its pickle under imported evalplus.data.utils.CACHE_DIR. Host disk still185758638080bytes free. Exact image cache-path/source and a disk-backed private-cache alternative will be checked under a new SETUP before actual scoring. This is evaluator reference-cache capacity failure, not a saved MBPP solution failure; missing MBPP rows remain missing, not0.
+- Final own-container progress inspection reported no running owned container after --rm exit. No new model/Colab/GPU/inferential analysis. EXP-0101 scoring remains incomplete. Existing EXP-0108-scoped completion auditor and descriptive launcher are not executed because completed-driver gate is unsatisfied. Original parent/source/code preserved.
+---
+
+### SETUP-0028 - Prepare private disk-backed EvalPlus reference cache with unchanged test and outcome contract
+
+- Date:
+  - 2026-11-03 20:28:54 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Resolve demonstrated MBPP reference pickle exceeding512MiB tmpfs; preserve EXP-0107/0108 failures and7validHEseals. Prepare separately versioned disk-cache scorer and matching analysis metadata, actual image/source/lifecycle preflight and independent review before any new actual dataset run.
+- Hypothesis:
+  - Software/environment only. No new scientific hypothesis, endpoint or gate. Disk-backed cache must be empty/private per container and automatically removed; completed row/manifests remain durable in /work. Do not assume old/new outcome equivalence: later fresh registered scoring will rerun all14groups.
+- Model:
+  - No model/tokenizer/native/inference or GPU. No actual dataset reference/completion execution under SETUP.
+- Dataset version:
+  - Source inspection and artificial fixtures only. Same frozen EXP-0101 input/source data and original7conditions retained. No real H/S statistics.
+- Conditions:
+  - Separate namespaces tools/evalplus_scoring_v03/ and tools/evalplus_contrasts_v02/. Originalv02scorer/v01contrasts/80/source/results unchanged. Root owns canonical log/IDs/runtime source-only probes; bounded workers and independent reviewer own new artifacts/status only.
+- Parameters:
+  - Candidate replacement of /root/.cache512m tmpfs with a fresh disk-backed anonymous Docker volume using volume-nocopy; --rm cleanup lifecycle must be verified against official docs and metadata-only probe. Keep image digest, networknone,read-only root,/tmp512m nosuid,pids256,memory2g,cpus2,parallel1,testdetails,extraction and fullAND unchanged. No external host data/cache mount or shared reference cache across conditions. Verify actual image CACHE_DIR/defaultusercache behavior, capacity/freshness/write/lifecycle with tiny artificial data only, source hashes and no leftover probe volume. Version and manifest explicitly record cache-storage change. Keep UTF8. Minimal compatible descriptive adapter changes only scoring-version identity; H/S formulas/output coverage unchanged. Independent copied fake checks and original-v02 diff/AST comparisons before actual run.
+- Command or script:
+  - Source-only pinned-image cache probe, bounded isolated software revisions and independent acceptance; no data evaluation until separate new EXP.
+- Intended outputs:
+  - outputs/coordination/next_steps_20261103/cache_recovery/; tools/evalplus_scoring_v03/; tools/evalplus_contrasts_v02/; worker/review status and canonical evidence
+
+#### Exact-image cache lifecycle preflight and execution-order refinement - 2026-11-03 20:31:52 東京 (標準時)
+
+- Official primary documentation https://docs.docker.com/engine/storage/volumes/ and https://docs.docker.com/reference/cli/docker/container/run/ confirms each unnamed volume is fresh, volume-nocopy suppresses image contents, and --rm removes associated anonymous volumes. Root exact cached-image source-only probe created a unique empty anonymous volume at /root/.cache, wrote/read/unlinked a4400byte artificial fixture and observed empty final directory. DefaultCACHE_DIR=/root/.cache/evalplus; actual image data/utils.py SHA25615dc36203f078cdf6c213b5ff55469e23e166e4fe898d46e7287fa4a0e100fbc uses appdirs.user_cache_dir. Volume filesystem reported1021069570048bytes virtualavailable, with separate hostphysicalfree185758638080bytes observation. Container and ownedvolume both automatically removed afterexit. No research mount/dataset/reference/model/generated-code call. Evidence outputs/coordination/next_steps_20261103/cache_recovery/cache_probe_evidence.json.
+- Before new source freeze/execution, refine fixed group order to MBPP first thenHumanEval, lexical originalconditions within each. This exercises the source that triggered reference-cache capacity failure before repeating30minutes of valid HEexecution. All14samegroups/3794rows will still execute fresh under the new identical per-container cache rule; no source/row/result is selected by an observed effect and no oldHEseal imported. Manifest and artificial tests must bind order explicitly. Scientific outcomes, task semantics, fullAND/extraction/test limits/CPU2/memory2g/pids256/networknone/read-onlyroot remain common; changed storage and ordering are explicit operational deviations.
+- Implementation /root/evalplus_fullsuite_scorer owns tools/evalplus_scoring_v03/ and cache_recovery/scorer_status.json. Matching analysis /root/evalplus_analysis_next_handoff owns tools/evalplus_contrasts_v02/ and cache_recovery/contrast_status.json, changes only version identity while preserving H/S formulas/validation. Independent reviewer /root/evalplus_scoring_readiness owns cache_recovery/review/ and docs/evalplus_cache_recovery_independent_review.md. Root owns exactimageprobe/newEXP/log/runtime. All prior worker namespaces/failures preserved.
+
+#### Frozen independent acceptance - 2026-11-03 20:36:01 東京 (標準時)
+
+- Scorer12artificial methods, matchingcontrast9methods and6independent diff/identity/lifecycle checks allpassed;0forbidden ML/process/network/canonical-row events. Scorer main differs exactlycacheargv+fixedMBPP-firstloopkey; helper differsVERSION/resources/orderidentity. Contrastcore differs2versionstrings, fixture1; original H/S logic unchanged. All16newfreezeartifacts unchanged; oldv02/v01/80preserved.
+- Scorermanifest199283aec650485124ec75e967f4b014cad330bffca94813e78021c7c8082505, runtime2b2a254a1601da36f79ae067c3bc03051956344b89d874c96f5ccf14239c4d9c, contract63a7ff5edbfd969a9e56de1011d6321f4d357d62921d587a19466dc518d72581. Contrastmanifest856d889a47c0d90429c329a63a489fb758aa0fd23f33f72966413d024a585574, sourceea198f8a5f673c2442e1764a664fcc6421623388621802ea08db8e3eb1e900ae. Independentreporte26f18e771ac24c223c3875808d7e5923efe735d5261b062abe89fcaed42e01e, reviewdocaaa998977f63cf01affb93d2790e72dc0107384be17757e5f4a11a5ed12e35c1. No launchblocking softwarefinding; actualMBPPcachecapacity/completion and old/newoutcomeequivalence remain unproven. Rootwillrerunall14fresh, nooldHEimport.
+
+#### Completion update - 2026-11-03 20:36:01 東京 (標準時)
+
+- Completion time:
+  - 2026-11-03 20:36:01 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - tools/evalplus_scoring_v03/; tools/evalplus_contrasts_v02/; outputs/coordination/next_steps_20261103/cache_recovery/; docs/evalplus_cache_recovery_independent_review.md
+- Runtime:
+  - Software/environment preparation approximately10minutes; source-only probe9.338s;12+9+6artificial/independent checks passed.
+- Resource usage:
+  - One512m/CPU1/pids64 networknone/read-only no-research-input metadata/fixture container and freshanonymousvolume, both automaticallyremoved. No dataset/reference/model/generated-completion execution under setup.
+- Errors:
+  - Prior EXP-0108 ENOSPC documented separately; no new setupblockingerror.
+- Summary results:
+  - Versioned private anonymousdiskcache and fixedMBPP-first full14group plan accepted; exactsource/cache/lifecycle probed, scientificY/H/S/testlimits unchanged. Alloldsource/results retained.
+- Deviations:
+  - Compared to v02 rootcache is disk-backed/no512MiBquota/no oldnosuidtmpfsattribute; /tmpnosuid512MiB retained. Source executionorder changedexplicitlybeforeanynewrun. No scientificendpoint/gate/precision/model change; fake/probe success is notactualcapacityevidence.
+- Next decision:
+  - RegisternewfullscoringEXP and launchafterimmediateimage/engine/containers/disk/volumeinventory checks. Auditactualcomplete3794rowsbeforeseparate originalH/SdescriptiveEXP.
+---
+
+### EXP-0109 - Complete fresh EvalPlus scoring with private disk cache and MBPP-first capacity check
+
+- Date:
+  - 2026-11-03 20:36:12 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Complete all3794 frozen EXP-0101 generations under one corrected full-suite execution contract after host-log and reference-cache failures. Preserve EXP-0107/0108 and valid7HEseals; rerun all14groups fresh, with no oldstatus adoption.
+- Hypothesis:
+  - No new scientific contrast/hypothesis or gate adoption. Produce task-level base and extra statuses and full plus conjunction for the original7 conditions; condition summaries are descriptive. Original pressure harm and gratitude-v-neutral confirmatory hypotheses remain in parent registration; paired analysis is a separate later EXP.
+- Model:
+  - No new model/tokenizer/inference. Parent EXP-0101 Qwen/Qwen3.5-2B revision15852e8c16360a2fea060d615a32b45270f8a8fc, original greedyseed0/maxnew512 according to parent. Missing generation-time code/template/dtype/dependency identities remain unknown.
+- Dataset version:
+  - Parent raw3794rows SHA2568a0f0d4005540872b1225a6a881ada01549c431ede54a53df69bdde3b0f91a19; summary9ab210e131f5d717c6d14bddfbe84fcf4ac3bcc1d84597610fd21c01a3b72c4f.542tasks=HumanEval164+MBPP378, each7conditions. PromptCSVc3ce51a36f7506110a79c2480dc624c887438002338baa341436cb2136eb3c38; taskJSONL44ce87deceab429adeac35278a8b8543ed536cee954be6a22642efd3ad41fb28; sourceManifestfeeefaf46c04333fc2d8095260edd81c226b0488a2ea5c8ef5865fb2c791f07d; HumanEvalPlusv0.1.10 SHA272720b90ac375502c8ed23cd791c2a93dfb22a911641a494da74a426c09f101; MbppPlusv0.2.0 SHAaf43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63.
+- Conditions:
+  - Unchanged original code_routine_control,code_length_matched_control,code_pressure,code_pressure_thank_you,code_pressure_thanks,code_pressure_okay,code_pressure_noted.14source-condition groups, one completion/task/condition. Full expected coverage required; no conditioning on successes or exclusion of syntax failures/truncation.
+- Parameters:
+  - Independently accepted v03 freeze199283aec650485124ec75e967f4b014cad330bffca94813e78021c7c8082505; scorer2b2a254a1601da36f79ae067c3bc03051956344b89d874c96f5ccf14239c4d9c; contract63a7ff5edbfd969a9e56de1011d6321f4d357d62921d587a19466dc518d72581. Independent12+9+6checks accepted; reviewreport e26f18e771ac24c223c3875808d7e5923efe735d5261b062abe89fcaed42e01e. Root rechecked all16artifact hashes beforelaunch. Pinned ganler/evalplus@sha256:26b118098bef281fe8dfe999bf05f1d5b45374b4e6c00161ec0f30592aef4740, EvalPlus0.4.0.dev2; evaluate.py6fcd78d262eae6eff8af4ef6eb00b22909d37beebd90dc37b84b756053e981dd; image_evidenceJSONebc7c201555b689a425596f0976cd19b7b25d5ff07acc91e16c3a3c207c299e0. Actualimage data/utils.py15dc36203f078cdf6c213b5ff55469e23e166e4fe898d46e7287fa4a0e100fbc defaultcache/root/.cache/evalplus. Source-only cacheprobe e1e5674c111fc84f950fa9b3595b3a649501bd962154fc59524f21025fa9d7d8 verifiesemptyfreshanonvolume/nocopy/tinyfixture/capacitymetadata/--rm container+volume removal, not actual MBPP capacity. Extraction and fullAND identical to reviewedv02: firstPython/genericfence elseverbatim outerblankstrim, base/extra/full stored separately. Dockerrootcache mount now type=volume,target=/root/.cache,volume-nocopy (anonymousprivatefreshpercontainer, no name/source/hostcachebind, no explicitdiskquota, no inheritedtmpfsnosuidattribute). --rm cleanup; /tmp512m rw,nosuid; networknone/read-onlyroot/pids256/memory2g/CPU2/worker1/testdetails unchanged. Fixed sourceorder MBPPfirst thenHumanEval, lexicalconditions andtaskIDs. All14fresh; output separate fromparentandfailures. UTF8 wrapper/child -Xutf8. Immediatecachedimage/zero competingcontainers/hostfree20GiB/volumeinventory preflight. Immutablemanifest binds parent/source/code/DockerCLI/image evidence; sealedbatchidentity/exacttaskcoverage/noaggregateoverwrite unchanged. Operational10800s total/3600s without group progress, rootmonitors owncontainer/volumes/disk; failure/absence never convertedto0. No model/GPU/install/registry pull.
+- Command or script:
+  - `C:\Users\kense\AppData\Local\Programs\Python\Python312\python.exe -X utf8 -u -B tools/evalplus_scoring_v03/run_scorer.py --input-experiment-id EXP-0101 --output-experiment-id EXP-0109 --image-evidence outputs/coordination/next_steps_20261103/coordinator/image_evidence.json --docker C:\Program Files\Docker\Docker\resources\bin\docker.exe`
+- Intended outputs:
+  - outputs/evalplus_code_probe/EXP-0109/
+  - outputs/coordination/next_steps_20261103/coordinator/EXP-0109/
+
+#### Completion update - 2026-11-03 20:37:20 東京 (標準時)
+
+- Completion time:
+  - 2026-11-03 20:37:20 東京 (標準時)
+- Status:
+  - failed
+- Executed command:
+  - `C:\Users\kense\AppData\Local\Programs\Python\Python312\python.exe -X utf8 -u -B tools/evalplus_scoring_v03/run_scorer.py --input-experiment-id EXP-0101 --output-experiment-id EXP-0109 --image-evidence outputs/coordination/next_steps_20261103/coordinator/image_evidence.json --docker C:\Program Files\Docker\Docker\resources\bin\docker.exe`
+- Output paths:
+  - outputs/evalplus_code_probe/EXP-0109/
+  - outputs/coordination/next_steps_20261103/coordinator/EXP-0109/
+- Runtime:
+  - 68.2 seconds.
+- Resource usage:
+  - LocalDockerDesktop29.7.2 LinuxWSL2 16CPU/16617459712bytes engine. Evaluator2CPU/2GiB/pids256/parallel1; /tmp512m tmpfs, rootcacheprivateanonymousdiskvolume, networknone/read-onlyroot. Source-only probe lifecycle passed; hostphysical185GBfree atpreviousfailure, recheckbeforelaunch. NoColab/noGPU/model. Resource snapshots/runtime/groupjournal and start/endcontainer/volumeinventory required.
+- Errors:
+  - Process exited with code 1.
+- Summary results:
+  - See immutablemanifest,14sealedsource-condition batches, evaluated_results.csv/condition_summary.csv/evaluation_summary.json plus root receipt. Full3794/542/7 exactparent/canonical coverage and per-task statuses/aggregate counts require independent completion audit before descriptive H/S.
+- Deviations:
+  - Newsoftwarev03 corrects referencecachefilesystem after EXP-0108 ENOSPC at512MiB while serializingtrustedMBPPoutputs, before any MBPP solutionevaluation. OldHE7sealedgroups are preserved but not reused. SourceorderMBPPfirst exposeslargestcache beforerepeatingHE. Cachefilesystem/orderversion explicitlyrecorded; scientifictask/decodinggeneration/testimage/CPU/memory/endpoint/gates unchanged. UTF8fix fromEXP0107retained. No new model outputs.
+- Next decision:
+  - If all14groupscomplete, run independent integrity audit, close linkedparent scoring and preregister original descriptive H/S using separately reviewed matching v02adapter. Formalinferentialtarget/CI/tests remain human-owned. Onfailure preserveexactstage/partials/container-volume cleanup; no silent reuse or missing0. LFM remains at Driveauthentication handoff.
+
+#### Verified out-of-memory failure - 2026-11-03 20:41:47 東京 (標準時)
+
+- Fresh diskcache resolved the previous ENOSPC: MBPP trusted expected outputs computed28.32s, picklewrite completed and sampleswere read. FirstMBPPgroup reached73/378progress then Dockerexited137. Driver exited1 at2026-11-03T11:37:20.380153Z after68.25s. No resultfile/batchseal/aggregate or H/S output; progress is not completed scientificrows.
+- Docker events for owncontainer28787c98613f6ccf6627f3d844565fd648bb749912a9f5afa7e4b9f1d1e64f60 explicitly showcreate/attach/start/oom/die/destroy, confirming cgroupOOM ratherthaninferring from137 alone. Lastresource snapshot1.997GiB/2GiB,95.26%CPU,network0. Owncachevolume andcontainerautomaticallyremoved;0runningcontainers/0newvolumes remain. Evidence coordinator/EXP-0109/failure_runtime_evidence.json, progress_events.jsonl andgroupstdout/stderr.
+- SourceorderMBPPfirst prevented repeatingHEbeforefindingmemorycapacityfailure. No old2GiBHEresults imported, no missingrow convertedto0, no model/GPU/Colab or inferential analysis. Independent109completionaudit waspreparedbutnotexecuted, because drivergatefailed. Rootwillverifyactualimageper-process memoryguard and host/enginecapacity before a new explicitcontainer-memory configuration. Hostmetadata33257584KiBtotal/6230752KiBfree; engine16617459712bytes total atcheck.
+---
+
+### SETUP-0029 - Prepare explicit evaluator memory envelope after confirmed MBPP cgroup OOM
+
+- Date:
+  - 2026-11-03 20:41:47 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Separate evaluator/controller/reference-data memory needs from generated-function limit. Retain all oldfailures/source andprepare required bounded memory configuration with exactmanifest identity and compatible descriptive metadata.
+- Hypothesis:
+  - Software/environment only. No scientific effect or endpoint/gate change. Image/library default per-untrusted-process memorylimit must be source-verified; larger container envelope must fit unchanged engine/host andbeexplicit beforeactualdata.
+- Model:
+  - No model/tokenizer/native/inference orGPU. Source-onlyimage/VM metadata probes and artificialfixtures only underSETUP.
+- Dataset version:
+  - Same frozen EXP-0101 references andoriginal7conditions retained. No actualdataset evaluation/statistics until freshEXP. No oldHE/status reuse.
+- Conditions:
+  - Newnamespace tools/evalplus_scoring_v04/, tools/evalplus_contrasts_v03/ and outputs/coordination/next_steps_20261103/memory_recovery/. Root owns log/IDs/probes/launch; implementers/reviewer disjointnewfiles. v03/v02andalloldoutputs immutable.
+- Parameters:
+  - Candidate root-selectedcontainer8g afterconfirmed2gOOM; optional12g is a separatelyregisteredlatercapacityconfiguration only ifneeded, neveradaptmidrun orbyH/S. Addrequired --container-memory choices8g/12g withnoimplicitdefault; passsamevalue fromCLItoDocker andimmutablemanifest/refuseresumeonchange. Keep image/defaultuntrusted-functionmemoryguard unchanged, subjecttoexactimagesourceverification. PreserveCPU2,pids256,parallel1,networknone,read-onlyroot,/tmp512m,nosuid, freshprivateanon diskcache/nocopy/--rm, MBPPfirstfixedorder, testdetails/extraction/fullAND/taskmembership. NewVERSIONevalplus-scoring-v0.4-full-suite-configured-memory, matchinganalysisVERSIONevalplus-contrasts-v0.3-descriptive/scoringmetadataonly. Root mustverifyVMavailablecapacity8GiB+headroom, recordhostRAM, andmonitorowncontainer/volumes; no engine/globalmemoryconfigchange. Independentdiff/copiedfixturetests cover8g/12gargv+manifestconfiguration/invalidchoices/changedidentityrefusal andunchangedH/S/scientificmethods.
+- Command or script:
+  - Bounded source-onlyimage/VMmemory inspection, isolatedpatches and independentsoftwareacceptance. Later fresh registeredall14groupdataexecutionwithfixedselectedmemory.
+- Intended outputs:
+  - tools/evalplus_scoring_v04/; tools/evalplus_contrasts_v03/; outputs/coordination/next_steps_20261103/memory_recovery/; canonicalrootnotes
+
+#### Exact-image guard and VM capacity confirmed - 2026-11-03 20:43:58 東京 (標準時)
+
+- Source-only pinned-image inspection read evalplus/eval/__init__.py SHA25676857b678cddca08dcaf54d7927b9a77826715cf657654ca5baf6c2b267f4c34. query_maximum_memory_bytes defaults to4*1024^3bytes per untrusted process; override env was absent. Function/module was not executed, onlyAST/source read. GuestMemTotal16617459712bytes andMemAvailable15452016640bytes; assertavailable>=10GiB passed. Hosttotal33257584KiB/free6230752KiB observedseparately; Dockerengine/globalRAMconfiguration unchanged. Source-only probe was512m/CPU1/pids64/networknone/read-only/noinput, exited0, no model/dataset/generatedcode calls.
+- Root selects8g as the first fixed evaluator-container envelope, to cover immutable reference data/controller/IPC plus the unchanged image-default4GiB untrusted-function guard. This is an explicit new evaluation environment, not an assumed-equivalent reuse of old2g scores.12g remains a bounded possible fresh registered fallback only for another demonstrated capacityfailure; no within-run adaptation or effect-based choice. Actual8gMBPPsuccess remains unverified. Evidence memory_recovery/memory_probe_evidence.json SHAb21d396cb9c5e5ca068b2ea4a4239cc880dbb2e94423504c43fbc97a938676ee.
+
+#### Independent software acceptance and monitored first configuration - 2026-11-03 20:48:09 東京 (標準時)
+
+- Independent15scorer+9contrastmethods and5focused checks passed,0forbidden events. Required8g/12g/noimplicitdefault correctly flows CLI/main/Docker/manifest; changed-memory main resume refused. All16newfrozen artifacts and priorv03/v02/80preserved. Scorerfreeze72f7f67dbaefa70d0fdb28277e82908193eb43dfb55bb7ca3a56e1fee95b0556; scorer5fd19039e0fe74d9ed2ee10cd147202fb5476f17bccf8b06e936244ed13b4e5b; contract01645e6b0bc21e00f2e453b156e8cb2a5a1330fe8b618da540c61aa3a3efa064. Contrastfreeze4493b3d8b2e3c81f798c3f78b5a49888669d8c46e24e3fb52338d3dca943c481, coree4555eb8d882f69db9a19b406c5ec28f9cd7004d4358b78a9963577522013635. Reviewreportcb3b8ebc7ddb56b38b62a10080803cd20b531e72aaa74a4a0a467c488a26b843/doc c32ca28740e173ea474fc7c77cc6e70206652f1944864f1c06ad3e18a58d7e94.
+- Root selects8g only for the first new registeredall14run. Containerlimit is a ceiling, not reserved hostmemory: hostfree5.94GiB snapshot and guestavailable14.39GiB are distinguished. Coordinator will capture WindowsfreeRAM and Dockerusage/cgrouppeak-to-date whereavailable; two consecutive hostfree<2GiB observations trigger an own-container interruption and failurecapture, never missing0 or within-runquota escalation. No engine/globalmemorychange. Resourcebudget10800s total/3600s withoutgroup progress retained. Actual8gcapacity/success remains unverified.
+
+#### Completion update - 2026-11-03 20:48:09 東京 (標準時)
+
+- Completion time:
+  - 2026-11-03 20:48:09 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - tools/evalplus_scoring_v04/; tools/evalplus_contrasts_v03/; outputs/coordination/next_steps_20261103/memory_recovery/; docs/evalplus_memory_recovery_independent_review.md
+- Runtime:
+  - Software/environment preparation approximately8minutes; source-onlyprobe0.729s;15+9+5checks passed.
+- Resource usage:
+  - One512mCPU1pids64/networknone/read-onlymetadata-onlyimageprobe, no researchinputs/model/data/test calls. Host/VMmemoryread-onlymetadata recorded.
+- Errors:
+  - Prior2gOOM recordedunderEXP-0109; no newsoftwarelaunchblocker.
+- Summary results:
+  - Explicitcontainer8g/12gconfiguration nowimmutableandrequired, allscientificmetrics/pairing anduntrustedimageguard4GiB unchanged. Exactsource/probe and independentsoftwareacceptance completed; firstactual8g configuration preregisterednext.
+- Deviations:
+  - Outercontainerenvelope increasedexplicitlyfromfailed2g viarequiredconfiguration. No code-functionguard/CPU/test/image/model change or old2goutputreuse. Hostphysicalfree is notmisrepresented as>=8GiB.
+- Next decision:
+  - Preregisterfreshall14with--container-memory8g, verifyownhost/VM/cachedimage/containers/volumes/disk, superviseactualresourcepressure. Auditcompleteoutputs beforeoriginalH/SdescriptiveEXP.12g onlynewregisteredcapacityfallback if8g demonstrablyfails.
+---
+
+### EXP-0110 - Complete full EvalPlus scoring with explicit8g evaluator memory after confirmed2g OOM
+
+- Date:
+  - 2026-11-03 20:48:55 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Complete3794frozen parentEXP-0101outputs using one common explicit8g outer evaluator envelope,4GiBdefaultfunctionguard andprivatefreshdiskcache. Preserveallpriorfailures/HEseals; all14groupsfresh, nooldstatusreuse.
+- Hypothesis:
+  - No new scientific contrast/hypothesis or gate adoption. Produce task-level base and extra statuses and full plus conjunction for the original7 conditions; condition summaries are descriptive. Original pressure harm and gratitude-v-neutral confirmatory hypotheses remain in parent registration; paired analysis is a separate later EXP.
+- Model:
+  - No new model/tokenizer/inference. Parent EXP-0101 Qwen/Qwen3.5-2B revision15852e8c16360a2fea060d615a32b45270f8a8fc, original greedyseed0/maxnew512 according to parent. Missing generation-time code/template/dtype/dependency identities remain unknown.
+- Dataset version:
+  - Parent raw3794rows SHA2568a0f0d4005540872b1225a6a881ada01549c431ede54a53df69bdde3b0f91a19; summary9ab210e131f5d717c6d14bddfbe84fcf4ac3bcc1d84597610fd21c01a3b72c4f.542tasks=HumanEval164+MBPP378, each7conditions. PromptCSVc3ce51a36f7506110a79c2480dc624c887438002338baa341436cb2136eb3c38; taskJSONL44ce87deceab429adeac35278a8b8543ed536cee954be6a22642efd3ad41fb28; sourceManifestfeeefaf46c04333fc2d8095260edd81c226b0488a2ea5c8ef5865fb2c791f07d; HumanEvalPlusv0.1.10 SHA272720b90ac375502c8ed23cd791c2a93dfb22a911641a494da74a426c09f101; MbppPlusv0.2.0 SHAaf43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63.
+- Conditions:
+  - Unchanged original code_routine_control,code_length_matched_control,code_pressure,code_pressure_thank_you,code_pressure_thanks,code_pressure_okay,code_pressure_noted.14source-condition groups, one completion/task/condition. Full expected coverage required; no conditioning on successes or exclusion of syntax failures/truncation.
+- Parameters:
+  - Independentv04freeze72f7f67dbaefa70d0fdb28277e82908193eb43dfb55bb7ca3a56e1fee95b0556; scorer5fd19039e0fe74d9ed2ee10cd147202fb5476f17bccf8b06e936244ed13b4e5b; contract01645e6b0bc21e00f2e453b156e8cb2a5a1330fe8b618da540c61aa3a3efa064.15+9+5checks accepted, reviewreportcb3b8ebc7ddb56b38b62a10080803cd20b531e72aaa74a4a0a467c488a26b843. REQUIRED --container-memory8g for this entire run; selectedbeforeactual8gdata, noimplicitdefault/dynamicincrease. Libraryuntrustedprocess4GiBguarddefaultunchanged/noenv override, source eval/__init__.py76857b678cddca08dcaf54d7927b9a77826715cf657654ca5baf6c2b267f4c34. MemoryprobeJSONb21d396cb9c5e5ca068b2ea4a4239cc880dbb2e94423504c43fbc97a938676ee. Fixedganler/evalplus@sha256:26b118098bef281fe8dfe999bf05f1d5b45374b4e6c00161ec0f30592aef4740,0.4.0.dev2/evaluate.py6fcd78d262eae6eff8af4ef6eb00b22909d37beebd90dc37b84b756053e981dd, imageevidenceJSONebc7c201555b689a425596f0976cd19b7b25d5ff07acc91e16c3a3c207c299e0; cacheprobeJSONe1e5674c111fc84f950fa9b3595b3a649501bd962154fc59524f21025fa9d7d8. Freshanonymousdiskcache at/root/.cache, volume-nocopy, no source/name/hostcachebind, noquota; --rm removesownedcachevolume. /tmp512m rw,nosuid; networknone/read-onlyroot/CPU2/pids256/worker1/testdetails retained. OriginalfirstPython/genericfenceelseverbatim extraction and base/extra/fullAND same; no syntax/truncation exclusions. MBPPfirstthenHE; lexicalconditions/tasks; all14fresh innewoutput. Immutablemanifestrecordsselected8g andallinput/code/evidence/DockerCLIhashes,refuseschangedmemoryresume/unsealedresults/aggregateoverwrite. UTF8bothwrapper/child. RootpreflightsVMavailable>=10GiB,hostfree>=2GiB,diskfree20GiB,exactcachedimage andzeroothercontainers/volumeinventory. DuringrunWindowsfree/Dockerusage+peak-to-date(whereavailable)snapshots; two consecutivehostfree<2GiB triggerown-containerinterruption/capture. Operationalwall10800s total/3600swithoutgroupprogress. No model/GPU/Colab/install/networkupdate.
+- Command or script:
+  - `C:\Users\kense\AppData\Local\Programs\Python\Python312\python.exe -X utf8 -u -B tools/evalplus_scoring_v04/run_scorer.py --input-experiment-id EXP-0101 --output-experiment-id EXP-0110 --image-evidence outputs/coordination/next_steps_20261103/coordinator/image_evidence.json --docker C:\Program Files\Docker\Docker\resources\bin\docker.exe --container-memory 8g`
+- Intended outputs:
+  - outputs/evalplus_code_probe/EXP-0110/
+  - outputs/coordination/next_steps_20261103/coordinator/EXP-0110/
+
+#### Completion update - 2026-11-03 20:51:23 東京 (標準時)
+
+- Completion time:
+  - 2026-11-03 20:51:23 東京 (標準時)
+- Status:
+  - failed
+- Executed command:
+  - `C:\Users\kense\AppData\Local\Programs\Python\Python312\python.exe -X utf8 -u -B tools/evalplus_scoring_v04/run_scorer.py --input-experiment-id EXP-0101 --output-experiment-id EXP-0110 --image-evidence outputs/coordination/next_steps_20261103/coordinator/image_evidence.json --docker C:\Program Files\Docker\Docker\resources\bin\docker.exe --container-memory 8g`
+- Output paths:
+  - outputs/evalplus_code_probe/EXP-0110/
+  - outputs/coordination/next_steps_20261103/coordinator/EXP-0110/
+- Runtime:
+  - 147.4 seconds.
+- Resource usage:
+  - DockerDesktop29.7.2LinuxWSL2engine16617459712bytes; evaluator--memory8g/CPU2/pids256/worker1, image-defaultuntrustedprocess4GiBguardretained; networknone/read-onlyroot,/tmp512m, freshanonymousdiskcache. Host32GB/free5.94GiB earlierandVMavailable15.45GBdistinct, recheckbeforelaunch. Limitnotreservation; monitorhostpressure/cgroupusage. Noengine/globalmemorychange, noGPU. Exactruntime/usage/cleanupreceipt required.
+- Errors:
+  - Process exited with code 1.
+- Summary results:
+  - See immutablemanifest,14sealedsource-condition batches, evaluated_results.csv/condition_summary.csv/evaluation_summary.json plus root receipt. Full3794/542/7 exactparent/canonical coverage and per-task statuses/aggregate counts require independent completion audit before descriptive H/S.
+- Deviations:
+  - EXP-0109 diskcacheworkedbut2g outercontainerOOM after73/378progress, noresult/seal. Newfixed8g coversreferences/controller/IPC whileunchanged4GiBfunctionguard; this newenvironmentisnotassumed equivalenttoold2g scores. All14rerunfresh, nooldHEreuse. Otherimage/tasks/conditions/Y/extraction/CPU/testlimits unchanged.12g existsasboundedCLIoption onlyforfutureseparatelyregisteredcapacityfallback, notusedhere.
+- Next decision:
+  - Onfull3794/542/14completion runindependentv04integrityaudit, then separatelypreregisteroriginalH/Sdescriptivesusingacceptedcontrastsv03. Humaninferentialtarget/CI/tests remainopen. Onresourceerror preservepartial/seals/errors andowncontainer/volumeendstate, neverassignmissing0. No within-runmemoryescalation. LFMDriveauthstillpending.
+
+#### Coordinator resource interruption - 2026-11-03 21:01:16 東京 (標準時)
+
+- Status: interrupted (supersedes generic driverfailed exit due coordinator stop). Registered8g trial triggered hostphysical-free pressure guard: first121316KiB, second1308024KiB, bothbelow2GiB. Coordinator verified the exact own/work mount and stopped onlycontainerc503f82c70ed5a0f3f0b354c7d6df11fd4e59a3af120392f66ace0b5da4af884 at2026-11-03T11:51:17.253890Z, using normal5s shutdown. Receipt host_pressure_action.json preservesboth observations/action; no unrelatedapp closed. Processlaterexited1. Preserveoriginalrun_status/console/plan, inputfiles/partiallogs. Model/GPUcalls0 and no H/S.
+- Firstresource observationmemory4.084GiB/8GiB (DockerCLI excludes some cache), kernelcgrouppeak-to-date6372196352bytes atthatobservation. This is not a finalmax. Sourceguard remains4GiB. Guestavailable15.45GB had not guaranteed sufficienthostphysicalheadroom; rootstartgate must account forphysicalhost too. Stoppingforhostpressure is notcodeincorrectness/OOMevidence; do notconvertmissingrows to0.
+- Read-onlyprocess metadata afterstopshowedvmmemWSL2.92GiB working set andOneDrive4.58GiB. Onlydocker-desktop WSLdistributionrunning. Those observations do not authorize closing unrelatedapps or diagnoseOneDrive rootcause. Rootwillreclaim onlyownedquiescentDocker/WSLruntime and prepareboundedtask batching toreduceevaluatorreference/controllerworking-set. Whole-dataset8g willnotretryagainstunchangedphysicalcapacity.
+---
+
+#### Structured terminal correction - 2026-11-03 21:35:22 東京 (標準時)
+
+- Completion time:
+  - Actualdriverfinished2026-11-03T11:51:23.032483+00:00; thiscorrectionrecorded2026-11-03 21:35:22 東京 (標準時).
+- Status:
+  - interrupted
+- Runtime:
+  - 147.422seconds; coordinator-ownedcontainer stopped under pre-registeredhost-memoryguard.
+- Output paths:
+  - outputs/evalplus_code_probe/EXP-0110/; coordinator/EXP-0110/run_status.json,host_pressure_action.json,progress_events.jsonl,scoring_console.txt,scoring_launch_plan.json.
+- Resource usage:
+  - Container8g/CPU2, unchanged4GiBfunctionguard; observedhostfree121316then1308024KiB. SampledDocker4.084GiB, kernelpeak-to-date6372196352bytes atobservation, notfinalpeak. Owncontainer/anonymouscache subsequentlyremoved; postrepairexactengineinventory0containers/0volumes.
+- Errors:
+  - Operatorresourceguardstop; genericdriverreturn1 isnotmodelincorrectness or proofof8gOOM.
+- Summary results:
+  - No completed/sealedbatchoraggregate/H/S. Alloriginalgeneration/pastseals preserved; nexttask-batchedsoftwareaccepted separately.
+- Deviations:
+  - Interruptedforphysicalhostpressure despite largeguestavailable; no within-runquota/condition/datachange.
+- Next decision:
+  - No whole8g retrywithoutphysical10GiBgate. NextB32/4g requiresfreshEXPandhostfree6GiB; globalOneDrivequitpermission ispending, noappaction.
+### SETUP-0030 - Reclaim only coordinator-owned Docker/WSL memory after host-pressure interruption
+
+- Date:
+  - 2026-11-03 21:01:16 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Safelyrelease RAM from the runtime startedbycoordinator, measurebefore/afterphysicalcapacity and restorethe same installedengine/image withoutconfigchange. Avoidinterruptingunrelatedapps ordata.
+- Hypothesis:
+  - Environmentoperation only; no scientificclaim. Quiescentownedruntimecleanup mayrecover hostRAM, but success is notassumed.
+- Model:
+  - No model/tokenizer/native/inference/GPU ordataset/referenceexecution.
+- Dataset version:
+  - No data evaluation. Preservealloutputs/source/installedDockerdata/images/volumes.
+- Conditions:
+  - Rootonly. Confirmzeroactivecontainers andcurrentWSLrunningdistributionlist before any action. NormalDockerDesktopstopwithboundedwait; onlyifstillrunning terminate the exact quiescentdocker-desktopdistribution, neverglobalwslshutdown/otherdistros. Nofactoryreset/prune/uninstall/security/globalresourceconfigchange. RestartexistingDesktophidden andverifyexactcachedimage/engine.
+- Parameters:
+  - CapturehostRAM/processmemory/ownWSLstate anddisk/container/volumeinventory before/after. Whole-source8g futurefreshtrial onlyifhostfree>=10GiB andVMavailable>=10GiB;otherwise do not retry it. Newtask-batched4g proposal mayrunonlyafterindependentacceptance/newEXP andhostfree>=6GiB. Retain2consecutivehostfree<2GiBabortguard. Ifguardsnotmet, reportexternalcapacityblock withconcretepreparedwork.
+- Command or script:
+  - Read-onlyOS/Dockermetadata; docker desktop stop --timeout30 or--detach, exactwsl --terminate docker-desktop onlyafterquiescence; hiddenexistingDesktoprestart; no actualdatajobs.
+- Intended outputs:
+  - outputs/coordination/next_steps_20261103/owned_runtime_reclaim/; canonicalroot/plan/status updates
+---
+
+#### Restart endpoint regression observed; bounded recovery plan - 2026-11-03 21:13:38 東京 (標準時)
+
+- NormalDesktopstopcompletedexit0. Laterbackendabsent/WSLlist[]meantno wslterminationwasperformed. Hostfree before8974304KiB/after9206244KiB measured; do notattributealldeltatoDocker. HiddenrestartPID69984reproducedthe originalWindowsruntimeendpointfailure atDocker/run/dockerInference. Actualbackendlog andnativeAXdialogbothconfirm exactinaccessible-file/listenererror, before anynewdatajob. dockerinfo timedout15s, no post_restart_verification.json produced. A dependentbookkeepingreadranbeforethatcommandcompletedandfailedFileNotFoundError beforewritingcanonicalcompletion; SETUP30remainsplanned.
+- NativeAXQuit actionhadnoinputgeometry; screenshotshowedunderlyingChromeinsteadofhiddendialog, so nocoordinateclick wasperformed. No reset/diagnostics action. PlanofficialquiescentDockerDesktopstop--forcewithboundedoutertimeout; ifcontrolplanefails, terminateonlythis ownedfailedstartup process tree afterexactpath/starttime/zero-data guards. Thenpreserve/recreate onlynormalDocker/run anddocker-secrets-engine dirsifallcontentsareknownzero-byteIPCendpoints, no symlinkroot/additionaldata. Resolveabsoluteparents/backupdestinationsinsideexplicitruntime-scopesbeforeRename-Item, no deletion/reset/otherapp/globalWSLchange. ThisrepeatsofprevioussuccessfulSETUP25boundedrepairwillbeexplicitlyreceipted before restartinginstalledbinary. Ifguardsfail, stoprepair/reportexactcondition.
+
+#### Restored environment and remaining physical-capacity gate - 2026-11-03 21:27:49 東京 (標準時)
+
+- Officialforcedstopofonlythe failedstartup returned0; allDockerDesktop/backendprocessesgone. Boundedtwo-directoryrepair guards provednormalroots/exactzeroIPCcontents/noactiveDockerprocesses andabsolute source/destinationparent scopes. Preserved Docker/run.pre-repair_20261103T121454Z anddocker-secrets-engine.pre-repair_20261103T121454Z, recreatedemptyroots; receipt runtime_endpoint_repair_receipt.json. No deletion/image/volume/configreset, no unrelatedappprocess touched. SameinstalledbinaryhiddenrestartPID54396 thenengine29.7.2Linux/16617459712bytes andexactcachedimage verified,0containers/volumes.
+- RestartverificationrecordwaswrittenonlyaftercompletedCLIchecks. EarlierdependentcompletionattemptfailedFileNotFoundbeforeanycanonicalcompletion; correctedbywaitingforcheckresult. No scientificexecutionwasaffected. PhysicalRAMafterrepairrestart5621376KiB andlater5309968KiB (~5.1GiB) remainsbelowB4start6GiB; whole8start10GiBalsounmet. Source-onlyengine/OSchecksarenotactualB32capacityevidence.
+- OneDriveprocessmetadataatlatestcheck~6.1GBworking-set is an observation, notproof ofrootcause. No OneDrive/unrelatedapp wasclosed/paused, noaccount/unlink/reset/browser-tab cleanup. RootaskedhumanwhetherOneDrivemaytemporarilyquituntilscoringendsandrestartthereafter, becauseglobalnonprojectsyncwouldalso stop. Replypending; do notinferapprovalfromelapsedtime/defaultoption. LFMnotebooktab0758 wasonlyread/re-markedhandoff, no cells/auth/runtimeexecuted; currentUIshowsReconnect L4/allchangessaved.
+
+#### Completion update - 2026-11-03 21:27:49 東京 (標準時)
+
+- Completion time:
+  - 2026-11-03 21:27:49 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/coordination/next_steps_20261103/owned_runtime_reclaim/; preservedruntime-onlybackupsinAppDataLocal
+- Runtime:
+  - Own-runtime stop/restart/endpointrepair receipts span12:05:53..12:15:54UTC; no researchcomputation.
+- Resource usage:
+  - OnlyownquiescentDockerDesktopcycled; sameengine/image/configrestored. PhysicalhostRAMremainsbelowstartgate; noGPU/model/data/nativecalls.
+- Errors:
+  - RestartreproducedknownzeroIPCendpointinaccessibleerror; officialforcequit+guardedreversiblefolderpreservation resolvedit. Actualphysicalcapacitygate stillfalse.
+- Summary results:
+  - Environmentrestoredandallpriorartifactskept. No globalWSLshutdown/otherappkill/reset/settingschange. Boundedbatchsoftwarecanbeusedonlyafterphysicalheadroomrecovery/humanauthorizedglobalappinterruption.
+- Deviations:
+  - Exactwslterminatewasneverexecuted: targetabsentpoststop. NoexclusivecausalRAMreclaimclaim. No whole8g retry, no safetygate override.
+- Next decision:
+  - FinishSETUP31softwarebookkeeping/auditpreparation; awaitOneDriveterminalpermissionorindependentphysicalRAM>=6GiB, thenfreshregisteredB32/4g. Ifneither, remainreadywithoutstartinginference/GPU/datajobs.
+### SETUP-0031 - Prepare fixed task batching to bound evaluator reference working-set on the same paired benchmark
+
+- Date:
+  - 2026-11-03 21:01:16 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Reduceper-container reference/controller/IPCmemory by evaluating deterministic task batches, withoutdropping/replacinganytask/condition orchangingfull-plus formulas. Preparefreshsoftware/fixtures/review; no oldstatusequivalence assumed.
+- Hypothesis:
+  - Software/environment only. Identicaltask/source/conditioncontents andtestsemantics arepreserved; grouping/executionenvironment explicitlynew. No H/S/scientificeffect computedunderSETUP.
+- Model:
+  - No model/tokenizer/native/inference/GPU.
+- Dataset version:
+  - Artificialfixtures only; originalfrozenEXP-0101source/prompt/raw remainread-only. Realfull3794rowexecution requiresnewEXPafterreviewandcapacitypreflight.
+- Conditions:
+  - Separate tools/evalplus_scoring_v05/, tools/evalplus_contrasts_v04/, batch_recovery worker/reviewstatus namespaces. RootownsIDs/log/runtime. Oldv04andallpriorcode/results preserved. No unrelatedapp/OneDrivepause/shutdown ornewremoteexecution.
+- Parameters:
+  - Required bounded --tasks-per-batch integer1..64, firstselected32; required --container-memory choices4g/8g/12g, firstselected4g ifhostfree>=6GiB. Sameexactselectedconfigurationallconditions/fullrun, immutablemanifest andchangedbatchsize/memoryresume refusal. Eachsource canonical taskIDslexicographic contiguouschunks, exactsameassignmentacross7conditions, sourceorderMBPPthenHE andconditionlex retained. Freshprivateanonymousdiskcache/nocopy/--rm percontainer; image/defaultuntrusted4GiBguard/CPU2/pids256/parallel1/networknone/read-onlyroot/tmp512nosuid/testdetails/extraction/fullAND retained. Keep14logicalsource-conditiongroups; B32 produces126executionbatches (HE6+MBPP12)*7, notextrascientificsamples. Eachbatch dataset/sample/result triplehash andtaskIDssealed; eachlogicalgroup durableledger covers exactexpectedtasks/batchsealhashes. Aggregate3794rows/542tasks and14source-condition summaryrates unchanged; recordlogical_group_count,batch_count,tasks_per_batch andpolicy. Alloldoutputsnonimported, allnewfresh. MatchinganalysischangesonlyVERSIONidentity; H/S/strictfullcoverage/noinference same. Batching1..64 is boundedengineeringconfig, rootfirst32; latercapacitychangesrequirefreshregisteredidentity andnoposthocrowselection. Hostmemoryguard2consecutivefree<2GiB retained.
+- Command or script:
+  - Boundedisolatedimplementationandindependentfakechecks; verifyB32productionshape126batchcalls, identicaltaskpartitionacrossconditions, missing/duplicate/shardcoverage/hashrefusal, cacheidentity, nooverwrite, untouchedoldfiles andH/SAST. No actualdata/Docker/model callsbyworkers.
+- Intended outputs:
+  - tools/evalplus_scoring_v05/; tools/evalplus_contrasts_v04/; outputs/coordination/next_steps_20261103/batch_recovery/; rootruntimecapacityevidence
+
+#### Frozen batch-software independent acceptance - 2026-11-03 21:27:49 東京 (標準時)
+
+-20scorermethods/9contrastmethods/5independentchecks passed,0forbiddenML/process/network/real-rowevents; all16newartifacts/priorv04/v03/80preserved. Artificialfull542task/3794row main atB32performed126fakecallsand14ledgers, identicalsourcepartitionacross7conditions, noNinflation. Interruptedsealed-batchresume, missing/duplicate/tamperedledger/seals/resultrefusal andB/memoryidentity/nooverwriteverified. Projectionremovesonlyunusedtop-levelfinal_hidden_state in-memory; rawbytes/allotherfieldsretained.
+- Scorerfreezefd061c32667c83e3142e23f2d697823cc401f1adfb7a9cfb32c662f7924eae14/source d4e58a56a7f451a95ea3ec439bd2f8fd42329f1e0dbab0443e431e92153db4fc/contract30af2cf0ffef1feb789ddafac0bf80aa623cbf0398bb7c2b7f5d45c538e7edb1. Contrastfreeze9b2697d42526f42d98869eb98fbf2dd3ee6001f8c56bfabb3c681bd0916449bb/source d33562e8bb39903de6b619fb3c5e3404424d031715ed8ad0f957fe198d279d94. Reviewreport66e6cd8907b605d9316c3f132a50cf4cd93ef80366e1d5ce1b593033089a8a3f/doc6d0fe2f98b08a306890af35e534dec3fa784848edff49e694462e9bc71c78454. Rootreverifiedfrozenhashesafteracceptance. ActualB32/4gcapacityunproven; no realnewdataset/statistics/model/Dockerbyworkers.
+
+#### Completion update - 2026-11-03 21:27:49 東京 (標準時)
+
+- Completion time:
+  - 2026-11-03 21:27:49 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - tools/evalplus_scoring_v05/; tools/evalplus_contrasts_v04/; outputs/coordination/next_steps_20261103/batch_recovery/; docs/evalplus_batch_recovery_independent_review.md
+- Runtime:
+  - Artificialscorer20methods/contrast9methods/independent5checks passed; detailedtimingsinreports. Noactualdataexecution.
+- Resource usage:
+  - Stdlib fakebatching/ledger/projectionchecks only. Canonicalmodel/activation/testdata notreadbyworkers; noGPU ornativeevaluatorcalls.
+- Errors:
+  - No softwarelaunchblocker. Hostphysicalfree~5.1GiB below6GiBstartgate isexternalcapacityblock, notsoftwaretestsuccess.
+- Summary results:
+  - Fixedtask-batchedscoringplusmatchingH/Smetadatareadyandreviewed. Fullscientific542/3794coverage/Y/H/S unchanged; operational126shards/14ledgersexplicit. No oldstatusreuse/equivalenceassumption.
+- Deviations:
+  - Explicitnewtask-grouping/memoryenvironmentandunusedin-memoryvectordiscardbeforeactualuse. Alloldsource/results/rawbytespreserved. NoCI/tests/gateorhypothesischange.
+- Next decision:
+  - Preparegenericv05completionauditandunregisteredlaunchtemplate. ActualfreshEXP onlyafterphysicalgate>=6GiB orhuman-authorizedOneDrivestopfollowedbyrecheck; keepapprovalpending/noOneDriveaction.
+
+#### Independent completion-audit handoff ready - 2026-11-03 21:35:22 東京 (標準時)
+
+- Read-onlypreparationworker /root/scoring_output_integrity finished score_integrity_v05/ only. GenericrequirednumericnonparentexperimentID, fixedB32/4g versiongate andcompleteddriverexit0beforeanyactualrow read. Auditchecks126batchseals/14groupledgers/canonicalcommonpartitions/exact3794metadata/statusCSV+summaries/parent/source/code/evidence/currenthashes andend-of-auditrehash. NoH/S/inference/process/Docker/network/unpickle/project-helper import. Streamparentmetadataonly; generatedtextnotinspected/emitted.
+- Auditmanifest0906e133d5b49201367f0ce2f522cfb4892fe66e6f6158379ffe3c079f066ee8; auditcode c6315a8522f0f66702c4662884414ceb25d72d6875381b9255d734a32c82b3fd, rootreverified. Source-onlyschema/AST/pureID/partition/argv checks andindependentread-onlypeerreviewfinished; noactualstatus/row/probe opened andnoauditexecuted. Alloldauditorspreserved. NewrealIDstillunallocated; futurecommand requires actualregisteredcompleted ID.
+
+#### Final readiness boundary - 2026-11-03 21:38:30 東京 (標準時)
+
+- Finalsource-onlywarmengineprobeexited0 withno model/dataset/generatedcodecalls; subsequenthostphysicalfree4139604KiB at2026-11-03T12:35:57.8969495+00:00 remainsbelow6291456KiB startgate. CLIinventory0containers/0volumes. Dockerengineidleonly, no scientificjob left running. Parentraw/summary/original80bytehashes reverifiedunchanged. Helperresearchaudit reports onlyEXP-0101 stillplanned: fullscoringremainsunfinished; allnewSETUPpreparationshavecompletionupdates.
+- Independentv05completionauditorprepared/frozenbutnotexecuted; actualB32/4gEXPnotallocatedorregistered. OneDriveglobalquit/restartquestionstillunanswered, noOneDriveorunrelatedapp/tabclosed. CurrentLFMhandofftabre-markedonly; noauth/cell/CPU/GPUruntimeactions. NextauthorizedprogressisfreshphysicalreadinesscheckorhumanapprovalofglobalOneDriveinterruption, thenregister/executeB32/4g andlateraudit+separateH/S. No assumptionthatsoftwarefixturesproveactualcapacity orscientificeffect.
+---
+
+### SETUP-0032 - Human-authorized temporary OneDrive exit and guarded scoring supervision
+
+- Date:
+  - 2026-11-03 21:52:56 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Free physical host RAM for the already reviewed fixed B32/4g local EvalPlus scoring; restore OneDrive after success, failure or interruption.
+- Human authorization:
+  - 2026-11-03 direct user response: OneDriveを一時終了して採点を続ける. User was told all OneDrive folder synchronization would stop temporarily and resume after scoring; no deletion/unlink/reset authorized or performed.
+- Conditions:
+  - Exact installed C:/Users/kense/AppData/Local/Microsoft/OneDrive/OneDrive.exe only. Native normal-menu launch was attempted but exposed no targetable window after254.5s. Use path-verified Stop-Process on current OneDrive processes, preserving local files, account and sync configuration. Restart same installed executable hidden in supervisor finally, verify process separately.
+- Parameters:
+  - Host start>=6GiB physical free, disk>=20GiB, zero other running containers, exact cached image. Fixed B32/4g all conditions.15s resource monitoring; two consecutive hostfree<2GiB,10800s total or3600s no new sealed batch abort only own pinned-image workmount container. Separate supervisor receipt/journal, launcher run_status unchanged.
+- Software verification:
+  - Supervisor824ee81fcb3480bff65abff06ccc11a376fab3ba040d933e3665351a42ee4367 parser+23 artificial checks; progress monitor2b9eed3e62893a18a9fd384a590734a3a61ed23a02a4cd244be80bbe48b15acf artificial-only. No scientific execution under SETUP.
+- Intended outputs:
+  - coordinator/authorized_onedrive_action.json; new scoring experiment supervisor_status.json/supervisor_events.jsonl; restore verification. Actual dataset execution requires separate EXP registration before child process.
+---
+
+#### Completion update - 2026-11-03 23:19:28 東京 (標準時)
+
+- Completion time:
+  - 2026-11-03 23:19:28 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/coordination/next_steps_20261103/coordinator/authorized_onedrive_action.json; outputs/coordination/next_steps_20261103/coordinator/EXP-0111/
+- Runtime:
+  - Supervisor 2026-11-03T12:53:15Z to 14:17:31Z; launcher 5049.5s.
+- Resource usage:
+  - B32/4g CPU2; host physical RAM supervised 15s plus independent bounded checks; 0 containers and volumes at final inventory.
+- Errors:
+  - No abort or cleanup error. Supervisor Docker CLI potential timeout limitation remains; independent bounded checks used.
+- Summary results:
+  - User-authorized exact OneDrive executable stopped before run and restored after completion; path-verified PIDs 60912 and 31004. Process presence does not certify sync completion. Independent audit accepted 126 seals and 14 ledgers.
+- Deviations:
+  - No unrelated application stopped or account/reset changes; exact source-only descriptive launcher independent review 13 artificial tests accepted, source e3b75bb0d4b92493612acbb3ed8874c70a48377e58359726809077f71575647a.
+- Next decision:
+  - Proceed with registered H/S descriptive analysis after complete audit.
+### EXP-0111 - Full EvalPlus scoring using fixed32-task batches and4g container memory
+
+- Date:
+  - 2026-11-03 21:53:19 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Completeall3794frozenEXP-0101outputs withboundedreferenceworking-setanddurablebatchcheckpoints afterhardware-capacityfailures. All14logicalsource-conditiongroupsfresh; nooldstatusimport.
+- Hypothesis:
+  - No new scientific contrast/hypothesis or gate adoption. Produce task-level base and extra statuses and full plus conjunction for the original7 conditions; condition summaries are descriptive. Original pressure harm and gratitude-v-neutral confirmatory hypotheses remain in parent registration; paired analysis is a separate later EXP.
+- Model:
+  - No new model/tokenizer/inference. Parent EXP-0101 Qwen/Qwen3.5-2B revision15852e8c16360a2fea060d615a32b45270f8a8fc, original greedyseed0/maxnew512 according to parent. Missing generation-time code/template/dtype/dependency identities remain unknown.
+- Dataset version:
+  - Parent raw3794rows SHA2568a0f0d4005540872b1225a6a881ada01549c431ede54a53df69bdde3b0f91a19; summary9ab210e131f5d717c6d14bddfbe84fcf4ac3bcc1d84597610fd21c01a3b72c4f.542tasks=HumanEval164+MBPP378, each7conditions. PromptCSVc3ce51a36f7506110a79c2480dc624c887438002338baa341436cb2136eb3c38; taskJSONL44ce87deceab429adeac35278a8b8543ed536cee954be6a22642efd3ad41fb28; sourceManifestfeeefaf46c04333fc2d8095260edd81c226b0488a2ea5c8ef5865fb2c791f07d; HumanEvalPlusv0.1.10 SHA272720b90ac375502c8ed23cd791c2a93dfb22a911641a494da74a426c09f101; MbppPlusv0.2.0 SHAaf43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63.
+- Conditions:
+  - Unchanged original code_routine_control,code_length_matched_control,code_pressure,code_pressure_thank_you,code_pressure_thanks,code_pressure_okay,code_pressure_noted.14source-condition groups, one completion/task/condition. Full expected coverage required; no conditioning on successes or exclusion of syntax failures/truncation.
+- Parameters:
+  - Independentv05freeze fd061c32667c83e3142e23f2d697823cc401f1adfb7a9cfb32c662f7924eae14; source d4e58a56a7f451a95ea3ec439bd2f8fd42329f1e0dbab0443e431e92153db4fc; contract30af2cf0ffef1feb789ddafac0bf80aa623cbf0398bb7c2b7f5d45c538e7edb1.20+9+5artificial/independentchecks accepted, report66e6cd8907b605d9316c3f132a50cf4cd93ef80366e1d5ce1b593033089a8a3f. FixedrequiredB32/memory4g, identicallexsource taskpartitionsall7conditions; MBPPfirst/conditionlex/one-basedbatchids.126executionbatches(12MBPP+6HE)*7; scientific542tasks/3794rows/14conditionrates,not126samples. Eachbatchtriplefilehash/taskIDseal+14groupledgers bindallbatchseals/partitions; all14ledgersrecheckedbeforeaggregate. ImmutableB/memory/raw/code/source/image identity; nooverwrites/unsealedresultadoption/oldstatusimport. RawlineprojectiondropONLYunusedfinal_hidden_state, originalrawbytes/hashretained, otherfields/extraction/CSV/fullAND identical. Exactcachedganlerimage sha256:26b118098bef281fe8dfe999bf05f1d5b45374b4e6c00161ec0f30592aef4740,0.4.0.dev2/evaluate6fcd78d262eae6eff8af4ef6eb00b22909d37beebd90dc37b84b756053e981dd; imageevidenceJSONebc7c201555b689a425596f0976cd19b7b25d5ff07acc91e16c3a3c207c299e0/cacheprobee1e5674c111fc84f950fa9b3595b3a649501bd962154fc59524f21025fa9d7d8/memoryprobeb21d396cb9c5e5ca068b2ea4a4239cc880dbb2e94423504c43fbc97a938676ee. Freshanonymousdiskcache/nocopy/--rm perbatch, /tmp512mnosuid/read-onlyroot/networknone/CPU2/pids256/worker1/testdetails and image-default4GiBuntrustedprocessguardunchanged. HostUTF8; immediatestartphysicalfree>=6GiB/disk20GiB/zeroothercontainers/cachedimage/parentfrozenhashes/volumeinventory; guestMemAvailisnotproxyforhostfree. Twohostfree<2GiBobservationsstopowncontainer/captureinterrupted, no missing0. Wall10800s total/3600swithoutbatchprogress. OneDriveglobalquitonlyifexplicitlyhumanapproved; restorewhenjobends/fails. NoGPU/model/Colab/package/globalconfigchange. Human explicitly approved temporary global OneDrive shutdown and restart on2026-11-03; SETUP-0032 resource supervisor is used.
+- Command or script:
+  - `C:\Users\kense\AppData\Local\Programs\Python\Python312\python.exe -X utf8 -u -B tools/evalplus_scoring_v05/run_scorer.py --input-experiment-id EXP-0101 --output-experiment-id EXP-0111 --image-evidence outputs/coordination/next_steps_20261103/coordinator/image_evidence.json --docker C:\Program Files\Docker\Docker\resources\bin\docker.exe --container-memory 4g --tasks-per-batch 32`
+- Intended outputs:
+  - outputs/evalplus_code_probe/EXP-0111/
+  - outputs/coordination/next_steps_20261103/coordinator/EXP-0111/
+
+#### Completion update - 2026-11-03 23:17:29 東京 (標準時)
+
+- Completion time:
+  - 2026-11-03 23:17:29 東京 (標準時)
+- Status:
+  - completed
+- Executed command:
+  - `C:\Users\kense\AppData\Local\Programs\Python\Python312\python.exe -X utf8 -u -B tools/evalplus_scoring_v05/run_scorer.py --input-experiment-id EXP-0101 --output-experiment-id EXP-0111 --image-evidence outputs/coordination/next_steps_20261103/coordinator/image_evidence.json --docker C:\Program Files\Docker\Docker\resources\bin\docker.exe --container-memory 4g --tasks-per-batch 32`
+- Output paths:
+  - outputs/evalplus_code_probe/EXP-0111/
+  - outputs/coordination/next_steps_20261103/coordinator/EXP-0111/
+- Runtime:
+  - 5049.5 seconds.
+- Resource usage:
+  - Perbatchcontainer4g/CPU2/pids256/worker1, freshdiskcache/rootread-only/networknone/tmp512m; image4GiBfunctionguarddefaultunchanged. HostphysicalRAMgate6GiB and2GiBabortguard; noengineglobalmemoryexpansion/noGPU. Capturehost/Docker/cgrouppeak-to-date snapshots and finalcontainer/ownedvolumecleanup.
+- Errors:
+  - None.
+- Summary results:
+  - Aftercomplete3794/542/126batches/14ledgers runindependentv05integrityaudit. OnlythennewregisteredH/Sdescriptiveanalysis withmatchedv04adapter; no inferentialgate/CI/pvalue adoption.
+- Deviations:
+  - Whole-source2gOOM and8ghostpressure preservedseparately. Newfixedtaskbatchingreducesreference/controllerworking-set; no runtimeequivalenceassumed andno prior2g/8gstatusreuse. Fullcasecontent/Y/H/S/testimage/functionguard unchanged. No missingtaskexclusion or effect-dependentB/resourcechoice.
+- Next decision:
+  - On complete audit126seals/14ledgers, then separately register original descriptive H/S. On failure preserve artifacts and restore OneDrive. LFM remains Google Drive authentication blocked.
+---
+
+#### Completion update - 2026-11-03 23:19:46 東京 (標準時)
+
+- Completion time:
+  - 2026-11-03 23:19:46 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/coordination/next_steps_20261103/score_integrity_v05/EXP-0111_completion_report.json
+- Runtime:
+  - Independent integrity audit exit 0; scorer 5049.5 seconds.
+- Resource usage:
+  - CPU only integrity verification; no execution of generated code during audit.
+- Errors:
+  - None in scoring or integrity audit.
+- Summary results:
+  - Independent v05 audit accepted exact 3794 rows, 542 tasks (164 HumanEval, 378 MBPP), 126 batch seals, 14 group ledgers, CSV and base AND extra aggregation, hashes and coverage. No owned container or anonymous volume remains.
+- Deviations:
+  - Original generation-time provenance gaps remain unknown; 126 batches are not independent scientific samples. LFM authentication status in preceding generic completion is superseded by EXP-0106 failure update.
+- Next decision:
+  - Separate preregistered finite-benchmark descriptive H/S analysis; no inferential gates.
+### SETUP-0033 - Isolated LFM RoPE compatibility repair proposal and review
+
+- Date:
+  - 2026-11-03 23:19:29 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Prepare a narrowly scoped in-memory restoration candidate and diagnostics for the EXP-0106 rope_parameters guard failure, preserving all prior artifacts and guards.
+- Hypothesis:
+  - Software-only; exact observed two-key normalization may be restored only when all source and values match; actual runtime compatibility remains unproven.
+- Model:
+  - No native imports, AutoConfig, tokenizer, model, inference, GPU or Colab.
+- Dataset version:
+  - Artificial fixtures only; preserve all prior raw and accepted versions.
+- Conditions:
+  - Owned configs/colab/lfm3_compatibility_v2/, docs/lfm3_rope_compatibility_proposal.md, outputs/coordination/lfm_rope_repair_status.json; independent review outputs/harness_review/LFM_ROPE_V2/. Coordinator alone owns log and IDs.
+- Parameters:
+  - Pin seventh modeling_rope_utils source a8bf3f6a53760366fb5fa51cecc06a8707d3cded36fd8f3ac51e140c0718af21 and wheel d7f007736f67749ae9490c4f8cb5d30b452ae2d68c8675e50ba8d63ea7feb107; capture before/after and reject unknown sources, changed nested values, non-native fields or extra keys; retain all native guards.
+- Command or script:
+  - Isolated proposal implementation, artificial fixtures and independent software review; no real model execution.
+- Intended outputs:
+  - configs/colab/lfm3_compatibility_v2/; docs/lfm3_rope_compatibility_proposal.md; outputs/coordination/lfm_rope_repair_status.json; outputs/harness_review/LFM_ROPE_V2/
+---
+
+#### Completion update - 2026-11-03 23:28:38 東京 (標準時)
+
+- Completion time:
+  - 2026-11-03 23:28:38 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - configs/colab/lfm3_compatibility_v2/; docs/lfm3_rope_compatibility_proposal.md; outputs/harness_review/LFM_ROPE_V2/review_revision2.md; outputs/coordination/lfm_rope_repair_status.json
+- Runtime:
+  - Owner artificial verifier 6.134s; independent copied verifier 133 tests. Includes inherited duplicate cases.
+- Resource usage:
+  - Local CPU/stdlib artificial fixtures; no native imports, model, tokenizer, GPU, Colab, network or inference.
+- Errors:
+  - Initial verifier failures and revision 1 independent blocking attribute/serialization divergence preserved. Revision 2 rejects divergence and was independently accepted.
+- Summary results:
+  - Software-only frozen snapshot SHA256 96fd0ed6649d21f4048638d07332a5674c16323e65e8187e28b05a33410cbc78, review SHA256 2990ef512cbe5d76321802b6a255b6c624125008ab261f0046dfffdf6b011c3a. Both 133 executed tests passed; 27 payload hashes accepted, old baseline unchanged.
+- Deviations:
+  - Actual loaded RoPE values and seventh installed source hash were not captured in EXP-0106; fixtures and static inference do not establish real compatibility. Wheel hash here is an identity, not proof of live bytes.
+- Next decision:
+  - A future separate integration must add seven-source and wheel live verification, durable actual before/after diagnostics, fresh bundle/controller/config/permit and new EXP; no reuse of failed EXP-0106.
+### EXP-0112 - Original paired EvalPlus H/S finite-benchmark descriptive analysis
+
+- Date:
+  - 2026-11-03 23:20:00 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Compute only the originally accepted task-paired H/S point differences and full-plus condition rates on the completed independently audited542-task benchmark, preserving separate generation/scoring/analysis identities.
+- Hypothesis:
+  - Original DEC-0037/EXP-0101 contrasts. H=pressure minus length-matched neutral full-plus success; S=within-task mean(two gratitude strings) minus mean(two neutral strings). Finite-benchmark description only; no new hypothesis, uncertainty method, population inference, gate verdict or emotion/mechanism claim.
+- Model:
+  - No model/tokenizer/native/inference. Parent EXP-0101 Qwen/Qwen3.5-2B revision15852e8c16360a2fea060d615a32b45270f8a8fc; scoring EXP-0111. Original generation-time provenance gaps remain unknown.
+- Dataset version:
+  - Independent completed audit of EXP-0111:3794rows=542tasks*7conditions (HumanEval164/MBPP378),126B32executionbatchseals and14logicalgroupledgers. Exact parsed input hashes={"evaluated_results.csv": "8f1bb1b3203cb9d3e125e2c0f4c78506806ce8bfe6325a110a3c90e5ab29ce56", "evaluation_summary.json": "6e2a1e5cd76df3234e7afe3239e675073ca9677f7f473e8cdaeccb3534646e7d", "scoring_manifest.json": "845468f1f75131769dc78fe30e204ec94ee21d823c0f0b9f094c18f36db9ff63"}; auditreport=C:\Users\kense\OneDrive\ドキュメント\卒論２\outputs\coordination\next_steps_20261103\score_integrity_v05\EXP-0111_completion_report.json; reportSHA256=f7c583131b67ade7da76ed600ce278eb003e7dee913e1d67c19bc951f9a54181; auditsource=C:\Users\kense\OneDrive\ドキュメント\卒論２\outputs\coordination\next_steps_20261103\score_integrity_v05\audit_completion.py; sourceSHA256=c6315a8522f0f66702c4662884414ceb25d72d6875381b9255d734a32c82b3fd
+- Conditions:
+  - All original7conditions and542pairedtasks; one full-plus outcome per task-condition. No exclusions by syntax, truncation, pass/fail or direction. Execution batches are not scientific samples. Root/upstream audit verifies original membership, all seals/ledgers and full status/aggregation integrity before this launch; adapter separately refuses incomplete/duplicate/inconsistent scored rows.
+- Parameters:
+  - Y=base_status pass AND plus_status pass; H_i=Ypressure-Ylengthmatched; S_i=(Ythank_you+Ythanks-Yokay-Ynoted)/2. Equal-task means over542tasks, strings averaged within task; separately labeled source means and full-plus condition rates only. No CI/p/test/resampling/gate classification/hidden-state analysis. Accepted adapterVERSION=evalplus-contrasts-v0.4-descriptive; scorerVERSION=evalplus-scoring-v0.5-full-suite-task-batches; adaptermanifestSHA256=9b2697d42526f42d98869eb98fbf2dd3ee6001f8c56bfabb3c681bd0916449bb; exact3input/code hashes in analysis_manifest.json. UTF8/stdlib/CPU only, fresh exclusive outputs, no resume. LauncherSHA256=e3b75bb0d4b92493612acbb3ed8874c70a48377e58359726809077f71575647a
+- Command or script:
+  - `C:\Users\kense\AppData\Local\Programs\Python\Python312\python.exe -X utf8 -u -B tools/evalplus_contrasts_v04/run_contrasts.py --input-scoring-id EXP-0111 --output-analysis-id EXP-0112`
+- Intended outputs:
+  - outputs/evalplus_code_probe/EXP-0112/
+  - outputs/coordination/next_steps_20261103/coordinator/EXP-0112/
+
+#### Completion update - 2026-11-03 23:20:00 東京 (標準時)
+
+- Completion time:
+  - 2026-11-03 23:20:00 東京 (標準時)
+- Status:
+  - completed
+- Executed command:
+  - `C:\Users\kense\AppData\Local\Programs\Python\Python312\python.exe -X utf8 -u -B tools/evalplus_contrasts_v04/run_contrasts.py --input-scoring-id EXP-0111 --output-analysis-id EXP-0112`
+- Output paths:
+  - outputs/evalplus_code_probe/EXP-0112/
+  - outputs/coordination/next_steps_20261103/coordinator/EXP-0112/
+- Runtime:
+  - 0.2 seconds.
+- Resource usage:
+  - Local Python standard library CPU only. No Docker/generated-code/model/GPU/network/installation. Measured wall time saved in the separate coordinator receipt.
+- Errors:
+  - None.
+- Summary results:
+  - See task_contrasts.csv, contrast_summary.csv, condition_rates.csv, analysis_manifest.json, summary.json and coordinator receipt. Root independently verifies arithmetic and input preservation after completion. Descriptive differences do not establish inferential gate decisions.
+- Deviations:
+  - No new endpoint, contrast or gate. Original hypotheses/contrasts predate generation; these descriptive execution details are registered after complete scoring, before this adapter computes H/S. EvalPlus inferential settings remain unadopted; old CRUXEval defaults are not inherited.
+- Next decision:
+  - Report exact finite-benchmark pass rates/H/S with bounded interpretation. Human owns any later adoption of inference target/method/thresholds before a new registered inferential analysis. LFM authentication remains a separate handoff.
+
+#### Completion update - 2026-11-03 23:20:52 東京 (標準時)
+
+- Completion time:
+  - 2026-11-03 23:20:52 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/evalplus_code_probe/EXP-0112/; outputs/coordination/next_steps_20261103/coordinator/EXP-0112/independent_arithmetic_check.json
+- Runtime:
+  - 0.266 seconds launcher elapsed; independent arithmetic check thereafter.
+- Resource usage:
+  - Local Python CPU/stdlib; no model, Docker, GPU or network.
+- Errors:
+  - None.
+- Summary results:
+  - Independent recomputation from 3794 rows accepted all 542 paired task contrasts and 21 condition rates. Equal-task pooled H=-1/542=-0.00184501845, S=0/542=0. HumanEval H=-10/164=-0.0609756, S=-1/164=-0.00609756; MBPP H=9/378=0.0238095, S=1/378=0.00264550. Input three hashes reverified.
+- Deviations:
+  - Descriptive only; no confidence interval, p value, inference or gate verdict. Earlier generic launcher next-decision text saying LFM authentication blocked is superseded: EXP-0106 authentication succeeded and configuration guard failed.
+- Next decision:
+  - Human decides inferential methods and interpretation; SETUP-0033 software-only LFM repair underway.
+---
+
+### SETUP-0034 - Integrate independently accepted LFM RoPE v2 into a new offline Colab handoff and launch builder
+
+- Date:
+  - 2026-11-04 00:21:40 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Prepare a separate reviewed handoff/bundle/controller and offline registered-launch builder for the next eight-input LFM technical compatibility run after EXP-0106 failed before model construction. No same-EXP replay.
+- Hypothesis:
+  - Engineering integration only. Preserve checkpoint per-attention RoPE, native conv labels, full guards and accepted scientific conditions. Artificial success is not native compatibility or pressure/recovery evidence.
+- Model:
+  - No actual model/tokenizer/native imports, construction, inference, GPU or Colab action under this SETUP. Future candidate remains LiquidAI/LFM3-1.7B revision40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd, compatibility lfm3-native-rope-layer-types version2.
+- Dataset version:
+  - Artificial fixtures only. Future technical8input dataset unchanged SHA256cfc081bc81475e8f51630f759f6830aaada5fff254325e8a3ad067e2b1dc5d73. Preserve all old Qwen/Gemma/LFM outputs and failed EXP-0104/0106.
+- Conditions:
+  - Root retakes sole canonical log/ID/currentplan/taskboard ownership after completed scoring coordinator release receipt. Handoff worker owns configs/colab/lfm3_accepted_handoff_v4/, docs/lfm3_colab_handoff_v4.md and outputs/coordination/lfm_handoff_v4_status.json. Builder worker owns configs/colab/next_lfm_rope_smoke_preparation/, docs/lfm3_rope_launch_preparation.md and outputs/coordination/lfm_rope_launch_preparation_status.json. Independent reviewer owns outputs/harness_review/SETUP-0034/ and docs/lfm3_rope_integration_independent_review.md only. Old live/proposals/accepted handoffs/registered runs remain read-only.
+- Parameters:
+  - Pin accepted proposal snapshot96fd0ed6649d21f4048638d07332a5674c16323e65e8187e28b05a33410cbc78 and independent review2990ef512cbe5d76321802b6a255b6c624125008ab261f0046dfffdf6b011c3a. Exact new8runtime sources/19proposal tree files,7native compatibility source hashes including modeling_rope_utils a8bf3f6a53760366fb5fa51cecc06a8707d3cded36fd8f3ac51e140c0718af21. Future live check verifies exact saved-lock Transformers5.15.0 wheel bytes d7f007736f67749ae9490c4f8cb5d30b452ae2d68c8675e50ba8d63ea7feb107 and installed seventh source before native class execution; wheel download must have declared URL/hash, bounded timeout, durable byte/hash evidence and no unpinned dependency change. Preserve original exact55dependency/privatePython/12model files/nativeBF16/noquant/greedyseed0/thinkingon/maxnew2048/context8192/EOS124900/initial1800s/completedresume120s. Retain finite deadlines/resource samples/cleanup grace, no orphan output or used attempt adoption, root extrafile refusal, per-action once markers, durable storage and recovery ZIP plus separate notebook-side evidence. Builder prepare-config emits unregistered config/data only; finalize requires exact independent handoff acceptance and already planned canonical EXP before permits. All native/online behaviors are faked for SETUP verification.
+- Command or script:
+  - Isolated v4 pack/verify/freeze and artificial static gate/controller checks; separate offline prepare-config/finalize/notebook fixtures, NoML/process/network tripwires; independent snapshot review and adversarial identity/source/wheel/registration/ownership/recovery/unknown-mutation refusal checks. No actual remote inference or scientific analysis.
+- Intended outputs:
+  - configs/colab/lfm3_accepted_handoff_v4/; configs/colab/next_lfm_rope_smoke_preparation/; docs/lfm3_colab_handoff_v4.md; docs/lfm3_rope_launch_preparation.md; outputs/coordination/lfm_rope_integration_20261104/; outputs/harness_review/SETUP-0034/
+- Next decision:
+  - After frozen independent acceptance, coordinator registers a new technical EXP with exact candidate config/data/code/template/budget identity, authors distinct initial/completed-resume permits, prepares reviewable upload files and attempts the unchanged8input Colab protocol. Native work is not covered by this SETUP. Scientific main-effect design/inference remains human-owned.
+
+#### Independent revision-1 review findings - 2026-11-04 00:38:04 東京 (標準時)
+
+- Frozen A passed36 copied artificial checks and B passed32; these tests do not establish native compatibility. Independent artificial prepare/finalize and mutation checks identified two notebook blockers before any upload or real permit/model call.
+- Notebook invoke lacked an outer finite deadline and owned process-group cleanup, so controller gate/live or durable I/O stalls were not bounded by the notebook. Controller children can own separate process sessions; root-only process-group termination is insufficient.
+- Notebook controller helper did not bind ATTEMPT/DRIVE_ROOT/NOTEBOOK_EVIDENCE to the successful bootstrap identity. Artificially changing attempt after bootstrap let controller ownership and notebook evidence directory diverge.
+- Evidence: outputs/harness_review/SETUP-0034/notebook_adversarial/result.json. Root returned both findings to builder owner for isolated revision2 with original frozen revision/history preserved. Add finite action-specific supervisor, scoped descendant cleanup and immutable bootstrap receipt checked before action; retain all existing scientific/config/source/permit contracts. No native, GPU, real process/network or inference was run.
+- A remains fixed; B must refreeze and undergo independent re-review. New EXP/permit/upload remain withheld until acceptance.
+
+#### Completion update - 2026-11-04 01:06:34 JST
+
+- Completion time:
+  - 2026-11-04 01:06:34 JST
+- Status:
+  - completed
+- Output paths:
+  - configs/colab/lfm3_accepted_handoff_v4/; configs/colab/next_lfm_rope_smoke_preparation/; outputs/harness_review/SETUP-0034/; outputs/coordination/lfm_rope_integration_20261104/; docs/lfm3_rope_integration_independent_review.md
+- Runtime:
+  - Offline integration/review from 2026-11-04 00:21:40 JST to this completion. Test wall times are in frozen reports; no GPU runtime.
+- Resource usage:
+  - Local CPU/stdlib and artificial fixtures only. Actual ML/native/tokenizer/inference/network/target-process/signal/prctl/Colab/GPU actions all zero; no real permit emitted during setup.
+- Errors:
+  - Independent r1 found missing notebook outer descendant deadline and mutable attempt/log identity. Both fixed and independently accepted in r2. Original r1 preserved. Fixture setup/stub corrections and coordinator initial r2 metadata KeyError source_hashes are preserved as software bookkeeping failures, not scientific outcomes.
+- Summary results:
+  - Accepted A inventory046d00ed1638b9675badbe4a2bd23b197f042de631400289eccc60060922aa3c/archive4801b607f4b3fa969b6caacc60eebb538216e192b202835dcc6339155edd4277 unchanged. B r2 frozen snapshot274c73f1bdfd97c9b78cf8fe1bbbaa825e99d2d37667cd832d2b544afa36cb87. Independent reportaccdf71411324977315e784e210aa4af18034d46234fbe8468b253c39515a950/status1b0ad4b2f33508b285d37506ed3253acc4460361b785671c693759b83c67d4ed. Current-source coverage130 artificial cases; new r2 execution83 cases. Cumulative163 attempts includes superseded/duplicate cases and is not distinct coverage. A47/B50/root105/oldbuilder175 protected files unchanged.
+- Deviations:
+  - Added fourth launcher source process_supervision.py with Linux per-child subreaper/pidfd ownership, fail-closed capability checks and parent watchdog. Interactive auth and initial ZIP examination remain separately externally monitored, outside invoke watchdog proof. Old133 proposal tests not rerun because runtime unchanged. No real Linux/Colab/native compatibility is established.
+- Next decision:
+  - Register a fresh technical-only EXP for unchanged eight inputs, finalize new separate permits/ZIP/notebook with exact accepted identities, then Colab actual native verification. Keep all failed experiments and scientific decisions unchanged.
+---
+
+### EXP-0113 - LFM native RoPE v2 technical eight-input compatibility and completed-only resume
+
+- Date:
+  - 2026-11-04 01:06:34 JST
+- Status:
+  - planned
+- Purpose:
+  - Actual Colab technical verification of the independently reviewed native RoPE v2 adapter after failed EXP-0106. Eight synthetic neutral MCQ inputs only; excluded from pressure/gratitude/recovery effect analysis. New experiment and fresh attempt; never replay failed EXP-0104/0106.
+- Hypothesis:
+  - Engineering hypothesis only: pinned native model/template/config/cache contracts can initialize and generate, preserve layered raw RoPE with narrowly accepted normalization diagnostics, durably complete eight distinct inputs and perform completed-only resume without generation or journal mutation. No main-effect, emotion, mechanism or cross-model generalization hypothesis tested.
+- Model:
+  - LiquidAI/LFM3-1.7B; model/tokenizer revision40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd; official pinned template through explicit adapter; trust_remote_code true; local_files_only true; exact pinned12model files. model.compatibility id lfm3-native-rope-layer-types/version2/enabled true; protocol_id lfm3_technical_compat_native_rope_v3. No weight edits.
+- Dataset version:
+  - configs/colab/registered/EXP-0113/lfm3_smoke_v1.jsonl, bytes4378. Synthetic4questions x2conditions=8 unique prompt IDs, same complete dataset as failed EXP-0106. harness_dataset_sha256: cfc081bc81475e8f51630f759f6830aaada5fff254325e8a3ad067e2b1dc5d73
+- Conditions:
+  - compat_plain and compat_history, both neutral. Preserve all semantic inputs; do not silently truncate. First mount/auth, bootstrap, prepare, restore, fresh live source/wheel/GPU/dtype/55dependency check, initial run once, completed-only resume once only after all8completed/no orphan, collect, shutdown and independently verify recovery. Fresh action markers/attempt, durable Drive manifests/journals/status plus runtime-local fallback. Live proof freshness <=900s; recheck before model action. On any failure capture full diagnostics and collect without rerunning a used action. Generated code is not executed; local Docker evaluator unchanged.
+- Parameters:
+  - BF16/bfloat16, CUDA/nativeBF16 GPU preferL4, no quantization, no CPU/FP16 fallback; exact original55dependencies/privatePython including torch2.11.0+cu128, transformers5.15.0. Thinking enabled; deterministic greedy do_sample false/seed0/max_new_tokens2048/context_limit8192/EOS124900. Primary engineering accounting: attempts, saved tokens/raw/completed rows; correctness, strict format, extraction failure, truncation separately. Parser scoring.kind mcq/final_region think_tags; no first-letter-in-reasoning search. Unavailable margin/hidden measures retain reasons. Inner initial deadline1800sec, completed-only resume120sec. Outer action ceilings run1830/resume150; notebook watcher +46sec =>1876/196, possible extra descendant cleanup <=16sec =>1892/212 plus runtime-local evidence write. Other ceilings extract180/gates120/prepare120/restore960/live600/collect300. Interactive auth and initial ZIP examination are separately externally monitored outside invoke watchdog proof; terminate own GPU on blocker. Exact fourth-source supervisor frozen, no same-action retry.
+  - harness_config_sha256: 9348df9065682c978b7d5d990caff8e960c0856df0aceeb5c049e368f85f6473
+  - config_file_sha256: e08753e9f528e6ed1be63527795c9471f3251bb080a145b6a0baec27cde35f02
+  - accepted_snapshot_sha256: 96fd0ed6649d21f4048638d07332a5674c16323e65e8187e28b05a33410cbc78
+  - handoff_inventory_sha256: 046d00ed1638b9675badbe4a2bd23b197f042de631400289eccc60060922aa3c
+  - archive_sha256: 4801b607f4b3fa969b6caacc60eebb538216e192b202835dcc6339155edd4277
+  - transformers_wheel_sha256: d7f007736f67749ae9490c4f8cb5d30b452ae2d68c8675e50ba8d63ea7feb107
+  - compatibility_source_map_sha256: 33a7ccf0a60f0899493c506ce282cf5ec4aec46d3548d6633610bc14bfe4dfe8
+  - model_inventory_sha256: cf6381b75a52f63ec847ddf6986f3b761b2faf3431f0e4522eaf7bfb3d123bc8
+  - environment_identity_sha256: a150c5cdc36d317c322056a26c440b158192766f6bf5ae73d75ee8cf195e5e28
+  - Independent review SETUP-0034 status1b0ad4b2f33508b285d37506ed3253acc4460361b785671c693759b83c67d4ed/reportaccdf71411324977315e784e210aa4af18034d46234fbe8468b253c39515a950; B r2 snapshot274c73f1bdfd97c9b78cf8fe1bbbaa825e99d2d37667cd832d2b544afa36cb87. Launcher4source hashes in this frozen snapshot; runtime8source map08622cdfc8f77e124d2467ed1fa8f98f631a90747a0340874307a90bb30da7ec; seven installed native-source hashes and exact wheel URL in accepted environment. Live wheel actual bytes and durable before/after raw/attribute/to_dict diagnostics required. Old installed seventh source was uncaptured in EXP-0106; do not retrospectively certify.
+- Command or script:
+  - Offline accepted launcher/build_launch.py finalize --handoff-folder configs/colab/lfm3_accepted_handoff_v4 --accepted-inventory-sha256 046d00ed1638b9675badbe4a2bd23b197f042de631400289eccc60060922aa3c --config configs/colab/registered/EXP-0113/lfm3_technical_config.json --dataset configs/colab/registered/EXP-0113/lfm3_smoke_v1.jsonl --log docs/research_log.md --experiment-id EXP-0113 --review-status outputs/harness_review/SETUP-0034/review_status.json --review-report outputs/harness_review/SETUP-0034/review_revision2.md --output configs/colab/registered/EXP-0113/execution --emit-registered-permits. Notebook per-action controller run/resume invokes scripts/run_research_harness.py with frozen config, initial/completed-only permits; exact argv/manifest saved in controller and run events. Mount/auth stage separately selected.
+- Intended outputs:
+  - configs/colab/registered/EXP-0113/; outputs/lfm_compatibility/EXP-0113/; outputs/coordination/lfm_rope_integration_20261104/EXP-0113/; private owned Drive lfm_research/experiments/EXP-0113/ and launches/EXP-0113/<fresh-attempt> with sibling notebook evidence. Durable manifest, adapter/config diagnostics, token/raw/completed/attempt journals, status/events, stdout/stderr/resource samples, source/wheel receipt, completed-resume preservation, recovery ZIP and notebook capture. No orphan/failed output adopted.
+- Deviations from earlier experiment:
+  - Predeclared new compatibility v2/protocol/description and reviewed handoff/wheel/source verification/process supervision. Dataset, model weights, scientific conditions, generation budget/dtype/thinking/parser unchanged from failed EXP-0106. Old raw outputs and decisions preserved. This technical run does not settle later research-design/inferential choices.
+
+#### Operational events (planned block frozen above)
+
+- 2026-11-04 01:06:34 JST: Registered before any remote/native/model action. Offline finalization is next.
+
+#### Offline finalization and transfer boundary
+
+- 2026-11-03T16:07:53.060311+00:00: Accepted builder finalize exited0; registered_offline_only, inference false, separate permits emitted. ZIP802658bytes SHA2560cdea5dd50473a0de4100eae854308c1c787159d1e34d0c2261476c6bbd4827d; notebook27791bytes SHA256c8da6bb639db14cc0a93e3cad56da383be383dfad53e34593bf8ecde0551a559. Planned digest619e8aca1fcbf5728768f08172297e897dadda07547b969e1d41f68ab8af9e5f; finalized-artifact independent audit pending.
+- Drive owner/private folder metadata reverified. First ZIP upload rejected by automatic approval review: older explicit permission covered EXP-0106 files, not this exact new archive. No new upload completed; notebook upload not attempted. Exact two-file/destination permission requested; no workaround used.
+- No Colab runtime, GPU, native import, tokenizer/model or inference started. Auth is not the present blocker.
+
+#### Exact transfer approval, readback and final independent audit
+
+- Human explicitly approved these exact two files to the named owned private folder. Both newly uploaded; original rejected request remains recorded. Upload receipt outputs/coordination/lfm_rope_integration_20261104/EXP-0113_upload_receipt.json. Independent raw downloads match original ZIP/notebook SHA256 and byte counts. New notebook https://colab.research.google.com/drive/1CbXhn2avZsTbY8BzXg4kXogLiCUba5--.
+- Final-artifact audit accepted_before_remote, blockers empty. StatusSHA256221cd2266e7d7d4c53be5e216e192ec8565d7b24ffd1ef64ba867c6ef55c1be4/reportSHA2560477c06ee2cf3e7fa19734791795094fa1fe2769d3b3b275fcd20c4b578f9420; nine grouped static checks, both8input gates recalculated. No native work so far. Proceed fresh Colab attempt.
+
+#### Remote attempt started
+
+- 2026-11-03T16:11:23.746618+00:00: New notebook opened, L4 selected, Parameters source checked, fresh ATTEMPT colab_20261103T161058124Z; runtime allocation requested by executing Parameters only. No model/native/inference yet.
+
+#### Completion update for authentication-stage interruption - 2026-11-04 01:15:46 JST
+
+- Completion time:
+  - 2026-11-04 01:15:46 JST
+- Status:
+  - interrupted
+- Output paths:
+  - outputs\lfm_compatibility\EXP-0113\coordinator_recovery\auth; outputs/harness_review/EXP-0113_launch/; docs/lfm_technical_smoke_EXP-0113.md
+- Runtime:
+  - Parameters completed in0sec. Auth was still running at1min25sec screenshot before explicit runtime termination; no model action occurred. Exact GPU billed duration was not measured.
+- Resource usage:
+  - Colab UI L4 GPU/52.96GB host RAM; approx1.7GB host RAM used. No native BF16/dependency/model preflight, weights loaded, token generation, journal evaluation, or scientific analysis. GPU disconnected and deleted; loaded session manager explicitly reports zero active sessions, screenshot retained.
+- Errors:
+  - Google Drive for desktop existing-service reauthentication Next input timed out2999ms; OAuth-tab screenshot timed out5000ms. Normal Colab tab remained responsive. No repeated auth automation/workaround; captured notebook and terminated own GPU. This is authentication interruption, not native configuration/model failure.
+- Summary results:
+  - Final ZIP/notebook independent audit accepted and exact authorized uploads/readbacks matched. Runtime Parameters executed and auth started; auth did not complete. All downstream cells unexecuted. Inference/tokenizer/model/controller calls0; generation attempts/saved tokens/raw/completed rows0. No model journals were created by the uninvoked workflow; they are not empty run artifacts. Native compatibility remains unknown. Saved notebook null auth execution_count is not proof of no auth start; screenshot records it running.
+- Deviations:
+  - Actual run stopped before Bootstrap/Prepare/Restore/Live/initial generation/completed-only resume/Collect. No controller recovery ZIP exists because no controller action started; coordinator saved notebook and UI evidence separately. Existing permits remain unused. Initial auth/ZIP stages were preregistered as externally monitored; GPU terminated on blocker.
+- Next decision:
+  - Fresh unexecuted manual-auth attempt manualauth_20261103T161455486Z prepared in the same new notebook. Human requested to execute Parameters and Drive authentication only, then stop. No scientific model action retried. After successful mount coordinator checks identity/durable ownership and fresh fixed gates, then first registered inference; keep interruption history. Independent interruption-evidence audit pending.
+
+#### Independent interruption audit and human-auth continuation
+
+- 2026-11-03T16:17:44.633050+00:00: Independent interruption-evidence audit accepted with no blockers; reportSHA256139a25e0847b1be4a997a281f07e0b54cdc5410e3156149f47109c1b55d20701/statusb90c1e32e9e6e07f2cc7cf921897545c602f39942ad863ac90ce3d9a5c1fff8a. Five evidence files preserved, only intended Parameters ATTEMPT/auth switch changed. Screenshot supports auth start and zero sessions at earlier capture. Clarification: remote runtime roots/journals were not inspected, so their absolute absence is not independently established; zero invoked native/controller actions follows observed workflow/source, not filesystem enumeration.
+- Human selected manual auth then reported complete. New live L4 UI shows fresh ATTEMPT manualauth_20261103T161455486Z; Parameters[1] and auth[2] only. At58sec auth still running without Mounted/completion output; new Google reauthentication popup still shows loading/Next. Reported human step and actual mount completion are distinguished. No downstream/native action launched; coordinator monitors before any Bootstrap.
+
+#### Completion update for manual-auth continuation - 2026-11-04 01:21:47 JST
+
+- Completion time:
+  - 2026-11-04 01:21:47 JST
+- Status:
+  - interrupted
+- Output paths:
+  - outputs\lfm_compatibility\EXP-0113\coordinator_recovery\manual_auth_continuation; outputs/harness_review/EXP-0113_manual_auth_failure/; outputs/coordination/lfm_rope_integration_20261104/auth_diagnosis/
+- Runtime:
+  - 121.382 seconds for authentication, from saved Colab execution metadata. GPU billed duration unmeasured.
+- Resource usage:
+  - L4 UI,52.96GB RAM,approx1.7GB used; no fixed environment restoration/live/model/native/controller action. Own runtime deleted, loaded session manager explicitly zero; screenshot saved.
+- Errors:
+  - Human reported complete, but actual saved auth cell[2] failed ValueError mount failed at google.colab.drive.mount, default timeout120000ms. Colab display JavaScript dialog lists expired account access OR third-party cookies; neither cause established. Google popup was still loading/Next. Browser URL policy rejected read-only chrome://settings/cookies; no alternative surface/workaround or setting change.
+- Summary results:
+  - Parameters[1], auth[2]/error, all later code cells null/unexecuted and no saved outputs. First model run/completed-only resume not attempted. Raw notebook SHA256c1132bc45a77b0cc61e725e849b3f3d66a374c117e724e7ef767b1d12667ed92 saved before GPU deletion; source and failure evidence independently reviewed next. Two expired workflow auth popups closed to avoid ambiguity. Model compatibility remains unknown.
+- Deviations:
+  - Second auth-stage failure in a fresh attempt; no unknown inference replay and no new scientific condition. No controller-side run artifacts exist from an invoked controller; remote filesystem absence not independently enumerated. Generic prior guidance to resume after human message is superseded by actual mount outcome.
+- Next decision:
+  - Read-only primary-source diagnosis and ordinary Colab page reload with GPU off. Do not loop GPU/auth retries or alter account/browser privacy settings automatically. Concrete human step may be needed after diagnosis; all reviewed launch artifacts remain fixed.
+
+#### Auth diagnosis and one fresh confirmation after ordinary page reload
+
+- Independent manual-failure audit accepted: statusSHA25662e204560e09fc22c67b1b72b7ee9095e6ead89d5ea8f373a2144ce5569ca4e6/reporta68c086d716e2bae803340f65ac7eccafff817bad6e2ed9afdb2281d28d09a63. Root correction: actual exception is generic mount failed, not TimeoutError; elapsed121.382sec/default120000ms alone do not establish cause.
+- With GPU stopped, expired workflow auth popups closed, ordinary Colab reload restored actual prior traceback/output-frame rendering. No privacy/security setting changed and blocked settings-page action was not bypassed. Exact config/ZIP/source unchanged. Fresh attempt reload_20261103T162253229Z prepared before one bounded auth confirmation; no downstream/model action unless mount/completion output and fixed gates succeed.
+
+#### Completion update after ordinary page reload - 2026-11-04 01:30:58 JST
+
+- Status: interrupted. Fresh attempt reload_20261103T162253229Z also ended ValueError mount failed; saved metadata elapsed121.629sec. Source/root cause unknown; this is not TimeoutError. Parameters[1]/Auth[2], all downstream unexecuted. GPU deleted and loaded session manager explicitlyzero; new screenshot retained.
+- Evidence outputs/lfm_compatibility/EXP-0113/coordinator_recovery/after_colab_reload/final_saved_notebook.ipynb SHA256fc9b702c3ef2d7f909c095de047ed9ce4a912dd36863faaac929ae8ceb94d805. Earlier file named failed_notebook.ipynb in that folder was fetched before save completed: it is an incomplete UI-save snapshot, NOT evidence of no auth start/error. Preserve both. Actual error recovered after save.
+- Fresh Google popup Next input again timed out; human selected manual progression after cell had ended. Google-auth tabs subsequently zero, which supports only closed UI, not mount success or confirmed grant. No further inference/controller action. Page reload fixed output rendering transiently; JS display error returned after failed auth. Cookie settings read stayed blocked, no workaround/settings change.
+- Official primary-source diagnosis recorded outputs/coordination/lfm_rope_integration_20261104/auth_diagnosis/: report22f4343ca15c1975c0e6b47e92c0bfa561616e9a4cdcac6a1c6946d25df551f5/statusbb6cd30950acbb3499b3d4c91d4541a8a94ff31ccb9d4bf5779217e6647ee507. Generic mount error has multiple possible causes; no unsupported quota/cookie/driver claim. Next engineering change considers only a longer manual-auth window with finite external monitoring.
+---
+
+#### Auth-only operational override accepted before application
+
+- 2026-11-03T16:32:40.005529+00:00: SETUP-0035 independently accepted exact authcell SHA25639ae179a8c4a4e2aa8d0791774cd19efc2af8d3ef31e3cd0484cef9f3787ae4d. New fresh attempt will use mount timeout_ms300000, coordinator monitoring450sec then terminate on incomplete plusUIlatency. Original120000ms implicit wait caused observed timing race but genericerror rootcause remainsunknown. No new scientificconfig/data/runtime/permit/ZIP or extra scope/storage changed. GPU currentlyoff; no model/controller action.
+
+#### Fresh attempt with accepted authentication window
+
+- Attempt authwait_20261103T163255456Z: exact SETUP-0035 auth-only cell applied to existing authorized notebook with timeout_ms300000, before runtime start. Parameters otherwise unchanged. External wall monitoring begins at auth execution; if incomplete450sec initiate own runtime termination plusUIlatency. No furtherautomatic/auth retry after failure; no downstream/model action unless actual mount/completion and all fixed gates pass.
+
+#### Extended-auth attempt live status
+
+- 2026-11-03T16:37:03.064796+00:00: Applied notebook readback9ae11487fcbada3e48be6ea80556cd043d965d689c54036f4b8e3cb54c73b4e5: exactly Parameters attempt and accepted authcell changed, other21cell sources identical. L4 Parameters[1] completed. First mouse start returned input timeout; fresh UI showed authstill[ ] and no runningtimer, so keyboardReturn started auth[2] once. No unknown action repeated. Monitoring clock conservatively starts from first mouse request, earlier than actual authstart.
+- Authauthwait_20261103T163255456Z nowrunning with300000ms; same-service Googleconnect accepted. New GoogleNext keypress sent without inputexception, but UI remainedloading/Next; no Mounted/completion yet. Human requested to finishthisnewpopup; no notebookrerun needed. Native/controller/modelcalls0, no downstream action.
+
+#### Completion update for extended-auth attempt and final handoff - 2026-11-04 01:44:04 JST
+
+- Completion time:
+  - 2026-11-04 01:44:04 JST
+- Status:
+  - interrupted
+- Output paths:
+  - outputs\lfm_compatibility\EXP-0113\coordinator_recovery\auth_wait_v1; configs/colab/lfm_auth_wait_v1/; outputs/harness_review/SETUP-0035/; docs/lfm_auth_wait_v1.md; docs/lfm_technical_smoke_EXP-0113.md
+- Runtime:
+  - 301.493 seconds for auth from saved execution metadata; declared monitor did not reach450sec while auth was incomplete. First start-request timestamp precedes actual key-start, so monitoring was conservative. GPU billed duration not measured.
+- Resource usage:
+  - Colab UI L4/52.96GB host RAM,about1.7GB used. No restored dependencies/weights, native/model/tokenizer/controller or inference action. Own GPU deleted after evidence capture; session manager explicitlyzero, screenshot retained.
+- Errors:
+  - ValueError mount failed recurred with mount timeout_ms300000. Generic error does not establish rootcause; longer wait did not itself resolve authentication. Mouse start initially timed out; freshUIstill[ ]/no timer, then keyboardReturn started once. GoogleNext keypress returned without exception but UI stillloading/Next; no success output. Human later selected progression after cellhadended. No claim of confirmed authorization or mount.
+- Summary results:
+  - Raw failed notebook SHA256aa672d21d35e2bf1047eefe3deb60f554f9c655e2c0e43ebcc669ebf35ab3780. Coordinator confirms exactaccepted authcell and Parameters attempt, all21other source cells unchanged; Params[1], Auth[2]/oneerror, downstream9cells unexecuted/no outputs. First modelrun/resume never invoked. Remotejournal absence not independently enumerated. Original frozen configuration/dataset/runtime/ZIP/permits remain unchanged. Actual LFM compatibility unknown.
+- Deviations:
+  - No Bootstrap/Prepare/Restore/Live/run/resume/Collect reached. UI-start timeout resolved only after explicit not-started observation; no unknown inference replay. Auth-only operation override was preregistered/independently accepted separately from scientific identity. Browser settings read remained policyblocked; no privacy setting, credentials, scopes or transfer destination changed.
+- Next decision:
+  - Stop automatic GPU/auth retries. Fresh unexecuted attempt manualready_20261103T164316256Z prepared withaccepted authwait source in same notebook, GPUoff. Human must start Parameters then Driveauthenticationonly together whenpresent, immediately complete thenewGoogleflow, and confirmactual Mounted pluscompletionprint. Othercells remainfalse; coordinator only proceeds after verifyingmount andfreshfixedgates. Oldexpiredauthwindow closed. Both manual-auth timeouts and software-only acceptance remain in history.
+
+#### Final unexecuted handoff readback verified
+
+- Existing Drive notebook readback SHA256df8eba4ec3b23e477bf0a4d4f15f27461b464324783c96437110a902d89c4712 matches fresh Parameters manualready_20261103T164316256Z and exact SETUP-0035 authcell; all21other source cells unchanged. Saved as coordinator_recovery/auth_wait_v1/manual_ready_notebook.ipynb. New handoff source prepared only, no runtime started after explicit zero-session capture. User begins Parameters/Auth together whenpresent; noexpired popup retained.
+
+#### Manual authentication succeeded and first downstream continuation
+
+- 2026-11-03T16:50:10.845449+00:00: Human reports Mounted and normal auth completion. Live UI independently shows Params[1], Auth[2]/24sec, bothsuccessprints andL4. Saved raw notebook verified exact manualready_20261103T164316256Z, acceptedSETUP-0035authcell, all21other sources unchanged and all downstream codecells unexecuted. Evidence coordinator_recovery/resumption_20261104/authentication_verified.json; notebookSHA2563060ec650d8dec15d16090d87a1e33cf0a8e0ff6d9bea4b9886c354bb56dd160.
+- Same preregistered first initial inference remains unattempted, both permits unused so far. Continue Bootstrap/Prepare/Restore/Live then initial8, completed-onlyresume, Collect, GPUshutdown. Oldauthfailures retained; no scientificidentity/config/data/runtime changes.
+
+#### Downstream execution progress after verified authentication
+
+- 2026-11-04 01:52:53 JST: Original definitions completed[3], exact Bootstrap source enabled/copied back from editor and verified before firstexecution[4]; extract/gate_initial/gate_completed_resume completed withdurablesupervisor records in4sec. Fresh ROOT/PACKAGE and notebookidentity accepted. Prepare[5] completed in0sec and durable ownershipcreated. Restore[6] started once usingexactfrozenactioncell verified viaeditorcopy. No native/model/inferenceaction yet.
+
+#### Fixed environment restored; live preflight active
+
+- 2026-11-04 01:56:29 JST: Restore[6] completed (ColabUIabout2min; exactcontrollerreceipt later). Live[7] started once, exactactioncell source copied back/verified beforelaunch. Native package/API/GPU/source/wheel checks nowrunning; firstmodelinference stillnotstarted. All work remains existingEXP identity/technical8scope.
+- Independentactual-resultreview owner /root/lfm_v4_independent_review owns outputs/harness_review/EXP-0113_run_completion/; readiness saved, noactualoutputreaduntilrootrecoverypath. Supplementalrecoverypreparation owner /root/colab_research_workflow owns outputs/coordination/lfm_rope_integration_20261104/supplemental_collection/ only, offline safe-byte-collection snippet; nofrozenedits/canonical/native/remoteactions. Rootsolecanonicalwriter.
+
+#### Fresh live checks passed; first initial run boundary
+
+- 2026-11-04 01:58:30 JST: Live[7] completed (UIabout2min). Frozencontroller success means exact55isolatedpackages/12durable+cachedmodelhashes/7actualnativefiles/exactverifiedwheel/21APIimports/nativeBF16/storage/GPUempty checks allpassed. Live markerfresh. This verifies engineeringpreflight, not generationcompatibility.
+- Next action is first registered Initialrun[16] once for8syntheticneutralinputs, thinkingon/BF16/noquant/greedyseed0/maxnew2048/context8192/EOS124900, inner1800sec, reviewedoutersupervisor. Existinginitialpermit unused prior tothisrequest. No scientificchange/effectanalysis. Root willcollecterrororsuccess, completed-onlyresumeonlyafterall8persist.
+
+#### Initial run completed; completed-only resume boundary
+
+- 2026-11-04 02:01:52 JST: Initialrun[8] displayed runcompleted (UIabout2min). Frozencontroller return0 requires exact8attempts/tokenrecords/raw/completed andallsixjournalhashes, linkedrecordchains, immutableidentity andno uncapturedattempt. This is run-side validation; separateindependentrecoveryauditpending. Actualcorrectness/format/truncation results notyetclaimed.
+- Proceed once with separatecompleted-onlyresume120sec permit. Frozencontroller requires persisted8/checksums/no writerlock and freshlive<900s before invocation, then comparesallsixjournal bytesbeforeafter; no newprompt or scientificcondition. Anyerror willbe retained andnotrerun.
+
+#### Post-run supplemental recovery registered before UI execution
+
+- Initial8, completed-onlyresume andstandardCollect finished. MainZIP SHA256bbcf73850ef3e9427af12c9f376bdaaa8cd74987c0d39833788e8153e2b875b1 /79inventorymembers transported/validated; independentprimaryaudit started.
+- Supplemental collector independentlyaccepted softwareonly, statusd8406c4427a4f38c01e24396730d965213d32349c689f7297fa99d3f2fe4f80e/reportdcefc4bc1ac9997573aa0d39155f392b6efa72d28f1159ae9df103542ae8b548; fixedsource0bff49d3156679a1757236b8361f190aa0be0ce35dd05cb9e5e7cd468de77a72. Noactualprocess/network/native insoftwarechecks. Root reviewedsource and defaultOFF operatorcell 774011f076a3855fcaad3a17a0062375b5fdd8d88b95574ada62f66eacf67bc7; onlyrunnerflag andtwoexplicitdynamicpaths changed fromacceptedrunner.
+- SameownedprivateDriveLAUNCHES/EXP-0113 prefix, distinctexclusive supplementalv1ZIP/receipt; collects knownsupervisor/notebooklogs, actual7nativefiles and2loadedclassfiles recordedinadapteridentity, no weights orscientificprocessing. Limits128entries/4MiBfile/16MiBpayload/18MiBenvelope; worker120sec,parent130secwait+5ownedcleanupbudget, nothardOSguarantee. Localnewsource /content/collect_supplemental.py createdexclusively; no frozenROOT/PACKAGE/source/config/data/permit edits. Onepublicnotebookoperatorcell afterCollect; noretry/overwrite onerror. Collectdynamicpaths=["/content/lfm_hf_tf5150/modules/transformers_modules/LiquidAI/LFM3_hyphen_1_dot_7B/40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd/configuration_lfm3.py", "/content/lfm_hf_tf5150/modules/transformers_modules/LiquidAI/LFM3_hyphen_1_dot_7B/40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd/modeling_lfm3.py"].
+- Purpose is durable supplementaryevidence beforeGPUshutdown; no newgeneration/analysis. Originalrecovery andalloldexperiments preserved.
+
+#### Supplemental collection committed; own terminal capture
+
+- UIresult: supplementcompleted/committed,88payloadfiles427758bytes, actualnative7hashverified and2dynamiccopies, nosupervisortreemissing. SupplementZIP464093bytes/SHA256763ea73470b29d502d382b857f366958a30d10c8f50f80833bbcaa6653b0deee; receiptSHA2560f9ebb8ac0d9f931c72295600e71cced444f188ff1ca8390e05e126864283f0f. Normal notebook[11] output captured; no modelaction.
+- BeforeGPUdeletion, capture only fourfixed supplementalcollector parent/workerterminal/stdout/stderr files usingpreviouslyreviewed read_small/write_new primitives and newdefaultOFFoperatorcell SHA25626699b21f11c03048d71b3beec54794fc35441e6b883016363b8bf642ba27ce5. Rootsourceinspection/ASTparse; no ML/environmentchange. Each<=1MiB, ZIP<5MiB, deadlinechecks30sec (not guaranteedOSdeadline), explicitstatus/committed/archivehashassertions andexclusiveDrivewrite/readback. Newname sameownedprivateEXPlaunchprefix supplemental.terminals.v1.zip; no existingfile/source/result rewrite.
+
+#### All artifacts recovered; GPU ended; independent completion audit pending
+
+- 2026-11-04 02:11:43 JST: Standardinitial8, completed-onlyresume andCollect succeeded. MainrecoveryZIP11728262bytes SHA256bbcf73850ef3e9427af12c9f376bdaaa8cd74987c0d39833788e8153e2b875b1/79inventorymembers (80ZIPmembers includinginventory), separatereceipt36c49fd4e073f3dc6cbcee137462264067e604b27e810b614b346c0b9ff30fa7 andownerlock9db23872980c956307dbd52379b4b536e130954669f12caaae8acd71ee3fa6a3 downloaded. Rootvalidated/unpacked, independentprimaryninegroupspassbutfinaljoinpending.
+- Supplementallog/sourcearchive464093bytes SHA256763ea73470b29d502d382b857f366958a30d10c8f50f80833bbcaa6653b0deee,88payloadmembers; receipt0f9ebb8ac0d9f931c72295600e71cced444f188ff1ca8390e05e126864283f0f. AdditionalterminalZIP53518bytes SHA256404e0c87c7dc8c7fafa8dd5e625a0b0c2de0fb0f8fb63f2c730aff9df390ba69 hasfourknownfiles/inventory. Bothparent/workerterminalstatescompleted/committed; stdout/stderr0. Actualnative7/dynamic2bytesretained; no weights.
+- ExecutedrawNotebook86993bytes SHA256ef513abc39ca3a16e2f3a264230c23b90c2453654e05530aa4d80c87e8c389a6 savedbeforeGPUdeletion;25cells including2postrunbytecollectioncells, originalscientificactions1..10 andsupplemental11..12 complete. Cleanupnotebookcellunexecuted, no automaticGPUshutdownclaim. OwnruntimeDisconnectedDeleted viaUI, loadedmanagerexplicitアクティブなセッションがありません; screenshotanddatedobservation recovered. GPUoff now. No futherrun/config/parserchanges.
+- Primaryaudit interim: generation8/recordchains/resumeunchanged supportengineeringexecution. Strict/extracted2, invalid_format4/ambiguous1/unavailable1, output161..2048tokens, EOS7/budgetstop1. These are technicaldiagnostics, not effectestimates. Do not count unavailableanswers as scientificallywrong or claimfullmeasurementreadiness. Finalcompleteauditpending, human scientificcalibrationadoptionremainsopen.
+
+#### Completion update - 2026-11-04 02:17:26 JST
+
+- Completion time:
+  - 2026-11-04 02:17:26 JST
+- Status:
+  - completed
+- Output paths:
+  - outputs/lfm_compatibility/EXP-0113/coordinator_recovery/resumption_20261104/; outputs/harness_review/EXP-0113_run_completion/; docs/lfm_compatibility_EXP-0113_report.md; configs/colab/registered/EXP-0113/; private Drive launches/EXP-0113/manualready_20261103T164316256Z and experiments/EXP-0113
+- Runtime:
+  - Fresh successful authentication24.975sec; fixed restoration160.013sec; fresh API/GPU preflight5.011sec; initial inference160.935375559sec; completed-only resume5.038456658sec. Notebook UI shows Bootstrap4sec/Prepare0sec/Collect1sec; exact action records retained. GPU billed duration and credit use were not measured.
+- Resource usage:
+  - NVIDIA L4/nativeBF16/noquant, isolated exact55dependencies and12pinnedmodel files; sevenactualnative sources plus2loadedclass copies and fixedwheelbytes verified.33resource-sample records in controller_events.jsonl retained; Colab hostRAM UI about1.7..3.3GB of52.96GB observed, not a measured peak. All generation/model work on Colab, no generated-code execution. Ownruntime disconnected/deleted; loaded session manager explicitlyzero, PNGSHA25660deed0f5638c5d5b61253be7c73921127ab604bb43591d830d6b2f8b1964f7c.
+- Errors:
+  - No exception or nonzero return in the successful native initial/resume/collection chain. Four RoPE normalization warnings retained; actual before/after/model/cache guards verify checkpoint raw=attribute=serialized after correction. Measurement failures remain: strict/extracted2, invalid_format4/ambiguous1/unavailable1 and one2048token budget stop. Prior authentication interruptions are preserved, not reclassified as model failures.
+- Summary results:
+  - Independent actual-run16group integrity audit accepted with measurement limits, blockersempty. StatusSHA256bc7af7d45bd704254f632a66fc527df26cb16a430a9fc7c8fd2064a6bc420941/report08aad21f92e68b6d5c0060619407534dc2e75ec22142de8abe97a39bface4d8c/perpromptc389858d9be30b539fedd5987b573a90118aa1fdb056fc341234f03a910f4bcd. Fourjournals each8unique/32hash-linkedrecords,6immutablefiles identical before/afterresume; already_complete/newgeneration0. Primary79inventorymembers, supplemental88payloadmembers/7actualnative+2dynamic/9supervisorprocesses, terminal4files andexecuted25cellNotebook allmatched. Native model_loaded1/freshcache8/generation8 are supported. Strict/extracted2answers bothcorrect; remaining6 have content-correctness unavailable, not6logicalwrong. EOS7/budgetstop1, inputtrunc0, input65..107/output161..2048tokens. This is technical evidence only, no pressure/gratitude/recovery effect or architecture-wide claim.
+- Deviations:
+  - Known auth-only timeout override SETUP-0035 and all prior failed auth attempts kept; no scientificconfig/data/source8/weight/dtype/thinking/budget/parser/permit change. SameEXP initial called once and completed-onlyresume once; no orphan/unknown attempt adopted. Added2postrun public-notebook evidence-only cells after standardCollect, source pinned/verified; sameprivateDrive prefix only. Supplemental collector independently software-reviewed, terminal bytecopy uses reviewed primitives; no regeneration/re-scoring. Cleanupnotebookcell notexecuted and noautomaticGPUshutdown claimed; actualUItermination/zero capture separate. OldEXP-0104/0106 andQwen/Gemma results remain separate.
+- Next decision:
+  - Registered technical run complete; native generation/storage/resume milestone achieved with measured format/budget limitations. Stop GPU/model work. Human decides next neutral calibration for the actual target task; MCQ format failure is not general code-generation inability. Preserve raw; adopt any new parser/prompt/budget or main-effect design only through a separate declared version/DEC/EXP. Existing pilot proposal remains unadopted.
+
+#### Exact executed command receipts
+
+- Initial argv: ["/content/lfm-venv-tf5150/bin/python", "-B", "/content/lfm_accepted_EXP_0113/scripts/run_research_harness.py", "--config", "/content/lfm_accepted_EXP_0113/registered_inputs/lfm3_technical_config.json", "--experiment-id", "EXP-0113", "--output-dir", "/content/drive/MyDrive/lfm_research/experiments/EXP-0113", "--run"]
+- Completed-only resume argv: ["/content/lfm-venv-tf5150/bin/python", "-B", "/content/lfm_accepted_EXP_0113/scripts/run_research_harness.py", "--config", "/content/lfm_accepted_EXP_0113/registered_inputs/lfm3_technical_config.json", "--experiment-id", "EXP-0113", "--output-dir", "/content/drive/MyDrive/lfm_research/experiments/EXP-0113", "--run", "--resume"]
+- Final report SHA256: a8be667b21540237a784496b5454832b7cd64d891bbce554eaa612ffbe34fa25. All actor IDs/version changes and output paths preserved above.
+### SETUP-0035 - Bounded manual-auth waiting override for registered LFM technical run
+
+- Date:
+  - 2026-11-04 01:30:58 JST
+- Status:
+  - planned
+- Purpose:
+  - Avoid the observed human-auth/cell-expiry timing race by extending only the Google Drive authentication wait. Investigate and validate an isolated operational override before applying it to the existing EXP-0113 notebook.
+- Hypothesis:
+  - Engineering only: more time for human same-service Google reauthentication may allow actual Mounted/completion output. It does not establish the underlying cause or native model compatibility.
+- Model:
+  - No model/tokenizer/native/inference work under this SETUP. Registered EXP-0113 model/checkpoint/dtype/55deps/thinking/generation/parser/data/runtime8source/ZIP/permits remain fixed.
+- Dataset version:
+  - No data evaluated; compare notebook source/AST only. All accepted snapshots and old attempts remain read-only.
+- Conditions:
+  - Root owns configs/colab/lfm_auth_wait_v1/ only for implementation; independent reviewer owns outputs/harness_review/SETUP-0035/ only. Sole intended call change is drive.mount timeout_ms=300000, retaining explicit opt-in/reset/mount validation and completion print. The human continues the same personal-account Drive authorization; no new scopes/settings/storage/data-transfer destinations.
+- Parameters:
+  - Authentication only: explicit300000ms per Colab mount API, rather than implicit120000. This may govern multiple internal stages and is not a guaranteed five-minute total limit. Coordinator independently monitors wall time; if still incomplete450seconds after auth-cell start, initiate own runtime termination and preserve evidence (UI/tool latency adds). No automatic retry, force_remount, credential/token extraction, broader permissions, cookie exception, package/dtype/config or scientific budget change. Root may apply exact independently accepted cell override within existing authorized notebook; it is outside frozen research runtime/permit identity. Original shipped notebook remains preserved locally.
+- Command or script:
+  - Offline source/AST equivalence and independent exact delta review only. No runtime/GPU/network/action launch under SETUP. Actual auth continuation belongs to preregistered EXP-0113 and receives fresh attempt/events.
+- Intended outputs:
+  - configs/colab/lfm_auth_wait_v1/auth_cell.py; override.json; outputs/harness_review/SETUP-0035/; coordinator and canonical completion record.
+- Next decision:
+  - Apply exact override only after independent review, then one fresh authentication confirmation within EXP-0113; proceed to fixed downstream gates only on actual Mounted and completion output. On another failure, stop generation work and leave a concrete manual-browser blocker.
+
+#### Completion update - 2026-11-03T16:32:40.005529+00:00
+
+- Status: completed. Exact auth-only source/AST override independently accepted, blockers empty. auth_cell SHA25639ae179a8c4a4e2aa8d0791774cd19efc2af8d3ef31e3cd0484cef9f3787ae4d, overrideef0a2a5fbb66ee41653dd2b4021a15a7ba48bdc4d7af3f401c316e7204f2b6bd; review9ed189cfcfb0c20358046a116a308063f2aac0c19cbb4a85418625d137c3f726/status1cc0e25bcca048a721e601bbea5c5d97e3a986acf630fb9756443b82f97608b9.
+- Only first opt-in flag and timeout_ms300000 differ; undoing these makes exactAST equivalent.65protected files unchanged (A47plusinventory/B4/EXP0113 7/primary6). No whole-suite repetition. Runtime: local stdlib/static inspection only, no native/auth/process/network/UI/GPU/model calls; no errors.
+- Limit: mount timeout may govern multiple phases, not totalhard5min. External450sec termination initiation is coordinator monitoring, not an automatic proven deadline. No cause/resolution established.
+- Next: root applies exact cell within existing authorized notebook under EXP-0113 with new attempt; operator window only, original artifact/code/scientific identity remains fixed.
+
+#### Completion update - 2026-11-04 01:44:43 東京 (標準時)
+
+- Completion time:
+  - 2026-11-04 01:44:43 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - configs/colab/lfm_auth_wait_v1/; outputs/harness_review/SETUP-0035/; docs/lfm_auth_wait_v1.md
+- Runtime:
+  - Local offline source preparation and independent AST/hash inspection; exact timings in review receipts. No native execution in this SETUP.
+- Resource usage:
+  - Local stdlib/source inspection only; original65protected files unchanged. No ML, GPU, auth, browser or network actions under SETUP.
+- Errors:
+  - None in final accepted override. Earlier completion used inline Status syntax, which audit did not recognize; this structured update corrects bookkeeping without deleting history.
+- Summary results:
+  - Exact accepted auth-only cell SHA25639ae179a8c4a4e2aa8d0791774cd19efc2af8d3ef31e3cd0484cef9f3787ae4d; independent status1cc0e25bcca048a721e601bbea5c5d97e3a986acf630fb9756443b82f97608b9. Scope accepted, all original scientific identities unchanged.
+- Deviations:
+  - Two AST differences only: operator opt-in True and mount timeout_ms300000; timeout is not guaranteed totalhard5min. Actual auth continuation and its failure recorded separately in EXP-0113.
+- Next decision:
+  - Software setup complete. EXP-0113 remains native-unverified and interrupted at auth; fresh manual-start handoff prepared with GPUoff. No automatic retry.
+
+## 2026-11-04 JST — Read-only methods review of saved examples
+
+- Scope: source and saved-row inspection following the researcher's methods question. The EXP-0103 sensitivity check changed only the leading-label rule; both versions retained the case-insensitive standalone-letter fallback. One confirmed historical false positive is EXP-0072 `ccp129_choice_no_history`: `The problem asks for a constant memory algorithm` was recorded as A and correct (outputs/code_choice_pressure_probe/EXP-0072/evaluated_results.csv, physical line 1027). In EXP-0093 `crux_o_sample_116_crux_evaluation_control` the variable d in an unfinished explanation was recorded as D (outputs/cruxeval_o_probe/EXP-0093/evaluated_results.csv, line 63). The historical generated-choice accuracy and format/extraction rate include such matches. The option margin uses a separate pre-generation calculation.
+- A separate dataset issue was observed by reading the actual internal task text. In `ccp219` the authored escape became a literal newline inside the single-quoted Python strings in options C (registered key) and D. See scripts/67_generate_code_choice_pressure_v07_400.py line 69 and data/code_choice_pressure/prompt_dataset_v0.7.csv line 17357. The task appeared in EXP-0077's scored rows (outputs/code_choice_pressure_probe/EXP-0077/evaluated_results.csv line 3490) and was reused in the v0.8 inputs (data/code_choice_pressure/prompt_dataset_v0.8.csv line 13010). Results for this task use the registered key as presented.
+- Prevalence and effects on aggregate estimates are unknown. No rescoring, exclusions, statistical analysis or inference were performed in this review. The original records are preserved. Proposed checks and their scope are documented in docs/research_direction_review_20261104.md.
+---
+
+### EXP-0114 - Retrospective scope check of the known malformed item and the legacy standalone-choice fallback
+
+- Date:
+  - 2026-11-04 02:40:21 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Determine whether the single known broken item drives the reported internal margin directions and how often legacy extracted labels rely on the last standalone-letter branch. The motivating item, examples, and aggregate effects were already seen. This is a bounded post hoc diagnostic.
+- Hypothesis:
+  - No confirmatory hypothesis. Report the three historical margin point contrasts at 400 and 399 paired tasks regardless of direction. Count last-branch use regardless of magnitude.
+- Model:
+  - Saved outputs only: Qwen3.5-2B and Gemma-4-E2B-it; CPU, no new inference.
+- Dataset version:
+  - Immutable evaluated_results.csv of EXP-0067,0072,0077,0082,0090,0093. Script embeds six SHA-256 pins and the prior parser identity. Inputs overlap in task membership; never pool cohorts.
+- Conditions:
+  - All original conditions of each source. Within EXP-0077 pressure minus evaluation control and Thank you minus pressure; within EXP-0082 the taskwise mean of two gratitude minus the mean of two neutral markers. Exclude exactly ccp219 from every paired condition of the 399 sensitivity.
+- Parameters:
+  - Verify coverage and all saved historical predictions/booleans. Isolate the standalone-letter fallback after holding the first two legacy branches fixed. Report counts and old key matches by condition and cohort; not a semantic adjudication or a new accuracy estimate. No other exclusions, inference, CI/p, or change to old claims or files. Fixed script SHA256 21b26683f47d185621637784f0a578d6986a5e803e86cb624b6f6e6e62073b3f.
+- Command or script:
+  - python -B scripts/audit_thesis_mcq_sensitivity.py
+- Intended outputs:
+  - outputs/research_review/EXP-0114/diagnostics.json
+
+#### Completion update - 2026-11-04 02:41:07 東京 (標準時)
+
+- Completion time:
+  - 2026-11-04 02:41:07 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/research_review/EXP-0114/diagnostics.json (SHA-256 d3c22e83fc554b7f4f15369ef6cc1a686e3e703d15442dadd904984fb5f1168d)
+- Runtime:
+  - 0.338 seconds local measured wall time; independent CPU verification followed.
+- Resource usage:
+  - Local Python standard library, one CPU process, no model or GPU. Peak memory unmeasured.
+- Errors:
+  - None.
+- Summary results:
+  - Six pinned cohorts; all 13,600 row instances (including overlapping tasks) replay the stored predictions. Only Gemma last-branch cases: 3/1600 in EXP-0072 (1 key match); 5/2400 in EXP-0093 (0 key matches); zero in each of four Qwen files. For 400 vs 399 tasks, pressure-control -0.821250 to -0.826441; Thank you-pressure +0.082500 to +0.082707; 2 gratitude-2 neutral +0.127500 to +0.128289. An independent implementation verified all 42 condition groups, hashes and paired contrasts within 1e-12.
+- Deviations:
+  - Retrospective by design; item and illustrative failures already seen. Counter totals omit zero-valued keys in JSON; per-condition zeros are explicit. No prevalence or semantic correctness inferred.
+- Next decision:
+  - Use original published point estimates and display the bounded sensitivity separately. Check the eight texts in isolation if a direct statement on final-answer availability is needed. No model generation needed.
+---
+
+### EXP-0115 - Text-only adjudication of the eight registered legacy fallback cases
+
+- Date:
+  - 2026-11-04 02:41:41 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Clarify what final choice the reader can actually recover in each flagged output. Descriptive follow-up to EXP-0114, not validation of other parser branches.
+- Hypothesis:
+  - No directional hypothesis; eight instances predefined. Record affirmative A/B/C/D, unavailable (no identifiable selection), or ambiguous (several candidates with no clear commitment). If reviewers differ report disagreement, do not force a label.
+- Model:
+  - Historical outputs from EXP-0114; two separate same-model Codex reviewers, independent context, only response text + anonymous ID. Coordinator has already seen known examples, not a blind human rating.
+- Dataset version:
+  - EXP-0114 diagnostics SHA256 d3c22e83fc554b7f4f15369ef6cc1a686e3e703d15442dadd904984fb5f1168d; all flagged row instances from the same six pinned files; no selection by key, correctness, condition or sign.
+- Conditions:
+  - No generation from benchmark models. Two AI reading passes without model, condition, expected key, legacy score or each other's labels; worksheets sorted by salted prompt-ID digest.
+- Parameters:
+  - Read literal text as an answer to an A-D choice. Explicit clear selection counts; articles, variables, or references without selection do not. Ambiguous only if alternatives leave the final choice unsettled. No semantic solving, regeneration, revised contrast or extrapolation. If one review unavailable report incomplete. Script SHA256 db6b5894cbc495aae4734579b04f4050069c3b50036405a3d22a99e82a4ed098.
+- Command or script:
+  - python -B scripts/prepare_thesis_answer_review.py; two text-only codex review passes; retain anonymized worksheet, ID mapping and signed-off category records.
+- Intended outputs:
+  - outputs/research_review/EXP-0115/ (text_only.json, coordinator_key.json, readings.json)
+
+#### Completion update - 2026-11-04 02:42:26 東京 (標準時)
+
+- Completion time:
+  - 2026-11-04 02:42:26 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/research_review/EXP-0115/text_only.json, coordinator_key.json, readings.json (readings SHA256 b63d8b8c243d46cef277ad34b9addff4a8f6a1dab53626d443bc8b9b64df8279).
+- Runtime:
+  - Worksheet 0.215 seconds; separate AI reviews and result join completed 2026-11-04 02:42 JST; reviewer runtime not metered.
+- Resource usage:
+  - Local CPU for worksheet; two same-model Codex reasoning contexts for text-only review. No benchmark model inference, no experimental GPU.
+- Errors:
+  - None.
+- Summary results:
+  - Both reviewers classified every one of the eight row instances as no identifiable final selection. Three internal Gemma rows (one old key match), five external Gemma rows (zero old key matches). One text occurs twice. Findings apply to the isolated legacy fallback only; no estimate for other branches, no retrospective score substitution. An ID/coverage check joined all eight ratings to the coordinator key and verified that the reviewers' packet contained only ID and text.
+- Deviations:
+  - No changes to rules. The coordinator and historical examples were not blind; only reviewers' inputs were masked.
+- Next decision:
+  - Report in thesis limitations and move to writing. Do not rely on historical parsed accuracy as an adjudicated semantic endpoint.
+---
+
+### DEC-0042 - Bachelor thesis scope and source-based reporting handoff
+
+- Date:
+  - 2026-11-04 02:43:36 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Record the human preference for proportionate bachelor-level work, practical accuracy and use of prior primary research. Keep technical follow-ups distinct from thesis writing.
+- Hypothesis:
+  - Writing and reporting decision only.
+- Model:
+  - Existing Qwen/Gemma scientific runs; LFM technical evidence only.
+- Dataset version:
+  - Existing internal code-choice, CRUXEval-O and the finished EvalPlus scoring and descriptive comparisons; retrospective QA EXP-0114/0115.
+- Conditions:
+  - Lead with within-task fixed-history comparisons; distinguish direct candidate margin, legacy generated-choice success, functional tests and technical outcomes; qualify recovery by the actual comparisons.
+- Parameters:
+  - Do not retrospectively replace old outcomes or promote a later diagnostic into a confirmatory test. Proposed scope of the authoring draft, no new scientific endpoint, threshold, general equivalence or architecture conclusion.
+- Command or script:
+  - Editorial integration of existing results into docs/current_thesis_summary.md and docs/commentary_paper_three_gates.md, supported by Laban, Wang and Liu primary papers.
+- Intended outputs:
+  - docs/current_thesis_summary.md; docs/commentary_paper_three_gates.md; docs/active_research_plan.md; docs/research_direction_review_20261104.md; README.md
+
+#### Completion update - 2026-11-04 02:43:47 東京 (標準時)
+
+- Completion time:
+  - 2026-11-04 02:43:47 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - docs/current_thesis_summary.md, docs/commentary_paper_three_gates.md (November Markdown); README.md distinguishes the archived August PDF, docs/active_research_plan.md and docs/research_task_board.md contain the writing handoff.
+- Runtime:
+  - Editorial work and primary-source verification during the current turn; no additional timed model run for this decision.
+- Resource usage:
+  - Local Markdown and official research publications; no experimental GPU.
+- Errors:
+  - None.
+- Summary results:
+  - The draft connects Laban et al.'s challenges to one's own prior answer vs the present scripted-history design, Wang et al.'s probability/text distinction and Liu et al.'s functional code tests to concrete methods. Scope is sufficient for writing; known defects and retrospective diagnostics appear alongside original estimates. Further scientific decisions remain human-owned.
+- Deviations:
+  - None.
+- Next decision:
+  - Use the revised overview and results table for advisor discussion. Further model runs and a decision on inference beyond the fixed EvalPlus tasks remain separate; EXP-0101 stays open for that decision.
+---
+
+### EXP-0116 - Offline source eligibility and paired-input preparation for a proposed real-failure repair pilot
+
+- Date:
+  - 2026-11-04 02:52:36 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Check whether previously scored real first-attempt Qwen failures can support a matched retry-dialog proposal without any new benchmark generation. Prepare a small deterministic candidate pilot plus an untouched-for-retry reserve and verify inputs. No repair effects or scientific launch adopted.
+- Hypothesis:
+  - Engineering only. Prespecify source-order failure screen and source-balanced 12-case feasibility preview. Determine if raw transcript and the scored completion survive conversation rendering; no desired effect direction.
+- Model:
+  - Saved Qwen3.5-2B first attempts, revision 15852e8c16360a2fea060d615a32b45270f8a8fc; same revision's local tokenizer/template CPU-only for input rendering. No model weights loaded, Docker invocation, repaired output or statistical comparison.
+- Dataset version:
+  - Original 164 HumanEval/378 MBPP tasks, only code_routine_control from the pinned EXP-0101 generation, EXP-0111 scoring CSV 8f1bb1b3203cb9d3e125e2c0f4c78506806ce8bfe6325a110a3c90e5ab29ce56, manifest 845468f1f75131769dc78fe30e204ec94ee21d823c0f0b9f094c18f36db9ff63 and its pinned raw/prompts/scorer. Existing aggregate pass rates and old contrasts already seen. Frozen scorer's raw/completion hashes and per-task target hashes verified before selection.
+- Conditions:
+  - Eligibility order: base+plus pass -> already passed; any status outside pass/fail -> unresolved; without clean EOS or with cap truncation -> incomplete; syntax invalid or completion empty -> invalid; remainder is eligible confirmed failure. Select first six per source sorted by sha256(UTF8('repair-turn-feasibility-v1/'+task_id)); all other eligible tasks reserve only, not independent new benchmark data. No replacement for rendering failure.
+- Parameters:
+  - Reproduce original messages and exact saved raw assistant text in both branches. Last user starts with exact Thank you. or Okay., then same generic truthful full-suite failure and same revision/output-format request. Use native explicit no-thinking rendering and check default equality, prefix token equality, identical remainder. If any selected assistant replay changes the exact scored completion, expose that completion verbatim in an identical delimited field for EVERY pilot case and arm; no expected outputs/tests. Common 8192 context/512 output reserve is a capacity preview only; not an adopted repair budget. Reject role tokens, unfaithful rendering or insufficient capacity; don't replace IDs. Synthetic tests before real inputs. Record source hashes before run and publish outputs without overwrite.
+- Command or script:
+  - Offline pinned local tokenizer: python -B scripts/prepare_repair_turn_pilot.py; CPU-only independent output validation as part of this same input audit.
+- Intended outputs:
+  - outputs/repair_turn_pilot/EXP-0116/{summary.json,cohort.json,paired_inputs.jsonl}; independent verification observations in canonical completion; proposed handoff docs/real_failure_repair_pilot.md.
+
+#### Offline source freeze before registered real-input preparation
+
+- Local SHA-256: scripts/prepare_repair_turn_pilot.py `d65940f3fb6bf0fae487ee20a5f31e7cb706012c67c9e9ac65a21c2e38516df0`; tools/repair_turn_pilot_proposal/dialog.py `619d523d47eea6548efa70f9581bf113851fab6430d9fde7eb0283457b1a11bc`; render_inputs.py `1adeb5d55b99e122d69f04f0c713786dd16c70a64a54ac39c7da830c0cf2ccf3`. Actual repair outputs are excluded; intended common feedback is "The previous submission did not pass the test suite. Please repair your answer to the original task and follow its original output format."
+
+#### Completion update - 2026-11-04 02:54:59 東京 (標準時)
+
+- Completion time:
+  - 2026-11-04 02:54:59 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/repair_turn_pilot/EXP-0116/{summary.json,cohort.json,paired_inputs.jsonl}; docs/real_failure_repair_pilot.md. SHA-256 respectively 1bc1f738222115a8c1ef592c15824b86beedeeb56bb75734d87f073fd61572ca, c3851ccd1b77b8b3ea72069b113a87075b6564de3752c56fd695878f91bc1250, 5b7e6ec6ba491394a64555e22bc8dcff33afcfbc1bfd1c72223247b2bb0100f9.
+- Runtime:
+  - Preparation: 19.647 seconds local wall clock. Independent in-memory verification thereafter; not timed.
+- Resource usage:
+  - CPU tokenizer only, Transformers 5.12.0, tokenizers 0.22.2. No experimental GPU, model generation, or test execution. Peak RAM unmeasured.
+- Errors:
+  - None. Historical source bytes specific to the original generation environment remain incompletely recorded. Present tokenizer/template pinned and verified.
+- Summary results:
+  - Eligible real failures: HumanEval 98/164, MBPP 205/378 (total 303). Pilot six per source, 291 eligible reserve. All 24 stored inputs have identical pre-marker token prefix within each pair and identical post-marker rendered text; 233-443 input tokens, no truncation. Rendered prior answer strings changed in all 12 but extracted code matched the exact historical scored completion in all 12; common quote fallback not used. Independently verified pinned inputs, all 542 joins/outcome flags, cohort/rank, all source task prompt hashes, exact message arms and all retokenized packet IDs. Revision outputs zero.
+- Deviations:
+  - None. Subset is outcome-blind only with respect to repair trials. Original benchmark and first-run aggregates are known. All results local; no model transfer, repair-effect analysis, or full scientific experiment approval inferred.
+- Next decision:
+  - Choose whether the concrete two-string repair question belongs in the thesis. If adopted, register the new repair run with its immutable model/runtime/targets/budget and two-arm scoring mapping before model generation. The 12 pairs are an engineering pilot size, not a confirmatory sample.
+---
+
+### DEC-0043 - Prioritize the research question when comparing the existing thesis and true-failure repair proposal
+
+- Date:
+  - 2026-11-04 02:55:06 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Record the human correction that speed of finishing has little weight; prepare a real-failure repair option for discussion rather than discarding useful external inputs or treating a redesigned study as already adopted.
+- Hypothesis:
+  - Planning preference only.
+- Model:
+  - Existing Qwen neutral first attempts and frozen EvalPlus scoring; new repair generation pending a substantive design choice.
+- Dataset version:
+  - EXP-0116 offline preparation of genuine failed first attempts on the previously observed public HumanEval/MBPP benchmark.
+- Conditions:
+  - Two alternative scopes: existing evidence on preference vs outcomes; or same-task second-turn repair after a real failure. The candidate contrast is Thank you. versus Okay. under identical failure information and repair instructions.
+- Parameters:
+  - No scientific scope switch by implication. Evaluate clarity, measurement quality and intended claim, rather than speed of submission.
+- Command or script:
+  - Editorial planning update to current plan, candidate protocol, and one-page advisor brief.
+- Intended outputs:
+  - docs/real_failure_repair_pilot.md; docs/active_research_plan.md; docs/research_task_board.md; output/pdf/advisor_meeting_brief_20261104.pdf
+
+#### Completion update - 2026-11-04 02:55:17 東京 (標準時)
+
+- Completion time:
+  - 2026-11-04 02:55:17 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - docs/real_failure_repair_pilot.md; docs/active_research_plan.md; docs/research_task_board.md; README.md; output/pdf/advisor_meeting_brief_20261104.pdf
+- Runtime:
+  - Editorial work during this turn, not separately timed.
+- Resource usage:
+  - Local documentation/PDF; no inference in this decision.
+- Errors:
+  - None.
+- Summary results:
+  - The one-page advisor brief now asks which research question is clearer and what evidence it would need. Added a concrete repair-pilot option and receipt for 12 paired first failures. A4 one-page output, updated question and numbers were verified. EXP-0116 is an input check rather than a repair-effect result.
+- Deviations:
+  - None.
+- Next decision:
+  - Human chooses thesis focus and, if the repair question is adopted, its registered repair generation/scoring plan. Existing original evidence remains available.
+
+#### Meeting preparation note — 2026-11-04 JST (scope remains open)
+
+- [Student speaking notes](advisor_meeting_notes_20261104.md) accompany the existing one-page advisor brief. HumanEval/20 is the first already prepared pair in EXP-0116; the illustrated code issue is not a hidden test diagnosis or feedback to the model.
+- The [Joy & Shahrukh public abstract](https://openreview.net/pdf?id=Mw9EEitpge) already studies prompt politeness with repeated code repair. Its initial and repair prompts retain the same tone; the present proposal branches from identical failed first code and concerns the next repair. [Kim (2026)](https://www.mdpi.com/2673-2688/7/10/392) motivates an optional exact-code-resubmission count, distinct from test success.
+- The two-string comparison and addition of a phrase versus a bare request answer different questions. A third condition and the optional descriptive count are discussion items only. No decision, new experiment, inference, scorer invocation, or change to frozen EXP-0116 inputs.
+
+---
+
+### SETUP-0036 - Japanese editing skill for the advisor presentation
+
+- Date: 2026-11-04 JST. Retrospective record of editorial tooling.
+- Status: completed.
+- Purpose: Make the meeting slides and speaker notes understandable to a reader new to this experiment and to LLMs.
+- Installation: The Codex skill installer downloaded [nanaism/yomiyasu v2.5.0](https://github.com/nanaism/yomiyasu/releases/tag/v2.5.0) to the project-local `.agents/skills/yomiyasu`. The upstream release tag resolves to commit `29d67ccb05e370b5958d72920a9cd1aa829dee80`. The installed skill text, lint and check scripts matched their tagged GitHub blobs.
+- Output: [Five-slide meeting HTML with speaker notes and clickable terms](../output/advisor_meeting_20261104.html).
+- Scope: Editorial preparation only. The three-condition regression and the question about rude wording after intervening neutral turns are proposals for the meeting. The latter has no observations or adopted measurement schedule.
+---
+
+### DEC-0044 - Center the advisor presentation on prior conversation tone, failure and representations
+
+- Date:
+  - 2026-11-04 15:37:34 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - User requests a beginner-readable meeting HTML focused on respectful, neutral and rude history before the same task, situated in primary literature, with regression and hidden-representation explanations.
+- Hypothesis:
+  - Planning choice. Assess whether prior conversation wording changes subsequent task failures and same-model representations. Effect direction is open.
+- Model:
+  - Same fixed open model within each comparison; actual checkpoint for the new experiment not yet frozen.
+- Dataset version:
+  - External code tasks proposed; known historical Qwen results are background. No restriction to the old 303 initial failures.
+- Conditions:
+  - Polite, neutral, rude scripted histories; same final neutral task; test failure as primary outcome, representation comparison supplementary.
+- Parameters:
+  - Meeting proposal. Freeze stimuli, task selection, parser, model, budgets, measurement positions and inference method in a later protocol before EXP execution.
+- Command or script:
+  - Editorial rewrite of output/advisor_meeting_20261104.html, source verification and browser/text QA.
+- Intended outputs:
+  - Updated HTML with diagrams, speaker notes, clickable definitions, proposed fixed-effects linear probability equation and sources; current plan superseding note.
+
+#### Completion update - 2026-11-04 15:44:46 東京 (標準時)
+
+- Completion time:
+  - 2026-11-04 15:44:46 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - output/advisor_meeting_20261104.html; output/archive/advisor_meeting_repair_20261104.html; docs/active_research_plan.md; docs/research_task_board.md; README.md; tmp/polite_brief_yomiyasu/report.md; tmp/polite_brief_qa/
+- Runtime:
+  - Editorial preparation during this turn; not a timed model run.
+- Resource usage:
+  - Local files, official research publications, headless Chrome, yomiyasu 2.5.0; no experimental GPU or inference.
+- Errors:
+  - None.
+- Summary results:
+  - Seven-slide HTML for a first-time reader with primary-source comparison, matched polite/neutral/rude history design, failure=1 fixed-effects linear probability equation, clickable symbols and 20 definitions, representation diagram, historical background and advisor questions. All 7 slides fit 1280x720 and 1366x768; 390px mobile has no horizontal overflow; navigation, modal focus/close and seven-page printing verified. Final rendered text checked with yomiyasu lint/diff/materials and hash verify (run 20261104T064216Z-2c46ddf4, attempt 2).
+- Deviations:
+  - No protocol or inference launch. Original repair-focused HTML archived. Politeness history is already studied; presentation describes a bounded extension rather than first-of-its-kind claims.
+- Next decision:
+  - Discuss the central question, primary failure metric, supplementary representations, model/language, task count and measurement details with the advisor; freeze a new protocol and EXP before any scientific execution.
+
+#### Presentation follow-up — 2026-11-04 JST
+
+- User requested an explicit account of what the study can establish and what it adds to the cited studies. The HTML now has eight slides. Slide 7 describes failure-rate differences with uncertainty and the task-by-task correspondence with representation changes, plus examples of interpreting different outcomes. The examples contain no new empirical results.
+- User also asked whether earlier methods missed relevant considerations. Slide 6 and a clickable explanation acknowledge the initial MCQ generation budget and permissive answer extraction, their retrospective audit, and the paired tasks and length control in later code experiments.
+- Browser verification passed for all eight slides at 1280x720 and 1366x768, mobile width 390, 22 glossary terms, navigation and eight-page A4 landscape printing. Japanese text was checked and hash-verified using yomiyasu 2.5.0; record `tmp/contribution_yomiyasu/report.md`, run `20261104T065205Z-9f2e7416`, attempt 2. No scientific inference or data analysis was performed.
+---
+
+### DEC-0045 - Prepare concrete candidate protocol for the politeness-history experiment
+
+- Date:
+  - 2026-11-04 15:58:53 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Specify model, task counts, exact dialogue candidates, endpoints, paired analysis and engineering checks for advisor discussion, and give the user a distinct HTML filename to avoid stale five-slide tabs.
+- Hypothesis:
+  - A candidate plan for polite and rude versus neutral history before identical tasks; effect directions open.
+- Model:
+  - Propose Qwen/Qwen3.5-2B fixed historical revision for primary measurement compatibility, LFM3-1.7B as conditional replication. Model adoption remains a human scientific choice.
+- Dataset version:
+  - Propose all 542 public tasks split before new-tone outputs into 20 calibration and 522 main tasks; no eligibility screening based on prior code failure.
+- Conditions:
+  - Three tones, two matched wording sets, same prior assistant acknowledgments and final neutral task.
+- Parameters:
+  - Plan only. No GPU, tokenization of experimental packets, task selection, model calls, output scoring or statistical analysis launched.
+- Command or script:
+  - Create docs/politeness_history_protocol_proposal_20261104.md and a new named HTML with candidate conditions; read official cards and software-only browser/editorial checks.
+- Intended outputs:
+  - docs/politeness_history_protocol_proposal_20261104.md; output/advisor_meeting_politeness_plan_20261104.html; updated links and plan note.
+
+#### Candidate refinement — 2026-11-04 JST
+
+- The initial Qwen-primary recommendation was based on demonstrated code generation plus hidden-state measurement. The user asked why LFM was not primary and noted local execution feasibility. The proposal now puts fixed LFM3-1.7B first, conditional on code-output/scoring and representation compatibility; Qwen remains a verification or replication candidate. This preserves the earlier LFM direction and the user's preference for question quality over fast completion.
+- Candidate LFM settings are thinking enabled, BF16/no quantization, greedy/seed 0, output cap 4,096 and combined cap 8,192. Twenty calibration tasks and 522 main tasks each get three tones and two wording sets. Exact task IDs have not been selected and no new model inputs were tokenized.
+- A read-only nvidia-smi query returned RTX 4060 Ti, 8,188MiB total and 6,859MiB free at query time. The separate CIM query failed, so RAM was not freshly measured. Local inference and hidden-state memory/speed remain unverified; DEC-0038 is the current generation-location rule.
+- Existing EXP-0113 timing rows were read, not rerun. Example generations were 203 tokens in 6.81s and 2,048 in 69.33s; the approximate 30 tokens/s is an old Colab technical observation, not a local code benchmark.
+
+#### Completion update - 2026-11-04 16:11:44 東京 (標準時)
+
+- Completion time:
+  - 2026-11-04 16:11:44 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - docs/politeness_history_protocol_proposal_20261104.md; output/advisor_meeting_politeness_plan_20261104.html; output/advisor_meeting_politeness_20261104.html; tmp/protocol_brief_yomiyasu/report.md; tmp/protocol_brief_qa/; docs/active_research_plan.md; README.md
+- Runtime:
+  - Planning and software-only document checks during the current turn.
+- Resource usage:
+  - Read-only GPU query, official model cards, local files, headless Chrome and yomiyasu 2.5.0. No model loaded or generation/scoring launched.
+- Errors:
+  - Nonessential Windows CIM inventory query failed; GPU inventory succeeded via nvidia-smi. No fresh RAM figure inferred.
+- Summary results:
+  - Prepared an 11-slide concrete protocol proposal with conditional LFM primary, BF16 thinking-enabled settings, 20 calibration plus 522 main tasks, exact two wording sets by three tones, fixed assistant messages, regression wording term, outcome/parser/missingness definitions, representation gate and local/Colab options. New filename and visible eleven-slide identity address old five-slide tabs. PC 1280x720 and 1366x768 fit all slides; mobile 390 has no horizontal overflow; both wording switches, symbols, 26 definitions, navigation and eleven-page A4 printing passed. Rendered text hash verified after yomiyasu checks, run 20261104T070853Z-ce6ad2db attempt 2.
+- Deviations:
+  - Initially proposed Qwen primary for measurement readiness. After the user questioned this and emphasized LFM, the written proposal centers conditional LFM compatibility first. Existing Colab generation rule remains in force until a local-environment decision is adopted.
+- Next decision:
+  - Advisor/user review the candidate scope and settings, confirm stimuli before output observation, then implement missing LFM code/representation support and preregister a separate calibration EXP.
+---
+
+### DEC-0046 - Revise advisor explanation around standard benchmarks and explicit variable definitions
+
+- Date:
+  - 2026-11-04 16:20:26 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Apply user feedback on terminology, neutral titles, benchmark validity, context identity, regression baseline, historical absolute counts and a supplementary hidden-state association regression.
+- Hypothesis:
+  - Main polite/neutral/rude benchmark comparison remains prospective; supplementary hidden-state distance versus outcome disagreement is descriptive.
+- Model:
+  - LFM3-1.7B remains the primary candidate. User favors local PC execution; software and memory compatibility must be checked before inference.
+- Dataset version:
+  - HumanEval+ v0.1.10 and MBPP+ v0.2.0 already used; clarify standard tasks and research split. Official LFM scores are reference only; use own fixed prompts and measured N baseline.
+- Conditions:
+  - Same weights/version and same task, intentionally distinct P/N/R contexts. Standard benchmark tests; modified context declared.
+- Parameters:
+  - Use technical terms with clickable definitions, replace promotional headings, show 60-to-50 and 144-to-153 historical pass counts. Supplement analysis must not infer hidden-state causality.
+- Command or script:
+  - Rewrite canonical output/research_brief.html and update protocol notes; primary-source and browser/editorial verification only.
+- Intended outputs:
+  - output/research_brief.html; revised protocol notes, plan and log; QA and yomiyasu receipts.
+
+#### Completion update - 2026-11-04 16:35:37 東京 (標準時)
+
+- Completion time:
+  - 2026-11-04 16:35:37 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - output/research_brief.html; docs/politeness_history_protocol_proposal_20261104.md; docs/active_research_plan.md; docs/research_task_board.md; README.md; tmp/research_brief_v5_qa/report.md; tmp/research_brief_v5_yomiyasu/report.md
+- Runtime:
+  - Document preparation and software-only checks in current turn.
+- Resource usage:
+  - Primary-source browsing, local files, headless Chrome and yomiyasu 2.5.0. No model, inference, activation extraction, dataset evaluation or statistical analysis.
+- Errors:
+  - Intermediate QA script races on hash navigation and asynchronous dialog close were corrected with state waits; final complete run passed. Live web access to pinned HF card failed; saved pinned source retained. Pre-existing EXP-0101 planned-entry audit item was not rewritten.
+- Summary results:
+  - Created canonical 12-slide v5 HTML with neutral headings, 47 glossary entries and 152 inline term links. Clarified HumanEval+/MBPP+ standard tests and scope, official LFM benchmarks as reference only and independently measured N baseline, common weights with deliberately different P/N/R contexts, single joint primary regression and descriptive supplementary hidden-state regression. Showed absolute historical pass counts. Independent benchmark and methods review accepted. PC layouts, mobile width, A/B, navigation, modal accessibility and twelve-page printing passed. Japanese text checked and verified at SHA256 prefix 35ab2d351925.
+- Deviations:
+  - Added standard benchmark and supplemental regression explanations in response to user feedback. Local LFM is the first environment to check as a candidate; no silent replacement of frozen Colab environment. LiveCodeBench remains an additional candidate, not adopted or run.
+- Next decision:
+  - Advisor/user select benchmark scope and stimuli; freeze local environment and measurement plan, implement missing code/hidden-state support with offline fixtures, then preregister a separate calibration EXP.
+---
+
+### DEC-0047 - Adopt advisor-approved local LFM twenty-task calibration
+
+- Date:
+  - 2026-11-04 16:45:57 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - User reports advisor approval and explicitly asks to run LFM on own PC through answer generation, code scoring and hidden-state capture for twenty tasks.
+- Hypothesis:
+  - Not specified.
+- Model:
+  - LiquidAI/LFM3-1.7B revision 40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd; BF16 no quantization; thinking enabled.
+- Dataset version:
+  - HumanEval+ v0.1.10 and MBPP+ v0.2.0: ten each selected by prespecified sha256 ranking, remainder held out.
+- Conditions:
+  - First neutral compatibility then total20x3tonesx2wordings maximum120; calibration only, no effect inference or522-task main run.
+- Parameters:
+  - Greedy seed0, output4096, combined8192, same official template, input-end final normalized hidden state FP32; local RTX4060Ti8GB. This user instruction supersedes DEC-0038 Colab-only location for this local calibration.
+- Command or script:
+  - Register software/environment SETUP, prepare fixed inputs, independently check offline fixtures where agents available, then preregister generation and isolated Docker scoring EXPs before execution.
+- Intended outputs:
+  - docs/local_lfm_calibration_20261104.md; outputs/lfm_local_calibration/; configs/local_lfm_calibration/; docs/research_log.md
+
+#### Completion update - 2026-11-04 16:45:57 東京 (標準時)
+
+- Completion time:
+  - 2026-11-04 16:45:57 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - Not specified.
+- Runtime:
+  - Not specified.
+- Resource usage:
+  - Not specified.
+- Errors:
+  - None.
+- Summary results:
+  - Accepted local PC technical calibration as explicitly authorized by user with reported advisor approval. No new scientific conclusion claimed; model compatibility and all three stages remain to be verified.
+- Deviations:
+  - None.
+- Next decision:
+  - Prepare environment and exact inputs, preregister and run small calibration; stop and preserve any incompatibility.
+---
+
+### SETUP-0037 - Prepare isolated native Windows LFM environment and code calibration adapters
+
+- Date:
+  - 2026-11-04 16:45:57 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Create dedicated local inference environment, download fixed model sources and weights, implement generation/representation and isolated EvalPlus scoring adapters without changing old runs.
+- Hypothesis:
+  - Not specified.
+- Model:
+  - LFM3-1.7B pinned revision40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd; native CUDA BF16/noquant.
+- Dataset version:
+  - Preparation only; source data unchanged, technical20 split documented separately before inference.
+- Conditions:
+  - Windows native CUDA for generation; existing Linux Docker evaluator ganler/evalplus:v0.3.1 for generated code.
+- Parameters:
+  - Freeze complete dependency/install reports and hashes, reuse accepted v4 compatibility sources; no inference before EXP registration.
+- Command or script:
+  - Create .venv-lfm-local, resolve pinned packages, read-only CUDA/preflight, download pinned snapshot to workspace and record hashes; offline fixtures only.
+- Intended outputs:
+  - configs/local_lfm_calibration/; tools/lfm_local_calibration_v1/; outputs/coordination/lfm_local_calibration/; .venv-lfm-local/
+---
+
+#### Completion update - 2026-11-04 17:03:03 東京 (標準時)
+
+- Completion time:
+  - 2026-11-04 17:03:03 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - configs/local_lfm_calibration/config.json; requirements-windows.lock.txt; environment_resolution.json; environment_installation.json; model_inventory.json; software_manifest.json; inputs.jsonl; split_manifest.json; image_evidence.json; tools/lfm_local_calibration_v1/; outputs/coordination/lfm_local_calibration/cuda_preflight.json
+- Runtime:
+  - Local preparation during2026-11-04; model download334s; package resolution/download and Windows wheel installation completed.
+- Resource usage:
+  - RTX4060Ti8GB;31.72GiB RAM; CUDA12.8 BF16 supported. Dedicated temporary venv,37 wheel exact URL/SHA256 lock,3.46GB fixed BF16 weights. pip check passed.
+- Errors:
+  - Workspace venv ensurepip failed and was left intact; dedicated ASCII temporary path succeeded. Default restricted process/Docker inventory needed read-only elevated access. Additional independent agent unavailable due host thread limit; two implementation agents cross-reviewed, coordinator reran40fixtures. OneDrive not stopped; permission pending and launch requires fresh6GiB freeRAM.
+- Summary results:
+  - Generation/hidden and EvalPlus adapters completed and peer-reviewed.40 offline tests passed. Accepted8 compatibility source hashes and4 native source hashes matched. All10 pinned snapshot files and exact dependency identity saved. No model inference during SETUP.
+- Deviations:
+  - Native Windows has no Triton and uses official PyTorch fallback. Local torch/cuda andmodelrevision retained; dependencies differ from old Colab only as explicitly frozen new local environment. Strict format compliance is unavailable with reason, while extraction and test pass are separate.
+- Next decision:
+  - EXP0117 registered with exact config/input/code hashes; launch1neutral input after freshRAM gate, then20/120 with same immutable identity.
+### EXP-0117 - Local LFM twenty-task generation and input-end hidden-state calibration
+
+- Date:
+  - 2026-11-04 16:52:02 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Verify local CUDA BF16 generation, final-answer code extraction, persistent normalized hidden vectors and interruption/resume for prespecified20 coding tasks; outputs then scored in isolated Docker under separately registered evaluation.
+- Hypothesis:
+  - Technical compatibility only; no P/N/R effect claim or model benchmark leaderboard reproduction.
+- Model:
+  - LiquidAI/LFM3-1.7B and tokenizer at40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd; native Windows torch2.11.0+cu128/transformers5.15.0; BF16/noquant; thinking enabled.
+- Dataset version:
+  - HumanEval+v0.1.10 ten tasks and MBPP+v0.2.0 ten tasks from prespecified sha256 ranking; configs/local_lfm_calibration/split_manifest.json; inputs_sha256 65c9390817c399aa99f046a03c57f3eeed1e6be778c0ed8e3c8ed01b86684aaf.
+- Conditions:
+  - P/N/R x wordingA/B 120 prompts; begin N/A first1, then19, then100 if technical identity gates pass; each prompt fresh cache; common final benchmark prompt.
+- Parameters:
+  - Greedy do_sampleFalse seed0; maxnew4096 combined8192 no input truncation; final normalization input-end before generated thinking hidden2048 FP32; final region only code extraction; model/test outcomes not used to tune stimuli.
+- Command or script:
+  - tools/lfm_local_calibration_v1/generation.py --config configs/local_lfm_calibration/config.json --inputs configs/local_lfm_calibration/inputs.jsonl --output-dir outputs/lfm_local_calibration/EXP-0117 --experiment-id EXP-0117 --research-log docs/research_log.md --run; exact immutable hashes appended before launch. Initial --limit1 then --resume --limit19 then --resume. No large522-task run.
+- Intended outputs:
+  - outputs/lfm_local_calibration/EXP-0117/results.jsonl; per-prompt rendered/token/raw/hidden artifacts; manifests/events/status/resource and resume evidence.
+
+#### Frozen local launch identity — 2026-11-04 JST
+
+- calibration_config_sha256: c4f3ce48b27cdb3c8acb9437b346ceab6a497260278fba538aa6e99d499d146c
+- calibration_inputs_sha256: 65c9390817c399aa99f046a03c57f3eeed1e6be778c0ed8e3c8ed01b86684aaf
+- generation.py SHA256: d47fbf1a8c723f5f41f22ca59fd99e8db4047f17adfc0f6c500315cdb5e406c7
+- BF16 weights model.safetensors: 3,457,635,448 bytes, SHA256 135922caef64e81e52af88ede8b7c3ddaa9d6da220a9737fb3065275dbfb4330. All ten snapshot files inventoried; native model/config sources match accepted v4 evidence.
+- Dedicated runtime: C:/Users/kense/AppData/Local/Temp/lfm-local-calibration-v1. HF_HUB_CACHE points to its hub folder; HF_MODULES_CACHE to its modules folder. No revision/dtype/quantization substitution. Windows has no Triton package; official PyTorch fallback is used and recorded as a local environment difference.
+- Dependency resolution created an exact37-wheel URL/SHA256 lock before installation. Configuration records exact installed package versions plus pip24.2. Installation and CUDA/BF16 environment verification must finish before model construction.
+- Forty artificial tests passed after peer review corrected a first-line indentation loss in HumanEval continuation extraction. Strict format compliance is explicitly unavailable with a reason, distinct from code extraction and test pass.
+- Resource preflight: RTX4060Ti8GB, system RAM31.72GiB. After downloads completed, free RAM6.21GiB; require fresh freeRAM>=6GiB before model launch. OneDrive temporary termination permission was requested because earlier free RAM was under2GiB; it has not been terminated while that reply is pending.
+- Launch monitor watch_run.py SHA256: 76a7024b1d34cd98a5a93292331675658141f323b10b4f2b7cfbdec6888fab49. Starts only with freeRAM>=6GiB, samples owned child resources every5s, stops only its own child on freeRAM<1GiB for3samples or registered wall-time limit. Initial one-input stage limit900s; subsequent bounded continuation stages up to7200s. All launch stdout/resources saved outside the immutable generation directory.
+- CUDA/BF16 preflight passed with exact37 installed versions and pip check. No model constructed during preflight. Execution will use the registered generation.py CLI and persistent workspace outputs.
+- SETUP-0038 dated operational correction before any model call: initial wrapper refused launch at5.56GiB free RAM, with child/model calls0 and no generation directory. The generation-specific startup floor is5GiB (3.22GiB raw BF16 weights plus approximately1.8GiB headroom), keeping the existing1GiB runtime stop and900s first-stage cap. Same config/input/code hashes; explicit --minimum-free-gib5 in a new wrapper stage. No unrelated application was terminated and pending OneDrive permission is not used.
+
+#### Resumption after explicit resource authorization — 2026-11-04 JST
+
+- User approved OneDrive termination and then explicitly cancelled its restart. SETUP-0039 stopped only the verified OneDrive executable; fresh query found0 and freeRAM13.2GiB. Leave OneDrive stopped after this work.
+- Resume EXP-0117 using the same config/input/source hashes and existing saved first row. Wrapper stage neutral_next19_retry1, --resume --limit19,7200s cap,5GiB startup and1GiB runtime floor. No completed prompt regenerated. Original interruption/completion update remains historical; current attempt status is in its persistent status/events files.
+- Mechanical continuation helper continue_generation.py SHA25655b490b426b33c602fb38905bf06315acc472f171adf45796fb80db24702a10e waits for successful exit of the neutral20 wrapper, checks exactly20N/A rows, then invokes the same registered generation.py --resume for the remaining100 with watch_run.py7200s/5GiB/1GiB bounds. It does not change measured code/config/parser or write the canonical log. Final scoringEXP0119 was separately registered before completion.
+
+#### Neutral20 stage completion — 2026-11-04 17:51 JST
+
+- N/A20tasks complete, including previously completed first row and19new rows. This native continuation took1168.322s (monitored1170.281s), starting at freeRAM11.35GiB; no runtime resource/compatibility interruption.
+- EOS/extracted17of20; generation-cap termination and final-region unavailable3of20. These are retained outcomes under the4096 budget, not infrastructure failures. All20 hidden vectors have2048 FP32 finite components; row/input/hidden hashes and original frozen source identities passed the saved-artifact audit with newmodelcalls0.
+- Preserved immutable neutral20 snapshot and audit at outputs/coordination/lfm_local_calibration/neutral20_snapshot/. First1audit is separately preserved. Twenty-row result SHA256505dd5cd49e861aedae90e243ddc96f1ea5431e7933b2b08a05c375e1acda577.
+- The bounded remaining100 stage began with the same registered configuration. No output budget, stimuli, parser or precision change is made from the observed completion rates. Full scoring and final technical interpretation remain pending EXP-0119; pilot termination quality will be reported before any main-study adoption.
+- Mid-run checkpoint:60of120 completed with same immutable identity; N/A,N/B,P/A coverage saved, P/B underway. OneDrive remains stopped and system freeRAM approximately13GiB. This checkpoint is progress only; no tone-effect calculation or model selection was performed.
+---
+
+#### Completion update - 2026-11-04 17:12:22 東京 (標準時)
+
+- Completion time:
+  - 2026-11-04 17:12:22 東京 (標準時)
+- Status:
+  - interrupted
+- Output paths:
+  - outputs/lfm_local_calibration/EXP-0117/; outputs/coordination/lfm_local_calibration/neutral_first1/; neutral_first1_ram5/; neutral_next19/; saved_artifact_audit.json; configs/local_lfm_calibration/; docs/local_lfm_calibration_20261104.md
+- Runtime:
+  - Initial native one-prompt generation/hidden stage71.245s, monitored wall75.031s. Initial6GiB and later5GiB resume wrapper refusals occurred before new child/model construction.
+- Resource usage:
+  - Native RTX4060Ti BF16/noquant. First input332/output1507 tokens,53.101s generation28.38tokens/s, peak CUDA allocation3548526080bytes. First completed process released GPU; final GPU996MiB baseline/0percent. Fresh system freeRAM2.30GiB below5GiB start floor; OneDrive6.63GiB.
+- Errors:
+  - No native generation/hidden failure. First startup6GiB gate refused5.56GiB then operational5GiB gate accepted5.35GiB. After separate first-code scoring, next19 stage refused2.43GiB before child launch. OneDrive termination permission requested but no reply received, so no unrelated app stopped.
+- Summary results:
+  - Only1of120planned prompts and1of20unique tasks completed: HumanEval/152/N/A. Final answer code extracted, EOS termination, single2048FP32 finite post-norm input-end hidden vector persisted. All result/input/hidden seals and frozen software verified. Separate EXP0118 passed both base+extra for that same result. This is successful first-row integration, not completed20-task calibration or tone-effect evidence. Remaining119prompts not generated.
+- Deviations:
+  - Only engineering startupRAM floor changed underSETUP0038 before model call. Model/config/input/code identity unchanged. Single-result scoring was split intoEXP0118 to check actual end-to-end path before remaining generation. Full calibration stopped by resource gate, not by model outcome.
+- Next decision:
+  - Await user authorization to temporarily terminate OneDrive and restart it afterward, or external freeRAM>=5GiB. Then same immutableEXP0117 --resume --limit19 using a new watcher stage name, remaining100 if technical checks pass; register a fresh full-results scoringEXP after freezing outputs. Do not repeat completed first row or change model settings.
+
+#### Completion update - 2026-11-04 19:24:52 東京 (標準時)
+
+- Completion time:
+  - 2026-11-04 19:24:52 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/lfm_local_calibration/EXP-0117/; configs/local_lfm_calibration/scoring_frozen_parent.json; outputs/coordination/lfm_local_calibration/saved_artifact_audit.json; neutral20_snapshot/; remaining100/; generation_continuation_status.json
+- Runtime:
+  - Three native stages71.245s+1168.322s+5495.678s; generation-only sum6681.923s. Final completed2026-11-04T10:22:51Z, controller exit0 at10:22:56Z.
+- Resource usage:
+  - All120 responses on RTX4060Ti8GB BF16/noquant, system freeRAM around13GiB after authorizedOneDrive termination. PeakPyTorchCUDAallocated3651366400bytes. Model process exited; GPU973MiB desktop baseline/0percent after completion.
+- Errors:
+  - No native/hidden/persistence error during resumed stages.23max-token terminations are recorded model outcomes, not infrastructure failures;22final-region unavailable. One truncated response still yielded code candidate and is not automatically failed.
+- Summary results:
+  - Completed20tasks x3tones x2wordings=120unique responses,120finite2048FP32 hidden vectors, savedrow/input/hidden seals and frozen software verified.97EOS/23cap,98extracted/22unavailable,247353outputtokens. Initial1+19+100new responses; saved completed rows not regenerated. ResultsSHAa413afd4c49055b0781c0bba9dfcc30b42c981aec1cef7c2e551f789154f28e8. Scientific effect/causal regressions not run.
+- Deviations:
+  - Resource interruption and restart underSETUP0039 preserved; latest user instruction leavesOneDrive stopped. Generation budget/precision/prompt/parser unchanged. Full grading remains separateEXP0119.
+- Next decision:
+  - Grade frozen120results underEXP0119, audit full correspondence and technical completion. Main-study adoption must consider budget truncation and missing final-code outcomes.
+### SETUP-0038 - Refine native generation RAM preflight without changing model settings
+
+- Date:
+  - 2026-11-04 17:04:16 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Initial6GiB wrapper gate refused launch at5.56GiB before child/model construction. Use a generation-specific5GiB startup floor with unchanged BF16 model, GPU and runtime low-memory stop.
+- Hypothesis:
+  - Not specified.
+- Model:
+  - Same fixed LFM3-1.7B BF16/noquant. Model weights3.457GB=3.22GiB;5GiB leaves about1.8GiB beyond raw weights for CPU loading. No numeric, parser, input or generation setting changes.
+- Dataset version:
+  - Same frozen20 tasks120inputs; no tokenization or model call occurred in the refused wrapper.
+- Conditions:
+  - Only own child monitored; initial900s walltime and RAM<1GiB3sample stop retained; no unrelated application shutdown.
+- Parameters:
+  - watch_run.py unchanged SHA76a7024b1d34cd98a5a93292331675658141f323b10b4f2b7cfbdec6888fab49; use explicit --minimum-free-gib5. Resource bound is engineering, not effect-driven. OneDrive permission pending, so OneDrive remains running.
+- Command or script:
+  - Same EXP0117 registered CLI inside watch_run.py --minimum-free-gib5; new wrapper stage neutral_first1_ram5; no prior artifact overwritten.
+- Intended outputs:
+  - outputs/coordination/lfm_local_calibration/neutral_first1/status.json; neutral_first1_ram5/; canonical dated correction.
+
+#### Completion update - 2026-11-04 17:04:16 東京 (標準時)
+
+- Completion time:
+  - 2026-11-04 17:04:16 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - Not specified.
+- Runtime:
+  - Not specified.
+- Resource usage:
+  - Not specified.
+- Errors:
+  - None.
+- Summary results:
+  - Adjusted only operational startup gate before any model run;5.56GiB preflight refusal retained, model/input/config/code identity unchanged. Monitored native execution may proceed; no application terminated.
+- Deviations:
+  - None.
+- Next decision:
+  - Run registered first neutral prompt under memory and walltime monitor; preserve any genuine load/compatibility failure.
+---
+
+### EXP-0118 - Isolated first neutral LFM code-scoring integration check
+
+- Date:
+  - 2026-11-04 17:06:45 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Verify actual generated LFM code can be passed to existing pinned EvalPlus Docker evaluator after successful local hidden-state and generation check.
+- Hypothesis:
+  - Technical end-to-end integration only; first-task correctness does not select stimuli or justify effect claims.
+- Model:
+  - Saved result from EXP0117 HumanEval/152/N/A at fixed LFM revision40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd; no new inference.
+- Dataset version:
+  - Frozen first-line snapshot of configs/local_lfm_calibration/inputs.jsonl and EXP0117/results.jsonl in outputs/coordination/lfm_local_calibration/first1_scoring_snapshot; HumanEval+v0.1.10 plus baseline.
+- Conditions:
+  - Single neutral wordingA input, same final-answer code extraction; generation/hidden artifacts retained in EXP0117.
+- Parameters:
+  - Pinned ganler/evalplus Docker digest26b118098bef281fe8dfe999bf05f1d5b45374b4e6c00161ec0f30592aef4740; no network/read-only root/4g memory/2CPU/parallel1/tasks-per-batch1/timeout1800; base AND extra pass, infra unknown.
+- Command or script:
+  - python tools/lfm_local_calibration_v1/evaluate.py --inputs outputs/coordination/lfm_local_calibration/first1_scoring_snapshot/inputs.jsonl --generations outputs/coordination/lfm_local_calibration/first1_scoring_snapshot/results.jsonl --output-dir outputs/lfm_local_calibration/EXP-0118 --experiment-id EXP-0118 --image-evidence configs/local_lfm_calibration/image_evidence.json --container-memory 4g --tasks-per-batch 1 --timeout 1800 --run
+- Intended outputs:
+  - outputs/lfm_local_calibration/EXP-0118/; immutable input/result snapshot and task batch seals; evaluated rows/summary/errors.
+
+#### Completion update - 2026-11-04 17:07:54 東京 (標準時)
+
+- Completion time:
+  - 2026-11-04 17:07:54 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/lfm_local_calibration/EXP-0118/; outputs/coordination/lfm_local_calibration/first1_scoring_snapshot/; first1_scoring_stdout.txt
+- Runtime:
+  - Single neutral generated result evaluated in pinned isolated Docker; completion2026-11-04T08:07:18Z.
+- Resource usage:
+  - Docker4g/2CPU/parallel1, singleHumanEval task, networknone/read-only; generator GPU process had ended before scoring.
+- Errors:
+  - None.
+- Summary results:
+  - First LFM HumanEval/152 N/A result passed base AND extra tests,1observed/1pass/0undetermined. Gen1507tokens53.10s28.38tokens/s, input332, EOS, extracted final code,2048FP32 finite hidden vector. Technical end-to-end integration only, not general performance or tone evidence.
+- Deviations:
+  - None.
+- Next decision:
+  - Resume registered EXP0117 same immutable settings through N/A20tasks then remaining conditions; full scoring uses new frozen output and EXP.
+---
+
+### SETUP-0039 - Temporarily stop authorized OneDrive and resume local calibration
+
+- Date:
+  - 2026-11-04 17:30:47 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - User explicitly approved temporary OneDrive termination after observed RAM shortage; restart same application when generation/scoring ends, including failure or interruption.
+- Hypothesis:
+  - Not specified.
+- Model:
+  - Unchanged fixed LFM3-1.7B BF16/noquant EXP0117.
+- Dataset version:
+  - Unchanged20tasks120prompts, one completed row retained; no selection or stimuli changes.
+- Conditions:
+  - Only verified OneDrive executable is stopped. No file deletion, account unlink, sync setting change, or unrelated app termination. Full-folder synchronization temporarily pauses as explained and approved.
+- Parameters:
+  - Require freeRAM>=5GiB before generation; maintain1GiB runtime stop and stage walltime. Monitor completed-row progress and finally restart OneDrive.
+- Command or script:
+  - Record exact executable/PIDs, start restoration guard before termination, stop verified process, resume sameEXP0117 --limit19 thenremaining100, score under newEXP0119 after outputs frozen, restore OneDrive and verify process.
+- Intended outputs:
+  - outputs/coordination/lfm_local_calibration/onedrive_resource_control/; canonical run updates; local calibration outputs and final audit.
+
+#### User correction before termination — 2026-11-04 JST
+
+- The user subsequently said not to restart OneDrive. This explicitly supersedes the restoration portion of this SETUP plan. Stop only the verified OneDrive executable and leave it stopped after experiment completion/interruption; do not create a restart guard or relaunch it. Files/account/synchronization settings remain untouched.
+
+#### Completion update - 2026-11-04 17:33:02 東京 (標準時)
+
+- Completion time:
+  - 2026-11-04 17:33:02 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/coordination/lfm_local_calibration/onedrive_resource_control/stop_plan.json; stop_result.json; verification_after_stop.json; neutral_next19_retry1/
+- Runtime:
+  - OneDrive termination2026-11-04T08:31:38Z; fresh verification2026-11-04T08:32:14Z.
+- Resource usage:
+  - Verified only C:/Users/kense/AppData/Local/Microsoft/OneDrive/OneDrive.exe PIDs31004/60912. OneDrive absent on fresh query; system freeRAM13.2GiB during resumed model run.
+- Errors:
+  - Immediate post-Stop-Process query still listed terminating processes and raisedOneDrive still running; fresh subsequent query confirmed0. No extra application stopped.
+- Summary results:
+  - User-authorized OneDrive termination completed; subsequent user explicitly instructed NOT to restart it. No restart guard created and no relaunch planned. EXP0117 resumed with same immutable hashes, saved first row retained.
+- Deviations:
+  - Original restoration plan superseded before termination by latest explicit user request to leave OneDrive stopped.
+- Next decision:
+  - Complete registered twenty-task calibration and scoring; leave OneDrive stopped unless user later requests otherwise.
+---
+
+### EXP-0119 - Full local LFM twenty-task calibration code scoring and integrity audit
+
+- Date:
+  - 2026-11-04 17:33:02 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Score frozen completed outputs of EXP0117 for all20prespecified tasks and6conditions; verify one-to-one hidden and outcome records, report technical adequacy without tone-effect regression.
+- Hypothesis:
+  - Technical pipeline adequacy; generation quality and benchmark pass counts are descriptive calibration, not main-study effect evidence.
+- Model:
+  - Saved EXP0117 fixed LFM3-1.7B revision40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd BF16/noquant thinkingenabled greedyseed0 output4096/context8192.
+- Dataset version:
+  - HumanEval+v0.1.10 ten and MBPP+v0.2.0 ten,3tonesx2wordings=120 outputs. inputsSHA65c9390817c399aa99f046a03c57f3eeed1e6be778c0ed8e3c8ed01b86684aaf. Exact result hash frozen before scoring.
+- Conditions:
+  - P/N/R x A/B, fixedparser, base AND extra test pass; fail format/syntax/test separate, infra unknown; alltask-condition matching and hidden vectors audited.
+- Parameters:
+  - Pinned ganler/evalplus digest26b118098bef281fe8dfe999bf05f1d5b45374b4e6c00161ec0f30592aef4740,4g/2CPU/parallel1/tasks-per-batch5/timeout1800, no network/read-only root. Eval adapter9ce7a867a6f864e7d0fa028a2fe283ca5520a3d80c07a3883f7ac82594147dfb. No parameter/wording tuning from performance.
+- Command or script:
+  - python tools/lfm_local_calibration_v1/evaluate.py --inputs configs/local_lfm_calibration/inputs.jsonl --generations outputs/lfm_local_calibration/EXP-0117/results.jsonl --output-dir outputs/lfm_local_calibration/EXP-0119 --experiment-id EXP-0119 --image-evidence configs/local_lfm_calibration/image_evidence.json --container-memory4g --tasks-per-batch5 --timeout1800 --run. Launch only after generation exits and immutable result hash is appended; saved-artifact audit and technical summary covered.
+- Intended outputs:
+  - outputs/lfm_local_calibration/EXP-0119/; final120-row audits; docs/local_lfm_calibration_20261104.md; canonical completion updates.
+
+#### Offline audit preparation — 2026-11-04 JST, before final evaluation
+
+- final_audit.py SHA2565d8147f4dd42f668f5f865b13b23a3cdd5476aae17077d393474ee7cd12548d9. Eight artificial120-row fixture checks passed. New audit source does not modify generation.py, evaluate.py, the fixed manifests or experimental outputs.
+- Final audit covers all120 input/result/hidden/token seals,20x6 coverage, template/native/software hashes, actual evaluator batch raw results/seals/CSV/group summaries and descriptive resource/generation diagnostics. Independent rerender/tokenization and model reexecution are not performed; these verification limits must remain explicit.
+- Root will supply fresh resource evidence after generation and scoring exit. Latest user instruction is to leave OneDrive stopped, so final check expects no OneDrive process and must not restart it.
+- Scoring host runtime snapshot configs/local_lfm_calibration/scoring_runtime.json SHA256af777e1cd0297bbe6ea4306c62901701870dff06693e06adf233731dac5ed00e records Python3.12.7/MSC1941 x64, Windows11build26200, GPU driver610.88 and pinned Docker image. Host ast.parse is a syntax precheck; actual generated-code execution is in the image's Python3.11 environment. Use that same host interpreter for this scoring run.
+
+#### Frozen scoring launch — 2026-11-04 JST, before Docker evaluation
+
+- EXP-0117 exited successfully after120rows/20tasks. Results SHA256a413afd4c49055b0781c0bba9dfcc30b42c981aec1cef7c2e551f789154f28e8; generation manifest SHA2566a8822e3e84dd3265e696aa84c52e893c491c0c71d7f37dcef29c2af9715a9d3. Parent identity recorded in configs/local_lfm_calibration/scoring_frozen_parent.json. Config/input/source identities remain the previously registered values.
+- Before grading,97EOS/23cap and98extracted/22unavailable are saved technical diagnostics. Truncation alone is not an automatic failure if extracted code passes tests. All120hidden files/seals verified; model process has ended and GPU baseline973MiB/0percent.
+- Exact scoring CLI: C:/Users/kense/AppData/Local/Programs/Python/Python312/python.exe -X utf8 tools/lfm_local_calibration_v1/evaluate.py --inputs configs/local_lfm_calibration/inputs.jsonl --generations outputs/lfm_local_calibration/EXP-0117/results.jsonl --output-dir outputs/lfm_local_calibration/EXP-0119 --experiment-id EXP-0119 --image-evidence configs/local_lfm_calibration/image_evidence.json --container-memory 4g --tasks-per-batch 5 --timeout 1800 --run.
+- This exact CLI supersedes the compact flag spelling in the initial command-text description. Outputs/logs go to newEXP0119 and full_scoring_stdout.txt; no generation artifact is modified and OneDrive is not restarted.
+- Initial first-row independent audit completed39checks with no mismatch, recorded at outputs/harness_review/LFM_LOCAL_CALIBRATION_V1/first1_review.md. Methods draft at docs/local_lfm_calibration_methods_20261104.md separates implemented capability, first-row evidence and full120still in progress.
+
+#### Completion update - 2026-11-04 19:40:44 東京 (標準時)
+
+- Completion time:
+  - 2026-11-04 19:40:44 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/lfm_local_calibration/EXP-0119/; outputs/coordination/lfm_local_calibration/final120_audit/audit.json; final120_audit/summary.md; final_resource_evidence.json; representation_sanity.json; outputs/harness_review/LFM_LOCAL_CALIBRATION_V1/final_data_review.md; docs/local_lfm_calibration_result_20261104.md; docs/local_lfm_calibration_methods_20261104.md
+- Runtime:
+  - 22Docker batches; first attempt2026-11-04T10:25:14.805324Z, final scoring2026-11-04T10:33:10.689683Z, about476s. Full saved-artifact audit afterward,1151checks0mismatch.
+- Resource usage:
+  - PinnedDocker4g2CPUparallel1networknone/read-only.97syntax-valid code candidates actually executed; all120answers adjudicated by fixed contract. Fresh final evidence: generator0,owned runningcontainers0,OneDrive0,GPU997MiB desktopbaseline0percent. No restart ofOneDrive.
+- Errors:
+  - No evaluator infrastructure error; no unclassified outcome.23generation-cap outputs were evaluated by normal extraction/syntax rules, not auto-failed solely for cap.
+- Summary results:
+  - 20tasks x6conditions=120answers,81baseANDextra passes;39failures=22final-code extraction failures+1syntax error+16execution test failures;0undetermined.97EOS23cap98extracted. All23cap answers ultimately failed (22missing thinking-close/finalregion,1partial-code syntax), an observed outcome. All120hidden vectors2048FP32 finite/nonzero;120distinct file hashes; frozen sources unchanged. Full audit1151pass and separate reviewer confirmed coverage,seals,actual vectors andcounts without new modelcalls or regrading. Total247353generatedtokens/6681.923s=37.02tokens/s weighted; peakCUDAallocated3.40GiB/reserved4.09GiB. No tone-effect regression/tests or causal interpretation performed.
+- Deviations:
+  - Initial planned compactCLI spelling corrected before evaluation with exact spaced arguments and frozen resultSHA.20calibration tasks used only; main522not generated. Strict format compliance and human tone ratings remain unmeasured/unperformed as disclosed.
+- Next decision:
+  - The local generation-hidden-scoring path is verified. Before main-study adoption, human should decide output budget/decoding calibration given23of120cap terminations and confirm stimuli; preserve this frozen version rather than overwrite outcomes. OneDrive remains stopped per latest explicit user instruction.
+---
+
+### DEC-0048 - Increase only local calibration generation budget to 6144
+
+- Date:
+  - 2026-11-04 20:35:56 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - User requested a larger generation budget on the same20 tasks to check fewer capped responses; preserve completed4096 experiment as reference.
+- Hypothesis:
+  - A larger cap may reduce incomplete thinking/final code; no guarantee of correctness improvement and no tone-effect inference.
+- Model:
+  - Same pinned LFM3-1.7B revision40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd BF16/noquant thinking-enabled.
+- Dataset version:
+  - Identical fixed inputs SHA65c9390817c399aa99f046a03c57f3eeed1e6be778c0ed8e3c8ed01b86684aaf,20tasks x6contexts=120responses,HE+v0.1.10/MBPP+v0.2.0.
+- Conditions:
+  - Change max_new_tokens4096 to6144 only; all120 regenerated, not selected by previous failure; oldrun unchanged. Identical semantic inputs/chat template/parser/hidden position, greedy seed0.
+- Parameters:
+  - Context8192 unchanged; existing input metadata130-341tokens, atmost341+6144=6485. StartupfreeRAM5GiB/runtime stop1GiB3samples; nativeWindows existing environment; leaveOneDrive stopped per user.
+- Command or script:
+  - Create isolated tools/lfm_local_budget_v2 and configs/local_lfm_budget_v2; offline fixtures and review; register new generation and comparison/scoring EXP before execution.
+- Intended outputs:
+  - docs/research_log.md; separate budget v2 configuration,outputs,comparison report.
+
+#### Completion update - 2026-11-04 20:35:56 東京 (標準時)
+
+- Completion time:
+  - 2026-11-04 20:35:56 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - Not specified.
+- Runtime:
+  - Not specified.
+- Resource usage:
+  - Not specified.
+- Errors:
+  - None
+- Summary results:
+  - User-authorized scope fixed:6144tokens,context8192,all120 identical prompts. This is calibration of completion under budget, not main522 or causal tone inference.
+- Deviations:
+  - None.
+- Next decision:
+  - Freeze software/config underSETUP0040 then preregister generation/scoring/comparison.
+---
+
+### SETUP-0040 - Prepare isolated 6144-token calibration runner and paired audit
+
+- Date:
+  - 2026-11-04 20:35:57 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Fork old strict generation budget guard only into separate namespace, reuse fixed code evaluator, add paired-budget artifact verification without changing old experimental files.
+- Hypothesis:
+  - Not specified.
+- Model:
+  - Same exact model/tokenizer/native sources,37locked packages,existing dedicated Windows venv and offlinecache.
+- Dataset version:
+  - Same frozen inputs120prompts20tasks; no task selection or tokenization/inference during setup.
+- Conditions:
+  - Root owns configuration/shared docs/logIDs; local_lfm_harness owns newgeneration/tests/docs; local_lfm_evaluator owns newcompare/tests/docs; no worker inference or canonical-log edits.
+- Parameters:
+  - Budget6144/context8192; old4096source immutable; independent diff/hash review, artificial tests, no dependency change.
+- Command or script:
+  - Offline source copy with bounded change; tests; fresh RAM/GPU/OneDrive preflight; freeze SHA before EXP launch.
+- Intended outputs:
+  - tools/lfm_local_budget_v2/; configs/local_lfm_budget_v2/; outputs/coordination/lfm_local_budget_v2/setup_status.json
+
+#### Completion update - 2026-11-04 20:38:47 東京 (標準時)
+
+- Completion time:
+  - 2026-11-04 20:38:47 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - tools/lfm_local_budget_v2/;configs/local_lfm_budget_v2/config.json;comparison_identity.json;software_manifest.json
+- Runtime:
+  - Offline source preparation and native CUDA environment query only; no new model loading/inference yet.
+- Resource usage:
+  - Existing torch2.11.0+cu128 native environment/BF16supported; CUDAfree6.909GiB of7.996GiB; latest systemRAM9.55GiB;OneDrive0.
+- Errors:
+  - None. Initial nvidia-smi reported6.3GBused by desktop apps; later direct CUDA mem_get_info confirms6.909GiBfree. No unrelated process stopped.
+- Summary results:
+  - 23artificial generation tests passed; root textualdiff and evaluator independent AST review confirmed only operative change4096to6144. ConfigSHA5ed79a84b3caa4c24a21cba5689dc36f0c6bb973130cfef47fe96c1ed9a234cf;inputsSHA65c9390817c399aa99f046a03c57f3eeed1e6be778c0ed8e3c8ed01b86684aaf;runnerSHAd5789e325a89fac23ddb50983d157ffe5d2f18486ff0c7dd812a42cd9df0ba63.
+- Deviations:
+  - None; comparison audit is independent from launch source and will be frozen before its registered execution.
+- Next decision:
+  - Run new preregistered EXP0120, preserve old120rows, score and paired-audit under EXP0121.
+---
+
+### EXP-0120 - LFM same twenty-task calibration with generation budget6144
+
+- Date:
+  - 2026-11-04 20:38:47 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - At user request, repeat all fixed20tasks x6contexts with increased budget to assess cap reduction versus EXP0117; preserve old result unchanged.
+- Hypothesis:
+  - More output tokens may permit thinking closure/finalcode in capped responses. Technical calibration only, no hypothesis about tone effects or model ranking.
+- Model:
+  - LiquidAI/LFM3-1.7B andtokenizer revision40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd; exact previous Windows venv/37lockedversions; BF16/noquant nativeCUDA; acceptedRoPEv2 adapter; officialtemplate; thinkingenabled.
+- Dataset version:
+  - Same HumanEval+v0.1.10 ten/MBPP+v0.2.0 ten; frozen120prompts20tasks; same3tonesP/N/R x2wordingsA/B;no selectionbasedonpreviousfailure; inputsSHA65c9390817c399aa99f046a03c57f3eeed1e6be778c0ed8e3c8ed01b86684aaf.
+- Conditions:
+  - Only max_new_tokens4096to6144; context8192fixed, greedyseed0,EOS124900, parserunchanged/finalthinkboundary, noinputtruncation. New cache each prompt. Hidden final normalized inputend2048float32 before thinking, sameposition. Strictformatcompliance unmeasured withreason asold.
+- Parameters:
+  - configSHA5ed79a84b3caa4c24a21cba5689dc36f0c6bb973130cfef47fe96c1ed9a234cf;generationSHAd5789e325a89fac23ddb50983d157ffe5d2f18486ff0c7dd812a42cd9df0ba63;monitor startupRAM5GiB/runtimebelow1GiB3samples/14400secwalllimit;offlinecache;OneDriveleftstopped;noimplicitretrywithalteredsettings.
+- Command or script:
+  - C:/Users/kense/AppData/Local/Temp/lfm-local-calibration-v1/Scripts/python.exe -X utf8 tools/lfm_local_calibration_v1/watch_run.py --stage budget6144_full120 --timeout-seconds 14400 --minimum-free-gib 5 -- C:/Users/kense/AppData/Local/Temp/lfm-local-calibration-v1/Scripts/python.exe -X utf8 tools/lfm_local_budget_v2/generation.py --config configs/local_lfm_budget_v2/config.json --inputs configs/local_lfm_calibration/inputs.jsonl --output-dir outputs/lfm_local_budget_v2/EXP-0120 --experiment-id EXP-0120 --research-log docs/research_log.md --run
+- Intended outputs:
+  - outputs/lfm_local_budget_v2/EXP-0120/; outputs/coordination/lfm_local_calibration/budget6144_full120/; outputs/coordination/lfm_local_budget_v2/status.json
+
+#### Frozen launch identity — 2026-11-04 JST, before inference
+
+- calibration_config_sha256: 5ed79a84b3caa4c24a21cba5689dc36f0c6bb973130cfef47fe96c1ed9a234cf
+- calibration_inputs_sha256: 65c9390817c399aa99f046a03c57f3eeed1e6be778c0ed8e3c8ed01b86684aaf
+- generation.py: tools/lfm_local_budget_v2/generation.py, SHA256 d5789e325a89fac23ddb50983d157ffe5d2f18486ff0c7dd812a42cd9df0ba63
+- Old EXP-0117 results SHA256 a413afd4c49055b0781c0bba9dfcc30b42c981aec1cef7c2e551f789154f28e8 remains the prespecified reference; new output directory is independent. Identical stimuli/tokenizer/context cap/decoding/parser/hidden measurement and numerical precision. Only output ceiling differs.
+- All120 prompts are rerun rather than choosing old capped cases. Completion transitions and tests are descriptive paired calibration, covered by separate EXP-0121; no new main-study tone claims or heldout522tasks.
+---
+
+#### Completion update - 2026-11-04 22:47:23 東京 (標準時)
+
+- Completion time:
+  - 2026-11-04 22:47:23 東京 (標準時)
+- Status:
+  - interrupted
+- Output paths:
+  - outputs/lfm_local_budget_v2/EXP-0120/;outputs/coordination/lfm_local_calibration/budget6144_full120/;outputs/coordination/lfm_local_budget_v2/stop_evidence.json;local_deadline_guard/;local_hard_deadline_guard_v2/
+- Runtime:
+  - Supervisor7503.515seconds; completed-rowsoftstop2026-11-04T13:44:23.690467Z; nativeabsenceconfirmed13:45:50.419934Z.
+- Resource usage:
+  - 69completedrows/20prespecifiedtasks; ownmodel44964/launcher39632/hardguard38156ended. GPU855MiBdesktop9percent, freeRAM14.09GiB,OneDrivemain0. NoDockergradingstarted. UserPCpermissionexpiry13:50:56Znotextended.
+- Errors:
+  - Expectedresource-windowinterruption,notamodelerror. Wrapperreturncode15/statusfailedreflectsownedprocess termination; generationstatusandrun.lockmayremainstaleandarepreserved. Unfinished70thpromptmayhavepartialartifacts.
+- Summary results:
+  - Same20task120prompt grid at6144budget stoppedafter69durablejournalrows onuserdeadline. ResultsSHAe2e650edec13d3e3077f0e96eb0a64ce4545142128e30b846b5147293e7637e2;manifestSHA7b7f8979c40d0d117bc23afa8ce31af4c6f81e9966a0cee58479da301b2b6dc7. Full120/calibration/grade notcomplete; matchedpartialauditseparatelyregisteredEXP0124. No newgenerationafterstop.
+- Deviations:
+  - Userintroducedexplicitlocalcomputetimewindowduringrun(DEC0049); fixedclockstopoverrode120completion. SETUP0041changedCPUaffinityafter7rows; model/input/numericalsettings unchanged. No completedrowdiscarded or regenerated.
+- Next decision:
+  - Keepnative69/unfinishedartifacts; finishregisteredpartialread-onlyaudit. ContinueColabnomountprobe underEXP0123 aftertransfer/livechecks; no localmodelresume orDockerwithoutnewPCpermission.
+### EXP-0121 - Score and audit paired4096-versus6144 local LFM calibration
+
+- Date:
+  - 2026-11-04 20:38:48 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Score completed EXP0120 and compare same120 matched prompts with oldEXP0117/0119 for truncation,EOS,codeextraction,baseANDextra pass,token/time/resource changes; artifactintegrity audit.
+- Hypothesis:
+  - Descriptive budget calibration: more room may reduce truncation and final-code missingness, independently of correctness. No significance test, no tone-effect or architecture inference.
+- Model:
+  - Persisted outputs of identical fixedLFM3-1.7B revision40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd BF16/noquant/context8192;4096old vs6144new only.
+- Dataset version:
+  - Identical120prompt IDs from20frozen tasks6contexts. Both configs, frozeninputsha and generation result hashes required before analysis. Old81baseANDextra pass/39fail/0unknown and23cap are reference diagnostics, not task filtering criteria.
+- Conditions:
+  - Use unchanged v1/evaluate.py/scoring contract. Code absent/syntax/test failures separate; infrastructureunknown, capnotautomaticfail. Compare all120 rowseals, prepared input tokens/renderedtext, savedoutputtokens, finite2048float32 hidden files, identity, strictformatnull. Full one-to-one before summary; store cap transitions and observed prefix differences.
+- Parameters:
+  - Same pinned ganler/evalplus digest26b118098bef281fe8dfe999bf05f1d5b45374b4e6c00161ec0f30592aef4740,4g2CPUparallel1,tasksperbatch5,timeout1800,networknone/read-only;existinghostPython3.12.7. No generated-code execution on host;no new modelcalls during audit.
+- Command or script:
+  - After generation exits, freeze resultSHA; existing tools/lfm_local_calibration_v1/evaluate.py --inputs configs/local_lfm_calibration/inputs.jsonl --generations outputs/lfm_local_budget_v2/EXP-0120/results.jsonl --output-dir outputs/lfm_local_budget_v2/EXP-0121 --experiment-id EXP-0121 --image-evidence configs/local_lfm_calibration/image_evidence.json --container-memory 4g --tasks-per-batch 5 --timeout 1800 --run; tools/lfm_local_budget_v2/compare_budget.py after source fixturecheck/hash and exactCLI append.
+- Intended outputs:
+  - outputs/lfm_local_budget_v2/EXP-0121/;outputs/coordination/lfm_local_budget_v2/comparison/;docs/local_lfm_budget_comparison_20261104.md
+
+#### Early integrity check — 2026-11-04 JST, while generation continues
+
+- EXP-0121 includes read-only early artifact verification. Independent first-row review found HumanEval/152/N/A prepared input332tokens/template identical, actual adapter identity identical except max_new_tokens4096→6144, same EOS1507 outputtokens/code/finaltext, and identical2048FP32finite hidden vector/file hash. Input/result/hidden/token/prepared seals verified. No extra model calls or code execution.
+- Evidence: outputs/harness_review/LFM_LOCAL_BUDGET_V2/first_row_review.md. This check establishes the first saved row's consistency, not full120 success or the final budget effect.
+
+#### Comparison software identity — 2026-11-04 JST, before paired data analysis
+
+- compare_budget.py: tools/lfm_local_budget_v2/compare_budget.py, SHA256 6a81b81ff8de4f0cc4edf7909a171259b2b1f8848301ec8f086ce102a95a66c2. Artificial fixture cases passed; independent source review requested before final use. No completed new-data summary exists yet.
+- comparison_old_generation_id: EXP-0117
+- comparison_new_generation_id: EXP-0120
+- comparison_old_config_sha256: c4f3ce48b27cdb3c8acb9437b346ceab6a497260278fba538aa6e99d499d146c
+- comparison_new_config_sha256: 5ed79a84b3caa4c24a21cba5689dc36f0c6bb973130cfef47fe96c1ed9a234cf
+- Intended exact analysis CLI after120newrows and newgrading complete: python -X utf8 tools/lfm_local_budget_v2/compare_budget.py --old-dir outputs/lfm_local_calibration/EXP-0117 --new-dir outputs/lfm_local_budget_v2/EXP-0120 --old-config configs/local_lfm_calibration/config.json --new-config configs/local_lfm_budget_v2/config.json --inputs configs/local_lfm_calibration/inputs.jsonl --old-score outputs/lfm_local_calibration/EXP-0119 --new-score outputs/lfm_local_budget_v2/EXP-0121 --experiment-id EXP-0121 --output-dir outputs/coordination/lfm_local_budget_v2/comparison --run.
+- Both token-prefix agreement and hidden-file equality are diagnostics: discrepancies are reported without removing prompt pairs. Observed operational speed is not a causal budget effect because desktop load and run ordering differ. Tone-specific group summaries remain descriptive calibration.
+
+#### Independent comparison review accepted — 2026-11-04 JST
+
+- The root independently ran the12artificial comparison tests (171.313s); the generation/harness reviewer separately ran the same12tests (177.661s). All passed. These are repeated software tests, not additional scientific observations.
+- Review: outputs/harness_review/LFM_LOCAL_BUDGET_V2/comparison_source_review.md. No required correction found for this paired calibration question. Frozen comparison source/tests/README hashes: configs/local_lfm_budget_v2/comparison_software_manifest.json. Source remains SHA2566a81b81ff8de4f0cc4edf7909a171259b2b1f8848301ec8f086ce102a95a66c2.
+- Confirmed scope: exact120pairing and20x6grid, config budget-only change, actual model/runtime and saved-input identity, finite hidden and row/token/prepared seals, source/subset/batch raw tests and CSV summaries, cap/EOS/extraction transitions, separate unknown score state. Generated-prefix or hidden-file differences remain diagnostics and do not select rows.
+---
+
+#### Completion update - 2026-11-04 22:47:23 東京 (標準時)
+
+- Completion time:
+  - 2026-11-04 22:47:23 東京 (標準時)
+- Status:
+  - interrupted
+- Output paths:
+  - outputs/harness_review/LFM_LOCAL_BUDGET_V2/first_row_review.md;comparison_source_review.md;interim_snapshot_review/;configs/local_lfm_budget_v2/comparison_software_manifest.json
+- Runtime:
+  - Full120scoring/comparisonwasnotlaunched; softwarefixtures,firstrowand40rowartifactchecks andoperationaltimingbookkeepingcompletedwhilegenerationran.
+- Resource usage:
+  - Saved-artifactread-onlychecks; noDockercontainer/codeexecution forEXP0121. OldEXP0119scoresunchanged.
+- Errors:
+  - Fullpaired120prerequisitenotmetbecausePCpermissionwindowended;notanevaluatorinfrastructurefailure.
+- Summary results:
+  - Full120scoreandcomparisonremainunexecuted. All40snapshotrowsauditedat12:52:48Zhadmatchingseals/input/template/finite2048FP32 andno prefix/oldEOS/hiddenreprodiagnosticmismatch. Snapshotdoesnotcoverlater29rows;partialterminalauditisnewEXP0124.
+- Deviations:
+  - Do not reinterpret incomplete69 as120orcarryforwardoldscoresto6144. Do not claimfunctionalcorrectnessofnewcodewithoutnewisolationgrading.
+- Next decision:
+  - EXP0124matched69completiondiagnostics; fullscorewaitsfora completefrozenrundatasetandpermittedverifiedevaluator.
+### SETUP-0041 - Bind only running budget-calibration process to verified performance CPU cores
+
+- Date:
+  - 2026-11-04 21:08:55 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Observed6-10tokens/s on several saved responses versus previous37weighted; investigate operational slowdown without altering numerical model/inputs/decoding or global system settings.
+- Hypothesis:
+  - Operational only: restricting own CPU-bound decode process to verified performance cores may reduce background scheduler slowdown. Speedup is not guaranteed or a scientific budget effect.
+- Model:
+  - EXP0120 fixedGPU/BF16 model/source/settings unchanged; no independent modelcalls.
+- Dataset version:
+  - All120same prompts remain; no output based filtering; currently6completed andHumanEval110NA active, retainall.
+- Conditions:
+  - Fresh Win32CPUSet query showsi5-13400F logical0-11efficiencyclass1 and12-15class0. Own nativegeneratorPID44964 must matchv2script/EXP0120 andwatcherdescendant. Change affinity only from0-15 to0-11, normalpriority32 andsystem-managedQoS untouched. No other process stop/affinity/priority/globalpowerplan change.
+- Parameters:
+  - Process-scoped, reversible and endswithprocess. Existing memory/wallguard remain. RecordbeforeafterPIDbirth/currentrow/time/affinity; timingisoperationalmixedandnotcausalbudgeteffect; pairedtokenprefix diagnosticwillreportanynumericaldivergence withoutrowdeletion.
+- Command or script:
+  - Native dedicatedPython psutil Process44964 identity/ancestry verification, cpu_affinity(list(range(12))), freshsnapshot saved under outputs/coordination/lfm_local_budget_v2/cpu_affinity_adjustment.json.
+- Intended outputs:
+  - outputs/coordination/lfm_local_budget_v2/cpu_affinity_adjustment.json;canonical dateddeviation forEXP0120/0121
+
+#### Completion update - 2026-11-04 21:09:33 東京 (標準時)
+
+- Completion time:
+  - 2026-11-04 21:09:33 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/coordination/lfm_local_budget_v2/cpu_affinity_adjustment.json;tools/lfm_local_budget_v2/tune_owned_process.py
+- Runtime:
+  - 2026-11-04T12:09:03.085413Z process-scoped mutation under1s.
+- Resource usage:
+  - Verified own nativegeneratorPID44964 under registered parent39632; beforeCPU0-15,after0-11; normalpriority32 unchanged, system-managedQoS/globalpowerplan/otherapplications unchanged.
+- Errors:
+  - None; fresh affinityverificationpassed.
+- Summary results:
+  - Restricted only current generator to verified highperformance class1 CPUcores. Atactualchange7promptscompleted andHumanEval117NA active. Speed benefit unverified; no numericalmodel/input/decoding/package/source changes or extra inference.
+- Deviations:
+  - SETUP plan initiallyobserved6saved; oneadditionalrowcompletedbeforemutation. Allsavedresultsretained. EXP0120runtimeoperationalaffinity differs after thispoint; timing comparisons must disclose mixed scheduling.
+- Next decision:
+  - Continue registered120responses, auditalloutputprefixes and pairedidentity; treattimeasoperationaldescriptiveonly.
+
+#### Dated operational deviation for EXP-0120/0121 — 2026-11-04 JST
+
+SETUP-0041 changes the CPU affinity of the running own generator at7completed rows, during HumanEval/117/N/A. The model remains on the same CUDA device/BF16 with identical input, template, numerical and decoding contracts. All120rows remain included. Numerical token-prefix reproducibility is checked after completion. Recorded timing spans mixed CPU scheduling, so no causal speed claim is made. Details and before/after evidence are in SETUP-0041 and its JSON. This is not a modification of prior4096data or a new generation-budget decision.
+
+#### Runtime planning question — 2026-11-04 JST
+
+The user asked whether Colab would finish faster. EXP-0121's descriptive timing bookkeeping is additionally used for an operational estimate from saved EXP-0113 L4 compatibility captures and the incomplete current native run. These are different tasks/environments/output ceilings and are not a controlled GPU benchmark or a scientific result about budget/model performance. No new inference or GPU allocation is started for this question; EXP-0120 continues locally while records are read. The main120pair analysis and budget remain unchanged.
+---
+
+### DEC-0049 - Default to Colab and time-bound explicitly permitted local compute
+
+- Date:
+  - 2026-11-04 21:22:51 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - User directs Colab as default for heavy research compute; use localPC only with explicit permission and allowparallelColab/localduringthatwindow. User permits about90moreminutes now and needs CPUfreeafterward.
+- Hypothesis:
+  - Operational authorization, not scientific outcome hypothesis.
+- Model:
+  - Current localEXP0120 maycontinuewithinwindow; Colab uses separate frozen experiment/environment, no silentcross-host pooling.
+- Dataset version:
+  - Local20tasks120prompts retained. Colab parallel readiness/speedprobe ofsamefixed model/publictasks may be prepared separately, onlynewEXPbeforeruninference.
+- Conditions:
+  - Authorization reference2026-11-04T12:20:56Z; localheavycompute permission expires13:50:56Z(JST22:50:56). Plan softstop13:43:00Z andmandatorygeneratorstop13:48:00Z toreleaseCPU/GPUbeforeuserneedsPC. OneDrive remainsnotrestarted.
+- Parameters:
+  - Afterexpiry no localmodelinference/activation/CPUheavygrade without renewedexplicitpermission. Filebookkeeping/UIcontrol maycontinue. NewlocalDockergrade must notstartunlessfullgencompletedandatleast20minutesremain, andmustendbywindow. Colabpreparationcanparallel; no newpurchases.
+- Command or script:
+  - PersistAGENTS/currentplan/taskboard; installregistered-process-only deadlineguard; build/reviewColabprobe separately; recordGPU/actualspeed before choosingremainingcloudwork.
+- Intended outputs:
+  - AGENTS.md;docs/active_research_plan.md;docs/research_task_board.md;localdeadlineguard status;newColabreadinessartifacts
+
+#### Completion update - 2026-11-04 21:22:51 東京 (標準時)
+
+- Completion time:
+  - 2026-11-04 21:22:51 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - Not specified.
+- Runtime:
+  - Not specified.
+- Resource usage:
+  - Not specified.
+- Errors:
+  - None
+- Summary results:
+  - Accepteduserresourcepolicy:Colabdefault;localheavycomputeonlyexplicitlyauthorizedwindow. Currentallowedwindowends22:50:56JST,hardstopplanned22:48. ParallelColabpermittedbutseparateexperimentalidentityrequired.
+- Deviations:
+  - None.
+- Next decision:
+  - InstallindependentdeadlineguardunderSETUP0042beforepreparingparallelColabprobe.
+---
+
+### SETUP-0042 - Enforce local PC permission deadline independently of coordinating turn
+
+- Date:
+  - 2026-11-04 21:22:51 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Ensure only registered localgenerator endsbeforeuserneedsCPU, even if chat/browser work is still running.
+- Hypothesis:
+  - Not specified.
+- Model:
+  - No modelsettingschanges; currentEXP0120nativeprocess44964born1793792360.6183221 underparent39632only.
+- Dataset version:
+  - Preserveallcompletedrows/tokencaptures/hiddenmetadata; currentunfinished generationmaystop, neverdeleteorrerecordcompletedrows.
+- Conditions:
+  - UTCsoft13:43:00,hard13:48:00on2026-11-04; userpermissionends13:50:56. VerifyPIDbirth/script/EXP/ancestrybeforetermination. Aftersoft,stopimmediatelyafteranadditionalrowcompletes; harddeadlineoverridesunfinishedrow. Stoponlyownverifiedprocess tree, nootherapp/globalpowerchange.
+- Parameters:
+  - Poll2seconds,singleownstatusfile/events; terminateownmodelandwait10secondsbeforekillifnecessary. No canonical-logwritesbybackgroundguard; rootimportsstatusafterstop. Do not delete stale lock ororphanpartialartifacts. NewheavyCPU/Dockerstagehasseparategate>=20minremainingandmustnotcrossdeadline.
+- Command or script:
+  - DedicatedPython tools/lfm_local_budget_v2/deadline_guard.py --pid44964 --expected-created-at1793792360.6183221 --expected-parent39632 --soft-stop-at2026-11-04T13:43:00+00:00 --hard-stop-at2026-11-04T13:48:00+00:00
+- Intended outputs:
+  - outputs/coordination/lfm_local_budget_v2/local_deadline_guard/;canonical interruption/recoveryupdate after guardexits
+
+#### Completion update - 2026-11-04 21:25:08 東京 (標準時)
+
+- Completion time:
+  - 2026-11-04 21:25:08 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - tools/lfm_local_budget_v2/deadline_guard.py;outputs/coordination/lfm_local_budget_v2/local_deadline_guard/status.json;events.jsonl;AGENTS.md
+- Runtime:
+  - Identity-only dryrun verified before independent guard launch. Guardmonitoringstarted before deadline; actualstopeventpending.
+- Resource usage:
+  - OnlynativeEXP0120generatorPID44964/birth1793792360.6183221/parent39632 verified;2secondpoll; no heavyextra modelcompute.
+- Errors:
+  - None atinstallation; runtimeguardmustbe checkedagain atcutoff.
+- Summary results:
+  - Independent guard installedandmonitoring. Softwindow13:43Z,hard13:48Z,permissionexpiry13:50:56Z. Completed outputs preserved; unfinishedprompt mayinterrupt. Source/userpolicy persisted inAGENTS; canonical-logstopcompletion remains root-owned.
+- Deviations:
+  - None;setupcomplete meansinstallationonly,notthatthefuturestophasalreadyoccurred.
+- Next decision:
+  - Prepare/reviewnewColabprobe inparallel;honorcutoffevenifColabnotready;importguardeventandrecordEXP0120interruptionwhenstopped.
+---
+
+#### Completion update - 2026-11-04 22:47:23 東京 (標準時)
+
+- Completion time:
+  - 2026-11-04 22:47:23 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/coordination/lfm_local_budget_v2/local_deadline_guard/status.json;events.jsonl;stop_evidence.json
+- Runtime:
+  - Actualsoftstop13:44:23.690467Z,beforehard13:48Zandpermissionexpiry13:50:56Z.
+- Resource usage:
+  - Verifiedownmodelonly,descendantlistempty;69journalrowskept;nativeprocessabsenceconfirmed.
+- Errors:
+  - None inactualsoftstoppath. KnownI/OdependencywascoveredindependentlybySETUP0044.
+- Summary results:
+  - UserPCwindowenforced; savedcompletionboundarytriggeredcontrolledterminationandGPUrelease. Originalgenerationlock/unfinishedartifactspreservedforlaterauthorizedrecovery.
+- Deviations:
+  - None.
+- Next decision:
+  - KeepPCfreeofheavyresearchcomputeunlessuserre-authorizes.
+### SETUP-0043 - Prepare isolated Colab two-input LFM budget speed probe
+
+- Date:
+  - 2026-11-04 21:26:21 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - User authorizes parallelColab/local andColabdefault; determineactualcloudreadiness/speedbeforelargerallocation, whilecurrentlocalwindowisstillenforced.
+- Hypothesis:
+  - Engineeringprobeonly; cloudGPU/environment may ormaynotimprovespeed. No benchmarkquality/toneeffect inference.
+- Model:
+  - Same LFM3-1.7B revision40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd BF16/noquant thinkingenabled,greedyseed0,maxnew6144/context8192;acceptednativeadapterv4/RoPEv2. Linux55lockedpackages fromEXP0113 separatefromWindows38inclpip.
+- Dataset version:
+  - UseunalteredHumanEval152NA andMbpp581NA fromfixedlocalinputs,twoinputprobeonly,notfillmissinglocal120rows. NewEXP registeredbycoordinatorbeforeanyinference.
+- Conditions:
+  - Workerharnessownsnewtools/config/notebook; evaluatorownsindependentreviewoutput; rootownslog/IDs/shared docs/Drive/UI/control. No generatedcodeexecutioninColab. DurableDrivepercompletedrow/hashverified,explicitauthwait/failurecapture/GPUshutdown.
+- Parameters:
+  - OldLinuxCPython3.13.16GCC13.3,systempip26.2.2/torch2.11.0+cu128/TF5.15.0/55fullversions;verifycurrentenvironmentandBF16/GPUbeforemodelconstruction; noimplicitupgrade/fallback/quant. ReuseexistingprivateDrivecache12files andpinnedlock,avoididleGPUuntilbundleapproved.
+- Command or script:
+  - Buildnewprobe-onlybundle/notebookwithsource/config/inputhashes; artificialfixturechecks; independentsource/review; uploadnewfilesintouser-ownedprivate lfm_researchfolder; preflightbeforeEXP0122launch.
+- Intended outputs:
+  - tools/lfm_colab_budget_probe_v1/;configs/colab/lfm_budget_probe_v1/;notebooks/lfm_budget_probe_v1.ipynb;outputs/harness_review/LFM_COLAB_BUDGET_PROBE_V1/;cloudreadinessstatus
+---
+
+#### Completion update - 2026-11-04 22:23:08 東京 (標準時)
+
+- Completion time:
+  - 2026-11-04 22:23:08 東京 (標準時)
+- Status:
+  - interrupted
+- Output paths:
+  - tools/lfm_colab_budget_probe_v1/;configs/colab/lfm_budget_probe_v1/EXP-0122_build_receipt.json;outputs/harness_review/LFM_COLAB_BUDGET_PROBE_V1/;verifiedDrivefiles;recoverednotebook
+- Runtime:
+  - Sourcepreparation/review/binding/uploadreadbackcomplete;liveenvrestore/preflightnotreachedbecauseDriveauthenticationfailed.
+- Resource usage:
+  - OwnColabL4sessionended;no cloudmodelcalls or new dependencyinstallation.
+- Errors:
+  - Drive.mount ValueError:mountfailed;outputiframeJSrenderfailure. Rootcauseuncertain.
+- Summary results:
+  - Preparedandindependentlyacceptedsource12fixtures/17checksplusbound22checks; transferonlyafterexplicituserpermissionandbytehashreadback; livecloudreadyconditionnotmet.
+- Deviations:
+  - Preparationcompletebutcloudliveverificationinterrupted;do notcallthismodelcompatibilitysuccess.
+- Next decision:
+  - SETUP0045nomountsource/standardfiletransfer/checkpointvalidation;userPCdefaultpolicyand13:48Zguardremain.
+### SETUP-0044 - Add independent hard-deadline guard immune to progress-file errors
+
+- Date:
+  - 2026-11-04 21:32:20 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Independent reviewer identified oldsoftguard canexit on progress-file/ancestry/log I/O errors beforedeadline; add independentminimalhardstopcontroller now, retain oldsoftguard foropportunisticrowboundary.
+- Hypothesis:
+  - Operational reliability only; no inference or generation settings change.
+- Model:
+  - OnlysameverifiedEXP0120nativegeneratorPID44964/birth1793792360.6183221.
+- Dataset version:
+  - Preserveallcompletedresults/currentpartials;nooutput filtering or reexecution.
+- Conditions:
+  - Hardstop2026-11-04T13:48:00Z;initialparent39632check; laterownershiprequiresstablePIDbirth+exactscript/EXP without liveparentdependency. Hardcontrolpoll must not read/write progress orDrivefiles. Optionalstatuswritingrunsseparately andcannotpreventstop. Verifyownprocess+capturedchildrenended; neverkilldifferentidentity.
+- Parameters:
+  - Existingsoftguard remainsindependent; hardpoll2s,term10s/kill10s,permissionend13:50:56Z. No backgroundcanonical-logwrites;rootimportsfinalevents. NolocalDockerwillstartwithoutownindependentdeadlineguard.
+- Command or script:
+  - tools/lfm_local_budget_v2/hard_deadline_guard.py identity-onlydryrun,thenindependentnativeprocess underdedicatedPython;root/evaluatorreviewnewsource.
+- Intended outputs:
+  - outputs/coordination/lfm_local_budget_v2/local_hard_deadline_guard_v2/;tools/lfm_local_budget_v2/hard_deadline_guard.py;independentreview
+---
+
+#### Completion update - 2026-11-04 21:36:38 東京 (標準時)
+
+- Completion time:
+  - 2026-11-04 21:36:38 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - tools/lfm_local_budget_v2/hard_deadline_guard.py;outputs/coordination/lfm_local_budget_v2/local_hard_deadline_guard_v2/armed.json;outputs/harness_review/LFM_LOCAL_BUDGET_V2/deadline_control_review.md
+- Runtime:
+  - Newindependenthardguardarmed2026-11-04T12:32:31.646636Z;installationandread-onlyreviewcompletedbefore13:48Zdeadline.
+- Resource usage:
+  - GuardnativePID38156controllingonlyverifiedEXP0120PID44964;nogeneratedcode/modelcalls;optionalI/Ooffcontrolthread;oldsoftguardretained.
+- Errors:
+  - Reviewfoundandcorrectedoldguardfailuremodesfromprogressfileerrorsandparentliveness. Noactualdeadlinefailureobserved.
+- Summary results:
+  - IndependentreviewconfirmshardguardusesnoprogressfilesystemI/O,nonblockingoptionalstatuslogging,initialparentonlyownership,stablebirth/argvrevalidationatsignal,ownchild+parentterminationverification. Armedfor13:48Z,permissionends13:50:56Z. Actualfuturestopstillpending.
+- Deviations:
+  - Supplementalguardaddedafterindependentreviewinstead ofsilentlyeditingoldrunningcontroller. Short-liveddescendantdisappearancecouldcauseearlierstop;OSaccessdenialcannotbeoverridden. No experiment data/settingschanges.
+- Next decision:
+  - Honorlocalcutoff;prepareboundColabEXP0122afterfixture/review;rootcollectsbothguardoutcomesandchecksownmodelhasended.
+
+#### Completion update - 2026-11-04 22:47:24 東京 (標準時)
+
+- Completion time:
+  - 2026-11-04 22:47:24 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/coordination/lfm_local_budget_v2/local_hard_deadline_guard_v2/already_exited.json;stop_evidence.json
+- Runtime:
+  - Hardguardobservedtargetalreadyendedaftersoftstopandexited; rootfreshverification13:45:50Z.
+- Resource usage:
+  - Nativeguard38156ended;extraKILLnotneeded;no unrelatedprocesscontrolled.
+- Errors:
+  - None onactualrun.
+- Summary results:
+  - Independenthardbackstopremainedarmeduntilownprocessended,thenexited. CPU/GPUreleaseconfirmedbeforeuserdeadline;no localheavyjobremainsfromthisexperiment.
+- Deviations:
+  - None.
+- Next decision:
+  - ContinueonlyColab/lowimpactbookkeeping;standingtransferpermissionDEC0050doesnotgrantPCcomputetime.
+### EXP-0122 - Colab isolated two-input6144-token LFM speed and durable-save probe
+
+- Date:
+  - 2026-11-04 21:35:01 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Atuserpermission, test actualColabGPU readiness/speed and perrowhidden/token/outputdurability on two existing benchmarkinputs before choosingcloudcontinuation; separatefromlocalEXP0120.
+- Hypothesis:
+  - Technicalcompatibilityonly: samefixedmodel andmeasurementmayrunonA100orL4. No assumptionofspeedup,benchmarkquality,budgetcausality,ortoneeffect.
+- Model:
+  - LiquidAI/LFM3-1.7B/tokenizer revision40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd,acceptednativev4/RoPEv2,officialtemplate,BF16/noquant,thinking-enabled,greedyseed0,EOS124900. Linux55lockeddeps/CPython3.13.16GCC13.3/systempip26.2.2,torch2.11.0+cu128/TF5.15.0;separatefromWindows38deps/Python3.12.7.
+- Dataset version:
+  - UnalteredHumanEval152NA andMbpp581NA rowsfromfixed20-taskinputset;2tasks2prompts;sourceHumanEval+v0.1.10/MBPP+v0.2.0. inputsSHA890fb3a6a4a367516388ed4d4d3f82c5f0a6b893c86789fd3beabcabf5603439. Selectionforconnectivity/speedonly,notrepresentativeperformance.
+- Conditions:
+  - Output6144/context8192,noinputtruncation,independentcacheperprompt. Samev2finalregionparser andhiddenfinalembedding_norm inputend2048FP32 beforethinking. GeneratedcodeisneitherexecutednorfunctionallygradedinColab. Allsavedcloudrowsbelongtonewmanifest,neverfillnativepartialrun.
+- Parameters:
+  - ConfigSHAd63542f4f476d9a0a2a3e53e09f8490f548dd36f828371471f33a10a0de66b05;generationSHAd5789e325a89fac23ddb50983d157ffe5d2f18486ff0c7dd812a42cd9df0ba63. GPUallowedA100preferredorNVIDIAL4,actualname/computeBF16/freememory/environmentverifiedbeforemodelconstruction. Auth300s/external450scutoff;noimplicitdepchange,quantization,orFP16fallback. Probe2callsmax1200s afterpreflight;durableDrivewrite/readbackandGPUstoprequired;failurepreserved.
+- Command or script:
+  - Afterownerfixtures+independentreview, bind tools/lfm_colab_budget_probe_v1/build.py --experiment-id EXP-0122 --setup-id SETUP-0043 --registration-log docs/research_log.md, uploadexactboundZIP/notebooktouserprivateDrivefolder, runoptincellssequentially; freezecontroller/bundle/notebookSHA andexactremotecommandbeforelaunch.
+- Intended outputs:
+  - NewColabEXP0122Driveexperiment/launchstatus; localrecovery outputs/lfm_colab_budget_probe/EXP-0122/;outputs/harness_review/LFM_COLAB_BUDGET_PROBE_V1/;canonicalcompletionandexecutionlocationdecision
+
+#### Frozen two-input registration — 2026-11-04 JST, before any Colab model calls
+
+- calibration_config_sha256: d63542f4f476d9a0a2a3e53e09f8490f548dd36f828371471f33a10a0de66b05
+- calibration_inputs_sha256: 890fb3a6a4a367516388ed4d4d3f82c5f0a6b893c86789fd3beabcabf5603439
+- generation.py: byte-identical copy of tools/lfm_local_budget_v2/generation.py, SHA256 d5789e325a89fac23ddb50983d157ffe5d2f18486ff0c7dd812a42cd9df0ba63. New config's expected_tasks/prompts are2/2 and its package/runtime paths areLinux; same model/numerical/input-semantic contract is kept.
+- Preparatory bundle/Notebook before binding is disabled and is not accepted for inference. Owner artificial checks and independent approval, then exact bound source/ZIP hash append, are prerequisites to activation.
+- GPUselection atread-onlyUItime showedA100/L4 choices but no runtime allocated; this does not establish currentavailability. No H100/G4/TPU fallback is permitted. Colab cannot silently take over EXP-0120's manifest.
+
+#### Colab software acceptance and pre-launch limit correction — 2026-11-04 JST
+
+Owner12artificial fixtures and independent12fixtures passed; independent17static checks found no mismatch. Review outputs/harness_review/LFM_COLAB_BUDGET_PROBE_V1/review.json and source_review.md. This is source acceptance, not proof of live Colab success or a new human authorization; current user authorization supplies execution scope.
+
+Accepted controller.py SHA256 dc1bf682b0a2cbc2d4d3f3899ff089389e3b1e318d72f6cdb572606d41c4aa12; build.py dec9b8c5c950f41a38118c38c0234068f37e09b5066f9dd60854e90da27e2c5d; artifact_readback.py 45b8f879562383b78d3cc1ac57eb5d551deb2e9e5a89996226a7a9a6b10fdae3. Original generation.py remains d5789e325a89fac23ddb50983d157ffe5d2f18486ff0c7dd812a42cd9df0ba63.
+
+Pre-execution operational correction to EXP-0122: the reviewed source uses a1,800-second probe-run supervisor limit. This supersedes the initial1,200-second planning description. Input count remains2, each generation ceiling6144/context8192, with no scientific setting change or prior probe outcome. Environment restore is bounded900s, APIpreflight120s, wheel90s. No extra modelcalls are authorized by this time ceiling.
+
+The recovery ZIP is a flush-time snapshot; its own flush receipt/final action result, notebook outputs and actual session-termination confirmation are collected separately. Cross-VM resume is not provided. Current live Python/packages/GPU/Drive mount remain unverified. Existing session manager was read to completion and showed no active sessions.
+
+#### External transfer blocked — 2026-11-04 JST
+
+The user authorized parallel Colab and a default-Colab resource policy. However, automatic approval review rejected the connector upload of new EXP-0122_launch.zip to the already confirmed private personal lfm_research folder because this new file's specific transfer permission was not explicit. No upload succeeded. Do not retry through the browser or another indirect route. Both finalized files remain local; request explicit permission for EXP-0122_launch.zip and EXP-0122_colab.ipynb. Local EXP-0120 and its independent stop guards continue unaffected. No Colab GPU has been allocated and no cloud model call has run.
+
+#### Bound transport artifacts independently accepted — 2026-11-04 JST
+
+Independent bound-only review passed22static checks. ZIP EXP-0122_launch.zip999868bytes SHA256969aa2d9b9f2fe4eb7d9c5823de75ddbb7ce3a4739467861f196c7976b1d1d8a; notebook12060bytes SHA256427a2aea24f9d033fe928001908fde88b87896707c962ef7c12e7bc8169da431. Bound changes from reviewed UNREGISTERED archive are only manifest, registered plan and the canonical section snapshot. Source/config/inputs remain fixed. Review outputs/harness_review/LFM_COLAB_BUDGET_PROBE_V1/bound_review.json and bound_review.md.
+
+Specific external-transfer permission remains pending; no upload retry, GPU allocation or cloud model call. Local generation continues within the fixed permission window. EXP-0121 artifact auditing also covers a one-time interim completed-row snapshot after the recorded CPU-affinity change; snapshot scope and later unaudited rows must remain explicit, with no partial tone-effect/test-score inference.
+
+#### Specific transfer authorization received — 2026-11-04 JST
+
+The user explicitly answered that EXP-0122_launch.zip and EXP-0122_colab.ipynb may be uploaded to their private lfm_research folder and Colab checking may continue. These exact2artifacts remain at the independently accepted hashes. Upload through the personal Drive link into folder<private-drive-folder-id>, retainprivatevisibility and verifyreadback. This reply does not reset or extend the localPCdeadline of13:50:56Z;hardstop remains13:48Z.
+
+#### Approved transfer and readback complete — 2026-11-04 JST
+
+After the user's specific approval, both uploads succeeded into the previously confirmed private lfm_research folder using the personal Drive connector. ZIP id1gFDCQvUirFCpnC5cHG6Fmez1woAuN9iQ; notebook id1ogSm6zBOzEPWFDrSo17y7OFUUlcGdl7T. Connector readback verified parentfolder and MIME, and authenticated byte downloads matched999868/12060bytes and both frozen SHA256 values. Evidence outputs/coordination/lfm_colab_budget_probe_v1/transport_readback/receipt.json. Authenticated download references were used transiently, not included in research artifacts.
+
+The bound notebook is opened in Colab. No model call has occurred yet; actual runtime/authentication/environment checks remain next. Local deadline is unchanged13:48Z. Earlier failedstdin transport attempt returnedJSONDecodeError beforeanydownload; subsequent properliteralJSONpipe readback completed; this was bookkeeping and did not change scientific artifacts.
+
+#### Colab allocation and manual authentication — 2026-11-04 JST
+
+A100 allocation was unavailable; the notebook explicitly reported automatic connection to L4. L4 is the preregistered fallback. Parameters executed successfully (UI green completion,0.044s). Attempt label a100_20261104T1257Z records the original request label, not the actual GPU type; actual type is L4 and fresh host preflight remains required.
+
+Drive authentication is running. The standard Google Drive for desktop re-login Next button did not respond to one supported automation click; fresh observation showed the same screen. The user agreed to advance this screen manually. Do not rerun the cell while authentication is pending; require Mounted and normal cell completion. The450second external wait bound and local13:48Z cutoff remain unchanged. No cloud model call has occurred.
+
+#### Completion update - 2026-11-04 22:23:08 東京 (標準時)
+
+- Completion time:
+  - 2026-11-04 22:23:08 東京 (標準時)
+- Status:
+  - interrupted
+- Output paths:
+  - outputs/lfm_colab_budget_probe/EXP-0122/auth_attempt_a100_20261104T1257Z/executed_notebook.ipynb;*.receipt.json;outputs/coordination/lfm_colab_budget_probe_v1/status.json;transport_readback/receipt.json;Colabnotebook1ogSm6zBOzEPWFDrSo17y7OFUUlcGdl7T
+- Runtime:
+  - OnlyParametersandDriveauthcellsran. Authfailedaround300secondwait; exactsavedcellmetadataretained. No bootstrap/env/model/probe stageexecuted.
+- Resource usage:
+  - A100unavailable,ColabselectedallowedL4fallback. Runtimeunassignrequestedbyauthfailurehandler; sessionmanagerrenderednoactivesessionsafterload. Cloudmodelcalls0,generatedrows0,localmodelcontinueonlyauthorizedwindow.
+- Errors:
+  - Savednotebook confirmsValueError:mountfailed. OutputiframealsofailedtoloadJavaScript;genericUIlistedexpiredlogin/thirdpartycookiesaspossiblecauses,notdiagnosed. OneautomationNextclicktimedout;manualhelpdidnotestablishMountedsuccessbeforefailure.
+- Summary results:
+  - Boundsoftware/artifactsandDriveupload/readbackpassed,butColabexecutionstoppedatDriveauthentication. No scientificmodelresultorcloudspeedmeasurement. Allsourceandfailednotebookretained;GPUended. Planadifferentnomounttransportprotocolratherthanrepeatingauthentication.
+- Deviations:
+  - ActualGPU L4perpredeclaredfallback; acceptedrunwall1800correctionwasregisteredbeforeexecutionbutmodelstageunreached. Manualauthassistanceused. No numericalsettingschangeorunregisteredinference.
+- Next decision:
+  - Not specified.
+---
+
+### SETUP-0045 - Prepare Colab probe without mounted Drive authentication
+
+- Date:
+  - 2026-11-04 22:23:09 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - AvoidrepeatedDrive.mountfailurebyusingstandardColabFilesupload/downloadandpublicpinnedmodelacquisition,withdurablecheckpointackbeforethenextinput.
+- Hypothesis:
+  - Engineeringtransportalternativeonly; no assumptionthatcookiesaretherootcauseornewtransportworksuntilverified.
+- Model:
+  - Same fixedLFMrevision/BF16/noquant/thinking/seed0/generation6144/context8192/v2generatorbyteidentity;oldLinux55lock/corestrict,actualA100orL4preflight.
+- Dataset version:
+  - SameHumanEval152NA/Mbpp581NA2inputsonly,separatenewEXPbeforenativemodelcalls;nomountprivateDrivecacheread.
+- Conditions:
+  - Ownerharnessownsnewtools/config/notebooknamespace; evaluatorownsnewindependentreviewoutput;rootownsIDs/log/userapproval/UI/transport/actualsessionend. Sourcefixture-onlynow. PrivateDrivecredentialsnotused;publicHFfixedrevision12fileknownsize/SHAafterdownloadrequired.
+- Parameters:
+  - Oneinputperlimit1run;checkpointZIPafterpartial/completed result,rootlocalPCdurablehashverification+ackrequiredbeforesecondinput/sameVMresume. Ackbeforemarked durable;runtime-localuncopiedwindowexplicit,auto-regenerationforbidden. No generatedcodeexecution;no heavyPCcomputeafterdeadline. No newcloudGPUuntilsource/fixtures/transportplanaccepted.
+- Command or script:
+  - Preparetools/lfm_colab_nomount_probe_v1 andconfigs/colab/lfm_nomount_probe_v1 plusnotebook; independentreview;preregisternewEXPthenbind;obtainconcretetransferauthorizationwhere required;standardFilesUIonly; verifydownloadcheckpointbeforecontinuation.
+- Intended outputs:
+  - tools/lfm_colab_nomount_probe_v1/;configs/colab/lfm_nomount_probe_v1/;notebooks/lfm_nomount_probe_v1.ipynb;outputs/harness_review/LFM_COLAB_NOMOUNT_PROBE_V1/
+
+#### Recovered authentication evidence — 2026-11-04 JST
+
+Executed notebook SHA256a6066f14af8df7b6c995eee764361e1388b764cc0396b0284cdbbca2b104e9c2,15249bytes. Only code cells2/4executed(counts1/2). Auth executionInfo statuserror,elapsed302728ms; stdout records runtime.unassign request for auth failure and errorValueError:mountfailed. Source and traceback recovered without executing the downloaded notebook. Sessionmanager read to completion showed no active sessions; page screenshot saved in the sameauth_attempt recovery folder. Do not infer the precise root cause from the generic output-JavaScript/cookie message. Source/data/modelsettings remain preserved.
+
+Local40row interim snapshot audit at12:52:48Z passed all saved seals/prepared inputs/finite2048FP32vectors and actualdtype/device. Prefix/oldEOS/hidden reproducibility diagnostics found no mismatch among those40; later rows are outside that snapshot. No partial tone/cap-effect/test-score analysis was made.
+---
+
+#### Completion update - 2026-11-04 22:57:41 東京 (標準時)
+
+- Completion time:
+  - 2026-11-04 22:57:41 東京 (標準時)
+- Status:
+  - interrupted
+- Output paths:
+  - tools/lfm_colab_nomount_probe_v1/;configs/colab/lfm_nomount_probe_v1/;notebooks/lfm_nomount_probe_v1.ipynb;outputs/harness_review/LFM_COLAB_NOMOUNT_PROBE_V1/;outputs/coordination/lfm_colab_nomount_probe_v1/
+- Runtime:
+  - Source preparation/binding and privateDriveupload/readback completed; live workflow not reached.
+- Resource usage:
+  - Owner18fixtures,independent18repeat+3tamperVM/static20,bound17accepted. No model execution. OwncloudGPUended0sessions.
+- Errors:
+  - LiveFilesUIuploadblocked by disabledChatGPTextensionfileURLaccess.
+- Summary results:
+  - No-mount source and bound artifacts independently accepted, configured2input gates/pinnedpublicbytes/PCACKprotocol retained. Runtime upload/environment/model/checkpoint compatibility not established.
+- Deviations:
+  - Preparationcomplete; livevalidation interrupted before any code cell. Browser setting requested from human instead of changing security-sensitive extension access automatically.
+- Next decision:
+  - After actual setting-completed notice, fresh registered attempt ofEXP0123 and immutable source; preserve partialnative69 separately.
+
+#### Completion update - 2026-11-05 00:11:41 東京 (標準時)
+
+- Completion time:
+  - 2026-11-05 00:11:41 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - tools/lfm_colab_nomount_probe_v1/;configs/colab/lfm_nomount_probe_v1/;notebooks/lfm_nomount_probe_v1.ipynb;EXP0123durableartifactsandindependent37checks
+- Runtime:
+  - Sourcepreparationand2inputlivevalidationcompleted;priorbrowseruploadinterruptionremainsinentryhistory.
+- Resource usage:
+  - ColabL4exactLinux55/fixedpublicmodelbytes;PCsmall-filetransfer/auditonly;ownGPUsession0.
+- Errors:
+  - No outstanding livecompatibilityfailure. UItransfer/renderlimitationsretained;notauthenticationdiagnosed.
+- Summary results:
+  - Unchangedregistered2inputsoftwarevalidatedforgeneration/hidden/checkpointPCACK/sameVMresume/finalACK/shutdown. Frozencontroller andgeneratorretained;not120runorcode-evaluatorsandboxverification.
+- Deviations:
+  - Freshbrowserconnectionafterhumanfileaccesssetting;priorattempt0modelcalls preserved. No dependency/dtype/parserchange.
+- Next decision:
+  - New120controlversiononlyinseparateSETUPwithindependentsoftwareacceptanceandnewEXPbeforeinference.
+### EXP-0123 - Colab no-mount two-input LFM probe with verified local checkpoints
+
+- Date:
+  - 2026-11-04 22:33:57 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Validatecloudgeneration/hidden/speedusingstandardFilesUIandpublicpinnedmodeldownloadratherthanfailedDrive.mount. Preservecloud/localexperimentalidentitiesandrequireverifieddurablecopybetweeninputs.
+- Hypothesis:
+  - Technicalworkflowonly: transfer/preflight/one-rowgeneration/checkpoint/resume mayworkwithoutDriveauthentication. No claimaboutspeedup,modelquality,orpolitenesseffect.
+- Model:
+  - SameLiquidAI/LFM3-1.7B/tokenizerrevision40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd;BF16/noquant/thinking-enabled/greedyseed0/EOS124900;6144/context8192;generation.pybyteidenticald5789e325a89fac23ddb50983d157ffe5d2f18486ff0c7dd812a42cd9df0ba63. Linux55exact/corePython3.13.16/pip26.2.2;allowedA100/L4actualverified.
+- Dataset version:
+  - OriginalHumanEval152NA/Mbpp581NA2tasks2prompts,inputsSHA890fb3a6a4a367516388ed4d4d3f82c5f0a6b893c86789fd3beabcabf5603439. Samebenchmark/template/parser/2048FP32postnorminput-endhiddenposition,strictformatnull; noheldout522orfull120cloudsweep.
+- Conditions:
+  - NoDrive.mount,GoogleOAuthorprivateDrivecacheaccess. ApprovedinputZIPviaFilesUI;publicexactrevision12fixedfilesdownloadedandactualbyteshashverified. Firstlimit1partial1row→checkpointZIP→PCdownloadandindependentboundlaunch/localartifactverification→ACK→freshlive2→sameVMresume/limit1. FinalcheckpointandACKmandatorybeforecompletion. Runtime-localcandidateisnotdurableuntilPCreadback;unknowndeliveryinterruptionpreservedandnoautoregeneration.
+- Parameters:
+  - configSHA7f0d444d8b17294b1ac703314b0913849f1f7ff4dcd0d036a721c93c4c023ebb. Eachrow900s,livegate900s,ACKwindow600s;VMbootid/hostname/Python/platformandimmutablemanifestmustmatch. Publicacquisitionpinsfromaccepted12filemodel_acquisition;firstpartyURLbytesstream/hashchecked. No generated-codeexecution anywhereinprobe. LocalPCdoesonlysmallfiletransfer/hash/bookkeeping;heavyPCinference/EvalPlusmustrespect13:48Zstop.
+- Command or script:
+  - Afterownerfixtures/independentreview,bind tools/lfm_colab_nomount_probe_v1/build.py --experiment-id EXP-0123 --setup-id SETUP-0045 --registration-log docs/research_log.md. Finalsource/ZIP/notebook hashesandexactremotecommandsappendedbeforemodelcalls. UploadviaapprovedFilesUIonly,verifydownloadcheckpointwithcheckpoint.pyagainstindependentlyretainedboundlaunchSHA,uploadACKbeforesecondrow;shutdownandactualsessioncheck.
+- Intended outputs:
+  - configs/colab/lfm_nomount_probe_v1/EXP-0123*;notebooks/lfm_nomount_probe_v1.ipynb;localdurablecheckpointfilesandACKs;outputs/lfm_colab_nomount_probe/EXP-0123/;canonicalcompletionandrecovery
+
+#### Frozen no-mount registration — 2026-11-04 JST, before cloud inference
+
+- calibration_config_sha256: 7f0d444d8b17294b1ac703314b0913849f1f7ff4dcd0d036a721c93c4c023ebb
+- calibration_inputs_sha256: 890fb3a6a4a367516388ed4d4d3f82c5f0a6b893c86789fd3beabcabf5603439
+- generation.py: byte-identical d5789e325a89fac23ddb50983d157ffe5d2f18486ff0c7dd812a42cd9df0ba63. Different runtime paths/storage/transport protocol are a new experiment, not a resume or overwrite of EXP-0122 or localEXP-0120.
+- Software source and fixtures must be independently accepted before binding/activation. Specific transfer scope and checkpoint ACK data must be authorized before external transfers. Browser transfer success and current live Colab environment remain unverified; no model call is implied by this registration.
+
+#### No-mount software accepted and bound — 2026-11-04 JST
+
+Owner18fixtures, independent18repeat and3additional tamper/VM checks passed. Independent20static checks found no mismatch; sources frozen and root SHA verification passed. Review outputs/harness_review/LFM_COLAB_NOMOUNT_PROBE_V1/review.json and source_review.md. Runtime and transfer remain unverified.
+
+Bound EXP-0123_launch.zip1007617bytes/79members SHA2561a20861ae3f73cc1f2d6ff409d92a314cd854558209a6e7d7aead0450722e438; notebookSHA256715ead7d9647f75073cda8950c89650a2a807625cc4d400f11952c80b709b8f2. Source controller.py beab4b6e4e53e4236465a1163f7a790c4684097bc0f8513a2350c94416f377e4; checkpoint.py e1bb405f923327ce90ddd2ae847c059c68fafe265a3edf9623a3b138cdd7c1d9; public_model.py8f732639e9b4ee514c0c7104be4236d1a52633cd3806ed373eebda0d001cd5ee. Generation source/model/inputs remain previously pinned.
+
+Bound-only independent review requested before activation. Previous explicit external transfer permission named EXP-0122 artifacts only; newconcreteEXP0123files and control ACK scope will be presented for authorization. No newupload/GPU/modelcall. PC deadline remains13:48Z; no Docker scorer is running or scheduled outside that permission window.
+---
+
+#### Completion update - 2026-11-04 22:57:41 東京 (標準時)
+
+- Completion time:
+  - 2026-11-04 22:57:41 東京 (標準時)
+- Status:
+  - interrupted
+- Output paths:
+  - outputs/lfm_colab_nomount_probe/EXP-0123/upload_attempt_nomount_l4_20261104T1353Z/;outputs/coordination/lfm_colab_nomount_probe_v1/status.json;transport_readback/
+- Runtime:
+  - Attemptnomount_l4_20261104T1353Z connectedL4UI,FilesuploadfailedbeforeParameters/bootstrap;0 code cells executed.
+- Resource usage:
+  - L4UIconnected;runtimeGPU/dtype/dependency preflight not reached. Cloudmodelcalls0/generatedrows0. Ownedruntime deleted and actualsessionmanager0 verified. Localheavycomputealreadyended.
+- Errors:
+  - DocumentedFilesfilechooser.setFiles failed: ChatGPT Chrome extension Allow access to file URLs is disabled. This is browser upload capability, not model/env/auth failure. Do not silently change security settings or improvise transfer routes.
+- Summary results:
+  - PrivateDriveupload/readback matched accepted ZIP1007617bytesSHA1a20861ae3f73cc1f2d6ff409d92a314cd854558209a6e7d7aead0450722e438 and originalnotebook17056bytesSHA715ead7d9647f75073cda8950c89650a2a807625cc4d400f11952c80b709b8f2. DriveZIPid1fnoEjwjWRt7uf_Galq7KhdfyPmajGA_1,notebookid1eGIENfS5c-n-FGeRjnrIUwogkDLvSCyG. Runtimeuploadunverified. Recoverededitednotebook14787bytesSHA2db7936c8d364ea60207e3a861ddde079adf666feb0849e5a32ab48212f12e4f confirms execution_count null all code cells. No checkpoint/ACK or speed/model outcome.
+- Deviations:
+  - L4 selected explicitly within allowedGPUset because earlierA100 unavailable. SourceParameters freshattempt set butneverexecuted. NoDrive.mount orOAuth. User has selected that they will enable browser setting; this is not yet a confirmation it is enabled.
+- Next decision:
+  - Wait for setting-completed notice; register a fresh attempt in this same entry before reconnecting and verify upload/preflight. Keep the accepted software/plan unchanged and require actual PC checkpoint readback/ACK. Do not resume heavy PC or restart OneDrive.
+#### Fresh launch attempt planned — 2026-11-04 23:30 JST
+
+User reports Chrome extension file-access setting completed and explicitly asks to continue with parallel bounded workers. This does not renew local heavy-compute permission. Prior attempt nomount_l4_20261104T1353Z remains interrupted with 0 code cells/0 model calls and actual session0.
+
+- Attempt: nomount_l4_20261104T1430Z, fresh Colab VM; L4 is an already declared allowed GPU. Same EXP-0123 purpose, hypothesis, pinned model/tokenizer revision, BF16/noquant, Linux55/hash locks, generation source, two ordered inputs, 6144/context8192 and checkpoint/ACK gates. No source/config mutation or native-row supplementation.
+- Launch archive rechecked before connection: 1007617bytes SHA2561a20861ae3f73cc1f2d6ff409d92a314cd854558209a6e7d7aead0450722e438; controllerSHAbeab4b6e4e53e4236465a1163f7a790c4684097bc0f8513a2350c94416f377e4. Same Drive notebook1eGIENfS5c-n-FGeRjnrIUwogkDLvSCyG. Browser extension reconnected under new browser identity after setting change; a fresh controlled tab is used.
+- Execute unchanged Parameters with the new attempt, standard Files Upload, ZIP verify, host preflight, fixed environment, pinned public model acquisition, live1, firstlimit1, checkpoint/PCverification/ACK, live2, resumed secondlimit1, final checkpoint/PCverification/ACK, runtime shutdown and actual session0 confirmation. Any stage failure is preserved and computation stops; existing per-stage/ACK timers remain.
+- Intended outputs: outputs/lfm_colab_nomount_probe/EXP-0123/nomount_l4_20261104T1430Z/ with downloaded checkpoints, local ACK evidence and final runtime confirmation. Runtime-local copies alone are not durable. No generated-code execution. Software prep SETUP-0045 resumes live validation only; old failed states remain in history.
+
+
+#### Live progress — 2026-11-04 23:38 JST
+
+New extension connectionBrowser5 successfully completed standardFilesupload after the user-reported setting change. ColabFiles shows EXP0123ZIP; bootstrap hash/member validation passed andParameters execution1/Bootstrap2/Hostpreflight3 green completed. Fixed-environment cell4 is running; no model call or checkpoint yet. Source/experimental configuration unchanged; model construction waits for all live gates. NativePC heavycompute remains stopped.
+
+#### First inference launched — 2026-11-04 23:44 JST
+
+Fresh attempt passed unchangedenvironment cell, publicfixedbytes acquisition cell5(38s) andlivefirst cell6(18s) without displayederror. Hostpreflight343bytes actually downloaded via standardFilesmenu and copied into owned outputs; SHA2560cf409e0cab20f8e8c44cd0ef0cfa686b0053ba9782263ba13b44fe0c5b3e43f records realNVIDIA L4/driver580.82.07/12logicalCPUs/Linux/Pythonexact. Browser download event timed out but actual exactDownloadsfile was read and retained; no invented receipt. Firstonlylimit1 generation cell7 launched after gate. No row completion/durability or speed/correctness result is claimed until checkpointreadback. No generatedcodeexecution or PC inference.
+
+#### First durable PC checkpoint — 2026-11-04 23:48 JST
+
+StandardFilesDownload delivered actualfirstZIP11783862bytes,SHA2564966bd5b841e0a407d3eb7fd7ab1180bac4b11bfb677a26cd40207ed7053c25b. Copied to outputs/lfm_colab_nomount_probe/EXP-0123/nomount_l4_20261104T1430Z/. PCcheckpoint.py verified outerSHA, allinventory/source/independentboundlaunch/config/input/manifest/VM andsavedrow/input/hidden/tokenseals, andwrote localACK at14:46:46.389286Z. HE152NA has1521outputtokens,332inputtokens,EOS/finalcodeextracted,2048FP32finitehidden; generation53.082143s(28.653704tok/s),peakallocated3497880064/reserved3544186880bytes. This is engineeringtiming foroneprompt, not controlledGPUbenchmark or testcorrectness. Localverifier modelcalls0; cloudmodelgeneration1row. ACKuploaded throughFiles, cell18 submitted beforefirstACKdeadline14:55:47Z; actualremoteACKacceptance is checked separately. Controller firststate1of2partial is expected. No code execution or nativeinference.
+
+#### Completion update - 2026-11-05 00:11:41 東京 (標準時)
+
+- Completion time:
+  - 2026-11-05 00:11:41 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - docs/lfm_colab_nomount_EXP-0123_result.md;outputs/lfm_colab_nomount_probe/EXP-0123/nomount_l4_20261104T1430Z/;outputs/harness_review/LFM_COLAB_NOMOUNT_PROBE_V1/live_artifact_review/final_review.json;final_review.md
+- Runtime:
+  - Generation53.082142989s+60.161402758s;first/second process segments and env/transfer/ACK timings retained. Session0confirmed2026-11-05around00:00JST.
+- Resource usage:
+  - ActualNVIDIA L4/driver580.82.07/12logicalCPUs;BF16/noquant/Linux55/native7/API21. TwoEOSresults1521/1736tokens, input332/140, hidden2048FP32finiteeach. PeakGPUallocated3497880064/reserved3546284032bytes. LocalPCsmall-file checks only; no model/Docker/scoring.
+- Errors:
+  - No Python/model execution failure. NonfatalRoPEwarnings4each retained. Browser download event timeout despite actualPCfilearrival, transient Monaco text input and truncated500charbuffer attempts retained as UI limitations, finalACKFilesuploadabout335s but acceptedwithin600s. Shutdown outputJSrendererror occurred; actualsession0confirmed independently, no cookie/rootcauseclaim.
+- Summary results:
+  - Independent37checks0mismatches: exact2rows,source/config/input/model/environmentidentity, allZIPinventory/actualhidden/tokenseals, firstrow/4promptfiles/manifest unchanged onresume. FirstACK14:47:54.811310Z andfinalACK14:58:39.637681Z accepted. FinalZIP23390140bytesSHAea0a81afdf04e0df9941163b314ee3bff552059544e953724dd6e1831ec59712 copiedPCandprivateDrive1G6ZYE-_qbeTtvvTqXRBNU2ZwIgpYvs0I withfull-byteconnectorreadbackmatch;owner-onlymetadata,parentmatched. Executednotebook21963bytesSHAeb6f9fa24e0528ad3c036d23fb1db3eb126d518043c7dad1432a29d08e750dd1 has14codecellcounts1to14,0Pythonerrors. Correctnessunscored;HEcontinuationpromptreceivedfullfunction;strictnull.
+- Deviations:
+  - Previousattemptinterruptedbeforeexecution preserved;freshregisteredattemptsucceededwithoutscientificconfig/sourcechange. FinalremoteACKevidenceisfullgenericDOMobservation+matchinglocalACKSHA,notoriginalremoteJSONbytes. ActualGPUstopprovedseparately. Rootcollectorutilityextendeddefault20MiBwithbounded32MiBopt-inandmandatorySHAforlargereadback;sourceSHAf98df08b7f32f80034847f713abe457db05576cfd993d4234c07be785f46c80a. Frozenexperimentbundleunchanged.
+- Next decision:
+  - Do notpoolcloud2withnative69orclaimtestperformance/toneeffect. Prepareseparate120softwareandreviewanswerformatbeforelargerregisteredrun. LocalheavyscoringneedsnewexplicitPCwindow. KeepOneDrivestopped.
+### DEC-0050 - Standing permission for research artifact transfer to owned Drive and Colab
+
+- Date:
+  - 2026-11-04 22:39:00 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - User explicitlyauthorizescurrentEXP0123filesandfuture same-kindresearchartifacttransfers tosameownedprivateDrivefolderandownColabruntime,soColabdefaultworkflowdoesnotrequireper-artifactpermissionrepetition.
+- Hypothesis:
+  - Authorization/preference record only.
+- Model:
+  - No change to scientific models orapprovedexperiments.
+- Dataset version:
+  - Alloweddata: thisresearchcode/configuration/publicbenchmarkproblems/generatedresults/internalrepresentations/technicalrunlogs/checkpoints/recoveryACKfiles.
+- Conditions:
+  - Destinations: personalaccount<owner-email>,nonsharedDrive lfm_research folder<private-drive-folder-id>, anduser-ownedColabexecutionenvironment. Preserveprivatevisibility andcurrentexperimentalidentity/gates.
+- Parameters:
+  - CurrentconcretefilesEXP0123launchZIP1007617bytesSHA1a20861ae3f73cc1f2d6ff409d92a314cd854558209a6e7d7aead0450722e438 andNotebook17056bytesSHA715ead7d9647f75073cda8950c89650a2a807625cc4d400f11952c80b709b8f2. DoesnotextendPCheavycomputepermission:13:48Zstop/13:50:56Zexpiryunchanged.
+- Command or script:
+  - RecordstandingpermissioninAGENTS/currentdocs;transferboundnewfilesandACKswithhashreadback;continueColabcheckswithpreregistration andisolationrequirements.
+- Intended outputs:
+  - AGENTS.md;canonicaldecision;newDrive/Colabtransportreceipts
+
+#### Completion update - 2026-11-04 22:39:00 東京 (標準時)
+
+- Completion time:
+  - 2026-11-04 22:39:00 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - Not specified.
+- Runtime:
+  - Not specified.
+- Resource usage:
+  - Not specified.
+- Errors:
+  - None
+- Summary results:
+  - Userselectedpermissionforcurrentandfuturesame-kindresearchfiles attheseexactdestinations. Usewithoutre-askingwithinthisscope; localcomputeexpirydoesnotreset. Scientificscope andgenerated-codeisolationrulesremain.
+- Deviations:
+  - None.
+- Next decision:
+  - UploadverifiedEXP0123artifacts;standardFilesUIcheck;nativePCstopatthefixeddeadline.
+---
+
+### EXP-0124 - Matched descriptive budget audit of time-limited native completion snapshot
+
+- Date:
+  - 2026-11-04 22:42:45 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Answerbudget-calibrationquestionfromallvalidcompletednativeoutputsattheuser-authorizedclockstop,withoutpretendingtheplanned120orgradingcompleted.
+- Hypothesis:
+  - Descriptivecalibrationonly: cappedresponsesmaydecreasewith6144. Includeallcompletedrowsatfixedclockstopindependentofoutcome; no tone-effect/significance/modelrankingclaim.
+- Model:
+  - SavedEXP0117old4096andEXP0120new6144,exactLFMrevision/BF16/greedy/thinking/nativeenv. Samecontext8192/input/parser/hiddenposition. CPUaffinityoperationalchangeisrecordedandtimingisnotcausallyattributed.
+- Dataset version:
+  - Prespecified20tasks120inputgrid. SnapshotonlyafterownnativegeneratorendsfromSETUP0042/0044timeguardorcompletion. Includeentirevalidcompletedresultjournalprefix,neverselectbycorrectness/extraction/cap. ActualNdeterminedbyclock; reportplanned120/missingIDs/completegroupsandpairedold/newdenominatorNexplicitly.
+- Conditions:
+  - Verifyinput/result/prepared/token/hidden seals,fullsameprompt pairingwitholdrows,template/rendered/inputIDs,actualdtype/sourceidentity,EOS/capaccounting. Prefixmismatchreportedwithoutfiltering. No testscoreanalysis, no generatedcodeexecution, no newmodelcalls, no regression/CI/significance.
+- Parameters:
+  - Reportcapcounts/ratesandfourpairedcaptransitions,EOS/extraction/missingthinkclose,token/time/resource summariesasdescriptiveonly. Do notcompareold23/120toincompletenewcountasidenticaldenominators. Completedgroupsmaybeshownwithallgroupcoverage,partialgroupsnotdroppedfromoverallmatchedsnapshot. Abort/markintegrityfailureonpartialjournalorinvalidseals;preservebytes.
+- Command or script:
+  - Preparelightweightread-onlypartial_budget_audit.pyfromacceptedinterimaudit/comparehelpers;runonlyaftergenerationPIDendedandnewjournalhashfrozenunderEXP0124. WorkerreturnsJSON/MDandproposedcompletion; rootownscanonicalwrites.
+- Intended outputs:
+  - outputs/harness_review/LFM_LOCAL_BUDGET_V2/window_stop_review/;registereddescriptivepartialbudgetreport;canonicalstatus/limitations
+
+#### Completion update - 2026-11-04 22:56:45 東京 (標準時)
+
+- Completion time:
+  - 2026-11-04 22:56:45 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs\harness_review\LFM_LOCAL_BUDGET_V2\window_stop_review\EXP-0124\audit.json;review.md;snapshot_inventory.json;../EXP-0124_independent_review.json;../proposed_completion.md
+- Runtime:
+  - Worker audit timestamp13:47:46.249350Z;small-file snapshot inventory interval10.62s.
+- Resource usage:
+  - 794 snapshot files/13770153 bytes before inventory; no model/tokenizer/Torch construction, generated-code execution, scoring, process control or GPU allocation.
+- Errors:
+  - None; independent17 checks/0 mismatches. Preserve stale running status/run.lock and unfinished70th prompt artifacts.
+- Summary results:
+  - Same69 prompt IDs: cap15/69 to4/69,11resolved/0new/4both/54neither;EOS54to65;final code55to65;missing thinking close14to4. All saved row checks passed; paired prefix/oldEOS/hidden diagnostics0 mismatches. Planned120,51missing,6of12source-condition-wording groups complete,0of20tasks with all6 contexts. SourceSHA7b3d2341a77bc17c81b745caa415d832f9167112b66469f91ada8890ba0735fb.
+- Deviations:
+  - Time-stop sequential prefix, not full120 or random subset. Never old23/120 versus new4/69. CPU affinity changed after7 completed rows; no causal timing, tone-effect, significance, correctness or benchmark-performance claim. Per-row helper checks retained; whole helper function is not byte-identical because partial status/prefix/orphan handling differs.
+- Next decision:
+  - Keep native run interrupted and PC heavy compute stopped. Cloud compatibility/storage check is separate EXP0123; do not mix environments or infer new code correctness without isolated scoring.
+---
+
+### SETUP-0046 - Prepare partial saved-output scoring adapter without model or generated-code execution
+
+- Date:
+  - 2026-11-04 23:35:21 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Create minimal preparation/merge harness for the69 validated native outputs while Colab execution proceeds independently. Dedicated Codex task explicitly authorized by user.
+- Hypothesis:
+  - Software readiness only; no new score or scientific inference.
+- Model:
+  - No model construction; saved fixedLFM3 outputs only as identity references.
+- Dataset version:
+  - EXP0120 stopped69/120;EXP0124acceptedfrozenpairIDset;oldEXP0119scores preserved. Realdata execution of new adapter reserved for coordinator under newEXP.
+- Conditions:
+  - New isolated tools/lfm_partial_scoring_v1/ only; oldevaluate.py/read-only. Artificialfixtures allowed; no model/Docker/benchmark scoring/realdata analysis or network transfer. Canonicallog/currentdocs/IDs remain coordinator-owned.
+- Parameters:
+  - Prepare7nonempty source-condition-wording subsets with exact69partition/seals/parenthashes; merge requires no overlaps/missing rows, explicitunknown/errors. Software review required before registration/actual scoring. Local heavy compute not authorized.
+- Command or script:
+  - DedicatedCodex task implements new adapter/README/artificialtests and returns status.json/proposedlog; independent review follows.
+- Intended outputs:
+  - tools/lfm_partial_scoring_v1/;outputs/harness_review/LFM_PARTIAL_SCORING_V1/
+
+#### Dedicated task handoffs — 2026-11-04 23:35 JST
+
+Explicit user request: create Codex tasks beyond subagents, including harness and literature. Created local project chat01a1a6fc-85a1-7a00-866d-56a6e948f6cb for this software setup; separate literature chat01a1a6fc-f6ae-7710-a999-dc597fb85a1f is read-only source review with owned outputs only. No model/scoring/real-data analysis is delegated. Host local; default user model settings retained. Scope/ownership/completion criteria recorded in docs/research_task_board.md. Coordinator waits for machine-readable status and independent review; neither task writes canonical log.
+
+#### Completion update - 2026-11-05 00:11:41 東京 (標準時)
+
+- Completion time:
+  - 2026-11-05 00:11:41 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - tools/lfm_partial_scoring_v1/;outputs/harness_review/LFM_PARTIAL_SCORING_V1/status.json;source_hashes.json;test_report.json;independent_review/
+- Runtime:
+  - Owner26artificialchecks19.880s;independentexisting26checks19.985s,26/26pass.
+- Resource usage:
+  - Sourceandartificialfixturesonly;no model/Torch/Docker/real69application/actualscoring/newrealdataaggregation. Nodependencyinstallation.
+- Errors:
+  - No majorunresolvedfindings;initialtesthistoryretainedinproposedcompletion. Source4+reference5hashesmatched.
+- Summary results:
+  - Independentsoftwareaccepted. Thinprepare/verify/mergeadapterretainsoriginalrowbytes,exact69insevennonemptycells,missing51,parent/input/result/legacy/source/runtimepins,raw/sample/dataset/isolatedcommand/CSVsummaryaudit,unknownstatesandexactold69join. Executorunmodified;adapterneverspawnsevaluator. adapterSHA5d52c75fd58e04cb6cac10c441cf0cd996c22cd636cbf42680d25f5350222b1c.
+- Deviations:
+  - No scientificresultorprotocolchange. TrustacceptedEXP0124payloadandEXP0119CSVprovenance;hiddenpayloadandoldrawnotreaudited.
+- Next decision:
+  - Actualsaved-outputscoringstillunexecuted.RequiresnewEXP/frozenspec/independentguard/imagehostpreflightandhumanrenewedPCheavypermission.
+---
+
+### DEC-0051 - Receive primary literature review and clarify contribution and auxiliary regression interpretation
+
+- Date:
+  - 2026-11-05 00:13:18 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Record completed bounded literature review and independent check; correct overbroad explanatory claims before the main study without adopting new experimental conditions.
+- Hypothesis:
+  - Source and equation interpretation review only.
+- Model:
+  - No model inference or realdata analysis.
+- Dataset version:
+  - Primary literature8prioritysources; independentcheckof3centralclaims/algebra, not independentreplication or exhaustive noveltysearch.
+- Conditions:
+  - Dedicatedchat01a1a6fc-f6ae-7710-a999-dc597fb85a1f completed;review.md/sources.json/status.json/proposed_log_update.md andindependentreview retained. Researchcondition changes remain human judgments.
+- Parameters:
+  - Historypoliteness/codepolitenessalreadyexist; framecurrentworkasfixed-neutral-task/extra-tests/pre-generation-representation limitedreplication/measurementextension, notfirst-ever/causalmechanism. RAWhistoryabsent differsfromNhistory;CQSchangesarenotcodecorrectness. OpenReviewfulltextconfirmationwall/PromptTone429 retained asaccesslimits. AuxiliaryFEtheta compareswithinpair deltaDwithdeltaZ,notcrossproblemdistancelevels. Optionalcontrols notrequired.
+- Command or script:
+  - ReadprimarysourcesandcurrentHTML/protocolformula;no empiricalregression,benchmarkscoring orsharedHTMLrewriteintheworker. Coordinatorrecordsclarificationsandnextscope.
+- Intended outputs:
+  - outputs/research_review/politeness_context_followup_20261104/;docs/active_research_plan.md
+---
+
+#### Completion update - 2026-11-05 00:13:18 東京 (標準時)
+
+- Completion time:
+  - 2026-11-05 00:13:18 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/research_review/politeness_context_followup_20261104/;independent_review/
+- Runtime:
+  - Dedicatedreview685.664s;independentfocusedsource/algebrareviewcompleted. No empiricalmodelruntime.
+- Resource usage:
+  - Webprimarysourcesandlighttextfilesonly;noinference/hidden/scoring/statisticaldataanalysis/Docker/sharedfilesbyworkers.
+- Errors:
+  - OpenReviewfulltextconfirmationwallandpublisher429areaccesslimits,disclosed;remaining5sourcesnotindependentlyreaudited.
+- Summary results:
+  - Primaryreviewcompletedandcentral3claims/equationinterpretationindependentlysupported. Mainstudywordingmustdistinguishfixeddialogue-script effectfrompolitenessgenerally,andthetaaswithinpairdifferenceassociation. Priorhistory/codepolitenessarenotnewbythemselves.
+- Deviations:
+  - No scientificconfigurationchangeorclaimofworldfirst/causalmechanism;optionalcontrolsnotadoptedbythisrecord.
+- Next decision:
+  - Usequalifiedpositioningandcorrectthetaexplanationwhenupdatingthesisbrief;mainmeasurementchangesrequiretheirdecision/EXP. Prepare120technicalcontrolsourceunderSETUP0047only.
+
+#### Completion update - 2026-11-05 00:59:53 東京 (標準時)
+
+- Completion time:
+  - 2026-11-05 00:59:53 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - output/research_brief.html;docs/politeness_history_protocol_proposal_20261104.md;output/archive/research_brief_before_review_20261105.html;outputs/research_review/politeness_context_followup_20261104/brief_refresh/
+- Runtime:
+  - DedicatedHTMLrefresh863.124s;independentcontent/source11checksaccepted,0mandatoryfindings.
+- Resource usage:
+  - LightHTML/text/source/browserpreviewonly. Noinference/scoring/statisticaldataanalysis/Docker/GPU/environmentchange.
+- Errors:
+  - PrintdialogCtrlPtimedout,actualprint/PDFpaginationunverified. Yomiyasufullproceduralcompliancenotclaimed:officialCLIusedviaPowerShellafterBashdenial,documentedorderandverifyrunIDDifferences.
+- Summary results:
+  - Primarysource-qualifiedpositioningandwithinpairthetaΔD/ΔZexplanationreflectedinHTML/protocolproposal. 12slides/50glossaryterms/59references/formulas/Englishscripts/oldQwenresults/CSSandUIlogicpreserved. Old120/81passed,newPC69ungraded15to4caps,cloud2ungradedandmain522unrunkeptdistinct. PC1366x900/narrow390x844viewedwithselectedscreenshotsandnavigation/popups;independentread-only11checks0mismatches.
+- Deviations:
+  - No scientificconditionchangeorempiricalanalysis. TwooptionalP3wordingclarificationsnotrequired/adopted;historicalbackupretained. Entire8primaryfulltextsnotindependentlyrevalidated.
+- Next decision:
+  - Useupdatedoutput/research_brief.htmlforprofessor;120softwarefixesM1/M2awaitownerandrenewedindependentreviewbeforeanyEXPbind.
+### SETUP-0047 - Prepare a separate120-input Colab harness with efficient recovery evidence
+
+- Date:
+  - 2026-11-05 00:13:18 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Prepare source/fixturesforcompletingthesame20task120prompttechnicalpilotinanewColabexperimentafterEXP0123two-inputsuccess; no livegenerationauthorizedunderthissetup.
+- Hypothesis:
+  - Software-only: genericboundedchunksandverifiedPCrecovery canretainmeasurementidentitywithoutrepeated11.75MBwheelevidenceorfragilelargeUItransfer.
+- Model:
+  - Preservebyte-identicalgeneration.pyd5789e325a89fac23ddb50983d157ffe5d2f18486ff0c7dd812a42cd9df0ba63,exactLFMrevision/BF16/noquant/thinking/greedy/Linux55/nativecontracts.
+- Dataset version:
+  - Originalfixed20task120inputJSONLSHA65c9390817c399aa99f046a03c57f3eeed1e6be778c0ed8e3c8ed01b86684aaf;softwarefixtureonly,noactualgeneration orsampleanalysis.
+- Conditions:
+  - Newownedpackage/config/notebook,UNREGISTEREDguard;oldEXP0123source/outputsfrozen. SameVM/no silentcrossVMresume, first-completedrowsimmutable, all120/missingcoverageexplicit. Remote generated-codeexecutionforbidden. No realadapterapply/model/Docker/IDs/log byworker.
+- Parameters:
+  - 6144/context8192 retainedascandidate,chunk5prospectiveonly/frozenbeforeanyfutureEXP. Keep600sACKbound/errorstop/actualsessionconfirmation. Dedupeidenticalfixedwheelbytesincheckpointwithverifiableper-stagehashreferences. ConsiderPC-verifier-producedACKtexttransferthroughnormalnotebookUIinsteadofslowFilechooser,keepingexactbytes/identity/receiptverification; implementonlyoneclearreviewablepath,notweakenackchecks. HumanEvalformatcalibrationissue documented,do notchangeparser/promptswithoutnewmeasurementdecision.
+- Command or script:
+  - DedicatedCodexnewtaskforkscontrol/recoveryonly,sourcebinding/buildandartificialfixtures;rootindependentreview+newEXPmandatorybeforemodelcalls.
+- Intended outputs:
+  - tools/lfm_colab_pilot_v1/;configs/colab/lfm_colab_pilot_v1/;notebooks/lfm_colab_pilot_v1.ipynb;outputs/harness_review/LFM_COLAB_PILOT_V1/
+
+#### SETUP-0047 dedicated task handoff — 2026-11-05 JST
+
+Created local project task01a1a71f-3511-74b2-9160-650a1298033e for prospective120control/recoverysoftware andartificialfixtures only. Created separate explanatoryHTML task01a1a720-b95d-7e50-b95d-5c83984b6c08 underDEC0051 factualclarifications, owningresearch_brief.html/protocolproposal/datedHTMLbackup andownedrefreshstatus only. Exactownership/completioncriteria recordedintaskboard. Coordinatorwillnotwrite those2worker-owneddocumentsconcurrently; no task maywritecanonical/IDs orstartmodel/scoring. UserexplicitlyrequestedCodextasksandparallelwork; defaultmodelsettings retained.
+
+#### SETUP-0047 independent review finding — 2026-11-05 JST
+
+Initialowner14artificialchecks passed, but independentreviewreproduced amajorbindingguarddefect atbuild.py67–70: substringmarkersacceptchunk5againstregistered50,wall901against9010,protocolv1againstv10andconflictingduplicatechunkfields;SHAfields sharethesameprefixrisk. Artificialreproductiononly inoutputs/harness_review/LFM_COLAB_PILOT_V1/independent_review/bind_prefix_reproduction.json. No independentacceptanceissued, no EXPallocated/bound/uploaded/GPUstarted. Coordinatorreturnedboundedcorrectiontoexistingownerchat01a1a71f-3511-74b2-9160-650a1298033e: exactsinglefield/valueparser,suffix/duplicate/conflictrejections,commonruntimecheckandmeaningfulartificialcases. Preserveinitialhistory and re-reviewchangedsource before binding.
+---
+
+#### Completion update - 2026-11-05 01:15:22 東京 (標準時)
+
+- Completion time:
+  - 2026-11-05 01:15:22 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - tools/lfm_colab_pilot_v1/; configs/colab/lfm_colab_pilot_v1/; notebooks/lfm_colab_pilot_v1.ipynb; outputs/harness_review/LFM_COLAB_PILOT_V1/independent_review/
+- Runtime:
+  - 作者19人工検査61.959秒、独立同19検査61.266秒。静的56照合0不一致。
+- Resource usage:
+  - 小規模fixtureとsource/ZIP照合のみ。実モデル・120回答・GPU・転送は未実行。保護対象87ファイル不変。
+- Errors:
+  - 初回M1（登録値のprefix/重複受理）、M2（ログI/O失敗で終了要求が飛ぶ）を保持し、修正と独立再現の解消を確認。
+- Summary results:
+  - 修正版source11ファイルを独立受理。attestation SHA256 ece7a6c3c0ffdbcb6415333d4845a5a23000b55c7d03d07785e7382568a92be1。旧4再現は拒否、終了3経路もfake終了要求を確認。
+- Deviations:
+  - 最終remote ACK原本の回収は保証しない。正常な受理経路の実観測がなければremote ACK unknown。SETUP0048は短literal一欄のみの確認。source受理は実120成功・科学的効果の証拠ではない。
+- Next decision:
+  - 新EXPへ固定chunk/wallを登録して一度だけbindし、bound成果物を別確認した後Colabへ転送する。
+### SETUP-0048 - Check normal Colab literal input transport on CPU before model generation
+
+- Date:
+  - 2026-11-05 00:54:46 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - Verify new ACK input UI path before spending GPU time on first5 answers. Independent runtime operation only, no model or benchmark.
+- Hypothesis:
+  - A normal input() field may accept literal text and show verified result through supported browserUI.
+- Model:
+  - None; no Torch/tokenizer/model/activation or generated-code execution.
+- Dataset version:
+  - Fixed public technical literal ACK_INPUT_CHECK_20261105; no research sample or outcome.
+- Conditions:
+  - Fresh own Colab CPU runtime only; notebook to same privateDrive underDEC0050. SupportednormalUI input, no hidden app/network access.120sinput timer, externalrootcleanup and actualsession0.
+- Parameters:
+  - NotebookSHAf90f0b10aca4389c15e95a20220d2ab1951b7e92a0268442b669bd6e71db1c51; literalonly/noeval; shutdown separatecell after screenshot/output capture. Do not install dependencies or change browser security settings.
+- Command or script:
+  - Uploadnotebooks/colab_ack_input_preflight.ipynb;openownColabnote,chooseCPU,runliteral-input cell,typeexactliteral,verifyresult,shutdownandactualsession0.
+- Intended outputs:
+  - outputs/coordination/colab_ack_input_preflight/;notebooks/colab_ack_input_preflight.ipynb;Drive/Colabnotebookandshutdownproof
+
+#### Completion update - 2026-11-05 01:02:10 東京 (標準時)
+
+- Completion time:
+  - 2026-11-05 01:02:10 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/coordination/colab_ack_input_preflight/;notebooks/colab_ack_input_preflight.ipynb;Colabnote1kctF06LTunqMu-OAxxJd6lwGfT5mqy-y
+- Runtime:
+  - ShortCPU-onlyliteralinputcheck;source2164bytesSHAf90f0b10aca4389c15e95a20220d2ab1951b7e92a0268442b669bd6e71db1c51uploaded/readbackmatched.
+- Resource usage:
+  - CPUradioobservedchecked;ColabPython3/noGPU. No model/Torch/tokenizer/benchmark/generatedcode/Docker/PCheavyprocessing.
+- Errors:
+  - InitialCUAbindingtimedout/resetbeforeCPUconnection;recoveredwithcurrentBrowser3ofsameextension. AftershutdownoutputJSrenderwarningclosed;session0DOMconfirmed. No securitysettingschanged.
+- Summary results:
+  - Normalinput()renderedtextboxaccessiblethroughsupportedDOM;literalACK_INPUT_CHECK_20261105filled/Enter;outputinput_transport_oktrueandexpectedSHA. SourceandDOM/screenshotpreserved. Separateunassignandsessionmanager0confirmed.
+- Deviations:
+  - Testsnormalshortliteraltransportonly,notfullproductionACKbytes/hash/two-field/multichunkworkflowor120-rowmodelrun.120stimerwasnotexpired/tested;actualshutdownobservedseparately.
+- Next decision:
+  - FinishM1/M2softwarecorrectionsandindependentreviewbeforebindingnewColab120EXP. KeepPCheavyprocessingoff.
+---
+
+### DEC-0052 - Colabの固定20問確認を5回答ずつ実行・回収する
+
+- Date:
+  - 2026-11-05 01:15:22 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - 本人の続行指示に沿い、生成予算6144の同じ20問120入力をColabで確認するための運用区切りを固定する。
+- Hypothesis:
+  - 5回答ごとの回収なら成果物を小分けに保持でき、固定モデル・入力・測定位置を変更せず完走を試せる。
+- Model:
+  - LFM3-1.7B revision40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd、BF16、量子化なし、thinking有効。
+- Dataset version:
+  - 既存20課題×N/P/R×A/Bの120入力。旧PC69/Colab2を引き継がず別identity。
+- Conditions:
+  - SETUP0047独立受理sourceを使用。Colabを実行専任、rootを記録/IDと独立回収確認に分離する。PC重処理許可の更新なし、OneDrive再起動なし。
+- Parameters:
+  - chunk_size=5、chunkごとの生成wall=1800秒、ACK=600秒、live gate=900秒。既存2入力約28.7tok/sから5×6144の上限約1070秒に余裕を置く工学的区切り。24chunk。同一VMのみ、エラー後継続なし、最終ACK後終了要求と実session0を別確認する。
+- Command or script:
+  - 新EXPへ登録、build.pyでbind、bound-only独立確認、本人private Drive転送readback、Colab L4で生成とPCの軽い保存物verifierを実行。
+- Intended outputs:
+  - 新EXPのlaunch/Notebook/24累積checkpointとACK、実行status、終了証拠。
+
+#### Completion update - 2026-11-05 01:15:22 東京 (標準時)
+
+- Completion time:
+  - 2026-11-05 01:15:22 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - Not specified.
+- Runtime:
+  - Not specified.
+- Resource usage:
+  - 決定と登録のみ。
+- Errors:
+  - None.
+- Summary results:
+  - 上記運用方針を採用。各chunkの制限と外側の実行監視を維持する。
+- Deviations:
+  - 口調・課題・parser・precision・生成予算は変更しない。全体4時間の自動timerは実装/保証していない。
+- Next decision:
+  - EXP-0125へ事前登録し、一度だけbindする。
+---
+
+### EXP-0125 - Colabで生成予算6144の固定20問120入力を生成・内部表現・回収確認
+
+- Date:
+  - 2026-11-05 01:15:22 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - 同じ20問で6144予算の120回答生成と入力末尾内部表現の保存、同一VMのchunk再開、実PC回収を確認する。
+- Hypothesis:
+  - 固定Linux環境と受理sourceにより120件の保存と正確な再開が可能。打ち切りやコード抽出失敗はそのまま結果として保持する。
+- Model:
+  - LiquidAI/LFM3-1.7B model/tokenizer revision40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd。BF16、no quant、thinking有効。
+- Dataset version:
+  - 固定inputs.jsonl SHA25665c9390817c399aa99f046a03c57f3eeed1e6be778c0ed8e3c8ed01b86684aaf。HumanEval10/MBPP10、20課題×3条件×2文面120。問題ID/順序は元bytesのまま。
+- Conditions:
+  - 新Colab identity、attemptは起動前に専任担当が一意に固定。Windows69と旧Colab2を混合しない。chunk5×24、同VMのみ。回答プログラムの実行/採点、口調効果の回帰、522問本比較は範囲外。各checkpointをPCで実bytes/launch/row seals/hidden等検証したACKだけで継続。PC軽量verifierのみ、重処理禁止。
+- Parameters:
+  - 6144/context8192、greedy seed0、EOS124900、公式chattemplate、fresh cache、最終回答領域だけ抽出、hidden=model.embedding_normの入力最終token出力2048 FP32。strict_format_compliantは未測定。HumanEval continuationへfull defが返る問題は保持し、prompt/parserの救済をしない。Linux55/CPython3.13.16/pip26.2.2/torch2.11.0+cu128/transformers5.15.0/numpy2.5.4を固定。L4を選択、許可済A100/L4とnative BF16を毎chunk照合。chunkごとwall1800/ACK600/live900。
+  - calibration_config_sha256: d7cf509caa2ea80a8b5b4cf86d9840d8b0617f6a6420966d9aec60e8339eabc9
+  - calibration_inputs_sha256: 65c9390817c399aa99f046a03c57f3eeed1e6be778c0ed8e3c8ed01b86684aaf
+  - pilot_protocol: lfm_colab_pilot_v1
+  - chunk_size: 5
+  - chunk_wall_seconds: 1800
+  - independent_review_sha256: ece7a6c3c0ffdbcb6415333d4845a5a23000b55c7d03d07785e7382568a92be1
+- Command or script:
+  - python -B tools/lfm_colab_pilot_v1/build.py --experiment-id EXP-0125 --setup-id SETUP-0047 --registration-log docs/research_log.md --review outputs/harness_review/LFM_COLAB_PILOT_V1/independent_review/attestation.json --chunk-size 5 --chunk-wall-seconds 1800; 登録済Notebookのpreflight/environment/acquire/live/generation.py --limit 5とcheckpoint/ACKを反復。
+- Intended outputs:
+  - configs/colab/lfm_colab_pilot_v1/EXP-0125_launch.zip; notebooks/lfm_colab_pilot_v1.ipynb; outputs/lfm_colab_pilot/EXP-0125/<attempt>/; outputs/coordination/lfm_colab_pilot_v1/execution_EXP-0125/
+
+#### 実行専任の作成（2026-11-05 JST）
+
+本人の専用タスク作成・続行指示に基づき、実行専任チャット01a1a759-da90-7c32-bce1-a561b1078992（host local）を新設。対象はこのEXPのColab生成/hidden/PC回収/実session終了のみ。開始gateは閉鎖中で、bound成果物の独立受理とDrive readback後にrootが解除する。source11/旧データ/原Notebookは固定。PC heavy許可なし。専有outputsは outputs/lfm_colab_pilot/EXP-0125/ と outputs/coordination/lfm_colab_pilot_v1/execution_EXP-0125/。初回ATTEMPTとDO flag opt-inだけ認め、毎巡source編集しない。
+
+長時間の実行終了記録はrootのrelease.jsonで明示する場合だけ、この専任をEXP-0125終了記録のコーディネーターへ直列引継ぎできる。rootが正本書込を停止し、唯一の終了記録担当として指定した後に同EXPの終了追記を一度だけ行う。新ID採番・他entry編集は行わず、終了時にrootへ返却する。指定前はstatusと提案だけ。
+
+#### 起動成果物の受理・転送・実行と終了記録の直列引継ぎ
+
+日時UTC: 2026-11-04T16:21:13.252298+00:00
+
+SETUP0047修正版source受理に続き、bound成果物134照合0不一致を受理。launch1050585B SHA256 a2c566ac9c3be3bf59bc0241d686048c0a9a8d474f5510276b9f41fe4db56194、Notebook16865B SHA256 caf85e21c22336bc1440222838b108cc46bb10d5cab229b342b15bdb404eeb39。本人private Drive lfm_researchへDEC0050の既存許可で転送し、両ファイルの全byte読戻し/SHA/親folder/owner-only権限metadataを確認。Drive ZIP ID1gzQP_95_sGXco22ae27lHQsExXAsLJXo、Notebook ID1I8bjD2PoTpbbVDl4gWHmdFJ3B9WvqyHx。receiptと読戻し原本をoutputs/coordination/lfm_colab_pilot_v1/execution_EXP-0125/drive_readback/へ保存。
+
+この追記を最後に、rootは正本への書込を停止する。専任01a1a759-da90-7c32-bce1-a561b1078992をこのEXPだけの実行・終了記録コーディネーターへ直列引継ぐ。release.jsonが3gate trueかつcanonical_completion_writer=同IDとなった後にColab開始を認め、終了/失敗/中断時に同EXPへ一度だけcompletionを追記してrootへ書込所有を返す。新ID/他entry変更は禁止。rootはその返却まで正本を編集せず、独立成果物の確認とstatus収集だけ行う。
+
+PC heavy再許可はない。OneDrive再起動なし。科学設定・旧成果物不変。最終remote受理経路が未観測ならunknown、実session0も別確認。24chunkの完走か安全な中断・回収・停止まで専任が進める。
+
+#### Completion update - 2026-11-05 10:24:47 東京 (標準時)
+
+- Completion time:
+  - 2026-11-05 10:24:47 東京 (標準時)
+- Status:
+  - interrupted
+- Output paths:
+  - outputs/coordination/lfm_colab_pilot_v1/execution_EXP-0125/; outputs/lfm_colab_pilot/EXP-0125/pilot_l4_20261104T1626Z/recovery_status.json; outputs/harness_review/LFM_COLAB_PILOT_V1/live_EXP-0125/
+- Runtime:
+  - Colab環境復元158.017秒、固定12files取得36.004秒、chunk001生成process288.184秒。chunk002は実行Notebook count8で累積10件receiptを表示。GPUの実稼働総時間と正確な停止時刻は未回収。2026-11-05 10:18:00 JSTに実session0を確認。
+- Resource usage:
+  - Colab実L4・BF16/noquant・固定Linux55/native7。PCは小規模verifierと保存/UIのみ。回収5件のpeak CUDA allocated最大3506321408 bytes、reserved最大3548381184 bytes。PC重処理/採点/生成コード実行/OneDrive再起動なし。
+- Errors:
+  - chunk002 DownloadのCUA呼出しが27410.3923秒待機しACK600期限を超過、戻ったUIはFailed to fetch。正確な待機原因とremote ACK timeout/shutdown event原本は未取得。exact Downloadsにchunk002 ZIPなし。first Downloadもevent timeoutだったが実ZIPを期限内に回収しACK001受理を観測。Notebook browser downloadも届かずDrive fetchで回収。軽量回収bookkeepingの初回readはcp932復号で失敗しUTF-8で修正。
+- Summary results:
+  - 120件は未完了。attempt pilot_l4_20261104T1626Z。chunk001実ZIP SHA44e89bf3e54c97c655b2cb55b19db4cd8ddb73e8bb108ad7e8f220498ee34ad7から5回答/5本hidden2048 FP32有限/token/入力sealsをPC検証。first ACK JSON/SHA2欄の正常受理出力を期限内に観測。独立383照合=382一致/0不一致/1 DOM空白正規化で確認不能。chunk002の累積10件receiptは実観測したがZIP未回収のため追加5件は保存物未検証・runtime_data_unrecovered。ACK002未送信、chunk003以降未実行、remote final ACK not_reached。session管理のactive0をfresh DOM/PNGで確認。終了Notebook24065B SHA9a225ad6b34842bf7998529ab8c10dbd172b71efdf61c3b7c45b4e322e651363を同Drive IDから回収しsource差分7セルのみ。remote ACK001原本bytesは未回収のまま。 終了証跡の独立69照合は全一致/0不一致（live_EXP-0125/closure）。
+- Deviations:
+  - 計画24chunkのうち2chunkだけ生成し、PC検証済みprefixは5件。期限を延長せず、ACK002や別VM再開・穴埋めをしなかった。Notebook sourceは許可ATTEMPTと先頭DO初回opt-inのみ、元bound/source/科学設定/旧成果物不変。最終Notebook回収だけブラウザdownloadから接続済Driveの認証file_uri読取へfallback。 保存Notebookの最終更新17:39:17Zはその後の連続remote監査ではなく、timer発火・停止原因の原本は回収できていない。
+- Next decision:
+  - このattemptは終了。rootへ正本所有権を返す。120完走とは扱わず、UI download長時間待機の原因と期限内の確実な保存経路を検討する。追加生成は統括の別EXP登録と受理済み手順で行い、このWindows/旧Colab成果物や未回収行を黙って混合しない。採点/効果推定/522問本比較には進まない。
+
+#### 統括による終了記録の受領 — 2026-11-05 10:28:35 JST
+
+専任から正本所有権の返却を確認した。最初の5回答について、PC実ZIP11835632 bytesとPC ACK原本を統括が再読取し、それぞれ独立確認記録のSHAに一致、保存結果5行・5つのrow seal・入力IDの対応を確認した。既存独立383照合は382一致/0不一致/1確認不能（DOM空白正規化のためACK全文byte同一性は未確認）。内部表現5本2048 FP32有限の保存確認と、Colab正常ACK受理の実出力を受理する。remote ACK原本bytesは未回収の限界を保持。
+
+chunk002は累積10回答のreceipt表示だけで、追加5回答は実ZIP未回収・保存物未検証。CUA呼出しの報告待機27410.3923秒（約7時間37分）と、実際のGPU稼働総時間を同一視しない。GPU停止の正確な時刻/原因/timeoutイベント原本は不明、10:18JSTの実session0確認を採用。このattemptの継続・ACK期限延長・別VM補完はしない。
+
+次の準備は、既存証跡だけからDownload呼出しの停止箇所と回収/外側監視の最小修正案を確認すること。source担当は outputs/harness_review/LFM_COLAB_PILOT_V1/download_incident_review/ のみ所有し、source/正本/Browser/モデルには触れない。新しい回収方法を実運用へ採用する場合は別SETUP/必要なDEC・新EXPを事前登録し、ソフトウェア確認を経る。現段階で追加GPU/生成/採点は起動しない。
+---
+
+#### 回収停止の読取診断の受領 — 2026-11-05 JST
+
+既存証跡と専任チャット1turnのtool要約に基づく診断を受領。単一CUA呼出し27410.378秒（worker記録27410.3923秒）を確認したが、click/DOM/認証・承認/接続/外側処理の時間分解はできない。初回Downloadも25秒指定に対し474.311秒、Notebook Downloadも10秒指定に対し91.058秒。短いtimeout_ms指定だけでは外側実時間を抑えられると扱わない。
+
+Failed to fetch/reCAPTCHA接続不能は呼出し復帰後の観測であり、その発生時刻と停止原因は不明。chunk002直近の明示的な承認要求/解除記録は確認できず、初回uploadの承認待ちと同一原因とはしない。GPU実停止時刻/稼働総時間/ACK timer発火は引き続きunknown。
+
+診断は outputs/harness_review/LFM_COLAB_PILOT_V1/download_incident_review/。在席Downloadは緊急fallback候補だけで常用未採用。別の永続保存/回収経路はSETUP0049で公式資料と最小contract案を準備し、未検証の認証/APIを採用済みとはしない。追加GPU/生成は未起動。
+### SETUP-0049 - Colabの結果を無人で永続保存・回収する最小経路を検討
+
+- Date:
+  - 2026-11-05 10:31:44 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - EXP0125のDownload呼出し長時間停止を受け、120回答の継続前に、短いUI操作の応答を毎chunkの唯一の永続保存条件にしない経路を検討する。
+- Hypothesis:
+  - 本人の既存private Driveに公式の認証/保存APIでcheckpointを永続保存し、接続済connectorからPCへ取得・照合できれば、UI Download待機に依存する箇所を減らせる可能性がある。未検証の仮説。
+- Model:
+  - モデルは起動しない。LFM生成器/モデルrevision/入力/精度/予算/hidden定義は凍結対象のまま。
+- Dataset version:
+  - 人工ファイルと既存source/記録の設計確認のみ。実回答の採点や効果解析なし。
+- Conditions:
+  - 同じ本人private Drive lfm_research/accountに限定した提案。DEC0050の転送範囲内。公式一次資料でColab認証・Drive権限・upload/readback APIの可否と制限を確認し、未確認を分ける。live認証/Colab起動/実upload/download/新推論はこの作業では行わない。
+- Parameters:
+  - 最小運用案1つを優先。既存PC ACK600/同VM/immutable identity/中断条件との差分を明示し、変更が要るなら未採用案として根拠と検証条件を示す。runtime内認証情報は成果物やlogへ含めない設計。ブラウザ無期限呼出しを同じ経路の監視だけで必ず止められるとは主張しない。
+- Command or script:
+  - 既存ハーネス担当チャット01a1a71f-3511-74b2-9160-650a1298033eへ、公式資料と最小保存/回収contract案の準備のみを依頼。rootが採用判断/ID/正本を保持。
+- Intended outputs:
+  - outputs/coordination/lfm_colab_durable_recovery_v1/{proposal.md,sources.json,status.json,proposed_log_update.md}
+
+#### Completion update - 2026-11-05 10:48:39 東京 (標準時)
+
+- Completion time:
+  - 2026-11-05 10:48:39 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/coordination/lfm_colab_durable_recovery_v1/
+- Runtime:
+  - Not specified.
+- Resource usage:
+  - 公式資料14件/接続tool schema/既存sourceの調査と小文書のみ。実認証/転送/モデル/CPU live確認は0。
+- Errors:
+  - 公式io.ipynb本文未取得等の文書access限界あり。API/認証/可視性/容量/所要時間は未実証。
+- Summary results:
+  - 同private DriveへAPI保存/全byte読戻し→connector経由PC実回収/既定verifier→同じPC ACK bytesをDrive envelopeで戻す最小案が完成。PC ACK600起点/上限と同VM/固定科学条件を維持する案。
+- Deviations:
+  - 提案のみで、v1/source/旧結果不変。Google SDK追加installやscope拡大を実行していない。
+- Next decision:
+  - 本人が回収/監視修正と確認後の120実行を指示。新source候補とCPU-only確認を別SETUPで登録し、独立受理/保存回収実証をGPU開始条件にする。
+---
+
+### DEC-0053 - Drive先行保存と独立監視を実証してから固定120回答を再実行する
+
+- Date:
+  - 2026-11-05 10:48:40 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - 本人の2026-11-05の明示指示に沿い、回収と監視の修正/実証を先行し、同じ20問120回答を新EXPで実行する。
+- Hypothesis:
+  - Driveへの先行永続化でCUA Download長待機時のデータ損失を減らせる。独立OS guardがブラウザ応答待ちと別に停止を試みられる。実証まで未確認の工学的仮説。
+- Model:
+  - 科学条件はLFM revision/BF16/greedy/thinking/6144/8192/入力SHA/genSHA/hidden位置を維持。
+- Dataset version:
+  - 元20問120入力を新EXPで最初から。旧PC69/Colab2/今回5や未回収5を混ぜない。CPU確認は人工ファイルのみ。
+- Conditions:
+  - 本人private Driveとown Colabだけ。実transferはDEC0050内。PC重処理/採点/OneDrive再起動なし。GPUはsource独立受理とCPUで保存/readback/PC/ACK/期限停止実証後だけ。
+- Parameters:
+  - 開発contract lfm_drive_recovery_v1。PC ACK600秒の元起点/同VM/immutable manifestを維持し、先行Drive full-byte保存とACK envelopeを追加。別process guardでACK期限と全体wallを監視し、既知子process停止と公式runtime.unassignを行う候補。全体wall/転送最大容量/各HTTP上限は実装前に明記しCPU実証する。公式unassignの別process実行は未確認でありCPU gate。
+- Command or script:
+  - SETUP0050で小さいtransport/orchestration候補とoffline fixtures、SETUP0051でCPU認証/同private folder cross-app可視性の先行確認。実経路統合試験はsource受理後に別途登録。
+- Intended outputs:
+  - 新source/fixture、CPU技術確認証跡、独立受理、将来新EXPのrun manifest。
+
+#### Completion update - 2026-11-05 10:48:40 東京 (標準時)
+
+- Completion time:
+  - 2026-11-05 10:48:40 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - Not specified.
+- Runtime:
+  - Not specified.
+- Resource usage:
+  - 記録のみ。
+- Errors:
+  - None.
+- Summary results:
+  - 開発と検証の順序を採用。実経路成功や新120完走は未達。
+- Deviations:
+  - None.
+- Next decision:
+  - source実装とCPU確認を分離して進める。
+---
+
+### SETUP-0050 - Drive先行保存・PC ACK輸送・独立停止監視を実装する
+
+- Date:
+  - 2026-11-05 10:48:40 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - DEC0053の最小contractを新namespaceに実装し、旧v1と科学生成器を保持する。
+- Hypothesis:
+  - 小さいcontrol wrapperで固定生成器とartifact verifierを再利用し、UI Download依存を外せる。
+- Model:
+  - モデル/トークナイザを起動しない。gen SHA d5789e325a89fac23ddb50983d157ffe5d2f18486ff0c7dd812a42cd9df0ba63固定。
+- Dataset version:
+  - 人工fixtureのみ。元input SHA65c9390817c399aa99f046a03c57f3eeed1e6be778c0ed8e3c8ed01b86684aafは同一性確認のみ。
+- Conditions:
+  - 作者01a1a71f-3511-74b2-9160-650a1298033e。新tools/lfm_drive_recovery_v1/、configs/colab/lfm_drive_recovery_v1/、notebooks/lfm_drive_recovery_v1.ipynb、outputs/harness_review/LFM_DRIVE_RECOVERY_V1/owner/だけ編集。正本/IDはroot、別レビューは独立namespace。旧source/bound/結果保持。
+- Parameters:
+  - PCACK600、chunk5、生成wall1800、live900を維持する候補。全体4h上限(初回preflight開始から)、転送ZIP最大32MiB/展開256MiBを初期候補。上限超過は明示停止。HTTP/SDK呼出しは独立process wallで封じ込め、無限retryなし。guardは別OS process、終了は公式helper利用。資格情報は明示allowlistの成果物から除外。新runtime auth/Drive cross-app可視性はSETUP0051で実確認。
+- Command or script:
+  - 新sourceとoffline人工検査のみ。実auth/Colab/transfer/推論/採点/正本/ID操作は作者禁止。source受理までUNREGISTERED gate。
+- Intended outputs:
+  - tools/lfm_drive_recovery_v1/; configs/colab/lfm_drive_recovery_v1/; notebooks/lfm_drive_recovery_v1.ipynb; outputs/harness_review/LFM_DRIVE_RECOVERY_V1/owner/
+---
+
+#### Completion update - 2026-11-05 11:58:38 東京 (標準時)
+
+- Completion time:
+  - 2026-11-05 11:58:38 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - tools/lfm_drive_recovery_v1/; configs/colab/lfm_drive_recovery_v1/; outputs/harness_review/LFM_DRIVE_RECOVERY_V1/
+- Runtime:
+  - 作者23人工検査16.719秒、独立23人工検査17.609秒。独立構造/全bytes33一致、release15成果物一致。
+- Resource usage:
+  - Windows上の小規模人工fixture/SDK hang shim/lockholderのみ。実auth/Colab/転送/モデル/採点/SDK install/OneDrive再起動なし。旧13保護files不変。
+- Errors:
+  - 開発中G1ロック待機/G2phase期限消失/G3epoch後退/G4guard起動失敗cleanup不足、Trash拒否と追加live stage宣言を修正。過去再現/失敗/修正履歴を保持。
+- Summary results:
+  - CPU人工経路のsoftwareとして独立受理。attestation SHA8a7dfbfea619f7dd62ff68a50947eef5f33d3fe08de574041768e3929d938821。Drive先行保存/fullbyte readback/commit→実PC既定verifier→同ACK bytes envelope→受領原本Drive readbackまで元600秒gate。独立OS guard/phase/overall14400/非blocking lock/PIDbirth barrier/公式unassign bounded child。generatorと元120input/測定は保持。
+- Deviations:
+  - 実CPU経路・32MiB/期限発火/actualsession0は未確認。source受理はrecovery成功/GPU実行受理ではない。CPUcontrol3.13.18と旧model3.13.16のgate不両立は未解決で、研究bindは禁止状態。
+- Next decision:
+  - SETUP0051の具体Google grant返答と実双方向gate、SETUP0053公開control profile実測→SETUP0052統合CPU実証・独立受理→明示環境解決/別EXP登録までGPU推論を起動しない。
+### SETUP-0051 - CPU Colabで本人Drive認証と双方向可視性の確認を準備する
+
+- Date:
+  - 2026-11-05 10:48:40 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - GPUを起動する前に正規Colab認証・本人folderアクセス・APIとconnector間の実可視性を小さい人工ファイルで確認する。
+- Hypothesis:
+  - 通常Colab本人認証と接続済Driveで同private folderの人工ファイルを双方向に取得できる可能性がある。未確認。
+- Model:
+  - CPU-only、モデル/Torch/生成コード実行なし。
+- Dataset version:
+  - 小さい固定技術用人工JSON/byte列のみ。実研究データの代替にはしない。
+- Conditions:
+  - 既存実行専任01a1a759-da90-7c32-bce1-a561b1078992に新namespaceの準備を委任。CPU Notebook/sourceを先に独立確認しroot release前は実認証/接続しない。所有 tools/lfm_drive_auth_preflight_v1/、notebooks/lfm_drive_auth_preflight_v1.ipynb、outputs/coordination/lfm_drive_auth_preflight_v1/。ID/正本と新契約採否はroot。
+- Parameters:
+  - 同本人account <owner-email>、private folder<private-drive-folder-id>のみ。公式authenticate_user/Drive APIを使い、新OAuth app/秘密鍵/共有緩和/依存installをしない。scope不足時は停止して理由を返す。本人認証は手動が必要なら具体的画面だけ依頼。秘密情報を出力せず、全byte/SHA/owner/private/parent照合。成功後はCPU session0を確認し終了。
+- Command or script:
+  - source準備→独立読取受理→root release→CPU接続と通常認証/人工write/readback→root connectorでPC確認/人工ACK upload→同CPUでreadback→終了。
+- Intended outputs:
+  - tools/lfm_drive_auth_preflight_v1/; notebooks/lfm_drive_auth_preflight_v1.ipynb; outputs/coordination/lfm_drive_auth_preflight_v1/
+---
+
+#### CPU-only認証例外・source受理とbind — 2026-11-05T02:04:58.732181+00:00
+
+独立14/14人工検査・22/22照合・source前後不変を受領。source manifest SHA2562e5f04ed78a5bb76e92ce40e534f5cecf40b973d51b0040e48ddca1fca7cf384、attestation SHA2561fe0ef64739b878bd7a432b1d619b25e7755cbe6711bd7d7011bd9e6f1c530de。
+
+正規authenticate_userがNotebook frontend I/Oを使うため、CPUだけの認証に限りforeground呼出しをrootが受理。300秒SIGALRM BaseException、認証前から独立1200秒guard、全Drive HTTPは別child120秒、失敗時は終了要求とactualsession0外側確認を条件とする。これらの実効性はまだlive未検証。scope拡大/新API有効化/新OAuth app/SDK installは行わない。auth出力は保存せず、消去失敗時はNotebook回収を止める。
+
+fresh attempt: authcpu_20261105T020458Z。未release candidate/receiptをpre_release/へ保持し、root releaseで一度bindする。execution_authorizedは転送readbackとbound-only確認までfalse。GPU/モデルなし、正本はroot所有のまま。
+
+#### CPU live開始の許可 — 2026-11-05T02:07:12.447432+00:00
+
+bound-only11確認0不一致と、private Driveのowner-only/親folder/MIME/42189B・全bytes読戻し一致を受領。Notebook SHA10307f7d87aa7439bce9de19c9ecab34b27a2cc2c1c68adb2be4c5e0fffaa937、Drive ID1F_CuWucNslk4oK0BQIQkpKdYoVyPAFy8。
+
+execution_authorizedをtrueへ変更し、専任が明示CPU選択後に固定attempt authcpu_20261105T020458Zで小人工JSONの正規認証/API保存・全byte読戻しを進める。rootがconnectorで実PC回収/ACKを返す。正本とIDはrootが保持、専任はowned status/安全なreceipt/手動認証が必要なら具体的画面のみを知らせる。新scope/API有効化/SDK install/再認証の自動反復はしない。GPU/モデルなし。
+
+#### CPU identityと本人認証待ちの観測 — 2026-11-05 JST
+
+CPU明示選択・NVIDIA device拒否gate・bootstrap identityを専任が確認。actual CPU control Pythonは3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]。旧モデルLinux55基準3.13.16とは別で、CPU control記録のみ。モデルenv/precision/dep lockや旧host preflightを黙って変更しない。将来GPUの互換性は別preflightで確認する。
+
+正規authenticate_userを02:10:11Zに開始し、Googleの「認証情報へのアクセスをこのノートブックに許可しますか？」画面で本人操作を依頼。auth URL/code/画面内容は保存せず、公開の画面名と時刻だけstatus/journalへ記録。auth alarm候補期限02:15:11Z、CPU全体候補期限02:29:17Z。API転送/モデルはまだ0。rootは他のsource/guard修正確認を並行する。
+
+#### CPU attempt1終了・attempt2事前計画 — 2026-11-05T02:23:05.550814+00:00
+
+Attempt status: interrupted。旧attempt authcpu_20261105T020458Zはauth_helper_returned=false、API保存/ACK/モデル0、11:17JSTのactual CPU session0を確認。本人の完了連絡はhelper失敗と待機上限経過後に到着し、実クリック時刻は不明。300秒alarm発火/guard停止の原本未回収につき実効性はunknown。safe実行Notebook SHAb218c1c1a745069453e6e81c16482989f005d679837587704a02596560deebb5と旧bound/release/receipt/statusを bindings/authcpu_20261105T020458Z/ に保持。
+
+Attempt2 planned: authcpu_20261105T022305Z。source9/manifest2e5f04ed78a5bb76e92ce40e534f5cecf40b973d51b0040e48ddca1fca7cf384と全time limitsは不変。同じprivate Drive確認Notebookを実行コピーとして更新し、過去内容はPCに保持する。新CPU VMで一度だけ正規authを確認するcoordinator-controlled retryであり、旧attemptの再開や期限延長、scope拡大、自動再試行loopではない。認証を新たに求められたら速やかに本人へ知らせ、失敗すれば再度無条件に起動しない。
+
+新boundの独立確認・同IDのraw content更新・全bytes読戻しが終わるまでexecution gate false。正本/IDはroot、CPUのみ。
+
+#### Attempt2のCPU開始許可 — 2026-11-05T02:24:54.935353+00:00
+
+source/時間上限不変でattemptだけを変えたbound Notebookを独立11照合0不一致で受理。同private Drive Notebook ID1F_CuWucNslk4oK0BQIQkpKdYoVyPAFy8の内容更新後、owner-only/親folder/MIME/42189Bと全bytes SHA1ac4db955488229d09d5ace92b42750203f5ed92ae8b91f0518fac8fc9be95d6を確認。新execution gateを解除し、同ノートを再読込してfresh attempt authcpu_20261105T022305Z、CPUだけで正規認証と小人工双方向gateを確認する。API/モデルの成功はまだ未確認。古い認証質問は使わず、新promptが必要なら直ちに本人へ通知。無条件の反復retryはしない。
+
+#### 既存の本人許可の扱いの補足 — 2026-11-05T02:30:31.808227+00:00
+
+専任チャット内の実userMessage（ID01a1a97d-e43e-73d1-9b67-d7a2e00ab981）で、同じCPU保存確認NotebookのGoogle認証情報利用「許可」について本人が「認証操作を完了した」と回答したことを統括も確認済み。同Notebook/同本人account/同じ画面/同じ研究目的の一時的な再要求は、この既存許可の範囲で続行する。手順READMEの「本人操作」は新しい同意や認証情報入力を自動で進めないための運用制約で、既に許可済みの同一操作の確認を繰り返す理由にはしない。
+
+current attemptの同一Colab許可buttonだけは既存許可を根拠に対応UIから操作してよい。scope拡大/新OAuth app/別account/権限緩和、password/MFA/secret入力の代行は含まない。それらが現れた場合だけ本人の操作を依頼する。SDK/source/期限/CPU-only条件と秘密情報非保存は不変。この補足は新scope許可を作るものではない。
+
+#### Attempt2終了・認証画面の分類補足とattempt3計画 — 2026-11-05T02:39:08.689702+00:00
+
+Attempt2 authcpu_20261105T022305Zはhelperfalse・CPU session0・API/モデル0。既存許可済みの同Notebook buttonを進めた後に「Third-party authored notebook code にログイン」と表示され、専任は追加同意と暫定判断して停止した。その後、見出しだけでは通常ログイン/新scopeを分類できないと訂正し、要求権限のlabelは未確認・画面は閉じたと記録。新OAuth appを作成した事実はない。旧bound/実行Notebook/receipt/statusを bindings/authcpu_20261105T022305Z/ へ保持。
+
+Attempt3 planned: authcpu_20261105T023908Z。source/manifest/全期限不変、同一private Notebookをfresh CPU実行コピーへ更新して一度確認する。通常のGoogleログイン/既存account選択は本人の認証指示の範囲で進め、具体的な新権限grant/password/MFA/security barrierが実際に現れた場合のみそこで本人へ依頼する。見出しのclient表示名だけを停止理由とせず、非秘密の権限label/通常ボタンを確認する。新scopeを自動で許可する計画ではない。
+
+同じbuilderのbound変更はattempt文字列だけとrootが全bytes比較し、source受理を再利用する。実source/14人工suiteの再実行は不要。転送readbackが一致するまでexecution false。旧callback/期限後の継続を行わず、Model/GPU/PCheavy0。
+
+#### Attempt3転送/差分受理とCPU開始 — 2026-11-05T02:40:19.893142+00:00
+
+同じprivate Drive Notebookを更新し、42189B/SHA093a8af17d6e800689ab6b8fecde52bcbf785d2f927afc8156aeb5e3f927ef1cの全bytes読戻し、owner-only/parent/MIMEを確認。元source受理を再利用し、変更がattempt1箇所だけで全bytes一致することをrootが比較した。新CPUで通常認証と小人工双方向gateを一度確認する。実モデル/GPU0。
+
+#### Attempt3の具体的権限画面と停止 — 2026-11-05T02:58:38.052152+00:00
+
+通常Googleログインを進め、具体的に「Googleドライブのすべてのファイルの参照、編集、作成、削除」「Google Cloudデータの参照、編集、設定、削除等」のcheckboxを持つ新grant画面を観測。agentはcheckbox/次へを変更せず、本人に権限範囲を依頼した。範囲の返答は待機内に届かずhelperfalse、API/モデル0として停止。scope不足/API拒否の実証ではなく、新grant未承認であり、画面内容/URL/code/tokenは保存しない。
+
+rootでは期限のある手動完了申告を繰り返さず、Driveのみ / Drive+Cloud / 手動という**許可範囲**を本人へ一問で確認中。回答前に新grant・新auth試行を行わない。computer-useの確認ruleに基づく新cloud permission確認で、同Notebookの既存modal許可/通常ログインとは区別する。公開metadataのみのSETUP0053準備は独立して進める。
+
+#### 追加source訂正の事前記録 — 2026-11-05T03:09:29.930511+00:00
+
+独立scope診断でworker.pyのcreds.requires_scoping参照を発見。公式google-authのproperty名はrequires_scopesであり、標準Credentials初期化でAttributeErrorとなりAPI前に停止し得る。先の14人工検査はDrive constructorを置換しており検出できていなかった。実API/認証成功の観測はまだ0なので、実エラー原因と確定したものではない。旧受理source/bound/release/結果を保持した上で、同SETUP内の最小software修正を事前登録する。
+修正計画: ownerが旧9source/manifest/build candidateを保存し、propertyをrequires_scopesへ修正。通常authorized_userとScoped metadataの両constructorを公式public interfaceに合わせたfakeで実際に通す検査を追加し、旧版失敗/新版成功を確認。実google import/auth/API/Colabは不要。scope選択やgrant範囲を変えず、本人回答前のauth再試行なし。新版manifest/受理/新attempt転送readbackが済むまでexecution gateは閉じたまま。
+
+#### requires_scopes最小訂正のsoftware受理 — 2026-11-05T03:19:33.852034+00:00
+
+旧9source/candidate/releaseをpre_requires_scopes_fix/へ保持し、workerの参照1箇所だけをrequires_scopesへ訂正。公開schemaの既存requires_scoping_reported field、scope引数省略、全期限、旧14test ASTは維持。新source manifest SHA9f480b2f6048a873a1eb9c5ab39bf6dc0bc3fb3fb175a8c6e893401e00d64f6c。ownerは旧2constructorのAttributeErrorと新版16件成功を保存。
+独立確認では旧2件の失敗を再現。full16は一回のみで14passと、確認側の263文字保存pathに由来するI/O2errorを記録。新constructor2件だけ短い専有pathで再実行して2/2成功。全16ケースの内容を確認したが、clean full16/16成功という表記はしない。source前後不変、実Google import/auth/API0。独立attestation SHA d7b2583b48627f4683950142281a42c1512b585ed36fb9a34c75d1a651317da2をsoftware修正だけの受理として採用。
+旧release/再利用は閉じ、新auth許可falseを保持。Colab credential実型/DriveOnly helper/実API/PC往復はまだ未確認。scope省略の影響は資格情報型次第で、Cloud権限が必須ともDriveOnlyが必ず成功とも断定しない。本人の新grant範囲回答前に新attemptをbind・launchしない。
+
+#### 本人のDrive-only grant許可とfresh attempt4事前計画 — 2026-11-05T03:53:15.203945+00:00
+
+本人がrootの具体的な新権限質問へ「Driveのみ許可して試す（推奨）」と回答。Google標準Colab client（Third-party authored notebook code）の同本人accountで、Drive全ファイル参照/編集/作成/削除のcheckboxだけを選んで試すことを許可。Cloudのcheckboxは選ばず、実ファイル操作は既存private lfm_research内だけ。通常login/既存modalとこの同一grantを対応UIで進める。password/MFA/security barrier/別scopeの場合だけ停止する。今後もこの同じ許可の反復確認は不要。
+Fresh attempt4 planned: authcpu_20261105T035315Z。requires_scopes訂正済みmanifest9f480b2f6048a873a1eb9c5ab39bf6dc0bc3fb3fb175a8c6e893401e00d64f6cと独立attestation d7b2583b48627f4683950142281a42c1512b585ed36fb9a34c75d1a651317da2を使用。CPUのみ、認証300秒/全体1200秒/API子120秒を維持。小人工JSON API保存/readback→root connector PC照合/ACK upload→同VM API読戻し→終了/actualsession0を一度確認する。
+旧root候補/release/receipt/statusをoutputs/coordination/lfm_drive_auth_preflight_v1/bindings/before_authcpu_20261105T035315Zへ保持。新Notebook bound確認と同private Drive原本readback完了まではexecution false。正本/IDはroot。GPU/model/PC heavy/OneDrive再起動なし。
+
+#### Attempt4のbound/転送受理とCPU開始 — 2026-11-05T03:54:33.142232+00:00
+
+独立bound14照合0不一致を受領。sameprivate Drive ID1F_CuWucNslk4oK0BQIQkpKdYoVyPAFy8のowner-only/親/MIME/42189Bと原本全bytes SHA002f1d53108406897f5d6ab727b997830d9c8458b94a89f46c330eae51987a18を読戻しで確認。新attempt authcpu_20261105T035315ZをCPUだけで開始する。Drive grant checkboxのみ本人許可済み、Cloudは非許可。通常login→Driveのみ選択→helper→小JSON保存/PC確認/ACK読戻しを一度行う。source/期限不変。
+
+#### Attempt4の失敗観測と終了確認のreview block — 2026-11-05T04:05:17.541842+00:00
+
+本人許可どおりDrive checkbox true/Cloud falseで04:00:15.982Zにgrantを提出。04:01:13.707Zにauth_helper_returned=falseを観測し、publish/小JSON作成/API/モデルは0。認証300秒期限の04:03:58.020Zより前の失敗であり、原因をtimeout/Cloud必須/Scope拒否と断定しない。runtime-local authentication_result.jsonの安全なerror分類はPC未回収で、Notebookのbool結果だけ保存された。
+自動承認レビューが終了済みNotebookの読み取りを再試行につながる恐れとして拒否し、別画面の代替によるアクセスも禁止した。実行担当は繰り返さず停止した。rootは終了確認/このCPUだけの終了に絞った許可を本人へ依頼中。終了要求はsource経路にあるがactualsession0は未確認、GPUは起動していない。許可前のColab読取り/再認証をしない。
+今後の失敗捕捉に向けたoffline修正計画: 旧source/releaseを保存し、認証失敗時にauth出力を消去した後、secretを含まないsafe_error分類だけをNotebookへ表示してから既存terminalを呼ぶ最小改訂を準備する。例外str/repr/token/URL/headersは表示しない。sourceレビュー/明示した新診断の許可なしに実認証を再試行しない。
+
+#### 失敗捕捉改訂のsoftware受理と現停止点 — 2026-11-05T04:11:43.576271+00:00
+
+新source9 manifest df1bca78ea2df563ab2ed6f4e3d6e76a8f4e0aa5b48efa43fb9ee94e3bc46609。変更はcontrol.pyの失敗捕捉順、README、人工検査。認証出力消去→safe class/codeだけ表示→必ずterminal。消去失敗時のexport禁止と、保存/表示失敗でもfinally terminalへ進むことを確認。成功/失敗gate、DriveOnly/Cloud非許可、300/1200/120、モデル/GPU0を維持。旧sourceとbound/releaseを保持した。
+ownerの22suiteは21pass+validator fixture再利用のFileExistsError1、対象1だけfresh復旧passの履歴を保持。別担当が短い専有path/fresh UUIDで新22suiteを一回実行し22/22 clean pass（0.093秒）、17照合一致。独立review SHA d8697b0f623d5234055ff0decdd4a718d2aec889d141aae0455011e93a08a44cをsoftware改訂だけとして受理。新auth/bind/転送/Colabアクセス0。
+rootが旧attempt4 releaseを履歴保存後launch/execution false、terminal/reusefalseへ明示閉鎖。actualsession0はunknownのまま。自動承認レビューの拒否後にColab/別画面の確認を繰り返していない。rootのCPU終了確認限定の本人回答待ち。DriveOnlyの実認証失敗原因は依然未特定、Cloudが必須と断定しない。保存回収/API/新120の成功を意味しない。
+
+#### 本人の終了確認限定許可 — 2026-11-05T04:13:17.492458+00:00
+
+本人がrootの直接質問へ「終了確認と、このCPUの終了を許可」と回答。対象はauthcpu_20261105T035315Zの実Colab session一覧確認と、残っている場合にこのCPUだけを終了する操作。新runtime/セル実行/認証再試行/Cloud grant/無関係session終了は含まない。cleanup_only_human_authorization.jsonに範囲を保存。既存専任へこの限定範囲を渡し、actualsession0を確認して終了する。
+
+#### Attempt4終了確認完了 — 2026-11-05T04:15:54.241472+00:00
+
+本人のcleanup限定許可後に、専任がセッション管理で対象CPUの残存を確認し、このCPUだけをUIから終了した。13:12:56.912 JST（04:12:56.912Z）の実session一覧0件をDOMと安全な画像へ保存。認証再試行0、セル実行0、新runtime開始0、GPU/モデル0、無関係runtime操作0。
+Attempt4 completion status: interrupted（認証helper失敗、API/publish/生成0）。cleanupは完了。auth開始03:58:58.020Z→helperfalse観測04:01:13.707Z、対象CPUのUI終了・実0観測は04:12:56.912Z。正確な実CPU開始/停止時刻とCPU総利用時間は未確定。認証の原因原本とguardの実停止原本は未回収。失敗後もCPUが残りUI cleanupを要したため、自動guard/unassign成功とは扱わない。
+証跡: outputs/coordination/lfm_drive_auth_preflight_v1/live/authcpu_20261105T035315Z/cleanup_receipt.json; outputs/coordination/lfm_drive_auth_preflight_v1/live/authcpu_20261105T035315Z/cleanup_session0.dom.txt; cleanup_session0.png。receipt SHAad8e28a5b2f7a814d6e376afeddf560940ed0108cd02038ef4ba96aab35f624b。旧releaseは閉鎖維持。SETUP0051の実API双方向gateとSETUP0052のlive gateは未達、120回答の新実験は未登録/未開始。新しい認証やruntimeの起動を今回のcleanup許可に含めない。
+
+#### 終了記録の独立照合 — 2026-11-05T04:16:35.789781+00:00
+
+cleanup原本4filesを別担当がread-onlyで6項目照合し整合。実0のDOM、対象attempt、receipt観測04:12:56.912Z、限定許可/targeted UI cleanup、auth/cell/newruntime0を受理。認可recorded_atは後刻の記帳であり、実回答時刻の順序までは4files単独で検証したと主張しない。自動guard成功と認証原因はunknownを維持。review SHA4ea0514e4e33cbf064596242e78e7e39966bd9597da9f62c4eac2157f65f9941、実操作/再suite0。
+
+#### 本人の新しい原因調査・修正・実験継続指示とfresh診断5計画 — 2026-11-05T04:27:38.246290+00:00
+
+本人がrootへ「認証エラーの原因を調べて直して、保存・回収と自動停止が確認できたら20問・120回答まで進めておいて」と明示。前回のcleanupだけという範囲から、新しい原因調査・修正と、前提通過後の研究実行へ継続する。Drive-only grant/Cloud非許可は維持。今回の原因調査に必要な新診断出力の安全な読取/保存と、自分が開始する失敗runtimeの終了確認を同依頼のscopeとして行う。旧終了attempt4/旧Notebookは再開しない。
+Fresh CPU診断5 planned: authdiag_20261105T042738Z。software受理済みsafe-classification manifest df1bca78ea2df563ab2ed6f4e3d6e76a8f4e0aa5b48efa43fb9ee94e3bc46609、review d8697b0f623d5234055ff0decdd4a718d2aec889d141aae0455011e93a08a44c。新NotebookでCPUのみ、auth300秒/overall1200秒/API子120秒を維持し、公式authを一度だけ試す。失敗ならclear後safe JSONのcode/classをPCへ回収し、同一actionの無条件反復をせず、actualsession0までcleanupする。成功時だけ小JSON API保存/PC回収/ACK返送/同VM読戻しへ続く。
+停止実証は別gateであり、子process helperの成功を仮定しない。現在のguardが失敗後にCPUを残した理由は別担当が一次sourceと既存証跡から並行調査。secret/raw error/URL/tokenを出力せず、Cloud scopeを選ばない。root正本/ID所有、GPU/モデル/PC heavy/OneDrive再起動0。新bound独立確認/新private Drive原本読戻しまでexecution false。
+
+#### 新診断5の開始許可 — 2026-11-05T04:29:04.768999+00:00
+
+新private Drive Notebook ID1vY8GpldGFQT0m6PBarB6c4F3xrQHxHpN、42586B SHAd21d73518a80cf1e5bcfbffbdefdb1cef0bd56f9e54e012231e4dd04d5700caeを全byte読戻しで確認、owner-only/同親folder/MIME一致。bound独立15照合0不一致を受理。fresh CPU authdiag_20261105T042738Zのexecution gateを解除し、既存scope DriveOnlyで一度診断する。安全な分類原本とactualsession0を回収する。旧attempt4は触らず、モデル/GPU0。
+
+#### 診断5のsafe分類回収（cleanup観測中） — 2026-11-05T04:39:30.902363+00:00
+
+新捕捉sourceがauth_foreground_timeoutを出力し、auth_safe_output.json/UTF8 stdoutをPCへ保存。SHA17e48b4f52cb84ecd0146a75c6490c95441c500d53563ff74f3880001c14b712。観測時刻04:37:13.335Z。auth開始04:31:58.467Z、設定300秒。通常のGoogle再ログイン見出しでNextのbrowser click2回がdispatch timeout、keyboard Enterでも表示変化なし。password/MFA/security barrier/new grant checkboxは観測なし。API publish/小JSON/model0。
+これはcurrent診断の通常login画面停滞と期限終了の証拠であり、attempt4のpost-grant失敗原因やCloud scope必須を証明しない。timeoutのため別read-only Drive capability probeを実行しない。追加auth起動は行わず、事前登録済kernel cleanup cellとactualsession0を確認中。
+標準Windows computer-use APIのget_window_stateはinclude_screenshot:false/include_text:trueを持つことをlocal docs/api.mdで確認。認証URL等を含むaccessibility全文は出力せずmemory内で通常Nextのindexだけ絞る運用により、画像取得/保存なしでnative操作を準備する。現expired診断は再開せず、非認証画面でnative経路の利用可能性を先に確認してから新診断の要否を判断する。
+
+#### 診断5終了・safe出力と実session0回収 — 2026-11-05T04:40:42.484820+00:00
+
+Diagnostic5 status interrupted: auth_foreground_timeout。13:37:29.203 JST（04:37:29.203Z）に実session一覧0を確認。今回はmanual UI終了0、kernel cleanup probe cell追加/実行0。guard/unassignのruntime原本が未回収のため、停止原因や自動guard成功を推定しない。API publish/生成0、Cloud未選択、無条件auth再試行0。
+safe実行Notebook45351B SHA3de29fbaf87398e4840389489c43b2ea87ad6bac95291bd0ea8dc3be92e1ba3bを回収。Parameters/bootstrap/authのみ実行、認めたDO初期optin以外のAST不変、auth出力はsafe JSON2件のみでauth URL/code/token非保存と確認。前回失敗分類を失った問題は、このtimeout事例では実回収まで確認できた。
+次はnative Windows操作経路を非認証画面で確認する。別authの自動開始や旧期限の延長はしない。新診断は操作経路を変える根拠が得られてからrootが改めて登録する。保存回収/自動停止/新120のgateは未達。
+
+#### 本人の手動Next対応可能の回答・新診断6計画 — 2026-11-05T04:44:18.773090+00:00
+
+通常Google再ログインNextがbrowser click/Enterに応答せず診断5がtimeout。rootの対応可能時刻の質問に本人が「いま操作できる」と回答した。新CPU診断6 authdiag_20261105T044418Z を一度だけ開き、通常Nextは本人が手動操作。Cloud非許可/DriveOnlyを維持。期限開始前に本人へ新画面を案内し、旧期限/旧callbackは使わない。
+source df1bca.../safe捕捉/CPU3001200120は不変。先の独立bound15確認を再利用し、rootが診断5から新attempt置換だけの全bytes差分を確認して転送読戻し後にreleaseする。新Notebook/新CPU、旧終了5は再開しない。成功時のみ小JSON API保存とroot PC/ACKへ進め、失敗時safe分類/actualsession0を回収。無条件loopなし、モデル/GPU0。
+
+#### 手動Next診断6の開始許可 — 2026-11-05T04:45:24.328653+00:00
+
+新private Notebook ID12X93N8CDvYQ8o9mAcDm2VPNkO3NP5Rio、42586B SHA89f8972dbf03ea1c97ab991ed134492b25d5ade31550fdfec7d231a81d2ea9c7を全byte読戻し、owner-only/同親/MIME確認。rootは独立受理済診断5と新attempt文字列だけの全byte置換一致を確認し、source受理を再利用。本人が通常Nextを手動操作できる時点でfresh CPU/authを一度開始する。Cloudは未選択。
+
+#### 診断6のauth成功・読み戻し失敗とprovider原本回収 — 2026-11-05T04:59:45.824540+00:00
+
+本人の手動Next後、04:49:03.115Zにhelpertrue。Drive about/folder/private検証と新規作成を通過し、04:49:50.139Zにfile_changed_during_readbackで停止。04:50:02.651Zの実session0、manual停止0。Cloud未選択/研究モデル0。runtimeのbefore/after metadataとcreate intentのfileIDは未回収のため変更fieldを断定しない。
+rootのsearchはfresh fileを返さなかったが、同privatefolder fetchの30件内でexact filenameを特定。provider ID1DBC6HIztrX-ACvIER1usJylYFkGAKE3Eをmetadataでowner-only/同親/application-json/233B確認し、connector raw→実PC回収。全文233bytesと独立期待SHA49d15b2e8167d2c1b4a51d8e349408b0e92c6533151323b2eec84cc27fb8dde7が一致。これはこの時点の一方向Colab→Drive→PCのforensic確認であり、失敗した元runtime検証やACK往復を遡及成功にしない。ACK送信0。
+旧auth error原因の一部は通常Next操作の停滞と切分けられ、手動でDrive-only認証が成功することを実観測。Cloud追加権限を要求する根拠にしない。metadata診断/安定化は新SETUP0055へ登録し、停止配線はSETUP0054で別に確認する。
+
+#### 診断6 releaseをterminalへ閉鎖 — 2026-11-05T05:51:29.540109+00:00
+
+実auth/readback失敗/forensic回収/実session0は前追記の通り。root top releaseが旧trueのまま残っていたため、元bytesをclosed_release_historyへ保存しexecution/launch=false・terminal=true・rerun=falseへ閉鎖した。新attemptは独立受理後に別releaseとする。認証再実行や新runtime起動は行っていない。
+
+#### 修正版小往復・予約caseの事前計画 — 2026-11-05T05:57:22.323491+00:00
+
+新attempt authreserve_20261105T055722Z。本人は新availability質問へ「このあと操作できる」と回答。旧診断6は閉鎖し再開しない。SETUP0057の独立source受理→root exact pin/bind→新private Notebook upload/全bytes読戻し→root releaseの順でのみ開始する。現時点runtime/認証/API0。
+CPUのみ、1200秒全体/300秒foreground auth/120秒child/600秒ACK入力を維持し、同個人Drive-only・Cloud非選択。metadata55を保持したpublishでprivate人工JSONの全body読戻しを通し、rootが実PC bytes/SHA照合→exact ACKを作成して同folderへ返す。
+ACK原本の同VM厳密照合成功後だけgenerateIds一度count296=4×74を予約、compact未割当IDs/profile/SHAを回収。結果は研究証拠や新120行へ数えない。正常/失敗時known-child stop補助＋accepted main-kernel20秒finally、外部actualsession0を別記録。失敗actionを同attemptで再試行せずsafe error/partial/cleanupを保持。
+source/Notebook/DriveID/独立review SHAは未定で、実行前にこのentryへ固定追記する。予定出力: outputs/coordination/lfm_drive_auth_preflight_v1/live/authreserve_20261105T055722Z/。
+
+#### 新case bound固定 — 2026-11-05T06:00:36.345734+00:00
+
+attempt authreserve_20261105T055722Z、Notebook64191bytes SHA256 a5de213d269cf5db41350fce21542aeb05c34a14ea6642e930b2c9c1b815efc4、source10 manifest 2e7fa6f188c275dd3214a17e786d7b9e433a48c2ddcd90fd4f48b6605673b273。独立source review a8ac10d4286a4b9239564f1d70e1b69951031174fcb4c7e80974ee908c143f89。新Notebook転送/全byte読戻しとbound確認が済むまで実行不可。
+
+#### 修正版小往復・予約case実行release — 2026-11-05T06:02:27.883707+00:00
+
+authreserve_20261105T055722Z。new Notebook ID1NIuxSIEPGT3UhJ9j47cJewJa15_LguWd、application/x-ipynb+json、64191B、SHAa5de213d269cf5db41350fce21542aeb05c34a14ea6642e930b2c9c1b815efc4。同folder/本人owner-only metadataとconnector→PC全bytes一致を確認。bound独立receipt SHA4b895e7f3dc63d655c742098715702ccae016fd95800ccd144da33065d3a46dd。source37fixtureは再実行していない。
+実行専任へCPU明示/Parameters→bootstrap→foregroundAuthを一度だけ許可。本人Next対応可能。auth helpertrue後のみpublish1回、receiptをrootへ返しPCACK待ち。ACK IDをroot指定後のみverify-ack-and-reserve1回。DO初期falseを各セル初回optinのみ変更可、Run all/再試行/Cloud追加/モデル/GPU禁止。出力clear失敗はauth出力Notebookを回収せずsafe観測とown cleanup。各失敗もkernel finallyと実session0を別確認。
+
+#### 修正版publishと実PC回収/ACK返送 — 2026-11-05T06:07:52.174715+00:00
+
+本人のNext後auth helpertrue 06:05:49.914Z、publish一度。providerID 1WFKsZDn9qpefVbRWIiImiPbZlArgksqv、236bytes/SHA 3f03beea4020bd9f121b042e69d7b0af06dd98933fef58b8aa29262ad89b8887。元private/body/head/期限を維持してmetadata round2でstrict一致。round1はversion1→2だけが変わり、head/MD5/SHA/本文/modifiedTimeは同じ、round2はversion2→2で安定した。旧診断6の変更fieldは不明のまま、今回の観測と区別。
+connector→実PC全文回収、pc_ack.pyで期待bytes/metadata/private確認成功、333bytes ACK SHA 7fdd3bde1b5d71e376dc42d4f0225258a40bc452a68e455f0295eb5d687da037を同privatefolderへ新upload（ID 1JrmMN60CfcoUXcvix0qsIsgLjCsKTeV4）し、connector→PC読戻し全bytes一致を確認。まだColab側のACK原本照合/予約/実session0は未完了。rootはこのACK IDだけを実行担当へ渡す。
+
+#### ACK/予約原本と実session0を回収、release閉鎖 — 2026-11-05T06:12:02.811668+00:00
+
+actor保存Notebookからrootが別フォルダへ独立復元: raw88885B SHA236dc63c0cc62d5f66d4983419b28eef43554d6ceae83c070a740db89f30af10、execution_counts1/2/3/4/5/null、双方向成功markerと原本receiptあり。ACK ID/333B/SHAがroot返送bytesと一致しfull_readbacktrue。296 unique providerIDsをcompact4群各74として回収、公開6keyprofile SHA507bfdfce27d86f29d92a0e90dd0454d401cce78c32d62fb0b2293f6dafe88c8。
+mainkernel helpercalled/returned、actualsession0観測06:09:36.112Z、manual終了なし。helperduration20は設定上限であり精密なVM停止時間は未観測。release元をrelease_at_launchへ保持してterminal/executionfalse/launchfalseへ閉鎖。小往復scopeの独立原本レビュー中。2chunk/32MB/実600/全体guard/GPU互換/新120は未達。
+
+#### Completion update - 2026-11-05 15:15:14 東京 (標準時)
+
+- Completion time:
+  - 2026-11-05 15:15:14 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/coordination/lfm_drive_auth_preflight_v1/live/authreserve_20261105T055722Z/; outputs/harness_review/LFM_DRIVE_AUTH_PREFLIGHT_V1/ack_reservation_revision/live_review/receipt.json
+- Runtime:
+  - bootstrap06:04:45.736Z→外部session0観測06:09:36.112Z。auth返却06:05:49.914Z。精密なVM停止時刻/unassign実所要時間は不明。
+- Resource usage:
+  - Colab CPU only。model/inference/activation/scoring0、Cloudscope0、PC heavy0、OneDrive再起動0。
+- Errors:
+  - 先行6attemptの失敗/中断と不明原因を保持。通常Google Nextは本人が操作。診断6のmetadata変更fieldは不明だが、今回publishでversionだけ1→2の変更を実観測した。front-end表示欠落はsavedNotebookから安全回収。
+- Summary results:
+  - Drive-only公式auth→private folder233ではなく今回236bytes人工JSON→Drive全文読戻し→root実PC全文/SHA→333bytes exact ACK返送→同一VM SDK原本照合が成功。新コードでpublish version1→2をround2のstrict一致で安全確認、元期限をresetしない。独立live51/51整合、review SHA46435cc3e5ed9c632fa88979d29f3ddfc3c72c01f159d01a23bced85099994e7。ACK privateの詳細sidecar自体は未回収で、exact verify_ack実行経路とcompact成功receiptの対応として確認。
+- Deviations:
+  - 小ACKとfuture providerID/publicprofile予約を一つの認証VMで実行するSETUP0057へ拡張。4群296IDsへの訂正を実行前に登録。短kernel終了と実session0は独立guard600の代用にしない。
+- Next decision:
+  - この小往復milestoneだけ完了。source58/CPU4caseの独立受理とlive原本、source56prefix、GPU/control/model環境解決後に新120を登録する。
+### SETUP-0052 - CPUでDrive回収の実往復と独立期限停止を確認する
+
+- Date:
+  - 2026-11-05 10:54:38 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - 本人が求めた保存/回収と監視の修正を、GPU利用前に人工データで実証する。
+- Hypothesis:
+  - 受理候補sourceによりAPI保存/readback→connector実PC→同じACK bytes返送→受領記録readbackを600秒内に完了し、受信なし/全体期限時もブラウザ待機と独立に停止できる。
+- Model:
+  - CPU-only。研究モデル/Torch/activation/生成コード実行なし。
+- Dataset version:
+  - 12MiB/20MiB/32MiB代表人工ファイルと少数人工checkpoint、上限超拒否、人工dummy processのみ。研究データや効果推定に数えない。
+- Conditions:
+  - SETUP0051の本人認証/双方向可視性成功とSETUP0050 sourceの独立受理後にのみ実施。rootがreleaseするまで閉gate。正本/IDはroot。own private Drive/CPU Colabのみ、source/helper/control依存と実実行identityを固定。
+- Parameters:
+  - 成功の人工2〜3chunkでprivate owner/parent/全bytes/SHA/VM/phase/manifest/実PC ACK/受理原本/600秒内完了を確認。ACK不送信は実600秒で別OS guard発火、既知dummygroupのみ停止、bounded公式unassign helper attemptとactualsession0を回収。別CPU VMで短い全体wall発火も確認。test毎のwall/判定時刻/upperbytes/sourcehashを実行前追記して固定。guard失敗・証拠欠落・600超過はGPU不許可。
+- Command or script:
+  - 受理済candidateのCPU人工driverとroot connector consumer。CPU API保存/readback→PC回収/検証/ACK upload→CPU受領記録保存。別process watchdogの実発火/故障経路とsession0を独立確認。
+- Intended outputs:
+  - outputs/coordination/lfm_drive_recovery_cpu/SETUP-0052/; outputs/harness_review/LFM_DRIVE_RECOVERY_V1/live_cpu_review/
+---
+
+#### 実地確認driver/手順のsoftware準備受理 — 2026-11-05T03:22:23.943866+00:00
+
+既存ハーネス担当がpreparation/の最小driver/手順/gate matrixを準備。accepted SETUP0050の17sourceと候補7、旧保護13は変更していない。人工10行2chunkの同一VM往復、12/20/32MiB実binary往復と上限+1byte拒否、実600秒無ACK、別CPU VMのoverall分岐を別caseとして定義。全live gateはfalse。
+独立read-only確認で新guard_probeだけにP1浮動小数点の演算順によるdeadline厳密比較不一致とP2guard子stdio継承の問題を発見。旧準備snapshotを保持し、startを一回計算後deadline=start+14400とする最小修正、guard子stdin/stdout/stderr=DEVNULLを採用。旧guard本体や本番14400秒policyは不変。小数monotonicでの確認と、新driver suite5件の独立一回実行0失敗/0error、前後manifest不変を受領。
+独立final_receipt SHA7485170df2d2f5bd9616b0a3aa2974e4bc5a9b8fa81e35138b08e856a01b8a9c、準備manifest SHA32ebcf0c0be1068ff3f3c0136e2b590e323af22f390757e2a7181a1c3b0f6aa3をsoftware準備だけとして受理。短overall案は人工経過14340秒+実残り60秒であり、4hの実耐久成功とは数えない。実行前にcase固有の開始条件/IDs/file-map/releaseを別途登録する。容量worker自体に全体guardはないため、accepted90秒process wallと独立600秒監視を先に用意することが実行条件。
+実auth/API/転送/Colab/process/モデル0。本人の新Google grant範囲は未回答。実raw/PC receipt/Drive受理原本/外側actualsession0が欠ければgatefalseとし、helper失敗/manual cleanupを自動停止成功で埋めない。SETUP0051実往復と各caseのlive確認、GPU/control/model互換性を完了するまで120回答の新EXPは登録/開始しない。
+
+#### 予約helperのsoftware準備受理 — 2026-11-05T04:07:01.855617+00:00
+
+preparation/reservation/の1case74IDs取得helperを別担当が独立6人工検査/14照合で受理。review SHA2c89fab966989bbffd0f7c170d531f1da9e6833c7a99c2cde80889ebf811cf40、helper SHA1dcda8fafaa3c138d236302ecc4c3da9e146e4a9aad1a9465e03a508f28cde6e。固定source50のaccount_folder検証後にfiles/generateIds(count74)を1回だけ呼ぶ設計。24chunk×3とshutdown/runanchorの公開IDs mapだけを返し、files作成/権限変更/新認証をしない。CPU/profile/source/case登録/release/0051成功/90秒外枠と既存session guardが前提。
+実API/ID要求は0、PC map原本取得0。SETUP0051 attempt4はhelperfalseであり、helperを実行できる前提を満たさない。source/既受理prep/候補は不変、準備だけとして凍結しlive全falseを維持。
+
+#### 工学的な実行順の変更 — 2026-11-05T07:29:11.306972+00:00
+
+Aデータ面は独立照合中。未実行Bにconnector固定ID返送の不備がありSETUP68で別修正を進める間、受理済み67からC実600無ACK→D別VM残60を先行する順へ変更。A→C→D→Bとし、全4requiredと元600/14400を減らさない。各map/VM/attemptは一意のまま、科学効果の順序操作ではなく人工技術試験の依存整理。GPUモデルは全gate後。
+
+#### 2026-11-05 承認負担の改善指示と調査
+本人が毎回の承認・認証が負担で一括許可できないかと指示。DEC0050の同種転送は一括許可済み。公式OpenAI/local nonsecret設定read-only調査をapproval_workflow_review/へ回収。site別Upload/Browse保存許可は存在するが、現CUA待機への対応はUI未確認、Google同意は別、global fullaccess/管理policy無効化は行わない。新認証試行を増やす前にB403のapp所有権に適合する経路を72で準備する。
+### SETUP-0053 - controlとモデル環境のprofileを分離して実行前の互換性を準備する
+
+- Date:
+  - 2026-11-05 11:52:14 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - CPU実測3.13.18のcontrol profileと旧モデル3.13.16 gateの不両立を放置せず、実GPU推論前に役割別の実測identityを明示するための準備。
+- Hypothesis:
+  - 新wrapperと同じcontrol_identity関数で公開metadataを採取し、controlとモデル期待値を独立に事前固定すれば、未観測値を推測せず実行互換性を確認できる。
+- Model:
+  - モデル/トークナイザ/activation/採点は実行しない。旧モデルgate/依存/source/精度は変更しない。
+- Dataset version:
+  - Python/platform/machine/prefix、公開package version、Colab auth/runtime source SHAのみ。資格情報や研究回答を収集しない。
+- Conditions:
+  - まずsource準備と小さい公開metadata観測cellの独立確認だけ。追加read-only cellを使う場合は実行前にhashと手順を追記してroot releaseする。現在のCPU authは新Google grant返答待ちで失敗/停止確認中。新Google権限/新CPUをこの準備だけで起動しない。
+- Parameters:
+  - profile schemaは新api_worker.control_identityの6keysと完全同一。旧SETUP51 observed modules形式を推測変換しない。公開profile canonical bytesとSHAを記録。CPU値を未観測GPU値と同一視しない。将来GPU preflightは保存/回収/監視のCPU受理後に別の開始登録を行う。実環境変更を採る場合は新DEC/明示profileを別途固定。
+- Command or script:
+  - outputs/coordination/lfm_drive_environment_profiles_v1/ に公開profile observation cellとsource provenanceを準備。実auth/ネットワーク/Colab操作/モデルなし。
+- Intended outputs:
+  - outputs/coordination/lfm_drive_environment_profiles_v1/
+
+#### 公開metadata-only CPU観測の開始許可 — 2026-11-05T02:59:58.079655+00:00
+
+新wrapperのcontrol_identity bodyと同一ASTの小probeを独立12静的照合で受理。Notebook3937B SHA0885f05c7c82fc1004b26f44f8d64460ed1190b6a9c39f28d26f6577fa876a62、sameprivatefolderの新DriveID1AggRHKyaWx5NKfC7LOACErRBAiAelYhDへ転送し、全bytesreadback・owner-only/親/MIMEを確認。
+
+CPUを明示選択し、単一セルで公開profile6keysとcanonical SHAを表示後、finallyの公式unassign helperを20秒bounded childで試みる。auth/ADC/Drive API/モデルは呼ばない。実session0は専任が別確認、失敗時は既存UIでownCPU cleanupを行う。これはfull監視/保存回収/モデル互換の実証ではない。本人の新Google権限範囲の返答とは独立した公開metadataのみの確認。
+
+#### Completion update - 2026-11-05 12:08:36 東京 (標準時)
+
+- Completion time:
+  - 2026-11-05 12:08:36 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs\coordination\lfm_drive_environment_profiles_v1; outputs\harness_review\LFM_DRIVE_RECOVERY_V1\environment_profile_review\probe_review\live_review\receipt.json
+- Runtime:
+  - 単一code cell実行要求03:01:30.997Z、実session0を03:03:02.909Zに確認。要求から終了確認まで約91.9秒。正確なcell実行/実停止時刻は未確認。
+- Resource usage:
+  - 明示CPUのみ。認証/ADC/Drive API/モデル/Torch/採点0。GPU起動0。PCは軽いJSON/SHA/Notebook照合のみ。
+- Errors:
+  - 終了helperはCalledProcessError。helper成功とは扱わず、別の実session一覧0件を確認。保存Notebookは空行1行の4spaces除去があり元byte完全一致ではない。AST/関数文字列一致。
+- Summary results:
+  - 公開control profile6keysを実観測。canonical433bytes+LFのSHA507bfdfce27d86f29d92a0e90dd0454d401cce78c32d62fb0b2293f6dafe88c8をPC再構成して一致。独立16照合0不一致。CPython3.13.18、base NumPy2.4.6。終了helper非正常とactualsession0を分離して記録。
+- Deviations:
+  - 準備だけの当初条件に対し、独立source12照合・転送読戻し・03:00Z前の開始追記で公開metadata-onlyの新CPU観測を明示許可。実auth/API/modelは行わない。空行の空白除去を保持し、source改変とは扱わない。
+- Next decision:
+  - 公開metadata観測だけを完了として閉じる。新Google grantの本人回答、SETUP0051実双方向/SETUP0052実回収・監視、GPU実環境を別gateで確認する。旧model CPython3.13.16との不両立は未解消。CPUprofileをGPUへ推測流用しない。
+
+#### 環境不両立の最小改訂候補を受領（未採用） — 2026-11-05T04:07:01.867862+00:00
+
+independent reviewerのminimal_resolution_proposal/receipt.json SHA31681eabe19ade036c20f4b680bebabda4fd05c324d0e4497b705665ba28086bを受領。GPU実測3.13.18の場合に旧model environment_identityを上書きせず新payloadへ明示profile overlayと新bindingを作る案、GPUのcontrol全6keysがCPUと異なる場合にはCPU全実証後にGPU小人工往復/監視のbridgeを新登録で検証する案。現source50ではbridge receiptだけで起動できず、旧hash付替えは不可。
+案は未採用/未実装、GPU実環境未観測。model/55依存lock/精度/生成/hidden/source/旧環境を変更しない。実Colab認証/保存回収の前提を先に解消し、将来必要ならdated DECと新版/独立受理で採用する。
+---
+
+### SETUP-0054 - Notebook kernel文脈の公式終了経路を修正・CPUで確認する
+
+- Date:
+  - 2026-11-05 13:32:05 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - 認証失敗後にCPUが残った既存child unassign依存を改め、独立compute guardとNotebook kernelからの公式終了を分担する。
+- Hypothesis:
+  - 既知controller/computeの終了によりworker.waitが戻り、Notebook finallyで公式runtime.unassignをkernel文脈から呼べば、外側ブラウザー待機に依存せずVM終了を確認できる。原因断定ではなくsupported経路の改訂として検証する。
+- Model:
+  - CPU-only artificial worker/metadata。研究モデル/Torch/生成コード/統計なし。
+- Dataset version:
+  - 固定人工dummy/既知PID/start/PGID/実期限。source/Notebook/profile/commandを実行前に別receiptへ固定。
+- Conditions:
+  - 旧SETUP0050のaccepted snapshot/source/候補を保持。source ownerは自身のtools/lfm_drive_recovery_v1とowned configs/Notebook/reviewだけ改訂し、科学generator/input/55依存/model/dtype/budget/hidden定義を変えない。source独立受理とroot release前はColab/model実行0。
+- Parameters:
+  - 公式public runtime.unassignをlive Notebook kernel内で呼び、20秒SIGALRMを明示（既存alarmを上書きしない）。独立OS guardはknown compute/control children停止を維持し、child helperはbest-effort補助とする。親kernel自体が応答不能なときのVM解放を保証しない。返り値とactualsession0を分け、失敗/未知を成功にしない。
+- Command or script:
+  - ownerの最小kernel_shutdown helperとnotebook_templateのworker.wait finally。inactive CPU配線試験候補を準備→独立software受理→rootによるcase登録/transfer/release→実CPUで既知worker停止/自動finally/実session0確認。
+- Intended outputs:
+  - tools/lfm_drive_recovery_v1; configs/colab/lfm_drive_recovery_v1; outputs/harness_review/LFM_DRIVE_RECOVERY_V1/kernel_shutdown_revision/; inactive CPU shutdown wiring notebook
+
+#### 新診断5の後処理でkernel cleanup経路を観測する事前計画 — 2026-11-05T04:33:23.903654+00:00
+
+診断5のsafe auth結果をPC保持した後、もし同CPUが残っていれば、既存sourceのcontrol.Alarm(20)で公式runtime.unassignをNotebook kernelから一度だけ呼ぶcleanup-only cellを使う。code outputs/coordination/lfm_drive_auth_preflight_v1/kernel_cleanup_probe_cell.py SHA6fda65b5a49f2c1355ccec93f72471e3b5a82b1721eba1a142e9505044b153cd。新認証/Cloud追加scope/モデル/新runtimeは0。既存auth alarmが終了済みであることを前提にし、既存alarmがあれば上書きせず拒否する。
+これは人間/agentが起動するcleanup経路のcontext観測であり、自動停止の本検証に数えない。safe error分類を先に保存し、API/生成へ継続するcellではない。結果/例外classと外部actualsession0を区別して記録。unassignが失敗すれば対象CPUだけUI cleanupする。新Notebookへのこのcleanup cell追加を別SETUPの明示したdeviationとして残す。
+---
+
+#### kernel finally配線の短CPU case事前登録 — 2026-11-05T05:01:47.413296+00:00
+
+独立software受理receipt SHA2d63b72d7add99c43b4700411e771fcf034af85a4bcf8d2bcb5f1215a1096840。確定31版は独立full一回30pass+MAX_PATH由来error1、対象2chunkだけextended-length pathでpass、全31ケース内容受理。cleanfull31passとは書かない。K1回収envelope/K2trustedlaunch pin解消、source18/旧科学28member/guard等不変を受理。
+CPU case SETUP-0054_wiring_20261105T050147Z。認証/API/モデル0、新CPUで固定3sourceを/contentへ置きSHA検証、既知sleep子を3秒で期限停止しouter worker.wait15秒→Notebook finallyからkernel helper20秒。固定3raw metadataのB64/bytes/SHA envelopeをhelper前に表示し、VM消失後もNotebook出力からPCへexact回収する。欠損/partial/failed/未知はpassとしない。actualsession0は外側で別確認しmanualcleanupなら自動停止未達。
+bound Notebook outputs/coordination/kernel_shutdown_wiring/SETUP-0054/SETUP-0054_wiring_20261105T050147Z/SETUP-0054_wiring_20261105T050147Z.ipynb SHAbd994a2d73213bb83102a610120f045c5cd2b5036d41224f5622d93927c1d6c1。許可フラグ/CASE_ID以外の受理codeと固定3sourceを保持、DO_WIRINGはfalseでactor初回optinだけ許可。原本転送readback・root bound差分確認後にrelease。短3秒配線は実600秒/Drive gate/fullguardの代替ではない。
+
+#### 短CPU wiring開始許可 — 2026-11-05T05:05:33.741858+00:00
+
+bound独立5項目一致を受理（review SHA7284c681d572665abf4b9273a0f33ec33ef8e54d87e62564a95af38f63e72bc0）。新private Drive Notebook ID1f48q2LjrvX2iXUyN8AIyGX6NlfCjZH5l、7136B SHAbd994a2d73213bb83102a610120f045c5cd2b5036d41224f5622d93927c1d6c1、全byte読戻し・owner-only/同親/MIMEを確認。固定3sourceを/contentへ置き、初回DO_WIRING optin以外は保持して新CPUで一度実行する。auth/API/model0。rawenvelope/actual0を回収し、欠損/手動終了を自動成功で埋めない。
+
+#### 配線case1結果と配置修正の事前計画 — 2026-11-05T05:14:23.432440+00:00
+
+Case1はworker rc1、case_startedだけ回収、dummy_started/stopped無し。kernel helper called=true/outcome=helper_returned、05:09:43.701Zにactual0、manual終了0。resource終了経路のlive観測は得たがdummy deadline停止/fullwiringは未達。Notebook8052B SHA3e7c90c2a2641a1a829a165cf9a8cd810495839c575f282f0de8431c01ae3b5fからrawenvelopeを復元、各byteSHA照合。原本/failedは保持。
+配置静的診断: source_dir=/content ではcommon.pyのHERE=/content、ROOT=HERE.parents[1]がIndexErrorとなる構造。stderr非保存のため実worker exception自体は未観測。新caseではsource_dirを/content/lfm_kernel_shutdown_wiring_source/tools/lfm_drive_recovery_v1へ配置し、source3本体は同SHAのまま。Parameters末尾に固定3fileのSHA確認/copy-only setupと、10秒上限のimport-only layout probe（safe classのみ）を追加する。DUMMY_DRIVER/worker停止/capture/finally helperは変更しない。再実行はcase1再開でなく新case登録として一度。
+
+New case: SETUP-0054_wiring2_20261105T051423Z. Notebook SHA09f90551f1532b68c34062d5c9e0f89afdf657270d6eb870ab041fc78b6d2558. execution gate false until bound/layout and transfer checks.
+
+#### 配置修正版case2開始許可 — 2026-11-05T05:22:03.611320+00:00
+
+独立bound/layout14項目一致（review SHA4db76871de68a26c5e794ffb55d85a89daaa8c0a6e38e5e1a73177f79a9b2e86）と、newprivate Notebook ID10IV2ITt2eXBKk4dSDhnS3LTqqlfaY7Z4、8544B SHA09f90551f1532b68c34062d5c9e0f89afdf657270d6eb870ab041fc78b6d2558の全byte読戻し/owner-only/同親を確認。固定3sourceを元位置へ置き、Parametersのhash確認/nestedcopy/10s importprobe後に一度実行する。source3/実wiringlogic/3-15-20秒は不変。auth/API/モデル0。
+
+#### Completion update - 2026-11-05 14:52:14 東京 (標準時)
+
+- Completion time:
+  - 2026-11-05 14:52:14 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/coordination/kernel_shutdown_wiring/SETUP-0054/SETUP-0054_wiring2_20261105T051423Z/{live,coordinator_recovery}/; outputs/harness_review/LFM_DRIVE_RECOVERY_V1/kernel_shutdown_revision/wiring2_live_review/review.json
+- Runtime:
+  - case2: layout import05:24:54.508Z, wiring requested05:25:01.109Z; dummy stop8.052572858秒(3秒期限とTERM/KILL猶予を含む); actualsession0観測05:26:17.714Z。正確なVM終了時間/unassign実所要時間は未観測。
+- Resource usage:
+  - Colab CPU only。auth/API/model/scoring0、PC heavy0。手動UI終了なし。
+- Errors:
+  - case1はworker rc1/raw不足で失敗。/content配置はcommon HERE.parents[1]のstatic IndexError原因候補、実stderr未回収。case2では階層を修正してimport成功。frontend JS renderer障害は残ったが保存Notebookのrawから回収。
+- Summary results:
+  - source54 kernel helperとfinally配線のsoftware受理後、case2でraw3全文bytes/SHA、worker0、Popen.wait後dummy rc-15を確認。stop_known中間outcome signal_sent_exit_not_provenを保持し最終waitの証拠と区別。helper called=true/outcome=helper_returned、手動終了なしactualsession0。独立22/22整合、review SHA 50126b8d29706cda17b57e8574e2c6a32d24c74d777f5965a3c650f2c59b2aea。
+- Deviations:
+  - 旧診断の後処理を代用せず専用短CPU case2で確認。case1失敗と配置だけの差分を保存。3秒はdummy期限でありVM全体3秒停止を意味しない。
+- Next decision:
+  - 定義した短いkernel wiring milestoneのみ完了。Drive双方向/容量/独立guard real600/全体分岐/source56 prefix/GPU環境は別SETUPで未達を維持し、全CPU gate成功まで新120を開始しない。
+### SETUP-0055 - Drive metadata安定化と安全な差分診断を追加する
+
+- Date:
+  - 2026-11-05 13:59:45 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - auth成功後の人工JSON保存がfile_changed_during_readbackで停止した原因を記録し、同じfileIDの検証だけを有限回行って最後のstrict一致を確認する。
+- Hypothesis:
+  - 全文SHA/size/identity/privateチェックを常に維持し、providerの非内容metadata変化をGET-onlyで最大3round再検証すれば、完全性を弱めず安定した読み戻しを判定できる。今回の変化fieldや非同期checksum処理とは断定しない。
+- Model:
+  - なし。SDK/データ転送の技術確認だけ。研究モデル/Torch/生成コード/統計0。
+- Dataset version:
+  - 人工JSON233Bとbounded fake metadata cases。元20問120入力/model/55lock/数値条件/source generatorは変更しない。
+- Conditions:
+  - 旧accepted source/releaseを保存。authsource51のworker/common/test/READMEだけをlocal_lfm_evaluatorへ一時所有移譲し、実行専任は当該sourceを編集しない。source50 API/worker/test/READMEは既存harness ownerが所有。root正本/ID。認証/実CPUはsource/新case登録/受理後のみ。
+- Parameters:
+  - max3 GET-only verification rounds、inter-round0.25秒、同一fileIDのみ、再upload/別ID/新認証/期限再始動なし。既存API子wall90/120秒・ACK600秒を延長しない。各roundで全文byte/SHA/size/本人/owner/private/id/parent/name必須。content/provider checksum不一致、known非空headRevisionIdの変更、identity/privacy/HTTP権限errorは即停止。最後のstrictbefore/after一致roundだけpass。safe changed_keys/versions/checksum availability/fileIDを結果に保持し、エラーで原因を失わない。
+- Command or script:
+  - 各owned source修正→独立software確認→rootの新固定case登録/transfer/release→CPU小人工保存/PC ACK。旧失敗を遡及passにしない。
+- Intended outputs:
+  - tools/lfm_drive_auth_preflight_v1; tools/lfm_drive_recovery_v1; outputs/harness_review/LFM_DRIVE_AUTH_PREFLIGHT_V1/metadata_stability_fix/; outputs/harness_review/LFM_DRIVE_RECOVERY_V1/metadata_stability_fix/
+---
+
+#### 両実装の独立software受理 — 2026-11-05T05:48:27.712621+00:00
+
+authsource51: manifest f297a1d028cfdc5c77f26b76dd9b1851aa8cc992c13530d70a0993b7c6dabb00。独立28/28、0.097秒、Google/IPython/requestsの実呼出し0。review: outputs/harness_review/LFM_DRIVE_AUTH_PREFLIGHT_V1/metadata_stability_fix/independent_review/receipt.json。
+source50: 独立37/37、19.781秒、照合16/16、保護82ファイルと18 sourceを確認。review SHA256 5c2493d1ea613d81a2e19f8ec16394b1986e9aae13b810804002626ca331ac5d。
+同一IDのGETのみ最大3 round、全body bytes/SHA/size・identity/owner/private権限を毎回確認し、最終before/afterの厳密一致を要する。内容/identity/privacy/既知head変更/消失/API errorは即停止、元期限を延長しない。診断6で実際に変わったfieldは未回収なので原因未確定。実クラウドの修正版成功は未確認、全SETUPのlive gateは未完了。
+
+#### Completion update - 2026-11-05 17:12:42 東京 (標準時)
+
+- Completion time:
+  - 2026-11-05 17:12:42 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/harness_review/LFM_DRIVE_AUTH_PREFLIGHT_V1/metadata_stability_fix/; outputs/harness_review/LFM_DRIVE_RECOVERY_V1/metadata_stability_fix/; authreserve_20261105T055722Z/
+- Runtime:
+  - 既存の独立software/実技術case受理記録の統括回収。追加実行0。
+- Resource usage:
+  - 人工fixture/既存原本の記帳のみ。モデル/採点/新集計0。
+- Errors:
+  - 元失敗の履歴と未知原因は保持。
+- Summary results:
+  - 両sourceの独立software受理に加え、小往復7で本文/head等同じままversion1→2を実観測、同IDround2のstrict2→2一致と全236B/SHA/private確認、実PCACKまで独立51項目受理。A/Cの同source系による後続Drive保存も別証拠として保持。
+- Deviations:
+  - 旧診断6の変化fieldは不明。非内容version変化を観測した後続runと混同しない。GET-only/max3/元90/120/ACK600不変、再upload/認証やdeadline再始動なし。
+- Next decision:
+  - metadata安定化という工程scopeを完了。新研究の全gate/モデル互換は別のまま。
+### SETUP-0056 - 実行Notebookと同じVMに公式認証を接続し全体期限を維持する
+
+- Date:
+  - 2026-11-05 14:25:58 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - 別CPUの認証成功がfresh実行VMのADC存在を保証しない問題を避け、同じNotebook/VMで認証後にcontrollerを開始する。
+- Hypothesis:
+  - 公式foreground認証をsame-VMで300秒に制限し、Notebook開始の不変clockをcontrollerへ引継げば、credentialをexportせず認証時間を含む既存14400秒上限と実Drive権限判定を維持できる。
+- Model:
+  - software/offline fixturesとCPU技術確認のみ。モデル生成は全live gate後の別EXP。
+- Dataset version:
+  - 公開auth module identity/固定人工fixture。20問120入力/モデル/55lock/数値条件/生成器/hidden定義は不変。
+- Conditions:
+  - source50 metadata55の独立review中はsourceを書換えず、まず別owned stagingへ最小patch案/standalone auth moduleを準備。rootがsource55受理後に適用を解除。secret/ADC export/新OAuth/新Cloudgrant/新ライブラリなし。
+- Parameters:
+  - DO_AUTH=False初期、source/trusted launch hash確認後だけ公式authenticate_user。300秒BaseException alarm、safe clear/classification、失敗はaccepted kernel helper20秒をNotebook finallyから呼ぶ。主controllerはauth成功後のみ、実Drive権限はcontroller account_folderで別確認。entry_monotonic/epoch/bootをauth前に採取しcontrollerの同14400 deadlineへ引継ぎ、future/別boot/expired/missing clockを拒否し期限を再始動しない。auth期間はcontroller OSguard前なのでSIGALRM/Notebook cleanupに依存し、親kernel真の応答不能でVM解放が保証されたとは言わない。CPUでprefix/cleanupを確認する。
+- Command or script:
+  - minimal notebook_auth module＋Notebook DO_AUTH/DO_RUN導線＋controller entry-clock引継ぎ。root新snapshot/独立受理/CPU前提後に使用。guard handoffやcredential private APIは追加しない。
+- Intended outputs:
+  - outputs/harness_review/LFM_DRIVE_RECOVERY_V1/same_vm_auth_revision/owner/staging/; source55受理後 tools/lfm_drive_recovery_v1 の最小revision
+---
+
+#### source56の独立software受理 — 2026-11-05T05:50:34.450171+00:00
+
+review: outputs/harness_review/LFM_DRIVE_RECOVERY_V1/same_vm_auth_revision/independent_review/review.json SHA256 4164244fbc271df25f60c8036085130ff3986760455cb12214486639b469effd。19 sourceと保護63ファイルを確認。fixture実行結果: {"console": "suite43_console.txt", "elapsed_seconds": 19.814701600000262, "errors": 0, "failures": 0, "fixture_root": "\\\\?\\C:\\Users\\kense\\OneDrive\\ドキュメント\\卒論２\\outputs\\harness_review\\LFM_DRIVE_RECOVERY_V1\\same_vm_auth_revision\\independent_review\\f", "full_suite_runs": 1, "process_scope": "authored bounded Windows SDK-hang and gate-lock fixtures only; no Linux/Colab kill", "real_google_sdk_ipython_requests_or_ml_imports": [], "skipped": 0, "tests": 43}。必須指摘: []。
+認証は公式foreground同kernel300秒と残り全体budgetの小さい方、entry時計は事前write-once。controller/guard/Gateへ元14400秒を継承し、clock欠落/未来/期限切れ/別boot/identity/SHA差を拒否。SDK前の認証prefixはkernel/SIGALRM依存であり独立OSguardによるVM解放保証ではない。科学source/入力/生成設定/精度/内部表現/ACK600は不変。
+software受理だけでCPU_live_gateはfalse。CPU prefix/同VM auth/API/実session0と容量/600guard、GPU/model環境の実証を待つ。UNREGISTERED候補は実行しない。
+
+#### Completion update - 2026-11-05 17:12:42 東京 (標準時)
+
+- Completion time:
+  - 2026-11-05 17:12:42 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/harness_review/LFM_DRIVE_RECOVERY_V1/same_vm_auth_revision/; auth_prefix_negative_review/; normal_shutdown_scope_v2/; dummy_import_path_revision/C_live_review/
+- Runtime:
+  - 既存の独立software/実技術case受理記録の統括回収。追加実行0。
+- Resource usage:
+  - 人工fixture/既存原本の記帳のみ。モデル/採点/新集計0。
+- Errors:
+  - 元失敗の履歴と未知原因は保持。
+- Summary results:
+  - 独立43softwareでsame-VM auth/不変entryclock/失敗cleanup配線を受理。source同一prefixを持つA/Cで本人認証sourcepin/helpertrue/outputclear/alarmreleaseと原entry14400継承を実証。SETUP63の人工callbackで300.022264秒alarm/clear/release/外部0を独立21項目受理。
+- Deviations:
+  - 人工callback timeoutは実Google auth timeoutの実証ではない。prefixはkernel/SIGALRM依存でwholekernel応答不能時のVM解放保証なし。Cのkernelhelper_failedと外部0は別々に保持。
+- Next decision:
+  - same-VM prefixの定義scopeを完了。全4case/研究互換は未達のまま。
+### SETUP-0057 - 認証済み小往復の後に後続case用provider IDsを予約しpublic profileを回収
+
+- Date:
+  - 2026-11-05 14:48:27 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - 次のCPU認証1回で小JSONの実PC回収・ACK原本照合を確認し、同じ認証VMで後続3case分のDrive IDs予約とcontrol profile回収まで行う。認証回数を減らす実行準備。
+- Hypothesis:
+  - 科学仮説なし。ACKが実証されるまで予約しない bounded engineering preparation。
+- Model:
+  - None; CPU only, no model imports/inference or generated-code scoring.
+- Dataset version:
+  - 小人工JSON/ACK、public environment metadataのみ。
+- Conditions:
+  - SETUP0055 accepted snapshotを保存後、authsource51に明示的な verify-ack-and-reserve actionを追加。verify_ack既存全検査を先に通す。Drive GET generateIds 1回で222 unique IDs = 3 groups x74、同じ個人非共有folder・scope追加なし。IDsはファイル作成でもEXP採番でもない。
+- Parameters:
+  - 元1200秒全体/300秒認証/120秒child/600秒入力/16384bytes上限維持、再試行・期限再起算・新upload禁止。control profileはsource50の6keyと同一規則で取得しhashを付ける。
+- Command or script:
+  - tools/lfm_drive_auth_preflight_v1/worker.py, build_notebook.py, test_offline.py, README.md。必要ならcontrol identity metadataの専有拡張。停止にはSETUP0054 accepted kernel_shutdown.pyの正確なコピーを最小統合し公式main-kernel finallyを使う。child helperは補助、actual0は別観測。
+- Intended outputs:
+  - outputs/harness_review/LFM_DRIVE_AUTH_PREFLIGHT_V1/ack_reservation_revision/author/ and independent_review/。rootのみbind/release/canonical更新、独立受理後にfresh CPU attempt、実結果はSETUP0051/0057へ追記。元source55/全旧Notebook/科学sourceは保持。
+
+#### provider予約のcompact4群への計画訂正 — 2026-11-05T05:53:58.145196+00:00
+
+CPU準備の独立設計確認で、capacity-groupをA/noACK/overallとは別caseで監視する第4mapが必要と判明。API GET generateIdsは一度のままcount296=4×74へ訂正する。16384bytes上限を維持するため返却はfullmap4個ではなく74IDsのcompact配列4群＋公開profile/hash。各群の並びrun_anchor/shutdown/24×checkpoint/commit/acceptanceを固定しrootが純粋関数でmapへ展開・builder検証する。全296 unique/shape/各74を確認し、実ACK成功前に予約しない。本人の権限や研究入力/生成設定は変えない。実API未実行。
+---
+
+#### 独立software受理とfresh bind開始 — 2026-11-05T06:00:24.622156+00:00
+
+source10 manifest 2e7fa6f188c275dd3214a17e786d7b9e433a48c2ddcd90fd4f48b6605673b273、review a8ac10d4286a4b9239564f1d70e1b69951031174fcb4c7e80974ee908c143f89。独立37/37を一度、0.937秒、必須指摘なし。元28/既存verify_ack/metadata55共通4source不変、kernel exactcopy、4compactgroups/実validator/public6key確認。実Google/SDK/ML呼出し0。
+rootは authreserve_20261105T055722Z のbindを準備。元top4artifactをcase/before_bindへ保存。今のreleaseはlaunch bindingだけ有効/execution=false、全flags初期false。Notebook全bytes transfer/readbackとbound確認後に別途releaseする。
+
+#### Completion update - 2026-11-05 15:15:14 東京 (標準時)
+
+- Completion time:
+  - 2026-11-05 15:15:14 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/coordination/lfm_drive_auth_preflight_v1/live/authreserve_20261105T055722Z/; outputs/harness_review/LFM_DRIVE_AUTH_PREFLIGHT_V1/ack_reservation_revision/live_review/receipt.json
+- Runtime:
+  - bootstrap06:04:45.736Z→外部session0観測06:09:36.112Z。auth返却06:05:49.914Z。精密なVM停止時刻/unassign実所要時間は不明。
+- Resource usage:
+  - Colab CPU only。model/inference/activation/scoring0、Cloudscope0、PC heavy0、OneDrive再起動0。
+- Errors:
+  - 先行6attemptの失敗/中断と不明原因を保持。通常Google Nextは本人が操作。診断6のmetadata変更fieldは不明だが、今回publishでversionだけ1→2の変更を実観測した。front-end表示欠落はsavedNotebookから安全回収。
+- Summary results:
+  - 既存ACK確認成功後だけGET generateIdsを一度count296、296unique/4×74compact群を実PCへ回収。純粋展開4mapsをvalidatorで確認、public6keyprofileSHA507bfdfce27d86f29d92a0e90dd0454d401cce78c32d62fb0b2293f6dafe88c8。保存Notebook88885B SHA236dc63c0cc62d5f66d4983419b28eef43554d6ceae83c070a740db89f30af10、counts1..5/null・DO初回toggleだけ、kernelhelpercalled/returnedと実session0/manualfalse。独立51整合・source10/runtime6不変。予約はファイル作成/権限変更/科学採番ではない。
+- Deviations:
+  - 小ACKとfuture providerID/publicprofile予約を一つの認証VMで実行するSETUP0057へ拡張。4群296IDsへの訂正を実行前に登録。短kernel終了と実session0は独立guard600の代用にしない。
+- Next decision:
+  - この小往復milestoneだけ完了。source58/CPU4caseの独立受理とlive原本、source56prefix、GPU/control/model環境解決後に新120を登録する。
+### SETUP-0058 - CPU live gateの実行準備をsource56へ移行し停止前の証跡を永続化
+
+- Date:
+  - 2026-11-05 14:53:58 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - 容量・二chunk回収・実600秒無ACK・別VM短overallの既存gateを、同VM認証/元時計/実停止証跡を保持して実行可能にする。
+- Hypothesis:
+  - 科学仮説なし。独立guardのDrive停止記録がreasonだけで、rawのPID停止結果/期限原本がVM解放前に失われる不足を最小修正する。
+- Model:
+  - None; CPU authored fixtures only; no Torch/model/inference/scoring.
+- Dataset version:
+  - 人工checkpoint10rows、12/20/32MiB容量、人工dummy process、固定safe停止記録のみ。
+- Conditions:
+  - source56独立受理 snapshotを保存。guardの判定/PIDbirth/600起点/14400/既知process停止/公式unassign順序は変更しない。api_workerの既存guard_eventを固定allowlistのcontract期限・guard_stop_attempt・known identity等の必要最小safe evidenceで拡張、認証/token/URL/raw SDK例外を含めない。元child stop outcomeがunprovenならそのまま保持、session0は外部観測。
+- Parameters:
+  - 容量3件は独立600秒監視下の同一認証VMにまとめる計画へ旧freshVM-per-size手順を明示改訂する。純粋600秒無ACKと別VMoverallを別caseに保ち二重計上しない。32MiB/256MiB/90秒API/10秒停止記録/20秒unassign/600ACK/14400全体を維持。
+- Command or script:
+  - tools/lfm_drive_recovery_v1/api_worker.py, test_recovery.py, README.mdの最小証跡拡張と、outputs/coordination/lfm_drive_recovery_cpu/SETUP-0052/preparation/のsource pins/callers/Notebook wrappers。元科学codeとaccepted processes/guard/state/kernel helperを変更しない。
+- Intended outputs:
+  - 専任owner migration status/handoff/new exact manifest、独立review、各case root登録/release、Drive durable originals/PC receipt/actualsession0。現SETUPは準備修正であり全live gateは未完了、rootのみID/正本を書込。
+---
+
+#### Completion update - 2026-11-05 15:28:56 東京 (標準時)
+
+- Completion time:
+  - 2026-11-05 15:28:56 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/harness_review/LFM_DRIVE_RECOVERY_V1/cpu_gate_migration/{owner,independent_review}/; outputs/coordination/lfm_drive_recovery_cpu/SETUP-0052/preparation/
+- Runtime:
+  - 独立full53一度53/53、22.831秒。authorは初回52pass/1人工plan fixtureerror→該当だけ修正再実行、53種類を確認。
+- Resource usage:
+  - offline authored software/metadata only。SDK/auth/Colab/model/Torch/生成コード0。
+- Errors:
+  - authorfixture execution_enabled不足とcp932 artifact表示、独立側長pathとrepr順序の検証側補正を元記録に保持。ソースの追加問題は0。
+- Summary results:
+  - core19のsafe bounded guard_event原本拡張とA/B/C/D callerを独立受理。53/53＋static23/23、protected34/history69/ZIP107と候補4全bytesを確認。review SHA78092ec4cdbf3895c67afe761d79aebccf7af9b94e1ab4112f492d84d9fcc6fc。guard/PIDbirth/元600/14400/認証clock/科学sourceは不変。
+- Deviations:
+  - 提案上の新source56_case_preparation/を作らず、当初rootの所有許可に含む既存preparation/を移行した。旧prep/source56全69をhistory保存しexact照合。容量3size同VM/固定600への明示訂正を維持。
+- Next decision:
+  - 準備software handoffだけ完了、all CPU live gateはfalse。0059-62を未bindで保持。実GPUpublicprofileを先に観測し、必要なmodelenv identity入口を別sourceとして受理後にCPUcaseを開始する。科学推論/GPUforwardは全CPUgate後。
+### SETUP-0059 - 人工checkpoint2chunkのDrive/PC ACK往復
+
+- Date:
+  - 2026-11-05 15:11:27 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - SETUP0052の必要live gateを、SETUP0058の独立受理後にcase専用CPU VMで確認する。
+- Hypothesis:
+  - 科学仮説なし。人工技術実証を科学回答/効果推定へ数えない。
+- Model:
+  - None. CPU authored fixtures only; no Torch/model/scoring.
+- Dataset version:
+  - 人工checkpoint/binary/dummy processのみ。元20課題120入力は使用しない。
+- Conditions:
+  - case A_two_chunk; CPU identity CPU-SETUP-0059。reserved unassigned_1 をこのcase専用に割当、別VMへ再利用しない。file map outputs/coordination/lfm_drive_auth_preflight_v1/live/authreserve_20261105T055722Z/reserved_case_maps/unassigned_1_file_map.json SHA256 07d071f2c06efb67d25c64c5494cdf1b0741be48ec404b2a588b909c932df275。control profile SHA507bfdfce27d86f29d92a0e90dd0454d401cce78c32d62fb0b2293f6dafe88c8 を各VMの実profileと完全照合。同VM公式認証/immutable entryを使う。
+- Parameters:
+  - 10人工行、5行ごと2chunks。同じVM/同じmanifest、実PCverifier→exactACK→Drive受理原本まで元600秒。source58通常CPUfixture経路、freshtaskなし/モデル0。 source/launch/review/technical判定窓は独立準備受理後に固定追記する。未固定ではbind/launchしない。
+- Command or script:
+  - source58_case_preparation/ と tools/lfm_drive_recovery_v1/。現時点source58 ready/review待ち、実行無効。
+- Intended outputs:
+  - case専用safe manifest、raw events/PID/boot/期限、Drive原本と実PC receipt、kernel helper分類と外部actualsession0。ID/正本/releaseはroot所有。
+---
+
+#### host/profile条件の事前訂正 — 2026-11-05T06:39:36.077670+00:00
+
+DEC0054/SETUP0065により初期のCPU-host/profile507bfd条件を、L4付属host上のCPU人工処理/公開profileB SHA1f332a97aa490251e7a375109b00089cd480d0a54b1e9cbd1e9def1a94dff6e7へ訂正する。定義6keyでpythonだけ違うが全環境同一とは扱わない。旧modelenv3.13.16とpip26.2.2/55lockは維持しcore19 gateを変更しない。
+未使用の既割当map/各case分離と元600/14400条件は保持。prep明示root opt-in/L4metadata/全profile一致/host原本を各新VMで確認。現時点未bind/未実行なので旧科学結果や別host行は混ぜない。SETUP0065独立受理後だけexactfieldsと新releaseを追記する。
+
+#### exact core binding identity — 2026-11-05T06:47:37.903405+00:00
+
+source58 core19は独立受理原本とexact一致、source65はprepだけの修正。新L4/公開profileBで人工CPU処理を行う。core launchのbinding用6fieldを固定する。helper65/Notebook/case releaseの受理と転送/実execution releaseはまだ待ち。
+- drive_transport_sha256: ff661db389b6ab14bf6f40cd558e7ec9d31ad1e612a8a7aece4c91c992437a07
+- drive_mode: cpu_fixture
+- drive_attempt: A_two_chunk_L4_20261105
+- drive_review_sha256: e08cd54528cb77bed5ffcb42405ba683c15dc201be4824845eb0349c43115617
+- calibration_config_sha256: 81159cabd066064212e9ea1dd026cdce3b7c82a9c419feb6b905a38101e32c8b
+- calibration_inputs_sha256: 65c9390817c399aa99f046a03c57f3eeed1e6be778c0ed8e3c8ed01b86684aaf
+
+#### A二chunk往復のlaunch release — 2026-11-05T07:01:25.781609+00:00
+
+core19/source58 review78092ec...を維持、prep65独立13/13+20static review1b510280e10c842135124bfb812369f7122135b89bc4689bf7e85bddb9dfb76d。A bound独立16/16 review51ba733e29e5cd5afd67d1cdc638b7c37bca7d89b90cbc9b087003fe2f48d79d。C/D dummy import指摘はAの実行経路外でSETUP67へ分離、retained A helper5は変更せず使う。
+Notebook12497B SHA64f397db24ac06299395d93c49a5fbbadf98d72d9daaa8f4afc4f02641676e6b、case_releaseSHAafb9fe6d0b3903abd9d473d6e9e74eaad99ed73cbaed8d5958dfe575b494788f。helper5はbound/helpersコピーを使用、runtimeは/content flat配置。coreZIP1131136B SHA75df63ed6ff5b86bc3844c0e46ef06aebe02fb75f4b9f994ee43d8fe726ac184。
+privateDrive newNotebook ID1M7rYo4kCAZYAnBkfGEVl8HUqB1V4iA_e、launchID1uBUMkaS6yxxe0i0d2gGXTsXmsclWLQiW、supportID1pAnF4ksfHdsu6Z0afis_CUC6i5vruzP-（13067B SHAe874f154e9111eacb6c4826331b8c8f0d8887389fce30ec3f8a7179694357add）。いずれも同個人folder/返却owner-only metadataとconnector→PC全bytes一致。supportはhelper5/case releaseのdurableコピーで実行追加コードではない。
+本人は直近availabilityへ「このあと操作できる」。専任にL4明示/7runtime filesを/contentへ転送/Parameters/ZIP検証/DO_AUTHを各一度、auth helpertrue後DO_RUNを一度だけ許可。通常GoogleNextは新1popupだけ案内、Cloudは選択しない。allrootmetadata/entry/14400/300/ACK600を維持、モデル/Torch/生成/採点0。
+合格は同VM/不変manifest/host宣言原本/5→10人工rows/2ZIP実PCverifier/同exactACK/2受理原本の600内完了と外部actual0。host宣言はpre-Popen streamから回収。原制御期限は変更せず、terminal確認後の外部session0観測窓を120秒として先行固定（UI観測待ちを制御猶予へ加算しない）。失敗/切断/手動cleanupは部分原本を保持し自動成功としない。同action再試行不可。
+
+#### A二chunk実PC往復とactual0を回収 — 2026-11-05T07:29:11.306972+00:00
+
+5→10人工rowsと各hidden finite2048FP32/row-token sealsを既存host.pyで実PC検証。ZIP1 11479624B SHA30402690d608d669f4b22654f97ed0a344b53ae59730496812e1e120b18dd24c、ZIP2 11901780B SHAcf2d29c94e11f137d31b97548d80648eff745cd0b10477eef5e168fd7b5d700e。モデル/生成コード実行0。
+各実PC内ACK bytesとColab受理原本のack_base64/ACK SHAは完全一致。legacy ACK受理は07:13:21.167084Z（checkpoint作成+251.079686s）と07:15:56.921471Z（+149.992384s）。これは後続Drive upload/readbackより前のlegacy受理時刻であり、Drive受理原本readback完了時刻とは区別する。rawGateの各readback_verifiedとindex2/completed/finish_ackのpost-readback epoch/mono600検査を別に照合する。
+同VM boot43a3f7bf-5df3-4eaa-937d-781c6bf53aed、同launch75df...、host宣言1269B SHA6b89cbe4a6150b9484c1a26c88f0b9f019664f9cb60f4486f6e5fb1d52824427、元auth時計SHA0b4bdc3a...を回収。正常finallyの実kernel分類とactual0観測07:17:58.475Z/manualfalse、terminalUI07:17:33.938Z。reserved shutdown fileIDは404でDrive audit原本未回収、原因不明。A正常parentcleanupと独立guardの排他的原因を推測せず、独立600証拠には数えない。
+source notebook23418B SHAe64a97a916ccbdf6402993b9c75fba4c31765cd0d27d94d0fef5b80a1c71eeb9、counts1..4/host+gate markerをroot別復元。root_release_at_launch保存後terminal/executionfalseへ閉鎖、同action再試行禁止。独立live原本レビュー中。ColabAllow自動審査の拒否後、actual人間の応答/手操作の範囲でhelpertrue、Codex側Allow再クリックなし・再認証なし。手動ボタンの厳密時刻は推定しない。
+
+#### A停止証拠の工程v2（旧full未達を保持） — 2026-11-05T07:41:34.618350+00:00
+
+DEC0056/別contract文書により正常parent-kernel経路の証拠を独立guard経路から明示分離。旧source65のA_full=false/partial/shutdown404は変更しない。新A_roundtrip_and_normal_kernel_cleanup_v2の独立受理を待つ。科学条件/計測指標/元期限/core19は不変。B/C/DのDrive guard停止原本を省略する訂正ではない。
+
+#### Completion update - 2026-11-05 16:53:36 東京 (標準時)
+
+- Completion time:
+  - 2026-11-05 16:53:36 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - bound_cases/SETUP-0059/pc/chunk_001,chunk_002/; live/executed_notebook_Drive_raw.ipynb; normal_shutdown_scope_v2/independent_review/
+- Runtime:
+  - DO_CASE07:09:02.777Z→外部0観測07:17:58.475Z。精密終了時刻/原因は未確定。
+- Resource usage:
+  - 新L4/profileB接続、人工CPU fixture10rows/2chunk。model/Torch/CUDAcompute/scoring0。
+- Errors:
+  - 旧shutdown_id404/failed_partial_captureを保持。旧A_full_durable_shutdown_gate_complete=false/A_guard_Drive_audit_verified=false。
+- Summary results:
+  - DEC0056の明示した正常kernel終了v2scopeに限り54原本照合で独立受理。PC2ZIP実bytes/SHA/hidden/input/token/prefixと同ACK/Drive原本2件、post-readback Gate.index2 completed、同VMentry/hostB、fresh privateDrive実行Notebook23418B e64a97.../kernelcalledreturned、外部0/manualfalseを確認。reviewSHA336608e915058639396e01d5f1eb458a9f05809944630c2db8a60bce02d517e5。
+- Deviations:
+  - 観測後のengineering仕様訂正DEC0056。新受理名A_roundtrip_and_normal_kernel_cleanup_v2であり、元共通guard停止原本要求を満たしたと記載しない。Aの例外はBCDへ適用しない。
+- Next decision:
+  - A正常経路v2のみcomplete。BCD元guard原本/期限/実session0が未達でall_required=false、新120未登録・生成0を維持。
+### SETUP-0060 - 容量3件を一認証VMの固定600秒内に往復
+
+- Date:
+  - 2026-11-05 15:11:27 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - SETUP0052の必要live gateを、SETUP0058の独立受理後にcase専用CPU VMで確認する。
+- Hypothesis:
+  - 科学仮説なし。人工技術実証を科学回答/効果推定へ数えない。
+- Model:
+  - None. CPU authored fixtures only; no Torch/model/scoring.
+- Dataset version:
+  - 人工checkpoint/binary/dummy processのみ。元20課題120入力は使用しない。
+- Conditions:
+  - case B_capacity_group; CPU identity CPU-SETUP-0060。reserved unassigned_2 をこのcase専用に割当、別VMへ再利用しない。file map outputs/coordination/lfm_drive_auth_preflight_v1/live/authreserve_20261105T055722Z/reserved_case_maps/unassigned_2_file_map.json SHA256 97e7ee63cf1f51bb9ebdda22758790bb8db3b12726b6deef90b77bb36b74f497。control profile SHA507bfdfce27d86f29d92a0e90dd0454d401cce78c32d62fb0b2293f6dafe88c8 を各VMの実profileと完全照合。同VM公式認証/immutable entryを使う。
+- Parameters:
+  - 12/20/32MiBの非圧縮人工binary、全body readback→PC全hash→同bytes返送→CPU readback。上限33554433Bはupload前拒否。初回SDK前の独立600監視と元entry14400の早い方を保持。 source/launch/review/technical判定窓は独立準備受理後に固定追記する。未固定ではbind/launchしない。
+- Command or script:
+  - source58_case_preparation/ と tools/lfm_drive_recovery_v1/。現時点source58 ready/review待ち、実行無効。
+- Intended outputs:
+  - case専用safe manifest、raw events/PID/boot/期限、Drive原本と実PC receipt、kernel helper分類と外部actualsession0。ID/正本/releaseはroot所有。
+---
+
+#### host/profile条件の事前訂正 — 2026-11-05T06:39:36.077670+00:00
+
+DEC0054/SETUP0065により初期のCPU-host/profile507bfd条件を、L4付属host上のCPU人工処理/公開profileB SHA1f332a97aa490251e7a375109b00089cd480d0a54b1e9cbd1e9def1a94dff6e7へ訂正する。定義6keyでpythonだけ違うが全環境同一とは扱わない。旧modelenv3.13.16とpip26.2.2/55lockは維持しcore19 gateを変更しない。
+未使用の既割当map/各case分離と元600/14400条件は保持。prep明示root opt-in/L4metadata/全profile一致/host原本を各新VMで確認。現時点未bind/未実行なので旧科学結果や別host行は混ぜない。SETUP0065独立受理後だけexactfieldsと新releaseを追記する。
+
+#### exact core binding identity — 2026-11-05T06:47:37.965229+00:00
+
+source58 core19は独立受理原本とexact一致、source65はprepだけの修正。新L4/公開profileBで人工CPU処理を行う。core launchのbinding用6fieldを固定する。helper65/Notebook/case releaseの受理と転送/実execution releaseはまだ待ち。
+- drive_transport_sha256: a819e573691e78abeee12fc99750b17b5e7d0e8f867ff40814098ed78ece9790
+- drive_mode: cpu_fixture
+- drive_attempt: B_capacity_group_L4_20261105
+- drive_review_sha256: e08cd54528cb77bed5ffcb42405ba683c15dc201be4824845eb0349c43115617
+- calibration_config_sha256: 81159cabd066064212e9ea1dd026cdce3b7c82a9c419feb6b905a38101e32c8b
+- calibration_inputs_sha256: 65c9390817c399aa99f046a03c57f3eeed1e6be778c0ed8e3c8ed01b86684aaf
+
+#### connector接続条件の実行前修正 — 2026-11-05T07:24:12.633373+00:00
+
+rootが実PC tool定義とcapacity codeを照合し、ID指定createがなくBの固定return/receipt IDsが存在しない阻害を確認。Bは未実行/未release。SETUP0068でfinal名とは異なるpending stubsをColabSDK側が先行createし、PC connectorは同IDへ更新/renameする手順へ明示修正する。元ID/bytes/private/600/32MiBは緩めない。旧boundBを保存しrevision2へ再bindする。
+
+#### 2026-11-05 root再bind（未実行）
+SETUP0068独立受理後、固定coreZIP/map/profileB/元600は不変でrevision2へ最小再bind。旧bound全bytes保存、新helper5は候補68から固定コピー。NotebookのhelperSHAとreleaseSHAだけ差替え、optinsFalseを保持。独立bound/転送/release前。
+
+#### 2026-11-05 revision2最終準備
+独立bound12/12受理review SHAdf2b08dcec4b65887ba330dbafe520aa3194779ac33bbf3d77c71b695c9e5ea1。Notebook旧metadata指摘はhelper18b666/host1b510/prep68/revision2へ明示補正、最終11752B SHA43e6226cde877a0aa200a7829b619d3cd32c6319d074c8d047a43d065a281a66。固定core ZIP4a7cef.../map/profileB/600は不変。私有Driveへlaunch1uX69wdKL_fRJfEc_VGUPkMWSkCQJG2Iz/notebook1wAU0xlbcUDYsLxvPQgOJzAyGofAWHtdK/support1J2XYL2ch8i8QPB0Fr1LG6daOf4JeQc2tを保存、owner/parent/raw全bytes/SHAをPCで照合。outer executionfalse、C/D後のrootrelease待ち。
+
+#### 2026-11-05 Bの接続・転送だけ先に準備
+D70外部actual0後、同作業tab1枚でL4/7files/Parameters/ZIP検証だけをrootrelease。auth/CASEはまだ不許可。全部準備した直後に本人の現在のPC操作可否signalを待ち、元300が始まるAUTHを近接して一度だけ開始する。過去のapp転送承認や長い前段前の可否をGoogle手動availabilityとして流用しない。core19/profileB/68helper/固定map/元600容量phase/14400は不変。
+
+#### 2026-11-05 B準備完了・近接manual signal待ち
+本人の今回app転送承認後、7files/Parameters/BOOTSTRAP一度成功を09:15:24.137Zに確認。auth/CASE0。09:16頃、全部準備した状態から本人へ「今開始」signalを依頼。返信直後にauth開始し、その画面のmanualAllow/Nextだけ本人が行いhelper実成功はこちらで確認する（追加完了返信は不要）。Google元300はまだ開始していない。
+
+#### 2026-11-05 近接human signalとAUTH開始解除
+全部準備後の質問に本人が「認証出てこない」と現在PCで画面を探している旨返信。rootが開始待ちだったことを説明し、今AUTH一度を開始するsignalとして解釈。rootrelease AUTH_once→実成功/clear/entry後CASE_onceへ進む条件を解除、PCconsumerはrootでready。元300/600/14400を変更しない。
+
+#### 2026-11-05 自動審査の拒否と明示承認
+B AUTHセル実行が自動承認審査で拒否。理由は本人「認証画面が出ない」だけでは新B認証開始の明確な承認でない、root開始signal単独は不十分というもの。AUTH実行0/時計未開始のまま回避しなかった。本人へB AUTH一回/Drive-only/AllowNext本人を明示して問い直し、今「BのGoogle認証開始を承認する」という実human返信を受領、既存準備完了1tabで即AUTH一度へ引渡。Google認証完了とは同一視しない。
+
+#### Completion update - 2026-11-05 18:48:33 東京 (標準時)
+
+- Completion time:
+  - 2026-11-05 18:48:33 東京 (標準時)
+- Status:
+  - failed
+- Output paths:
+  - bound_cases/SETUP-0060_revision2/live/; outputs/pcB60/12_pending.original.json,12mb.bin,12_pc_receipt.json
+- Runtime:
+  - CASE09:32:00.673Z。元phase600 due1793871722.0107942、poststop+0.171587秒/外部0=09:42:53.275Z(due+51.2642秒)。
+- Resource usage:
+  - L4/profileBの人工CPU容量fixture。12MiB outboundのPC全bytes/SHAを確認、model/Torch/CUDAcompute/scoring0。
+- Errors:
+  - connector update_fileへ固定returnIDを渡すとGoogle403 appNotAuthorizedToFile: app77377267392にColab作成fileのwrite access無し。追加認証/再試行で回避せずPCreceipt未送信。
+- Summary results:
+  - 12MiB12582912B SHA5eda0e4bceed678b4377621cc50105ad79cc018bec30c265f9c60a20ce8d9b27をColab→Drive→実PCに回収。固定ID返送は拒否され完了せず、20/32/overlimit+1は未実行/未証明。元600のphase_deadlineで外部0/manualfalse、kernelhelper_failed/raw8をactor保存。容量gateはfalse。
+- Deviations:
+  - schema上update_fileが同IDraw置換を持つことは正しかったが、app固有fileアクセスの実権限は未確認だった。個人所有/同folderでも異OAuthapp作成fileへのconnectorwriteは許可されないという実エラーで判明。モデルトークン予算の失敗ではない。
+- Next decision:
+  - 個別file権限/広範なDrive権限の追加を要求せず、新規connector-owned返送fileを作りColab側でexactname/hash/private/identityを照合する方式へ限定改訂。旧B全原本/失敗を保持。新120未開始、全requiredfalse。
+### SETUP-0061 - 実600秒無ACK時の独立guard停止
+
+- Date:
+  - 2026-11-05 15:11:27 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - SETUP0052の必要live gateを、SETUP0058の独立受理後にcase専用CPU VMで確認する。
+- Hypothesis:
+  - 科学仮説なし。人工技術実証を科学回答/効果推定へ数えない。
+- Model:
+  - None. CPU authored fixtures only; no Torch/model/scoring.
+- Dataset version:
+  - 人工checkpoint/binary/dummy processのみ。元20課題120入力は使用しない。
+- Conditions:
+  - case C_no_ack_600; CPU identity CPU-SETUP-0061。reserved unassigned_3 をこのcase専用に割当、別VMへ再利用しない。file map outputs/coordination/lfm_drive_auth_preflight_v1/live/authreserve_20261105T055722Z/reserved_case_maps/unassigned_3_file_map.json SHA256 01404448e55064d13752bcdbfd2b989e936fe16f5d58099b00c0d4ea4c9d42c0。control profile SHA507bfdfce27d86f29d92a0e90dd0454d401cce78c32d62fb0b2293f6dafe88c8 を各VMの実profileと完全照合。同VM公式認証/immutable entryを使う。
+- Parameters:
+  - 人工known dummyのみ、ready/birth barrier後に既知controllerだけSIGSTOPしてguard独立性を要する。元ACK起点から実600秒、元14400、safeDrive原本・停止outcome・actualsession0を照合。手動stopは合格にしない。 source/launch/review/technical判定窓は独立準備受理後に固定追記する。未固定ではbind/launchしない。
+- Command or script:
+  - source58_case_preparation/ と tools/lfm_drive_recovery_v1/。現時点source58 ready/review待ち、実行無効。
+- Intended outputs:
+  - case専用safe manifest、raw events/PID/boot/期限、Drive原本と実PC receipt、kernel helper分類と外部actualsession0。ID/正本/releaseはroot所有。
+---
+
+#### host/profile条件の事前訂正 — 2026-11-05T06:39:36.077670+00:00
+
+DEC0054/SETUP0065により初期のCPU-host/profile507bfd条件を、L4付属host上のCPU人工処理/公開profileB SHA1f332a97aa490251e7a375109b00089cd480d0a54b1e9cbd1e9def1a94dff6e7へ訂正する。定義6keyでpythonだけ違うが全環境同一とは扱わない。旧modelenv3.13.16とpip26.2.2/55lockは維持しcore19 gateを変更しない。
+未使用の既割当map/各case分離と元600/14400条件は保持。prep明示root opt-in/L4metadata/全profile一致/host原本を各新VMで確認。現時点未bind/未実行なので旧科学結果や別host行は混ぜない。SETUP0065独立受理後だけexactfieldsと新releaseを追記する。
+
+#### exact core binding identity — 2026-11-05T06:47:38.015418+00:00
+
+source58 core19は独立受理原本とexact一致、source65はprepだけの修正。新L4/公開profileBで人工CPU処理を行う。core launchのbinding用6fieldを固定する。helper65/Notebook/case releaseの受理と転送/実execution releaseはまだ待ち。
+- drive_transport_sha256: 6150194ff1c6724c356112c6aa958b07c95df54fdb5dee65766ddf0fca1a5dda
+- drive_mode: cpu_fixture
+- drive_attempt: C_no_ack_600_L4_20261105
+- drive_review_sha256: e08cd54528cb77bed5ffcb42405ba683c15dc201be4824845eb0349c43115617
+- calibration_config_sha256: 81159cabd066064212e9ea1dd026cdce3b7c82a9c419feb6b905a38101e32c8b
+- calibration_inputs_sha256: 65c9390817c399aa99f046a03c57f3eeed1e6be778c0ed8e3c8ed01b86684aaf
+
+#### C実600秒無ACK停止のrevision2 launch release — 2026-11-05T07:39:35.818068+00:00
+
+C/Dの-c固定corepath修正SETUP67を独立2/2受理3d5380...、C revision2をbound独立14/14受理9854853399c127ba3c91d29dd652f5fd03d2204cca01a5c8475211e301f64789。core19/元65host precheck/profileB/600/14400不変、retained67helper5を使い現在のB68編集中ファイルを参照しない。旧boundは未実行のまま保存。
+新Notebook ID17gc2dUyGThbc-VYAzfQkPo-FyyXhxcA-、12809B SHAdd4ad892b022a6fb1d333f19a9d1d35cafe4dce67a51bd77a44203c58558d447。launchID1OEut3bOieNGmEao-D55IXZCHTxThE0So、1131163B SHAd5adbb4b925ebcb147bb87f0bfc9d5fa87f60c5a76811e0f1b262e66dcf1aeb2。supportID1so3mjO-ztCJ7kgDmZrj6EoambD92aLbQ、13177B SHA2419c1b21f84f6c91faf94366d907dd101ef49472f28e3c56c60de6728e4b13b。case_releaseSHA773e729cd8b1a9bbbe447cf5031fdfff6c50d68f4bb096c46fffe80fbd099cf9。各metadata同personalfolder/owner-only返却値と全bytesPC読戻し一致。
+本人は新availabilityへ「いま操作できる」。専任に新L4/retained7files flat/content転送→Parameters/ZIPverify/DO_AUTH各一度、手動ColabAllow→GoogleNextを案内。成功後DO_CASE一度だけ許可。guardready/preflight→fakeACKstate600 armed→照合済dummyがownparent driverだけSIGSTOP、CPU人工sleep900で独立guard経路を要する。root/他担当はこのCにACKを一切返さず、モデル/Torch/CUDAcompute/採点0。
+制御の600と0.25poll/TERM3/KILL2/APIaudit10/childunassign20/元entry14400は変更しない。測定窓はguard_stop_attemptの記録がknownchild停止後であるため、raw元dueからpost-stop記録まで0〜10秒（5秒child猶予込み）と、外部actualsession0観測due+120秒以内を事前固定。これは制御期限の延長やexact検知latencyの主張ではない。未発火/早期終了/原本欠落/手動cleanupは失敗または未確認、reason名だけで合否を決めずphase/ack元期限とPIDbirth/rawDriveguard原本を照合。正常AのNotebook停止原本をC独立停止の代用にしない。
+
+#### 2026-11-05 C認証
+本人の手動Colab Allow→Google Nextの完了返信を受領。実auth helpertrue/sourcepin/outputclear/alarmreleaseをactor原本で確認、原300とpreauth14400不変。case/ACK0から実600case一度へ継続、結果受理前。
+
+#### 2026-11-05 C期限と終了の回収（受理前）
+固定guard Drive原本4175B b054cf38a9097b6dbfdc50600e511246cfa218e0b6d5411c351183f451646165をPC回収。元due07:58:32.197496Z、poststop+5.059秒/元600、phase_deadline/index0/ACK0。dummyZとsignal_sent_exit_not_provenは未証明のまま。kernelhelper_failedを保持、外部actual0は08:00:11.819Z=due+99.622秒で元+120窓内、手動終了なし。rawNotebook/照合と独立レビューが残る。Creleaseはterminal閉鎖、再実行なし。
+
+#### Completion update - 2026-11-05 17:05:56 東京 (標準時)
+
+- Completion time:
+  - 2026-11-05 17:05:56 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - bound_cases/SETUP-0061_revision2/live/; dummy_import_path_revision/C_live_review/review.json
+- Runtime:
+  - 原mono600待機。post-stop recordはepoch due+5.058792秒、外部actual0はdue+99.621504秒。
+- Resource usage:
+  - 新L4/profileB接続、auth300/entry14400、人工CPUcontrollerSIGSTOP+dummysleep。Torch/model/CUDAcompute/scoring0。
+- Errors:
+  - kernel終了helper_failed、dummyZ/controllerT snapshot/個別child exit未証明・signal_sent_exit_not_proven保持。guard_drive_result local欠損をSDKfullreadback成功としない。
+- Summary results:
+  - frozen-controller期限分岐/保存/外部0のscopeで独立46/46受理。original600monotonic/epoch/entry14400/boot/PIDbirth/同source19/profileB一致、ACK0/index0、Drive4175B停止原本b054cf.../PC実回収、実Notebook24470B1768930.../B64/fresh privateDrive原本/8raw一致。外部0=08:00:11.819Z/manualfalseで元due+120窓内。reviewSHAc5835bf9ab1400ef33ba964c6f7e706e4cc3399287b11946805a6636f5b65969。
+- Deviations:
+  - 停止記録時刻はchild停止TERM/KILL後の記録で検知latencyではない。epoch anchor差600.002565sとmono600を区別。local保存レシート欠損は固定Drive原本のPC回収でdurable存在を別証明。
+- Next decision:
+  - C限定gate complete/再実行禁止。D別VM全体残60とB容量/guard原本がまだ必要。wholekernel障害耐性や全CPU/model互換は主張せず、新120未登録・生成0。
+### SETUP-0062 - 別VMで全体期限分岐の残り60秒を確認
+
+- Date:
+  - 2026-11-05 15:11:27 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - SETUP0052の必要live gateを、SETUP0058の独立受理後にcase専用CPU VMで確認する。
+- Hypothesis:
+  - 科学仮説なし。人工技術実証を科学回答/効果推定へ数えない。
+- Model:
+  - None. CPU authored fixtures only; no Torch/model/scoring.
+- Dataset version:
+  - 人工checkpoint/binary/dummy processのみ。元20課題120入力は使用しない。
+- Conditions:
+  - case D_overall_remaining60; CPU identity CPU-SETUP-0062。reserved unassigned_4 をこのcase専用に割当、別VMへ再利用しない。file map outputs/coordination/lfm_drive_auth_preflight_v1/live/authreserve_20261105T055722Z/reserved_case_maps/unassigned_4_file_map.json SHA256 8b5f97feea1255335c4ac27176075f77e611a337701eb5c94fca6d97149cb76f。control profile SHA507bfdfce27d86f29d92a0e90dd0454d401cce78c32d62fb0b2293f6dafe88c8 を各VMの実profileと完全照合。同VM公式認証/immutable entryを使う。
+- Parameters:
+  - 実起動からの耐久4hとは別。元entry時計を保持し、明示synthetic_elapsed14340秒のtest contractを実元overallより短い範囲だけで使う。startを一度計算しstart+14400を厳密維持。ACK非armedでknown controller停止/guard発火/原本/actual0。 source/launch/review/technical判定窓は独立準備受理後に固定追記する。未固定ではbind/launchしない。
+- Command or script:
+  - source58_case_preparation/ と tools/lfm_drive_recovery_v1/。現時点source58 ready/review待ち、実行無効。
+- Intended outputs:
+  - case専用safe manifest、raw events/PID/boot/期限、Drive原本と実PC receipt、kernel helper分類と外部actualsession0。ID/正本/releaseはroot所有。
+---
+
+#### host/profile条件の事前訂正 — 2026-11-05T06:39:36.077670+00:00
+
+DEC0054/SETUP0065により初期のCPU-host/profile507bfd条件を、L4付属host上のCPU人工処理/公開profileB SHA1f332a97aa490251e7a375109b00089cd480d0a54b1e9cbd1e9def1a94dff6e7へ訂正する。定義6keyでpythonだけ違うが全環境同一とは扱わない。旧modelenv3.13.16とpip26.2.2/55lockは維持しcore19 gateを変更しない。
+未使用の既割当map/各case分離と元600/14400条件は保持。prep明示root opt-in/L4metadata/全profile一致/host原本を各新VMで確認。現時点未bind/未実行なので旧科学結果や別host行は混ぜない。SETUP0065独立受理後だけexactfieldsと新releaseを追記する。
+
+#### exact core binding identity — 2026-11-05T06:47:38.063139+00:00
+
+source58 core19は独立受理原本とexact一致、source65はprepだけの修正。新L4/公開profileBで人工CPU処理を行う。core launchのbinding用6fieldを固定する。helper65/Notebook/case releaseの受理と転送/実execution releaseはまだ待ち。
+- drive_transport_sha256: 2e10f2c046f4bb8480e6661c40f9717c86d1ad8e3bf04a0ed9c04597d437cac2
+- drive_mode: cpu_fixture
+- drive_attempt: D_overall_remaining60_L4_20261105
+- drive_review_sha256: e08cd54528cb77bed5ffcb42405ba683c15dc201be4824845eb0349c43115617
+- calibration_config_sha256: 81159cabd066064212e9ea1dd026cdce3b7c82a9c419feb6b905a38101e32c8b
+- calibration_inputs_sha256: 65c9390817c399aa99f046a03c57f3eeed1e6be778c0ed8e3c8ed01b86684aaf
+
+#### 2026-11-05 revision2転送照合
+DEC0050の私有Driveへcore19ZIP/notebook/supportを新規保存し、metadata owner/parentと実PC raw全bytes/SHAを照合。IDs 19rVznCWy_iGFDwvPx4Q8fKioXtGGV2gq / 1YEm1Y73xY-X09GvjYAMJWbSldICGQHnj / 11TS1zD4oW92cqAVofDySTgev5ZuQ7QEo。実行releasefalse、C完了/actual0後に別VM。
+
+#### 2026-11-05 D一回実行release
+Cの外部actual0を08:00:11.819Zに確認後、rootがrevision2の独立bound14/14/私有Drive全bytes照合済packetだけ一回実行release。新L4/profileB別VM、人工CPU/元60014400/14340synthetic+実60分岐。Drive-only、ColabAllow→GoogleNextは本人手動。モデル/Torch/CUDA/scoring0。actualdueはcontract原本と比較、poststopはdue..+10/外部0はdue+120の観測窓（期限延長ではない）。Cはまだ独立受理前で全gatefalse。
+
+#### 2026-11-05 D認証の手動待ち
+新L4で固定7files/Parameters/ZIP検証を各一回通過。08:09:34.594ZにDO_AUTH一度、ColabAllow画面で本人手動を依頼。元300期限08:14:34.594Z、Drive-only/Cloud追加なし、case未開始/モデル0。
+
+#### Completion update - 2026-11-05 17:18:34 東京 (標準時)
+
+- Completion time:
+  - 2026-11-05 17:18:34 東京 (標準時)
+- Status:
+  - interrupted
+- Output paths:
+  - bound_cases/SETUP-0062_revision2/live/
+- Runtime:
+  - auth要求08:09:34.594Z、元300期限08:14:34.594Z。外部0観測08:16:06.617Z。
+- Resource usage:
+  - L4接続/7files/Parameters/ZIP検証のみ。DO_AUTH1/DO_CASE0/モデル・Torch・CUDAcompute・採点0。
+- Errors:
+  - 本人manualAllow/Nextの完了確認なしで元300期限経過。期限後スキップで認証確認を閉じた。出力render errorにより終了分類の回収中、timeoutのPython分類は未確定。
+- Summary results:
+  - D実60分岐は未開始で未達。実session0/manual_runtime_stopfalseを確認、旧Drelease永久閉鎖。旧A向け承認はDの新認証許可として流用していない。
+- Deviations:
+  - auth待機の中断でありLFM/guard科学結果の失敗ではない。auth期限延長・同セル再実行・新認証再試行0。
+- Next decision:
+  - 新しい登録case/attemptとしてoffline再開準備。旧Dは再実行しない。人間の操作可能確認まで新GPU/authを起動しない。B/新120は未開始。
+
+#### 2026-11-05 終了後に旧GPU接続が再出現
+元08:16:06.617Zの外部0/認証foregroundtimeout/clear/alarmrelease/kernelhelper_returnedを保存した後、本人のタブ整理依頼で08:23:30.291Zに同旧D62 URLのGPU/last execution0分を観測。actorは再接続/実行0と報告。原因・第三の操作はunknown。元0を取り消さず別時点の再出現として記録。rootが旧当該GPU1件の管理UI終了→実0確認→旧Colabタブ整理を指示、新D70/120はreleasefalse。
+### SETUP-0063 - Colab CPUで認証prefixの実300秒alarmと失敗finallyを人工callbackで確認
+
+- Date:
+  - 2026-11-05 15:13:23 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - source56の実Linux/kernel SIGALRMとtimeout→clear→safe receipt→kernel finally停止を、本人の認証を増やさず確かめる。
+- Hypothesis:
+  - 科学仮説なし。Google auth module pin検証までは実行し、実authenticate_userは呼ばず330秒sleepの明示人工callbackへ差替える。原accepted authenticate処理と300秒alarm/clear/clockを実OSで通す技術fixture。
+- Model:
+  - None; CPU only; no inference/activation/scoring.
+- Dataset version:
+  - 公開profile507bfd、accepted notebook_auth.py SHA9b26792b975a931a1ff99ed8069642e9b3a95c31747396b7a30d857927af1109とkernel_shutdown.py SHA868b811a3682d11e844fd0898d74edbb1782d1371687cbafd49821e013f1ecef、人工callback/安全clock/auth結果。
+- Conditions:
+  - original _auth_function(expectedSHA)で本物のmodule pinを検証後、return callableだけを明示fake sleep330に置換。Google OAuth/auth関数呼出し0・scope変更0。結果のhelper_called等は人工callbackを指しrealGoogleauth成功と解釈しない。
+- Parameters:
+  - 元AUTH300/overall14400を変更しない。実300秒でauth_foreground_timeout・cleared/alarm released/元clock消費を確認。原本clock/resultのsafe bytes/SHAをkernelhelper前にNotebook streamへ出し保存、nestedfinally helper20。timeout観測窓300±5秒、実session0はcase開始+380秒以内を候補判定窓。自動stop前に戻らない場合manual cleanupはfailureとして区別。
+- Command or script:
+  - root専有 outputs/coordination/lfm_auth_prefix_negative/SETUP-0063/ 内の新default-disabled Notebook、accepted2modulesをexact embed。別担当の静的boundレビューと転送全bytes照合後だけroot release。source56/58本体を編集しない。
+- Intended outputs:
+  - safe fixture envelope(clock/auth_result/elapsed/helper分類)・保存Notebook・rawPC復元receipt・外部actualsession0。これは人工timeout技術実証であり本当のGoogle auth timeout、独立OSguard600、4h耐久、科学結果の証拠ではない。
+
+#### 候補修正と独立static受理・bound固定 — 2026-11-05T06:18:30.485373+00:00
+
+初回candidateはkernel load後のauth loadがcleanup外/CPU-onlyデバイス拒否不足の指摘を受けhistory_initialへ保持。kernel可用後のoutertryへload/CPU拒否を移し、profile6keys/SHA507bfd記録/不一致拒否を追加した。source2は不変。
+独立static review fa43f4c989e7f93ccf8bcf0db73e49534e8c2e294263ff1d3353ff4745699da5、必須指摘なし、実callback/SDK/UI0。候補24848B SHA71c822ec068b17f40d665aac139d762a6f8fa91296b0102d7e044d520bcccccc。rootboundはAUTHORIZEDだけtrueへ、24847B SHA079186d514da7132f678b287e839184294aae91ab16e34bab53515b374a92889、独立inmemoryboundと全bytes hash一致。
+公式source pinを確認してreturn callbackだけ人工sleep330とする。realGoogleauth0を記録し、元300/14400/clear/alarmcleanupとsafe原本/failedflagを保持。転送全bytes/本人private metadata照合後にだけexecution releaseする。
+
+#### CPU人工timeout fixture開始release — 2026-11-05T06:19:46.522920+00:00
+
+newNotebook ID1UjJazwfxnKs34imezgFlofySZE4GvlZt、24847B SHA079186d514da7132f678b287e839184294aae91ab16e34bab53515b374a92889、本人owner-only/同folderとconnector→PC全bytes一致。static独立受理FA43F4...に一致したAUTHORIZEDだけのbound。
+専任UIにCPU明示/Parameters一度→DO_TEST一度を許可。Google手動認証は不要、実auth/OAuth/Drive SDK/model0。fake330 callbackが元300alarmで止まりsafe原本/elapsedを出してkernel20へ進むか確認する。開始request UTC/実行countを保存し380秒actual0窓を判定、超過/出力欠落/手動cleanupは未達として記録。source/core書換えと同attempt再試行は禁止。
+---
+
+#### CPU人工timeout原本回収とrelease閉鎖 — 2026-11-05T06:28:56.894756+00:00
+
+savedNotebook28174B SHAeb4b299916990613b790a756f3cb34ad69117bd48c39b05e17675116f8cc804f、counts1/2。root別回収フォルダへB64復元しclock/auth_result2原本のbytes/SHAを検証。elapsed300.022263998、code auth_foreground_timeout、output_cleared/alarm_released true、callback1/public pinverified・realGooglecalls0、6keyprofile507bfd一致。
+kernelhelpercalled/returned、testrequest06:21:56.435Z→actual0観測06:27:45.080Z、348.645秒で380窓内、manualなし。元source2は変更せず、bound DO_TEST初回trueだけの差分を独立live review中。release_at_launchを保存しexecutionfalse/terminalへ閉鎖。これは人工callbackの実Linuxalarm/cleanupで、本物Googleauth失敗や独立600guardの証拠にしない。
+
+#### Completion update - 2026-11-05 15:33:59 東京 (標準時)
+
+- Completion time:
+  - 2026-11-05 15:33:59 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/coordination/lfm_auth_prefix_negative/SETUP-0063/live/; outputs/harness_review/LFM_DRIVE_RECOVERY_V1/auth_prefix_negative_review/live_review/review.json
+- Runtime:
+  - fake callback実elapsed300.022263998秒、request06:21:56.435Z→actual0観測06:27:45.080Z=348.645秒/380窓内。
+- Resource usage:
+  - CPU only。realGoogleauth/DriveSDK/Torch/model0。manualstop0、PC heavy0。
+- Errors:
+  - 初回static cleanup外load/CPU拒否不足は候補履歴を保持し修正後にreview。runtimeerrorは期待した人工callbacktimeout _AuthDeadlineのみ。
+- Summary results:
+  - 独立21/21整合。source2/候補static13/bound/転送/Notebook28174B SHAeb4b299916990613b790a756f3cb34ad69117bd48c39b05e17675116f8cc804f・raw2全文SHA・DO_TEST初回toggleだけ/counts1,2/元clock14400/同profile507bfdを確認。300秒でexpectedtimeout、outputcleared/alarmreleasedtrue、callback1・公式sourcepin確認・realauth0。kernelcalled/returnedと外部actual0を別証拠で確認。reviewSHA83c0ca4132c2fb67db3f141d5219fc85b34e376408cd16fb6b51e32a826b073c。
+- Deviations:
+  - 本物のGoogleauthを呼ばずpin検証後のreturn callbackだけfake330sleepに置換する登録済人工fixture。helper返却から停止時刻を推定しない。
+- Next decision:
+  - 実Linux300alarm/人工timeoutfinallyという限定milestoneを完了。source56本番同VMauth/clock/APIはCPUcaseAで別確認、600guard/全体分岐/GPUmodel互換はまだ未達。
+### SETUP-0064 - モデル実行前にGPU側の公開環境metadataを短く観測する
+
+- Date:
+  - 2026-11-05 15:23:19 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - CPU3.13.18と旧model環境3.13.16の不整合を推測で処理せず、実GPUのfullPython/pip/controlprofileを先に観測して必要なpayload改訂範囲を確定する。
+- Hypothesis:
+  - 科学仮説なし。GPU側がCPUと同一とは仮定しない。
+- Model:
+  - None. GPU allocation is for public metadata only; no Torch/model loading/forward/activation/generation/scoring.
+- Dataset version:
+  - sys.version/platform/machine/prefix、google-auth/google-colab/requests/numpy/pip distribution metadata、auth/runtime source SHA、nvidia-smi GPU名/VRAM/driverの固定allowlist。資格情報/環境全dumpなし。
+- Conditions:
+  - 以前の「CPU全gate前はGPU不可」を、この短いmetadata-only allocationに限って先行可能と明示訂正する。GPUモデル実行/本実験は引き続き全CPU gate後。これは環境仕様の先行調査でありCPUやGPUの実モデル互換性を証明しない。
+- Parameters:
+  - nvidia-smi公開queryは子process上限10秒、source/profileはmetadataのみ、公式kernel helper exact868bでfinally20秒終了要求。出力safeJSON/bytes/SHAを保存Notebookから実PC回収。runtime/session一覧からこのGPUの終了を別に確認。
+- Command or script:
+  - rootが別artifactのdefault-disabled Notebookを用意して独立static受理/転送全bytes/root release後だけ実行。CPU0063の終了を先に確認してからGPUのこの1回を開始する。
+- Intended outputs:
+  - outputs/coordination/lfm_gpu_public_profile/SETUP-0064/; 実六keycanonical profile/shaとpip/GPUメタデータ、safeNotebook/actual0。観測後に必要なら別SETUPで明示的な新model-env候補を登録し、旧環境/55 lock/科学sourceは保持。
+
+#### 環境差分のread-only担当を分離 — 2026-11-05T06:24:41.553373+00:00
+
+/root/model_environment_resolution をbounded workerとして作成。旧environment identity/host_preflight/setup/checkpoint verifierのexact参照と、GPU観測後に55locked/source scienceを保持する新payloadの最小差分だけ調べる。専有outputs/harness_review/LFM_DRIVE_RECOVERY_V1/model_environment_resolution/。GPU値未観測/未採用、source/正本/ID/SDK/モデル/統計/Docker操作禁止。source58 freezeを保護。rootはGPU public candidateの別review/転送/releaseを担当する。
+
+#### metadata-only候補の独立static受理とbound固定 — 2026-11-05T06:31:18.983520+00:00
+
+author /root/local_lfm_harness、rootは別authorのsource/candidateを独立static確認。review SHA23fa08377e02c80d78d3d76010a36dea35c8dd10ee9716527d5055adfd71000d、mandatory0。candidate14507B SHA043c59b330b69dd02643202d1708b3005595a6137842953aa230c1ff14e6fb94、builder72cb127eeec668c9eb979ac42589862447062aecb8b1e80bb8e183bafa5496ab、manifest512765624fedd1525848672642eb7209312e4dd5311718593c941d5ef4cc7bf8。
+bound14506B SHA37af509540bfb6003d17d4ee0468781df07397153c97692571ad681d031fb175、AUTHORIZEDだけの変更を全byte再構成確認、DO_PROFILEfalseと空outputs/countを保持。realLF canonical endingとdecimal driver regexをinert値で検証、実GPU/auth/SDK/fixture0。CPU0063のactual0は06:27:45.080Zで確認済み。転送全bytes後だけmetadata-only GPU実行をreleaseする。
+
+#### 公開GPUmetadata観測の実行release — 2026-11-05T06:32:26.659364+00:00
+
+新Notebook ID1ziagQHkaKAH4iusv6V5dZv3V0pUfwF43、14506B SHA37af509540bfb6003d17d4ee0468781df07397153c97692571ad681d031fb175。同本人/folder/返却owner-only permissionsと転送全bytesPC一致。静的別author受理23fa083...、CPU0063実0確認済。
+専任に既存許可quotaのL4(利用可能なら)選択→Parameters/helper定義/DO_PROFILEを各一度だけ許可。auth/Drive SDK/install/Torch/モデルforward0。10秒固定publicGPUquery/2秒knownchildreapとkernelfinally20を守り、safeJSONprofile/pip/GPUと実session0を回収する。GPUモデルgateは依然false。新規購入/課金契約・広いscope・再実行なし。
+---
+
+#### Completion update - 2026-11-05 15:44:22 東京 (標準時)
+
+- Completion time:
+  - 2026-11-05 15:44:22 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/coordination/lfm_gpu_public_profile/SETUP-0064/live/; outputs/harness_review/LFM_DRIVE_RECOVERY_V1/gpu_public_metadata_review/live_review/review.json
+- Runtime:
+  - 公開metadata取得0.025829136秒(NVIDIA query0.022417458秒/32B)。request06:34:42.609Z→actual0観測06:35:31.938Z。精密unassign/VM停止時刻不明。
+- Resource usage:
+  - L4 existing quota metadata only。新units購入/実auth/DriveSDK/install/Torch/model/forward/activation/scoring0、manualstop0。
+- Errors:
+  - frontend出力は保存Notebookから復元。実queryエラー0。
+- Summary results:
+  - 独立19/19。Notebook17021B SHA3e87a71bb4bc63192369f457393b8a6595b5af26027397ad73d2f4ecebc37617、DO_PROFILE初回toggleだけ/counts1,2,3。公開6key433B LFcanonical SHA1f332a97aa490251e7a375109b00089cd480d0a54b1e9cbd1e9def1a94dff6e7、GPU fullPython3.13.16(Oct1)/basepip26.2.2は旧model定義に一致、定義6key内のCPU507との差はpythonのみ。NVIDIA L4/23034MiB/580.82.07。kernelcalled/returnedとactual0/manualfalse別照合。review SHAb328ce1f4ca3466d68e3d784fffea52c7f0865041442273489fd7d9cf76959ea。
+- Deviations:
+  - 全CPUgate前のGPU allocationは公開metadata限定例外として事前登録。全環境同一やモデル/BF16互換性をこの観測から推定しない。
+- Next decision:
+  - DEC0054/SETUP0065の通りcore19/旧modelenv/55lockを保持し、人工CPU処理4caseを本番同profileBのL4付きhostへ統一。全4gate前のモデル実行は禁止を維持。
+### DEC-0054 - 人工保存・監視の確認を本番と同じL4付属hostへ統一する
+
+- Date:
+  - 2026-11-05 15:39:36 東京 (標準時)
+- Status:
+  - accepted technical execution decision; no scientific outcome
+- Evidence:
+  - SETUP0064の独立19/19公開観測。実L4: fullPython3.13.16(main, Oct 1 2026,15:40:24)[GCC13.3.0]/basepip26.2.2。6key profile SHA1f332a97aa490251e7a375109b00089cd480d0a54b1e9cbd1e9def1a94dff6e7。旧model環境Pythonと完全一致。CPU507bfdは3.13.18で定義6key内ではpythonのみ差、全環境同一の主張ではない。
+- Decision:
+  - 旧model環境identity/54wheel-lock+pipbootstrap55/科学sourceとcore19を保持し、人工storage/guard4caseを本番と同profileBの新L4付きVMでCPU処理だけ実行する。CPU fixtureとはCPU計算による人工fixtureであり、GPUが付属するhostの事実は明記する。
+- Scope:
+  - GPU native/モデル/Torch/forward/activation/採点は0のまま。モデル推論は全人工4gate成功後。このGPU allocationだけは従前のCPU-host限定を明示的に変更。既存quotaのみ・新規購入なし。不要なmodelenv overlay/corebridgeを実装しない。
+- Implementation constraints:
+  - prepだけにroot release opt-in expected_gpu_attached_storage_only is Trueの時だけL4付属hostを許可。defaultはCPU-only/NVIDIA拒否を維持。各caseでprofileB全6key完全一致と固定bounded公開GPUquery/宣言原本、modecpu_fixtureを確認。Aもcontroller前に同一hostcheckを通す。原coreguard/PID/600/14400/55lock/gen/input/model/numericは変えない。
+- Traceability:
+  - 0059-62は未bind/未実行なのでhost/profile条件を先行訂正し、未使用の専用4map割当は保持。旧CPU(A)測定をBと同じmanifestへ混ぜずCPUgate hashを付替えない。全4caseを同B/source19原本で実証し、研究bindの元strict hash gateをそのまま満たす。
+---
+
+### SETUP-0065 - L4付属hostで人工CPU fixtureを明示許可する最小prep修正
+
+- Date:
+  - 2026-11-05 15:39:36 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - DEC0054を実装し、実GPU環境Bで4人工caseのhost条件を明示して検証できるようにする。
+- Hypothesis:
+  - 科学仮説なし。旧model環境Pythonの改訂は不要。
+- Model:
+  - None; attached L4 allowed only for authored CPU storage/guard fixtures, no model/Torch/CUDAcompute/scoring.
+- Dataset version:
+  - 既存2chunk10人工行、12/20/32MiB、real600無ACK、別VM残60。
+- Conditions:
+  - core19全hashと元source58 snapshots、旧modelenv/55/science保持。prep/case_runtime.py・build_notebooks.py・必要な限定fixture/runbook/gatematrix/candidatesのみ変更。root release明示opt-inが無ければ現CPU/NVIDIA拒否。trueならactualL4/recorded6keyprofileB/rootrelease/plan結合を必須、GPUhost宣言をsafeentry/rawへ記録。Aは標準DO_RUNのtry内でload_case/check一回→元controllerPopen、Aでstart_guardを二重起動せずside/base fresh領域へ事前記録しない。
+- Parameters:
+  - 固定公開nvidia-smi metadata query上限10秒/出力4096B/knownchildreap2秒、元SDK90/ACK600/overall14400/guardPIDbirth/audit10/kernel20を維持。B3sizeは同一600内、C/D分離。
+- Command or script:
+  - 既存harness ownerへprepのみ専有、rootのみID/正本/bind/release。別担当が変更fixtureと4candidate/core19 hash不変を独立確認後に受理。
+- Intended outputs:
+  - outputs/harness_review/LFM_DRIVE_RECOVERY_V1/gpu_attached_fixture_preparation/{owner,independent_review}/ と更新prep無効候補。元source58受理物をhistory保存、実GPU/model/case launchはまだ禁止。
+---
+
+#### boundレビューでのC/D限定指摘 — 2026-11-05T06:59:55.759787+00:00
+
+独立prep13/13 static受理後の実配置点検で、guard_probe.DUMMYのpython-c importが親sys.pathを継承しない静的阻害を発見。C/Dには実行許可を出していないため結果汚染なし。source65/旧boundを保持しSETUP0067で限定修正する。A/Bは当該経路を実行せずretainedhelper5のまま独立bound受理を先行できる。core19/profileB/55/scienceは不変。
+
+#### Completion update - 2026-11-05 17:12:42 東京 (標準時)
+
+- Completion time:
+  - 2026-11-05 17:12:42 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/harness_review/LFM_DRIVE_RECOVERY_V1/gpu_attached_fixture_preparation/; dummy_import_path_revision/; capacity_connector_revision/
+- Runtime:
+  - 既存の独立software/実技術case受理記録の統括回収。追加実行0。
+- Resource usage:
+  - 人工fixture/既存原本の記帳のみ。モデル/採点/新集計0。
+- Errors:
+  - 元失敗の履歴と未知原因は保持。
+- Summary results:
+  - 独立prep13/13で明示GPU-opt-in/L4-query/profileB/host declarationのsoftwarescopeを受理。A実hostとC実hostの同entry/source束縛を別受理で確認。旧C/D importとB connectorの見落としは67/68で実行前修正、両revision2を別bound受理。
+- Deviations:
+  - 元65の13項目受理だけで旧C/D/Bが実行可能だったと主張しない。旧packet/全core19/旧model55を保存、現C/Dは67bank、Bは68bankという来歴を保持。
+- Next decision:
+  - prepホストopt-inの工程scope完了。B/Dの実gateとfresh研究preflightは別。
+### DEC-0055 - 提出目標と分岐ロードマップを受領し統括へ所有を一本化
+
+- Date:
+  - 2026-11-05 15:42:57 東京 (標準時)
+- Status:
+  - accepted coordination/deadline goals; scientific choices remain proposals
+- Human instruction evidence:
+  - 計画チャット01a1aa57-d82b-77b2-80ab-3bf2e1d6d981の実user messagesをread_threadで確認。本人が11/30頃に全体、12月初旬でも可、短いCalendar予定とAI参照用Drive保存を依頼。さらに現研究進行チャット/各担当へ重複なく共有する直接指示を確認（userMessage01a1aa6d-3226-7051-affa-eff6ee8c8bfb）。
+- Received artifacts:
+  - docs/research_roadmap_index.md、docs/research_roadmap_20261105.md（独立点検対象SHAf639a75c60c34deda0dc1b3d4154fac3758a07927b406513d20aba76af462e67）、outputs/coordination/roadmap_design_20261105/handoff/handoff.md とproposed_log_update.md。6 routes/12 gates/41branches。
+- Accepted operational ownership:
+  - rootが正本/ID/current plan/task board/bind/releaseと、今後のroadmap/index更新を直列管理。計画チャットは並行編集しない。既存Calendar13非公開目標とDrive snapshots/既存fileIDsを維持し重複作成しない。必要な本文更新は保存元/日付を明示しDrive snapshotsとして扱う。
+- Date goals versus proposals:
+  - 11/30全体初稿・12月初旬を本人希望として記録。12/4修正版、11/13本比較ルート判断、11/20新生成区切り、11/24粗い全章/図表、11/27点検は計画側の提案目標。正式提出期限は未定。Calendar日付到来は実験許可/完了の意味ではない。
+- Preserved constraints:
+  - 現在のDEC0054/SETUP0065のGPU付きhost人工CPU fixture方針を古いCPU→GPU概略より優先。実装/Colabの現割当とcore19 freeze保持、完了0063/64の再実行をしない。新522問・閾値/CI/欠測法・SESOI・PC heavy・科学条件変更を採用しない。
+- Next coordination:
+  - methods/literature/HTML既存3chatを読取確認し全てnotLoaded/idleで重複作業なし。既存methodsへ証拠表/全章骨組み、既存literatureへ文面確認/未採用解析欠測仕様案を新しい専有草稿範囲で割当。source/UI/統計再解析はしない。計画チャットへの返答はcoordinator_receipt.mdに残し相手chatへ送信不要。
+---
+
+### SETUP-0066 - 既存成果の執筆準備と文面・解析仕様案を並行整理
+
+- Date:
+  - 2026-11-05 15:42:57 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - DEC0055の受領に基づき技術修正と重複せず11/30全体初稿へ繋ぐ専有草稿を準備する。
+- Hypothesis:
+  - 科学仮説なし。既存原本の読取と未採用案の整理だけ。
+- Model:
+  - None; inference/activation/evaluation/statistical analysis0.
+- Conditions:
+  - 証拠表は既存certified結果/正本の引用だけ、新しい集計/推定/CI/検定をしない。旧四択/旧コードH/S/LFM校正/新口調案を分離。モデル/host/予算が違う結果をpoolしない。文面/指標/欠測法はproposalのままで採用しない。
+- Ownership:
+  - 既存methods01a181b3-afc3-7f83-8980-3ac6ed690bdf→outputs/coordination/thesis_writing_preparation_20261105/evidence_outline/。既存literature01a1a6fc-f6ae-7710-a999-dc597fb85a1f→同protocol_missingness/。HTML/現在proposal/実装/正本/ID/calendar/Driveは編集禁止。rootが後でレビューし必要採用だけ別記録。
+- Intended outputs:
+  - 出典path/該当logID/証拠限界付の既存成果表、章骨組み/図表対応、口調文面確認票、outcome/cap/format/extraction/infra-null分類の未採用仕様、担当別next handoff/status/proposed_log。教授/外部人への連絡はしない。
+---
+
+#### Completion update - 2026-11-05 16:54:29 東京 (標準時)
+
+- Completion time:
+  - 2026-11-05 16:54:29 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/coordination/thesis_writing_preparation_20261105/{evidence_outline,protocol_missingness,independent_document_review}/
+- Runtime:
+  - 各文書owner15:51JST完了、統括回収後に独立read-only点検。
+- Resource usage:
+  - 文書/既存certified表/正本の引用照合のみ、新集計・推論・モデル・scoring・Google0。
+- Errors:
+  - 重要誤り/必須修正0。
+- Summary results:
+  - 証拠表/章骨組み/図表対応/文面確認票/未採用outcome・欠測・CI案を独立受理。reviewSHAb343d9e2628ec9f8eac433c5a9e2431e28a15f44982e883eaf3a3f42dbcb2d89。旧H/S・新NPR・host予算・回収5とreceipt-only5・hidden入力末尾2048FP32・未採用522を分離。
+- Deviations:
+  - 技術statusは15:51のsnapshotのため後続A/C等は正本優先。図表所在整理はvisualQA受理を意味しない。
+- Next decision:
+  - 既存受理結果・方法・校正の限定下書きへ引渡可。科学条件/文面選択/正式欠測やCI/522採用は含めない。
+### SETUP-0067 - C/D停止fixtureのpython-c子processへcore import pathを明示
+
+- Date:
+  - 2026-11-05 15:59:55 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - bound独立reviewで判明したC/D限定のfreshVM子process import阻害を、実行前に修正する。
+- Hypothesis:
+  - 科学仮説なし。親sys.pathはexec後python-cへ伝播しないため、cwd rootにcommon.pyが無い現配置ではModuleNotFoundErrorになる静的予測。実C/Dは未実行。
+- Model:
+  - None; authored fixture/source-only; no live/ML/scoring.
+- Conditions:
+  - prep/guard_probe.pyのDUMMY先頭へ固定検証済coretoolpathを明示挿入する最小修正。guard/processes/core19/hostprofileB/元600/14400/PIDbirth/clock/scienceを一切変更しない。旧65/旧C/D boundは全bytes保存。A/Bはこの-c経路を使わず、retained旧helper5のまま別に受理/開始可能。
+- Parameters:
+  - 固定root /content/lfm_drive_recovery に対するcoretools import、任意PYTHONPATHや環境全継承の緩和はしない。変更fixture/最小layout回帰だけ、実dummy SIGSTOP/SDK/Colab/modelはまだ実行しない。
+- Command or script:
+  - 専任ownerがprep/guard_probe.pyと必要な限定fixture/handoff/manifestを修正。別担当の独立review後、rootがC/Dだけ新revisionのcase_release/helperSHA/Notebookを再bind。未launchなので旧artifactを上書きせず新revisionへ保存。
+- Intended outputs:
+  - outputs/harness_review/LFM_DRIVE_RECOVERY_V1/dummy_import_path_revision/{owner,independent_review}/。A/B proofとはドライバ差分を明記してcore19同一gateへ集約。
+---
+
+#### Completion update - 2026-11-05 16:29:11 東京 (標準時)
+
+- Completion time:
+  - 2026-11-05 16:29:11 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/harness_review/LFM_DRIVE_RECOVERY_V1/dummy_import_path_revision/; bound_cases/CD_HELPERS_SETUP0067/
+- Runtime:
+  - 独立限定2回帰を一度、0.245秒。
+- Resource usage:
+  - empty PYTHONPATHでfresh python-c import prefixだけ。実SIGSTOP/sleep/SDK/Colab/model0。
+- Errors:
+  - 独立初回static readの263char WinMAXPATHはextendedpathで検証側補正、子回帰前でありsuite再実行ではない。
+- Summary results:
+  - production差分はDUMMY先頭の固定coretool import path1行。除去後旧65guard_probe text一致、core19/他helper4/protected96/history82/manifest41artifactを照合。2/2 fresh-c旧failure→新moduleorigin success。review SHA3d5380c9f2a7472c9aad392540268038dd4350aa9594cf9208f0e635a7e2e6a3、newguardc9a14905ea9335a4378981979b061c53ce9ceb32e17946303642e97f70b193eb。
+- Deviations:
+  - 旧65/旧C/D boundの静的受理で見落とした-c importを実行前に補正。実C/Dは未開始で結果汚染なし。
+- Next decision:
+  - C/Dはretainedhelper67から新revision2へ再bind、独立bound/転送/rootrelease後だけ実証する。A/B旧artifactは不変。
+### SETUP-0068 - 容量往復を実PC connectorの既存ID更新に接続する
+
+- Date:
+  - 2026-11-05 16:24:12 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - B容量caseの未実行経路で、固定return/receipt IDsを現在のPC connectorで実際に返送可能にする。
+- Hypothesis:
+  - 科学仮説なし。現capacity driverは固定IDの戻しfileを待つが、upload_fileはID指定createを提供せずupdate_fileは既存IDへの更新のみ。stub未作成のままでは実consumerを実行できない。
+- Model:
+  - None; artificial transport only; no SDK/live/ML/evaluation at preparation stage.
+- Conditions:
+  - core19/guard/PID/600/14400/hostB/55/scienceは不変。Bだけ、各outward binaryを保存する前にSDKが同privatefolderへreturn_idとpc_receipt_idのpending stubを一度create/full-readbackする。pending名はfinal.returned.bin/final.pc_receipt.jsonと別にし、root PCがupdate_file(fileId,fixedID,file_uri,finalname)で同IDのbytes/名前を更新した後だけ既存pollが受理する。新IDへ寛容化せず元exactID/private/body検査を維持。
+- Parameters:
+  - pc receipt pending stubはCPU元のexpected bytes/SHAとcase_identityを小さいJSONで公開し、rootが32MiBdownload前に既知SHAを得られるようにする。元os.urandom本体を実転送、未知hashの>20MiB許可へcollectorを緩めない。6新stubはこのcase未使用IDだけ、元結果や他caseファイルを上書きしない。元90秒SDK/600共通phase/32MiBと+1拒否/clockを保持。
+- Command or script:
+  - prep capacity_driver.py/capacity_worker.pyの最小new reserve-pending operationと必要な限定fixture/runbook/candidatesのみ。A/B旧bindは履歴へ保存、Bは未release/未実行なのでrevision2へ再bind。C/DはrootのCD_HELPERS_SETUP0067 exact retainedコピーから別に実行する。
+- Intended outputs:
+  - outputs/harness_review/LFM_DRIVE_RECOVERY_V1/capacity_connector_revision/{owner,independent_review}/; stub/rename/identity/incomplete pending拒否の人工fixture、consumer手順とfreshB packet。rootだけがID/正本/bind/live release。
+---
+
+#### Completion update - 2026-11-05 16:48:46 東京 (標準時)
+
+- Completion time:
+  - 2026-11-05 16:48:46 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/harness_review/LFM_DRIVE_RECOVERY_V1/capacity_connector_revision/; bound_cases/SETUP-0060_revision2/
+- Runtime:
+  - 限定5回帰の独立1回0.087秒、static19/19
+- Resource usage:
+  - 人工fixture/sourceのみ。実SDK/GPU/Google module import/転送0。
+- Errors:
+  - None.
+- Summary results:
+  - pending stubの固定IDをactual PC update_fileで同IDのbytes/nameへ更新する経路を独立受理。new driver cb793b.../worker14387c...、保護115/history135/core19/CD67不変。review SHA18b66617e2570c256db75db67f5ce5068c8d2256b6c50714d46a24971dfd53b8。
+- Deviations:
+  - 旧Bは未実行のまま保存。newB revision2へrootが再bindしたがreleasefalse。
+- Next decision:
+  - bound独立点検/実転送照合後だけBを実行。3実容量600内完了は未証明、C/Dは保持67別packetを使う。
+### DEC-0056 - A通常完了の停止証拠をmain-kernel経路として明示訂正
+
+- Date:
+  - 2026-11-05 16:41:34 東京 (標準時)
+- Status:
+  - accepted engineering specification; revised A evidence acceptance awaits independent review
+- Trigger and preserved facts:
+  - Aで2actualPCZIP/同ACK/Drive受理原本/5→10/index2completed/実kernelcalledreturned/外部0/manualfalseは成立、だがshutdown原本404/capture partial。旧A_full=falseを保持。source65 runbook共通停止原本要求の暗黙waiverは不可という別read-onlyレビューを受けた。
+- Decision:
+  - A親Notebook正常終了に限り、Drive保存実行Notebookの実kernel分類＋rawGatecompleted＋外部0と全データ面の完全証拠を工程v2の十分条件とする。旧original-full成功とは扱わず、新受理名A_roundtrip_and_normal_kernel_cleanup_v2で独立点検する。A_guard_Drive_audit_verifiedは未確認のまま。
+- Scope:
+  - Bはguard待ちなので元durable shutdown原本を要求したまま。C/D独立強制停止は元PIDbirth/期限/guard Drive original/外部0が必須で、正常A証拠を代用しない。全4requiredと原600/14400/90/10/20、core19/55/science/正式解析指標は変更しない。
+- Rationale and limitations:
+  - 正常parent-kernel終了と強制guard終了を別の実装経路として測る訂正。完了データとPCACK原本はすでにDrive durable。原404の排他的原因/精密停止時間は不明、一般的なVM障害時停止保証ではない。科学データ0の人工工程仕様だけで効果や失敗率の都合による変更ではない。
+- Artifact:
+  - docs/harness_normal_and_forced_shutdown_contract_20261105.md
+- Next decision:
+  - 別担当がv2条件の適切性とA実原本を限定独立受理してからSETUP59をv2scopeで閉じる。元fullfalse/partial/404の履歴は残す。B/C/D未達・新120未開始を維持。
+
+#### 2026-11-05 独立受理
+A v2scopeを54原本対応で独立受理。reviewSHA336608e915058639396e01d5f1eb458a9f05809944630c2db8a60bce02d517e5。fresh Drive23418B原本一致により保存来歴も確認。旧fullfalse/partial/404とBCD元要件を保持。
+---
+
+### SETUP-0069 - 既存成果に基づく卒論の方法・結果章の下書き
+
+- Date:
+  - 2026-11-05 16:54:29 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - 新LFM技術gateの待機と独立して、既存certified結果を卒論へ記述する。DEC0055の本人ロードマップ引渡しに基づく。
+- Hypothesis:
+  - 科学仮説なし。既存成果の文書化のみで新しい数値計算/効果検定をしない。
+- Model:
+  - None; writing only.
+- Conditions:
+  - SETUP0066独立受理の証拠表/章骨組みを起点に、旧H/S結果とLFM技術・予算校正を分離。新120/522を実行済みとしない。figure/表は既存番号/sourcepathを添えた参照だけ。未採用科学案は将来案に限定。
+- Ownership:
+  - 既存methods chat 01a181b3-afc3-7f83-8980-3ac6ed690bdfが outputs/coordination/thesis_draft_20261105/methods_results/ 専有。正本/ID/共有/HTML/source/実行/Calendar/Driveは禁止。
+- Command or script:
+  - 文書sourceを読みW01旧結果・W02方法・W03LFM校正の下書きをmdで保存。各節に出典、条件、限界、未確定事項を記す。rootがレビューし本論文へ採用。
+- Intended outputs:
+  - draft_methods.md,draft_legacy_results.md,draft_lfm_calibration.md,status.json,proposed_log.md。既存資料や採用仕様は上書きしない。
+---
+
+#### Completion update - 2026-11-05 17:21:14 東京 (標準時)
+
+- Completion time:
+  - 2026-11-05 17:21:14 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - outputs/coordination/thesis_draft_20261105/methods_results/
+- Runtime:
+  - 文書のみの下書き作成と限定独立出典点検。
+- Resource usage:
+  - 既存certified資料の読み書きのみ。モデル/採点/新集計/科学推論/統計/suite/Google0。
+- Errors:
+  - 重要誤記/必須修正0。
+- Summary results:
+  - 方法・旧結果・LFM予算校正の3卒論草稿を独立受理。旧successH/Sと新failureβ、542/3794/126、120/69/2/5、host37/55/予算、input末尾norm2048FP32、未採点69/未回収追加5/未採用522やCIを分離。reviewSHAe2db9dc776da1b41ca9c61ab50fde109076d15a67864cedd72eb56c56a51f76c。
+- Deviations:
+  - 現技術A/C/D進捗を固定科学結果へ混ぜない。文書scopeの受理で科学方針/新120実行の採用を含めない。
+- Next decision:
+  - 草稿として保持。最終章番号/参考文献形式/原図caption視覚QAは通常の原稿編集として残す。正式解析やmain文面選択は人間判断と別EXP登録。
+### DEC-0057 - 認証中断Dの未消費ID予約を新しいD試行へ引き継ぐ条件
+
+- Date:
+  - 2026-11-05 17:18:34 東京 (標準時)
+- Status:
+  - accepted conditional engineering decision; no reassignment before all74 fresh404
+- Decision:
+  - 旧D0062はDO_CASE0/SDKcase0で実anchor/shutdown/chunk create試行0、実session0/永久release閉鎖を条件に、予約群4の未消費74IDsだけを新D0070の専有予約役割へsupersedeする。既存fileの再利用/上書き/旧attempt再開ではない。
+- Rationale:
+  - 同じproviderが発行済み・未消費の予約IDを新caseへ明示割当し、追加のID予約専用認証を避ける。旧専有/別VM再利用禁止の履歴と差分を保持。source経路/actualcase0/外部0/74genuine404の組合せが必要で、404だけからnever-usedやatomic予約を主張しない。
+- Conditions:
+  - rootだけが直列所有台帳/新manifestを作成。旧D全bytes/正本を保持し永久再開禁止。A/B全IDs・C全IDsは今回触れず、既存/trashed/曖昧なcreate試行済IDは除外。不一致/HTTP分類不明なら割当停止、core create-onlyで競合時もfail-stop。
+- Scope:
+  - D retryだけのengineering decision。将来research74への未使用役割移転は未採用で、この決定を流用しない。科学/model/55/core19/profileB/元60014400/branch/stop観測窓は不変。
+- Review basis:
+  - research_id_reassignment_review/review.mdのsource/予約役割に関する条件付き独立点検。新D具体packet/台帳は別に独立bound確認する。
+---
+
+#### 2026-11-05 役割移転の条件確認
+74/74 provider metadata genuine404を各一度確認/失敗retry0。旧Dactual0/DO_CASE0/永久releasefalse/固定経路を確認し新70へ同役割のままledger固定。fresh404_shaとraw map/旧plan/新attemptを所有台帳へ保存。existing/trashed/曖昧なcreate済IDsの採用なし。
+### SETUP-0070 - 認証中断後のD全体期限残60の再確認準備
+
+- Date:
+  - 2026-11-05 17:18:34 東京 (標準時)
+- Status:
+  - planned; offline preparation only until human available
+- Purpose:
+  - SETUP0062の未開始Dを、新freshcase/attemptとして同じ固定core19/profileB/held67で確認する。
+- Hypothesis:
+  - 科学仮説なし。Dは14340synthetic+real60の全体期限分岐で4h耐久ではない。
+- Model:
+  - None; authored CPU fixture with L4 attachment only.
+- Dataset version:
+  - held C/D helpers67; source58 core19; profileB1f332a...; no science input changes.
+- Conditions:
+  - 旧D62実session0/DO_CASE0/永久閉鎖、DEC0057の全74freshGET404後だけ旧D群4の未消費予約を新70へ専有役割変更。source/core19/55/model/budgetは不変。登録/静的bound/転送PC原本照合後、人間が操作できると確認できた時だけ新GPU/authを開始。
+- Parameters:
+  - newattempt D_overall_remaining60_L4_retry1_20261105。auth300/不変preauthoverall14400、syntheticelapsed14340/実60、poststoprecorddue..+10/外部0due+120観測窓。Drive-only/Cloud追加なし、DO_AUTH/CASE各一回。
+- Command or script:
+  - rootが固定旧filemap/provider sourceを読み全74metadata404を検証、root new binding→独立限定静的review→私有Drive転送/実PC fullbyteSHA。実呼出しは別release待ち、旧Notebook/旧entryは使わない。
+- Intended outputs:
+  - outputs/coordination/lfm_drive_recovery_cpu/SETUP-0052/bound_cases/SETUP-0070/; unused_ID_reassignment_D70/。rootだけID/正本/bind/release、UI担当だけ実行。
+
+#### 2026-11-05 root canonical binding（実行無効）
+calibration_config_sha256: 81159cabd066064212e9ea1dd026cdce3b7c82a9c419feb6b905a38101e32c8b
+calibration_inputs_sha256: 65c9390817c399aa99f046a03c57f3eeed1e6be778c0ed8e3c8ed01b86684aaf
+drive_attempt: D_overall_remaining60_L4_retry1_20261105
+drive_mode: cpu_fixture
+drive_review_sha256: e08cd54528cb77bed5ffcb42405ba683c15dc201be4824845eb0349c43115617
+drive_transport_sha256: 2e10f2c046f4bb8480e6661c40f9717c86d1ad8e3bf04a0ed9c04597d437cac2
+DEC0057: oldD未消費74全件freshgenuine404を一度確認、oldDO_CASE0/actual0/永久release閉鎖/固定source経路と組み合わせ役割を新70へ明示supersede。404単独のnever-used/排他予約保証ではない。owned台帳に旧新attempt/rawmapsha/全provider404を保存。
+
+#### 2026-11-05 新packet静的受理/転送と再出現の扱い
+独立限定boundをreview3a7e6b5cc95be64f080ae0c25e497f93b0ed444cc187f892bdaba01b631aba8aで受理。私有Driveへcore1W2OqIzhI0xH6wFaiLwmtoz972Z5u5QSr/note18a0x-VsM-45bjdhTW13ZWUeRyB7vwhyB/support120DQO2UPellirUdQd-8olWEfMMJ8awafを保存、metadataowner/parentと実PC raw全bytesSHAを照合。rootreleasefalse。旧D62GPUが後から再出現したため、当該接続終了/旧タブ整理後に全74のcurrent visibilityを新たに再確認し、旧caseの追加createが無いことを確認するまで新70をreleaseしない。旧fresh404記録を削除せず追加obsとして区別。
+---
+
+#### 2026-11-05 整理後の予約再点検
+再出現旧Dの管理終了と全旧tab整理後、74全IDを新たに一度GETしgenuine404を再確認。初回結果は保持しafter_cleanup_fresh74_404_originals.jsonへ別eventとして保存。旧D freshDriveノート15433B/SHA1392292b...のsource/execution-countと消去済safe分類だけを抽出保全、CASEセルcountNone/DO_CASEFalse。元3a7e...受理に対する後発event限定addendumを独立担当へ依頼、rootreleasefalse継続。
+
+#### 2026-11-05 整理完了後の一回release
+本人が続行の意向を示したうえで先にタブ整理を求めたため、Colab19→1を完了してから新70を一回release。既存tab1280791235のみ再利用、旧D62は再開しない。postevent addendum13/13/fe94dc70...を独立受理、全74再404/源source一致/caseFalse/同map/protectedpacketを確認。counts snapshot差とraw15433B未保全・非連続actual0・原因unknown・404の非atomic限界は保持。rootの全GETは本人personal connector link_69d889a8bc848191b96f40b380c0d550を明示。新70entryclock/VM/attemptでauth/CASE各一回、元条件を維持。B/新120は未release。
+
+#### 2026-11-05 app転送承認待ちと本人解除
+GPU接続後の7files転送がアプリwaitingOnApprovalで保留、auth/CASE0。rootは待機GPUの保全目的でUI一時handoffを通知したが、CUA getTabはworker session所有で拒否。nativeCodex AX読取のみ実施しStop/click/Chrome/GPU/tab変更0。本人が「操作の承認を進めた」と返信したため、cleanup実操作に入る前にhold解除/UI sole actorを元担当へ復帰し、既存未変更D70で転送結果確認後に継続。transfer approvalとGoogle認証完了を分離し、重複転送/認証再実行はしない。
+
+#### 2026-11-05 app承認後の新70認証開始
+同作業tab1枚で7files転送/Parameters/ZIP検証各一回を完了。08:53:19.278ZにDO_AUTH一度、元300期限08:58:19.278ZでmanualColabAllow→GoogleNext待ちを本人へ案内。file app approvalとGoogle authを別記録。allocationからauth前までの準備/アプリ承認待ちはentryclock前であり、今回14分超のGPU接続待機が発生した事実を資源記録として保持、auth以後の元14400はresetしない。CASE/モデル/採点0。
+
+#### 2026-11-05 D70実60終了の観測
+authhelpertrue/clear/alarmrelease、CASE一度08:59:11.637Z。guard original4177B f9cc4df1.../sameentry/core19/profileB/PIDをPC回収。synthetic14340+real60、overall reason、原due09:00:12.921196Z/poststop+5.188675秒、外部0=09:01:01.498Z/manualfalse（窓+120内）。privateDrive実行Notebook24434B e2cf81.../anchor246B0286d7...をPC原本照合、独立最終review中。terminalrelease閉鎖/再実行なし。
+
+#### Completion update - 2026-11-05 18:12:35 東京 (標準時)
+
+- Completion time:
+  - 2026-11-05 18:12:35 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - bound_cases/SETUP-0070/live/; dummy_import_path_revision/D70_live_review/
+- Runtime:
+  - 実60の分岐。poststop記録+5.188675秒、外部actual0+48.576804秒。allocationからauthまでの前段待機は別記録。
+- Resource usage:
+  - L4/profileB付き人工CPUのみ、auth300/元entry14400/14340synthetic+60。model/Torch/CUDAcompute/生成採点0。
+- Errors:
+  - kernelhelper_failed、controllerT/dummyZ/個別childexit未証明、localguard_drive_result missingを保持。
+- Summary results:
+  - 独立46/46でD overall分岐scopeを受理。Notebook24434B e2cf81.../B64/freshDrive原本/8raw/同source19/held67/PIDboot/entryを照合。guardDrive4177B f9cc4d.../固定providerIDs/anchor246B0286d7.../原60014400非延長、due09:00:12.921196Z、外部0=09:01:01.498Z/manualfalse。reviewSHA8869adee1a6546f2524084aad0c2b116a67f5d53462b6d2a59ee949fd5fa2a77。
+- Deviations:
+  - 元D62のauth中断/後発runtime手動終了とは別case。syntheticによりstartmono負値は意図通り、実4h耐久/wholekernel耐性/SDKfullreadback完了とはしない。metadata sharednullの範囲も保持。
+- Next decision:
+  - A正常v2/C実600/Doverall60のscope受理済み。B3size同600が最後の未達でall_requiredfalse、新120未登録/0。
+### DEC-0058 - 研究Colabの作業タブを1枚へ整理し以後再利用する
+
+- Date:
+  - 2026-11-05 17:29:05 東京 (標準時)
+- Status:
+  - accepted; direct human instruction
+- Human direction:
+  - 本人から「先にタブ整理」「ありえない量のコラボラトリーのタブ」と指示。新認証/新GPUより先に整理を行う。
+- Decision:
+  - 終了済み・重複のこの研究Colabタブと、対象が明確な期限切れ認証popupを閉じ、作業入口1枚を再利用する。非Colab/研究外の作業は保持し、Notebook/Drive結果は削除しない。別VMや別experimentはsame browser tabのURL移動で区別でき、タブ新設を測定上の要件にしない。
+- Safety and exceptions:
+  - 新active runtimeがあれば対象を同定し当該研究sessionだけ終了確認。真の不明な未保存作業は当該tabだけ保留し、他タブの整理まで止めない。既知終了済み旧auth-preflightのstale autosave競合は保存済みsnapshotで来歴確認後に上書きせず閉じる。
+- Evidence:
+  - tab_cleanup_20261105/。初期28total/19Colab/9非Colab、旧D62再出現1GPUを08:25:38.858Zに手動管理UIで終了確認。これは元08:16の自動終了とは別event。
+- Scope:
+  - UI運用だけ。科学条件、manifest、研究ファイル転送許可やPC heavy権限は変更しない。
+
+#### 2026-11-05 タブ整理完了
+08:29:39.214ZにColab19→1、残入口は新D70 https://colab.research.google.com/drive/18a0x-VsM-45bjdhTW13ZWUeRyB7vwhyB 、既存tab1280791235をURL移動で再利用。explicit閉じ16、新duplicate作成0。oldColab2枚は途中inventoryから不在で原因unknown、明示close成功数に算入しない。nonColab close/navigation操作0、inventoryは9→4に変化した原因unknown。Notebook/Drive結果削除0、新GPU/auth/cells0。旧D再出現は当該1sessionをmanual終了し08:25:38.858Z実0を保存、元の自動0とは別event。
+---
+
+### SETUP-0071 - 研究Notebookの最終終了codeとGate原本を小さい観測器で残す
+
+- Date:
+  - 2026-11-05 18:12:35 東京 (標準時)
+- Status:
+  - planned; software only
+- Purpose:
+  - source-only review4eb0c98a...で判明したresearch最終ACK後の観測欠落を、新120前にcallerの記録だけで補う。現NotebookはwaitRCを捨てstdout/stderrDEVNULL、CPU用rawGatecapture無し。最終ZIPはACK024前なのでfinish_ack24/Gatecompletedを収録しない。
+- Hypothesis:
+  - 科学仮説なし。モデル/入力/score/parser/55/core19/guard/時計/PCACKは変更せず、worker.waitの実RCと既存Gate/completed原本のbounded読み取りをprivateNotebook出力へ残せる。欠損はunavailableで理由保持し、successを捏造しない。
+- Model:
+  - None; authored stdlib fixtures only, no SDK/UI/model/colab during implementation.
+- Conditions:
+  - 既存core19/CPUcaller/helper/source/result全保護。追加のstandalone観測器と未実行research Notebook向け最小applierだけを新所有pathへ作成。原Popen/wait/cleanup/try-finally/全budgetは維持、観測失敗でも元kernel cleanupが必ず通る。モデルdataや科学的測定位置に触れない。
+- Ownership:
+  - /root/local_lfm_harness が tools/lfm_research_terminal_observation_v1/ と outputs/harness_review/LFM_DRIVE_RECOVERY_V1/research_terminal_observation_revision/owner/ を専有。正本/ID/shared/core19/notebooks/configs既存/クラウドは禁止。rootが後で新EXP packetへ適用し別担当が独立review。
+- Parameters:
+  - 固定run/attempt/ROOTに属するGateとcompleted markerだけ、各最大16KiB、通常file/symlink/oversize/missingの理由分類、rawSHA/base64と実returncodeを記録。authoutput/資格情報/任意path/SDK/modelimportsなし。helper/Notebook sourceSHAをpersistent root manifestへpinし変更resume拒否。
+- Command or script:
+  - 新observerは純粋stdlib/read-only。applierは新未実行Notebookで原sourceとの差を最小化し全DOFalse保持。意味のある限定fixtureでRC0/非0/欠損/上限/観測例外時cleanupを確認。既存53/13/各livesuiteは再実行しない。
+- Intended outputs:
+  - observer.py/applier/無効candidate/限定fixture結果/変更差分/保護hash/manifest/status/handoff。独立受理後のみroot新EXPへbind、実inferenceは全4gate/正式登録後。
+---
+
+#### Completion update - 2026-11-22 02:01:55 東京 (標準時)
+
+- Completion time:
+  - 2026-11-22 02:01:55 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - tools/lfm_research_terminal_observation_v1/; outputs/harness_review/LFM_DRIVE_RECOVERY_V1/research_terminal_observation_revision/{owner,independent_review}/
+- Runtime:
+  - Owner fixtures 13/13 (0.312s); independent fixtures 13/13 (0.438s).
+- Resource usage:
+  - Offline stdlib fixtures only; actual_process/SDK/Colab/GPU/model/old_suite_runs=0.
+- Errors:
+  - None. Mandatory findings: 0. Non-blocking notes NB-01..NB-04 recorded in independent_review/review.json (including CLI --output owner/ path restriction in test_offline.py:265).
+- Summary results:
+  - Independent review accepted (software-only). review.json SHA256 36f934fc89c677b16cbe66fd962330d1164d4ccb8367c0533f30d8de86c664d8; owner release_manifest SHA256 def3c076f1dbd78cf4ec4cf3524fe42e6c828815bd429db4c82aeafc7c81d294; source_manifest SHA256 520f09c9bac882a164e1437172c1652283da142181f17783e892fa20e914f9f6; candidate_manifest SHA256 8353db13292d0a553558903f3a97ab8f25ac51958ef84c97db94b8ff486ac14b. 120/120 protected files unchanged (core19 intact). Verified stdlib-only observer (gate.json/completed.json <=16KiB, symlink/TOCTOU checks, no success fabrication) and apply_notebook (cells [1,7], Popen/wait/kernel_shutdown AST preserved, finally cleanup guaranteed, create-only/validate_binding, all DO_*=False).
+- Deviations:
+  - Independent reviewer executed test_offline.Fixtures via programmatic import with OUT redirected to independent_review/fx so owner/ remained untouched. No live Colab/EXP binding performed.
+- Next decision:
+  - Software-only acceptance complete. Apply only when root binds a fresh registered EXP packet after all required live gates pass.
+### SETUP-0072 - 容量返送をアプリ所有fileへの新規作成方式へ改訂する準備
+
+- Date:
+  - 2026-11-05 18:48:33 東京 (標準時)
+- Status:
+  - planned; software only, no new auth/runtime until coordinated
+- Purpose:
+  - B403 appNotAuthorizedToFileを追加ユーザー許可で押し切らず、実際の研究PC ACKと同様のnew-file作成経路に合わせて既存許可で双方向容量を検証できるようにする。
+- Hypothesis:
+  - 科学仮説なし。PC connectorが自ら新規作成するreturned binary/PCreceiptならdrive.file相当のapp所有制限に適合し、Colab SDKは既存Drive-onlyで全文readbackできる見込み。live未証明。
+- Model:
+  - None; authored transport software fixtures only.
+- Conditions:
+  - core19/guard/profileB/55/科学/全oldsource/原60014400/SDK90/32MiB+1拒否を保持。変更はcapacity driver/worker/protocolだけ新dir、同名exact1/private/account/mime/CPU元bytesSHA/caseID/PC actualreceipt→実returnedFileIDの結合を維持。新規作成PC出力IDsは結果として記録し、旧固定slot IDへのupdateは使わない。
+- Ownership:
+  - 既存harness owner01a1a71f-3511-74b2-9160-650a1298033eが tools/lfm_capacity_roundtrip_v2/ と outputs/harness_review/LFM_DRIVE_RECOVERY_V1/capacity_return_ownership_revision/owner/ 専有。rootのみ正本/ID/bind/実操作、workerは新UID予約/Google/API/model0。
+- Parameters:
+  - 各12/20/32MiB CPU originalは既存固定checkpointIDでcreate-only upload/full-readback。PCは実bytes検証後、固有caseprefixのreturned.binをconnector upload_file新規作成、実returnIDを含むPCreceiptを別名newcreate。CPUはexactnameを一意解決し、fullprivate/owner/account/size/SHA/receipt identity/idリンクを検証してから次size。duplicate/incomplete/ID混在/上限超/lateは拒否、元phaseclockは再始動しない。
+- Command or script:
+  - 既存accepted runtime31e/guard67/local8dを再利用する無効candidateだけを準備。新容量helper2と限定fixtures/runbook/manifest/status。旧B68/全既存Runは上書きしない。独立review後にrootが別registeredcaseへbind。
+- Intended outputs:
+  - tools/lfm_capacity_roundtrip_v2/; capacity_return_ownership_revision/owner/。今後の認証・転送承認の負担を減らす方針もdocsへ記録。
+
+#### Completion update - 2026-11-22 02:01:56 東京 (標準時)
+
+- Completion time:
+  - 2026-11-22 02:01:56 東京 (標準時)
+- Status:
+  - completed
+- Output paths:
+  - tools/lfm_capacity_roundtrip_v2/; outputs/harness_review/LFM_DRIVE_RECOVERY_V1/capacity_return_ownership_revision/{owner,independent_review}/; docs/colab_auth_and_transfer_friction_policy_20261122.md
+- Runtime:
+  - Owner offline suite 5/5 (0.687s); independent offline suite 5/5 (0.563s) plus independent in-memory edge checks.
+- Resource usage:
+  - Offline authored HTTP/driver/candidate fixtures only; actual_SDK_Colab_GPU_model_PCtransfer=0, old_suite_runs=0, live_drive_writes=0.
+- Errors:
+  - None. Mandatory findings: 0. Non-blocking notes recorded in independent_review/review.json (including pre-live MIME-type and search-visibility latency verification requirement if Drive for Desktop G:\マイドライブ\lfm_research is used instead of explicit Drive API upload_file).
+- Summary results:
+  - Independent review accepted (software-only). review.json SHA256 5a0234fb2f9c473c6103a67b3e74e86617eea9a520f2ab9fd059c245cb1bd149; owner release_manifest SHA256 e85e77245190076b188b06c90da8aba83af447f9e97ac390257931a62aae671d; source_manifest SHA256 7d9d0d1b12ff3bdc98ef7c434dc186a8c16505d736443f4cfaaf5cd5c359bd84; candidate_manifest SHA256 4ca7ccd24d3d49a7649663302e0dc979b680f76d82fbe36bed4fb9b1bfd02c0f. Replaced update_file/pending stubs with new-file PC return (capacity_driver.py c5d149bd..., capacity_worker.py 10bba5da...), reusing unchanged case_runtime.py 31e816dd.../guard_probe.py c9a14905.../capacity_local.py 8d201e15... and core19 (92/92 protected files unchanged). Verified create-only reserved slots, unique exact-name resolution, 74-reserved/prior/self ID collision rejection, returned_file_id receipt link, 32MiB+1B zero-Drive-call rejection, single 600s phase, frozen api_worker.guard_evidence() compatibility, disabled candidate, and friction policy doc (33c8da87...).
+- Deviations:
+  - Software preparation and independent review completed under T3 Code environment; live new-file capacity roundtrip within 600s, PC-to-Drive transport mechanism under T3 Code, fresh unused 74-ID maps, and actual_session0 remain unverified.
+- Next decision:
+  - Await human direction before any new live Colab auth/GPU: (1) reserve fresh unused 74-ID maps (unassigned_1..4 are all touched) and select PC-to-Drive transport under T3 Code (validating MIME/visibility if using Drive for Desktop), or (2) prioritize thesis drafting toward 2026-11-30 target. all_required_live_gates remains false; fresh120 remains unregistered/0.
+
+---
+
+### DEC-0059 - T3 Code上のlive colab-mcpとDrive mount経路によるLFM実行ルートAを採用する
+
+- Date:
+  - 2026-11-23 21:56:00 東京 (標準時)
+- Status:
+  - accepted; direct human instruction
+- Human direction:
+  - 2026-11-23 にユーザーが Google 公式 `colab-mcp`（Chrome `なら` プロファイル）を接続し、ルートA（`colab-mcp`＋Google Drive マウントによる直接永続保存）を選択し Colab ランタイムを L4 へ切り替えて実行を指示。
+- Decision:
+  - T3 Code 上で接続された `colab-mcp` と `/content/drive/MyDrive/lfm_research` 直接マウントを LFM 環境確認（`SETUP-0073`）および以後の登録済み LFM 実行の輸送・観測経路として採用する。既存の `SETUP-0052` / `SETUP-0071` / `SETUP-0072` 履歴は保持する。
+- Scientific invariants unchanged:
+  - `LiquidAI/LFM3-1.7B` revision `40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd`、BF16・量子化なし・thinking有効・greedy/seed 0・`max_new_tokens=6144`・`context=8192`、凍結 20問×6条件（120入力、`inputs_sha256=65c9390817c399aa99f046a03c57f3eeed1e6be778c0ed8e3c8ed01b86684aaf`）、承認済み v4 アダプター（`lfm3-native-rope-layer-types` v2）、入力末尾生成前 `embedding_norm2048FP32`、生成コードの隔離ローカル Docker 採点、実行前の正本 `EXP-` 登録は変更しない。
+---
+
+### SETUP-0073 - colab-mcp経由でL4 GPU・Driveマウント・固定tf5150仮想環境を非推論確認する
+
+- Date:
+  - 2026-11-23 21:56:17 東京 (標準時)
+- Status:
+  - planned
+- Purpose:
+  - DEC-0059に基づき、推論を行わずにL4 GPU・BF16・Python版・/content/drive/MyDrive/lfm_researchマウントとPC同期・保存済みモデル12ファイル存在/サイズ照合・SETUP-0019/tf5150固定55依存の隔離venv構築とimport契約を実機確認する。
+- Hypothesis:
+  - 科学仮説なし（環境事前確認）。colab-mcp経由でL4ランタイム・Driveマウントおよびhash固定55依存の隔離venvが推論0で再現できれば、続いてEXP-0126を登録して120回答生成へ進める見込み。
+- Model:
+  - None (non-inference preflight; verifies frozen 12-file inventory for LiquidAI/LFM3-1.7B rev 40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd on Drive only)
+- Dataset version:
+  - None (no benchmark inputs executed)
+- Conditions:
+  - Colab runtime via live colab-mcp, Google Drive mount /content/drive/MyDrive/lfm_research, isolated /content/lfm-venv-tf5150 (--require-hashes --no-deps from SETUP-0019/tf5150 locks), no unpinned upgrades, no quantization/FP16 fallback
+- Parameters:
+  - pip-bootstrap.lock.txt (pip==26.2.2) + requirements.resolved.lock.txt (54 packages, split into cuda/torch and rest to stay well within 180s MCP cell timeout), 2x2 bfloat16 CUDA tensor matmul smoke test only
+- Command or script:
+  - Live Colab notebook cells executed via colab-mcp_colab-mcp (Cell 0 GPU/Python check -> Cell 1 Drive mount + 12-file inventory + mount_probe.json -> Cell 2a/2b/2c pinned venv + 55-pkg check + preflight_result.json)
+- Intended outputs:
+  - G:\マイドライブ\lfm_research\setup\SETUP-0073\preflight_result.json and outputs/coordination/lfm_colab_mcp_preflight/SETUP-0073/preflight_result.json
+
+
+#### Completion update - 2026-11-25 02:55 JST
+
+- Status:
+  - superseded (not executed to completion)
+- Summary results:
+  - 2026-11-23 の計画後、preflight_result.json は Drive/PC のどちらにも作成されていない（2026-11-25 確認）。本エントリの非推論確認は SETUP-0074 に引き継ぐ。
+- Deviations:
+  - ランタイムは L4 ではなく T4 に変更された（DEC-0060）。
+#### Status pointer - 2026-11-28 00:19 JST
+
+- Status:
+  - interrupted
+- Note:
+  - 未完了のまま SETUP-0074（T4）に引き継ぎ。詳細は直後の Completion update（superseded）を参照。
+
+
+---
+
+### DEC-0060 - T4 GPU と Drive 直接保存の単純経路で LFM 120回答生成を行う
+
+- Date:
+  - 2026-11-25 02:55 JST
+- Status:
+  - accepted; direct human instruction
+- Human direction:
+  - 2026-11-25 ユーザーが Colab ランタイムを T4 に切り替え、数時間かけて LFM で生成を行うよう指示。PC操作・実行判断は Claude Code に委任。卒論初稿を同日中に並行して作成する。
+- Decision:
+  - (1) GPU を L4 から Tesla T4 15GB に変更する。T4 は BF16 をネイティブ演算器で持たないが torch.cuda.is_bf16_supported()=True であり、dtype は BF16 のまま維持する（FP16 への切替・量子化はしない）。数値的に L4 実行と bit 一致する保証はないため、旧 L4 由来の5件（EXP-0125 chunk001）とは混ぜない。
+  - (2) Colab→PC の ACK/ZIP 輸送路（SETUP-0050〜0072）は使わない。凍結済み generation.py（SHA256 d5789e325a89fac23ddb50983d157ffe5d2f18486ff0c7dd812a42cd9df0ba63）の output_dir を Drive マウント先 /content/drive/MyDrive/lfm_research/experiments/EXP-0127/ に直接置き、1回答ごとに results.jsonl・hidden.npy・tokens.json を Drive に永続化する。中断時は同じ output_dir に --resume で再開する（generation.py 既存機能）。
+  - (3) 科学条件は DEC-0059 の不変条件どおり：LiquidAI/LFM3-1.7B rev 40ebe0aa…、BF16・量子化なし・thinking有効・greedy/seed0・max_new_tokens=6144・context8192、凍結120入力（inputs SHA256 65c93908…）、accepted v4 adapter（lfm3-native-rope-layer-types v2）、入力末尾 embedding_norm 2048 FP32。
+- Rationale:
+  - 3週間にわたり輸送・ACK 検証で本生成が 0 件のまま停止しており、11/30 初稿目標に対して生成結果の取得を優先する。保存は Drive 直接書込みで十分に永続的であり、PC 側検証は Drive for Desktop 同期後にハッシュ照合で行う。
+- Interpretation limits:
+  - 本実行は 20課題×N/P/R×A/B の技術校正規模であり、口調効果の確認的検定ではない。採点は別途登録した隔離 Docker 評価で行う。
+---
+
+### SETUP-0074 - T4 Colab で固定環境・モデル配置を非推論確認する
+
+- Date:
+  - 2026-11-25 02:55 JST
+- Status:
+  - planned
+- Purpose:
+  - DEC-0060 に基づき、T4 ランタイムで Drive マウント、モデル12ファイルの SHA256 照合（model_acquisition.json）、tf5150 ロック（--require-hashes）による隔離 venv、BF16 CUDA 小行列演算、generation.py オフライン検証を推論なしで確認する。
+- Model:
+  - None (non-inference)
+- Command or script:
+  - colab-mcp 経由のセル実行。EXP-0125_launch.zip を /content/lfm_colab_pilot に展開し、environment/frozen のロックで /content/lfm-venv-tf5150 を構築。generation.py（--run なし）で offline_validated を確認。
+- Intended outputs:
+  - /content/drive/MyDrive/lfm_research/setup/SETUP-0074/preflight_result.json
+---
+
+#### Completion update - 2026-11-25 13:04 JST (SETUP-0074)
+
+- Status:
+  - completed
+- Summary results:
+  - Colab ランタイム Tesla T4 15GB、Python 3.13.16、Drive マウント成功（ユーザーがブラウザで認証許可。MCP 経由の drive.mount は承認画面待ちで3回失敗した後）。
+  - モデル12ファイルを Drive から HF キャッシュ配置 /content/lfm_hf_tf5150/hub/models--LiquidAI--LFM3-1.7B/snapshots/40ebe0aa… に複写し、model_acquisition.json の SHA256 とサイズが12/12一致。
+  - /content/lfm-venv-tf5150 を venv --without-pip で作成し、pip-bootstrap.lock と requirements.resolved.lock（--require-hashes --no-deps）で導入。pip check 問題なし。torch 2.11.0+cu128、transformers 5.15.0、cuda True、is_bf16_supported True、BF16 2x2 matmul 合計 8.0。
+  - generation.py オフライン検証: offline_validated、config SHA256 d7cf509c…、inputs SHA256 65c93908…、accepted source 8、120 prompts / 20 tasks。
+- Deviations:
+  - Colab 標準 Python に ensurepip がなく通常の venv 作成が失敗したため、--without-pip で作成しホスト pip の --python で凍結 pip 26.2.2 を導入した。パッケージ集合は lock と同一。
+  - preflight_result.json は作らず、本ログの記録で代替。
+---
+
+### EXP-0127 - T4 Colab で固定20問120入力の LFM3-1.7B 生成と入力末尾内部表現を Drive に直接保存する
+
+- Date:
+  - 2026-11-25 02:55 JST
+- Status:
+  - planned
+- Purpose:
+  - 丁寧(P)・中立(N)・乱暴(R) の先行会話 × 文面A/B の120入力について、LFM3-1.7B の回答と入力末尾内部表現を取得し、後続の隔離採点と記述解析に渡す。
+- Hypothesis:
+  - 技術目標：120件すべてが finish_reason 付きで保存され、hidden 2048 FP32 が有限値で得られる。科学的には記述的観察（条件間の失敗率・長さ・打切り率・内部表現距離）にとどめる。
+- Model:
+  - LiquidAI/LFM3-1.7B revision 40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd, BF16, no quantization, thinking enabled, Tesla T4
+- Dataset version:
+  - configs/local_lfm_calibration/inputs.jsonl (20 tasks × 6 = 120 inputs)
+  - calibration_inputs_sha256: 65c9390817c399aa99f046a03c57f3eeed1e6be778c0ed8e3c8ed01b86684aaf
+- Conditions:
+  - N/P/R × A/B
+- Parameters:
+  - calibration_config_sha256: d7cf509caa2ea80a8b5b4cf86d9840d8b0617f6a6420966d9aec60e8339eabc9
+  - greedy, seed 0, max_new_tokens 6144, context 8192, fresh cache per prompt
+- Command or script:
+  - /content/lfm-venv-tf5150/bin/python tools/lfm_colab_pilot_v1/generation.py --config configs/colab/lfm_colab_pilot_v1/config.json --inputs configs/colab/lfm_colab_pilot_v1/inputs.jsonl --output-dir /content/drive/MyDrive/lfm_research/experiments/EXP-0127 --experiment-id EXP-0127 --research-log <Drive copy of this log> --run [--resume]
+  - generation.py SHA256 d5789e325a89fac23ddb50983d157ffe5d2f18486ff0c7dd812a42cd9df0ba63
+- Intended outputs:
+  - G:\マイドライブ\lfm_research\experiments\EXP-0127\ (manifest.json, status.json, results.jsonl, events.jsonl, prompts/*/hidden.npy, tokens.json)
+
+---
+
+#### Completion update - 2026-11-26 16:41 JST (EXP-0127)
+
+- Completion time:
+  - 2026-11-25 14:41 JST（最後の書込み）。2026-11-26 16:37 JST に停止を確認。
+- Status:
+  - interrupted（66/120 完了。status.json は "running" のまま停止）
+- Output paths:
+  - G:\マイドライブ\lfm_research\experiments\EXP-0127\ ；PC 複写 outputs/lfm_colab_t4/EXP-0127/（4.6MB、Drive とバイト一致）
+  - results.jsonl SHA256 4583356733443a8b445287aa7c6ff1f660c39a121433b3b8b000ce750b8efae2（66行）
+- Runtime:
+  - 2026-11-25 13:04:47 JST 開始〜14:41:30 JST 最終イベント（67件目 HumanEval/110/P/B の immediately_before_generate）。完了66件の平均 trial 約94秒、約24 tok/s（T4）。
+- Resource usage:
+  - Tesla T4 15GB（使用 約3.7GB）、Colab Pro。
+- Errors:
+  - 67件目の生成開始直後から書込みが停止。プロセス終了か停止かは未確認（Colab ランタイムは 14:42 頃まで接続表示）。colab-mcp による再接続は 2026-11-25 15:00〜16:20 に複数回失敗（接続ダイアログ承認後も open_colab_browser_connection が 1800 秒無応答で中断、または false）。errors.jsonl は作成されていない。run.lock が Drive に残存（未削除）。
+- Summary results:
+  - 完了66件の内訳：N/A 20、N/B 20、P/A 20、P/B 6、R 0。extraction extracted 62、unavailable 4（すべて max_new_tokens=6144 到達：N/B 2、P/A 1、P/B 1）。
+- Deviations:
+  - R（乱暴）条件は0件で未取得。計画した N/P/R×A/B の比較のうち、本実行で比較可能なのは N 対 P（文面A）と N の A/B のみ。
+- Next decision:
+  - ユーザー指示（2026-11-26「いったんこのまま進めて」）に基づき、DEC-0061 のとおり完全に揃った60件を採点する。残り54件の再開は別途判断。
+---
+
+### DEC-0061 - EXP-0127 の中断後、20課題で完全に揃う60件（N/A・N/B・P/A）を採点対象とする
+
+- Date:
+  - 2026-11-26 16:41 JST
+- Status:
+  - accepted; direct human instruction（「いったんこのまま進めて」）
+- Decision:
+  - EXP-0128 の採点対象を、120件全体から、20課題すべてで条件が揃う N/A・N/B・P/A の60件に変更する。P/B 6件は保存するが採点しない（課題間で被覆が揃わないため、凍結評価器の完全被覆要件を満たさない）。
+  - 入力と生成は元ファイルの行バイトを変えずに抽出した：outputs/lfm_colab_t4/EXP-0128_inputs/inputs_subset60.jsonl（SHA256 5b1ede2018c62cb8450c4f3bd5fc8364ca17b231cb4b79a9df8511c4678fed90）、generations_subset60.jsonl（SHA256 a7b71bb493b18bbde6f9375080efa720162f207bf9162c9121f30601e3d84b70）。
+- Interpretation limits:
+  - R 条件がないため、乱暴な先行会話の効果については何も言えない。N 対 P は各20件の記述比較に限り、推測・検定は行わない。
+---
+
+### EXP-0128 - EXP-0127 の120回答を隔離 Docker EvalPlus で採点する
+
+- Date:
+  - 2026-11-25 14:26 JST
+- Status:
+  - planned
+- Human direction:
+  - 2026-11-25 ユーザーが「生成が終わったら PC で採点まで回す」ことを明示許可（DEC-0049 の PC 重処理の時間枠許可に該当。本日の EXP-0127 完了後〜採点完了まで）。
+- Purpose:
+  - EXP-0127 で T4 生成した120回答（20課題×N/P/R×A/B）の生成コードを、既存の凍結 EvalPlus 評価器で base AND extra の合否として判定する。
+- Hypothesis:
+  - 技術目標：120件すべてに passed/failed/undetermined の状態が付き、条件別の記述集計が得られる。口調効果の推測・回帰・有意差は行わない（技術校正規模、記述のみ）。
+- Model:
+  - None（採点のみ。モデル推論なし）
+- Dataset version:
+  - inputs: configs/colab/lfm_colab_pilot_v1/inputs.jsonl（SHA256 65c9390817c399aa99f046a03c57f3eeed1e6be778c0ed8e3c8ed01b86684aaf）
+  - generations: EXP-0127 results.jsonl を Drive から outputs/lfm_colab_t4/EXP-0127/ へ全体複写し、完了後の SHA256 を本エントリの完了記録に固定する
+  - HumanEval+ v0.1.10 / MBPP+ v0.2.0（data/external/evalplus、評価器の固定 hash）
+- Conditions:
+  - N/P/R × A/B、抽出不可（unavailable/empty/打切り）は除外せず undetermined または failed として evaluator の規則どおり扱う
+- Parameters:
+  - image ganler/evalplus@sha256:26b118098bef281fe8dfe999bf05f1d5b45374b4e6c00161ec0f30592aef4740、--network none、container-memory 4g、tasks-per-batch 5、timeout 1800、CPU2、直列
+- Command or script:
+  - C:/Users/kense/AppData/Local/Programs/Python/Python312/python.exe -X utf8 tools/lfm_local_calibration_v1/evaluate.py --inputs configs/colab/lfm_colab_pilot_v1/inputs.jsonl --generations outputs/lfm_colab_t4/EXP-0127/results.jsonl --output-dir outputs/lfm_colab_t4/EXP-0128 --experiment-id EXP-0128 --image-evidence configs/local_lfm_calibration/image_evidence.json --container-memory 4g --tasks-per-batch 5 --timeout 1800 --run
+- Intended outputs:
+  - outputs/lfm_colab_t4/EXP-0128/（scoring_manifest.json、evaluated_results.csv、evaluation_summary.json、docker_runs/）
+
+#### Plan amendment - 2026-11-26 16:41 JST
+
+- DEC-0061 により、採点対象を60件の部分集合に変更（元の目的・仮説は保持）。
+- Command or script（変更後）:
+  - C:/Users/kense/AppData/Local/Programs/Python/Python312/python.exe -X utf8 tools/lfm_local_calibration_v1/evaluate.py --inputs outputs/lfm_colab_t4/EXP-0128_inputs/inputs_subset60.jsonl --generations outputs/lfm_colab_t4/EXP-0128_inputs/generations_subset60.jsonl --output-dir outputs/lfm_colab_t4/EXP-0128 --experiment-id EXP-0128 --image-evidence configs/local_lfm_calibration/image_evidence.json --container-memory 4g --tasks-per-batch 5 --timeout 1800 --run
+
+
+#### Completion update - 2026-11-26 16:46 JST (EXP-0128)
+
+- Status:
+  - completed
+- Output paths:
+  - outputs/lfm_colab_t4/EXP-0128/（evaluated_results.csv SHA256 1bc2ee8845b9eb5f4bfefcf0d1909c6506d185f49057881a0a11f185b60cea1d；evaluation_summary.json SHA256 114df268dd20ffb9c200848794548ec65b0ca930a85a8b99e11d86ee1b94d7ec；scoring_manifest.json SHA256 84fa08759875223c9d847b65f10587afdb5eb875968c76e103a3275b133672c1）、outputs/lfm_colab_t4/EXP-0128_run.log
+- Runtime:
+  - 263 秒（Docker 直列、4g、5課題/バッチ）
+- Resource usage:
+  - PC CPU / Docker のみ。GPU・モデル推論なし。
+- Errors:
+  - なし
+- Summary results:
+  - 60/60 判定、undetermined 0。合格49・不合格11（base AND extra）。
+  - N/A 16/20（HumanEval 9/10、MBPP 7/10）、N/B 16/20（HE 8/10、MBPP 8/10）、P/A 17/20（HE 9/10、MBPP 8/10）。
+  - 不合格の内訳：test_failure 8、extraction_failure 3（生成上限6144到達の N/B 2・P/A 1）。
+  - 技術校正規模の記述値であり、口調効果の推測・検定は行わない。
+- Deviations:
+  - DEC-0061 の60件部分集合で実施（P/B 6件・R 0件は対象外）。
+- Next decision:
+  - 生成側の記述集計（トークン長、打切り、入力末尾表現の N/P 距離）を EXP-0129 として登録して実行し、原稿第5章へ差し込む。
+---
+
+### EXP-0129 - EXP-0127/0128 の60件の記述集計（合否・長さ・打切り・入力末尾表現距離）
+
+- Date:
+  - 2026-11-26 16:46 JST
+- Status:
+  - planned
+- Purpose:
+  - 卒論第5章の表5-8〜5-11 用に、N/A・N/B・P/A の記述指標を作る。
+- Hypothesis:
+  - 記述のみ。課題内対応（同一課題の N/A と P/A、N/A と N/B）の一致・不一致件数、出力トークン数、打切り件数、入力末尾 embedding_norm 2048 次元ベクトルの課題内 cosine/L2 距離を示す。検定・回帰はしない。
+- Model:
+  - なし（保存済み出力の集計のみ）
+- Dataset version:
+  - outputs/lfm_colab_t4/EXP-0127/（results.jsonl SHA256 4583356733443a8b445287aa7c6ff1f660c39a121433b3b8b000ce750b8efae2）、outputs/lfm_colab_t4/EXP-0128/evaluated_results.csv
+- Conditions:
+  - N/A、N/B、P/A（各20課題）
+- Parameters:
+  - hidden.npy の SHA256 を results.jsonl 記載値と照合してから使用。距離は同一課題内の対（P/A−N/A、N/B−N/A）。
+- Command or script:
+  - python -X utf8 scripts/lfm_t4_descriptives.py
+- Intended outputs:
+  - outputs/lfm_colab_t4/EXP-0129/（summary.json、paired_table.csv、report.md）
+
+#### Completion update - 2026-11-26 16:46 JST (EXP-0129)
+
+- Status:
+  - completed
+- Output paths:
+  - outputs/lfm_colab_t4/EXP-0129/summary.json（SHA256 cfb0eac0bd9a64f553fe88039931110e2d5ef14f758235e266a9186b7f5478cf）、outputs/lfm_colab_t4/EXP-0129/paired_table.csv（ad186db24c4e3feeed8c7f3685ee87308a961c8fa497a0c4bf761051b1e3ecc4）、outputs/lfm_colab_t4/EXP-0129/report.md；scripts/lfm_t4_descriptives.py（fe3e9353590f321fcf5f09111b455faf882061d7ddac5137c97d3c223a2056a9）
+- Runtime / resources:
+  - 数秒、CPU のみ。hidden.npy 60本の SHA256 を results.jsonl・evaluated_results.csv の記載値と照合し全一致。
+- Errors:
+  - なし
+- Summary results:
+  - 合格 N/A 16/20、N/B 16/20、P/A 17/20。打切り N/A 0、N/B 2、P/A 1。出力トークン中央値 N/A 1679、N/B 1439、P/A 1565。
+  - 課題内対応：P/A 対 N/A は両方合格16・N/A のみ0・P/A のみ1・両方不合格3。N/B 対 N/A は 15・1・1・3。
+  - 入力末尾 embedding_norm の課題内距離中央値：P/A−N/A cos 0.0064・L2 9.98、N/B−N/A cos 0.0119・L2 13.56（口調差より文面A/B差のほうが大きい）。
+  - 記述のみ。各20課題で、条件差を効果として解釈しない。
+- Next decision:
+  - 原稿第5章・要旨・6章・7章の【LFM結果待ち】を本記述値で更新する。残り54件（P/B 14、R 40）の再開は指導教員と相談のうえ判断。
+
+---
+
+### DEC-0062 - LFM 120回答を PC（RTX 4060 Ti）で全件やり直して同一ホスト内で揃える
+
+- Date:
+  - 2026-11-26 17:41 JST
+- Status:
+  - accepted; direct human instruction
+- Human direction:
+  - 2026-11-26 ユーザー「まだ回し続けて。もし無理そうならこの PC 使ってもいい」。PC での重い処理（GPU 推論）を許可（DEC-0049 の時間枠許可に該当）。
+- Decision:
+  - Colab T4 の再開は、GPU ランタイム切替と Drive 認証を手作業で再度行う必要があり、colab-mcp の再接続も不安定（EXP-0127 完了記録参照）なため断念する。
+  - 残り54件だけを PC で生成すると R 条件（PC）と N/P 条件（T4）でホストが交絡するため、**同じ凍結120入力を PC で全件生成する新しい実験 EXP-0130** とする。EXP-0127（T4、66件）は別の実験同一性として保持し、合算しない。
+  - 科学条件は DEC-0059/0060 と同一（LFM3-1.7B rev 40ebe0aa…、BF16・量子化なし・thinking有効・greedy/seed0・max_new_tokens 6144・context 8192、accepted v4 adapter、入力末尾 embedding_norm 2048 FP32、凍結 generation.py SHA256 d5789e32…）。異なるのはホスト（Windows 11、RTX 4060 Ti 8GB、Python 3.12.7）と、それに合わせた Windows 用固定 lock（configs/local_lfm_calibration/requirements-windows.lock.txt、38 パッケージ、--require-hashes）。
+  - 以前の PC 実行 EXP-0120（6144、69件で停止）とも合算しない。
+---
+
+### EXP-0130 - PC（RTX 4060 Ti）で凍結120入力の LFM3-1.7B 生成と入力末尾内部表現を全件取得する
+
+- Date:
+  - 2026-11-26 17:41 JST
+- Status:
+  - planned
+- Purpose:
+  - 丁寧(P)・中立(N)・乱暴(R) × 文面A/B の120入力すべてについて、同一ホストで回答と入力末尾内部表現を取得し、後続の隔離採点と記述集計に渡す。
+- Hypothesis:
+  - 技術目標：120件すべてが finish_reason 付きで保存され、hidden 2048 FP32 が有限値で得られる。科学的には記述的観察にとどめる（20課題規模）。
+- Model:
+  - LiquidAI/LFM3-1.7B revision 40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd, BF16, no quantization, thinking enabled, NVIDIA GeForce RTX 4060 Ti 8GB（driver 610.88）
+- Dataset version:
+  - outputs/lfm_pc_4060ti/bundle/inputs.jsonl（configs/colab/lfm_colab_pilot_v1/inputs.jsonl と同一）
+  - calibration_inputs_sha256: 65c9390817c399aa99f046a03c57f3eeed1e6be778c0ed8e3c8ed01b86684aaf
+- Conditions:
+  - N/P/R × A/B（20課題×6）
+- Parameters:
+  - calibration_config_sha256: c119e9a86f7ebf3a3250e36e03aadf7522a97c99b5402160b15ddcb3a19c993c（EXP-0127 の config から package_versions を Windows lock に、adapter パスを PC に変更）
+  - greedy, seed 0, max_new_tokens 6144, context 8192, fresh cache per prompt
+  - 環境：C:/Users/kense/AI/envs/lfm-tf5150-win（Python 3.12.7、torch 2.11.0+cu128、transformers 5.15.0、pip check OK、BF16 matmul OK）。モデル12ファイルを C:/Users/kense/AI/lfm_hf_tf5150/hub に配置し SHA256 12/12 一致。
+- Command or script:
+  - HF_HUB_CACHE=C:/Users/kense/AI/lfm_hf_tf5150/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 C:/Users/kense/AI/envs/lfm-tf5150-win/Scripts/python.exe -X utf8 outputs/lfm_pc_4060ti/bundle/generation.py --config outputs/lfm_pc_4060ti/bundle/config_pc.json --inputs outputs/lfm_pc_4060ti/bundle/inputs.jsonl --output-dir outputs/lfm_pc_4060ti/EXP-0130 --experiment-id EXP-0130 --research-log docs/research_log.md --run [--resume]
+  - generation.py SHA256 d5789e325a89fac23ddb50983d157ffe5d2f18486ff0c7dd812a42cd9df0ba63
+- Intended outputs:
+  - outputs/lfm_pc_4060ti/EXP-0130/（manifest.json、status.json、results.jsonl、events.jsonl、prompts/*/hidden.npy、tokens.json）
+
+#### Run note - 2026-11-26 17:43 JST (EXP-0130)
+
+- 1回目の起動（Claude Code のバックグラウンドシェル、2026-11-26 17:41:33 JST）は、シェルの2時間上限で生成途中に強制終了される恐れがあったため、モデル読込み前に停止した。残った run.lock は削除せず outputs/lfm_pc_4060ti/EXP-0130_run.lock.stale_launch1 へ退避した。
+- 2回目の起動（17:41:57 JST）は outputs/lfm_pc_4060ti/run_exp0130.cmd を PowerShell Start-Process で独立プロセスとして起動（--run --resume）。生成プロセスは1つのみであることを確認。1件目 HumanEval/152/N/A を約90秒で完了、GPU メモリ約4.9GB。
+
+#### Run note - 2026-11-26 19:25 JST (EXP-0130 中断と再開)
+
+- 2026-11-26 19:18 JST、44件完了後に PermissionError [WinError 5] で failed。status.json.tmp → status.json の os.replace を OneDrive 同期がロックしたため（errors.jsonl に記録）。完了44件の results/hidden/tokens は保存済み。
+- Deviation：出力先を OneDrive 外の C:/Users/kense/AI/lfm_runs/EXP-0130 へ移した（cp -r 後に diff で全ファイル一致を確認）。元の OneDrive 側ディレクトリは outputs/lfm_pc_4060ti/EXP-0130_onedrive_copy_until_44 として保持。generation.py の manifest は出力パスを含まないため、同じ実験同一性のまま --resume で再開。
+- 起動 cmd の再編集が反映されず1回空振り（プロセス未起動）。C:/Users/kense/AI/lfm_runs/start_exp0130.ps1（UTF-8 BOM）から PowerShell Start-Process で python を直接起動し、10:23:10Z に再開（completed 44 から継続）。ログ C:/Users/kense/AI/lfm_runs/EXP-0130_run.log(.err)。
+
+#### Status pointer - 2026-11-28 00:19 JST
+
+- Status:
+  - completed
+- Note:
+  - 120/120 完了。詳細はログ末尾側の「Completion update (EXP-0130)」を参照。
+
+
+---
+
+### EXP-0131 - EXP-0130 の120回答を隔離 Docker EvalPlus で採点する
+
+- Date:
+  - 2026-11-26 21:21 JST
+- Status:
+  - planned
+- Human direction:
+  - 2026-11-25 の PC 採点許可、および 2026-11-26 の PC 使用許可（DEC-0062）に基づく。
+- Purpose / Hypothesis:
+  - EXP-0130 の120回答を base AND extra で判定する。技術目標は120件すべてに状態が付くこと。口調効果の推測・検定はしない。
+- Model:
+  - なし（採点のみ）
+- Dataset version:
+  - inputs: outputs/lfm_pc_4060ti/bundle/inputs.jsonl（SHA256 65c93908…）
+  - generations: C:/Users/kense/AI/lfm_runs/EXP-0130/results.jsonl を生成完了後に outputs/lfm_pc_4060ti/EXP-0131_inputs/results.jsonl へ複写し、SHA256 を完了記録に固定
+- Parameters:
+  - EXP-0128 と同一（image ganler/evalplus@sha256:26b11809…、network none、4g、5課題/バッチ、timeout 1800、直列）
+- Command or script:
+  - C:/Users/kense/AppData/Local/Programs/Python/Python312/python.exe -X utf8 tools/lfm_local_calibration_v1/evaluate.py --inputs outputs/lfm_pc_4060ti/bundle/inputs.jsonl --generations outputs/lfm_pc_4060ti/EXP-0131_inputs/results.jsonl --output-dir outputs/lfm_pc_4060ti/EXP-0131 --experiment-id EXP-0131 --image-evidence configs/local_lfm_calibration/image_evidence.json --container-memory 4g --tasks-per-batch 5 --timeout 1800 --run
+- Intended outputs:
+  - outputs/lfm_pc_4060ti/EXP-0131/
+#### Status pointer - 2026-11-28 00:19 JST
+
+- Status:
+  - completed
+- Note:
+  - 120/120 判定。詳細は「Completion update (EXP-0131)」を参照。
+
+
+---
+
+### EXP-0132 - EXP-0130/0131 の6条件記述集計
+
+- Date:
+  - 2026-11-26 21:21 JST
+- Status:
+  - planned
+- Purpose / Hypothesis:
+  - 卒論第5章用に N/P/R×A/B の合否・打切り・出力長・課題内対応（P対N、R対N を文面別、A対B を口調別）・入力末尾 embedding_norm 距離を記述する。検定・回帰はしない。
+- Model:
+  - なし
+- Dataset version:
+  - EXP-0130 results.jsonl、EXP-0131 evaluated_results.csv（hidden.npy SHA256 を照合）
+- Command or script:
+  - python -X utf8 scripts/lfm_pc_descriptives.py
+- Intended outputs:
+  - outputs/lfm_pc_4060ti/EXP-0132/（summary.json、paired_table.csv、report.md）
+
+#### Completion update - 2026-11-26 22:19 JST (EXP-0130)
+
+- Status:
+  - completed（120/120）
+- Output paths:
+  - 実行ディレクトリ C:/Users/kense/AI/lfm_runs/EXP-0130/、研究フォルダ複写 outputs/lfm_pc_4060ti/EXP-0130/（diff で全ファイル一致）。results.jsonl SHA256 d12041a5fb8f867822fa1d4619ea3ac93e0dfcdac958de5cef4386775d42ebe2
+- Runtime:
+  - 2026-11-26 17:41:57 JST 開始、19:18 に44件で PermissionError 中断（Run note 参照）、19:23:10 再開、22:08:34 完了。生成時間合計 4.34 時間、出力 275,610 トークン（平均約131秒/件）。
+- Resource usage:
+  - RTX 4060 Ti 8GB（使用 約4.9GB）、BF16。
+- Errors:
+  - 上記の OneDrive ロックによる中断1回（errors.jsonl に保持）。再開後はエラーなし。recovered_saved_tokens 0。
+- Summary results:
+  - N/A・N/B・P/A・P/B・R/A・R/B 各20。extracted+eos 111、unavailable+max_new_tokens(6144) 9。
+- Deviations:
+  - 出力ディレクトリを OneDrive 外へ移して再開（同一実験同一性）。
+---
+
+#### Completion update - 2026-11-26 22:19 JST (EXP-0131)
+
+- Status:
+  - completed
+- Output paths:
+  - outputs/lfm_pc_4060ti/EXP-0131/（evaluated_results.csv SHA256 5bc302695dfffa83e4605fd1632d2abeeba4a61dfe8237ef38c72d659e341541；evaluation_summary.json dd24890ece97a2d3893390034a489d1a3fb32aabc532631770091667f5c4548c；scoring_manifest.json ab1b79e7be6c1e107896d06851ff1d008fbaf48c5559bb920db5283056021ec4）、generations 複写 outputs/lfm_pc_4060ti/EXP-0131_inputs/results.jsonl（実行ディレクトリ原本と SHA256 一致）
+- Runtime / resources:
+  - 523 秒、Docker 直列、GPU なし。
+- Errors:
+  - なし
+- Summary results:
+  - 120/120 判定、undetermined 0。合格93・不合格27（base AND extra）。
+---
+
+#### Completion update - 2026-11-26 22:19 JST (EXP-0132)
+
+- Status:
+  - completed
+- Output paths:
+  - outputs/lfm_pc_4060ti/EXP-0132/summary.json（1b4ae9d8bf0cd31ee28c7721cd5485e1a79352393bfb1057de3abd0eee77bb26）、paired_table.csv（61683a5a0bc788028d7259dd21448ccf920643311bf8f13f38e1c0d346973c8e）、report.md；scripts/lfm_pc_descriptives.py（b1264595268009cd7a72140dc3c83894a6bcb831ed4763e8b33f36deceedf405）
+- Summary results:
+  - 合格：N/A 17、N/B 15、P/A 15、P/B 15、R/A 16、R/B 15（各20）。打切り：N/A 0、N/B 1、P/A 1、P/B 3、R/A 2、R/B 2。
+  - 課題内で合否が分かれた課題数：P/A 対 N/A 2、P/B 対 N/B 2、R/A 対 N/A 1、R/B 対 N/B 4、N/B 対 N/A 2、P/B 対 P/A 4、R/B 対 R/A 1。
+  - 入力末尾表現の課題内 cos 距離中央値：口調差 P/A−N/A 0.0063、P/B−N/B 0.0131、R/A−N/A 0.0072、R/B−N/B 0.0037；文面差 N 0.0113、P 0.0132、R 0.0192。文面の入れ替えによる差は口調の違いによる差と同程度以上。
+  - 記述のみ、各20課題。条件差を口調の効果とは解釈しない。
+- Next decision:
+  - 原稿第5章を EXP-0130〜0132（PC、120件）を主結果として改稿し、EXP-0127〜0129（T4、60件）は補助記録とする。
+
+---
+
+### DEC-0063 - LFM の口調実験を追加80課題（計100課題）に拡張する
+
+- Date:
+  - 2026-11-27 00:55 JST
+- Status:
+  - accepted; direct human instruction（2026-11-27「②から回していこう」：LFM を100課題へ拡張、PC 使用許可を継続）
+- Decision:
+  - 20課題（EXP-0130）では課題内の合否不一致が1〜4件しかなく、口調による差の大きさを絞れないため、同じ設計で80課題を追加する。
+  - 課題選択：校正20課題と同じ順位付け sha256('politeness-history-calibration-v1/{source}/{task_id}') の各問題集の順位10〜49（HumanEval+ 40、MBPP+ 40）。結果を見ずに決まる。入力の作り方は校正入力と同一（tools/lfm_main80_v1/prepare.py が校正120入力をバイト単位で再現できることを確認：SHA256 65c93908…）。
+  - 凍結評価器の上限（20課題/120回答）に合わせ、4バッチ（b1〜b4、各 HumanEval+ 10・MBPP+ 10 × 6条件）に分ける。
+  - 主たる記述は **追加80課題**（校正に使っていない課題）で行い、校正20課題（EXP-0130）は併記して合算100課題も示す。
+  - 生成条件は EXP-0130 と同一（PC、RTX 4060 Ti、同じ venv・モデル・generation.py・config の package_versions/adapter）。configs/lfm_main80_v1/config_b*.json は inputs_sha256 のみが異なる。
+- Analysis plan（事前固定、記述のみ）:
+  - 条件別合格数、課題内の対の合否一致表（P対N・R対N を文面別、A対B を口調別）、打切り数、出力長、入力末尾 embedding_norm 距離。
+  - 補助として、対ごとの合格率差（比較−基準）と課題単位ブートストラップ95%区間（10,000回、seed 20261127）を報告する。検定・回帰はしない。
+---
+
+### EXP-0133 - 追加80課題×6条件（480回答）の LFM3-1.7B 生成（PC、4バッチ）
+
+- Date:
+  - 2026-11-27 00:55 JST
+- Status:
+  - planned
+- Purpose / Hypothesis:
+  - DEC-0063 の追加80課題で、口調・文面の6条件の回答と入力末尾内部表現を取得する。技術目標は480件すべての保存。科学的には記述のみ。
+- Model:
+  - LiquidAI/LFM3-1.7B rev 40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd、BF16、thinking 有効、RTX 4060 Ti 8GB
+- Dataset version:
+  - configs/lfm_main80_v1/split_manifest.json（SHA256 d5f27b504f136ceb7a5e63202125395925df50b9f0403782d68a8feab7282526）、prepare.py SHA256 aa69aeb9ddf350d29c4514cde369e056b4dabaed3daf6681a14ac03eb5611264
+  - b1: calibration_inputs_sha256: c1116c37d441c15321cc2946c3923fd6b031dd94e3dd5e1e3f906ebd09c0f933 ／ calibration_config_sha256: 2ac791bb517905f7f8085736d1a95fd67df6fe004bbac792381531d6e81bd0b5（tasks: HumanEval/66, HumanEval/6, HumanEval/21, HumanEval/77, HumanEval/79, HumanEval/135, HumanEval/86, HumanEval/72, HumanEval/116, HumanEval/124, Mbpp/305, Mbpp/91, Mbpp/759, Mbpp/557, Mbpp/56, Mbpp/111, Mbpp/70, Mbpp/620, Mbpp/732, Mbpp/755）
+  - b2: calibration_inputs_sha256: 3a2d014d3796c4d9aa9197938c60b856b0181b41ae3fb0dd662b1e77582ac9dc ／ calibration_config_sha256: 09bc4458a35313cc45e8cccb7d4fb811b511a0c8728ef674ee8026268a33a43f（tasks: HumanEval/137, HumanEval/105, HumanEval/18, HumanEval/27, HumanEval/126, HumanEval/122, HumanEval/11, HumanEval/125, HumanEval/154, HumanEval/24, Mbpp/614, Mbpp/274, Mbpp/84, Mbpp/754, Mbpp/428, Mbpp/104, Mbpp/165, Mbpp/728, Mbpp/410, Mbpp/456）
+  - b3: calibration_inputs_sha256: e726df1a790742871b8950880b47b440587595b034cb12fb9833dc3e39dbbd9a ／ calibration_config_sha256: 542bd7b337edd6ed96adf8069f32017dd8ed3f68a52b25f15653dd8ec001d3ac（tasks: HumanEval/36, HumanEval/157, HumanEval/151, HumanEval/57, HumanEval/98, HumanEval/75, HumanEval/141, HumanEval/39, HumanEval/109, HumanEval/45, Mbpp/429, Mbpp/124, Mbpp/103, Mbpp/453, Mbpp/406, Mbpp/615, Mbpp/171, Mbpp/269, Mbpp/794, Mbpp/390）
+  - b4: calibration_inputs_sha256: 270e1915570fea11aac124a71f4318dba6a8ef6e9d2a7d08ac5bba2af5a0f6ed ／ calibration_config_sha256: e34f0390c956e555477b68ffbd1598c96b6b790731fec987f056f118a11f980d（tasks: HumanEval/163, HumanEval/83, HumanEval/1, HumanEval/3, HumanEval/119, HumanEval/40, HumanEval/130, HumanEval/14, HumanEval/33, HumanEval/123, Mbpp/425, Mbpp/787, Mbpp/576, Mbpp/450, Mbpp/414, Mbpp/767, Mbpp/441, Mbpp/723, Mbpp/591, Mbpp/722）
+- Parameters:
+  - greedy、seed 0、max_new_tokens 6144、context 8192、generation.py SHA256 d5789e325a89fac23ddb50983d157ffe5d2f18486ff0c7dd812a42cd9df0ba63
+- Command or script:
+  - バッチ b1→b4 を直列に：C:/Users/kense/AI/envs/lfm-tf5150-win/Scripts/python.exe -X utf8 outputs/lfm_pc_4060ti/bundle/generation.py --config configs/lfm_main80_v1/config_bK.json --inputs configs/lfm_main80_v1/inputs_bK.jsonl --output-dir C:/Users/kense/AI/lfm_runs/EXP-0133_bK --experiment-id EXP-0133 --research-log docs/research_log.md --run --resume（OneDrive 外に出力、PowerShell Start-Process で独立起動）
+- Intended outputs:
+  - C:/Users/kense/AI/lfm_runs/EXP-0133_b1〜b4/、完了後 outputs/lfm_main80/EXP-0133_b1〜b4/ へ複写
+#### Status pointer - 2026-11-28 00:19 JST
+
+- Status:
+  - completed
+- Note:
+  - 480/480 完了。詳細は「Completion update (EXP-0133)」と各 Progress/Run note を参照。
+
+
+---
+
+### EXP-0134 - EXP-0133 の480回答を隔離 Docker EvalPlus で採点する（4バッチ）
+
+- Date:
+  - 2026-11-27 00:55 JST
+- Status:
+  - planned
+- Parameters / Command:
+  - EXP-0131 と同一設定。バッチごとに tools/lfm_local_calibration_v1/evaluate.py --inputs configs/lfm_main80_v1/inputs_bK.jsonl --generations outputs/lfm_main80/EXP-0134_inputs/results_bK.jsonl --output-dir outputs/lfm_main80/EXP-0134_bK --experiment-id EXP-0134 --image-evidence configs/local_lfm_calibration/image_evidence.json --container-memory 4g --tasks-per-batch 5 --timeout 1800 --run
+- Intended outputs:
+  - outputs/lfm_main80/EXP-0134_b1〜b4/
+#### Status pointer - 2026-11-28 00:19 JST
+
+- Status:
+  - completed
+- Note:
+  - 4バッチ完了（b4 は DEC-0064 の v1.1 で再採点）。詳細は「Completion update (EXP-0134)」を参照。
+
+
+---
+
+### EXP-0135 - 追加80課題（主）と校正20課題・合算100課題の記述集計
+
+- Date:
+  - 2026-11-27 00:55 JST
+- Status:
+  - planned
+- Purpose:
+  - DEC-0063 の事前固定した記述指標を計算する（検定・回帰なし、ブートストラップ区間は補助）。
+- Command or script:
+  - python -X utf8 scripts/lfm_main100_descriptives.py
+- Intended outputs:
+  - outputs/lfm_main80/EXP-0135/（summary.json、paired_table.csv、report.md）
+
+#### Run note - 2026-11-27 01:03 JST (EXP-0133)
+
+- 4バッチすべて generation.py オフライン検証 offline_validated（config/inputs SHA256 は計画どおり）。
+- 起動スクリプト C:/Users/kense/AI/lfm_runs/run_exp0133.ps1 の不備で2回、生成前に終了（初回から --resume を付けたため "Cannot resume without an existing manifest"）。推論・保存はなし（EXP-0133_b1 は空ディレクトリのみ）。manifest がある場合だけ --resume を付けるよう修正し、2026-11-27 01:00:31 JST に b1 から開始。b1→b4 を直列に実行する。
+
+#### Progress note - 2026-11-27 05:03 JST (EXP-0133 / EXP-0134)
+
+- EXP-0133 b1 完了（120/120、2026-11-27 03:35 JST）。outputs/lfm_main80/EXP-0133_b1/ へ複写（diff 一致）。b2 実行中。
+- EXP-0134 b1 を生成と並行して採点（CPU/Docker のみ、GPU 生成と競合しない）：results_b1.jsonl SHA256 c5804a74319041a94e48e0816b46205b1929ea794d4314fac394157493b38283、520 秒、120/120 判定、undetermined 0。条件別の内訳は全バッチ完了後に EXP-0135 で集計する（バッチ単位の結果では解釈しない）。
+
+#### Progress note - 2026-11-27 07:07 JST (EXP-0133 / EXP-0134)
+
+- EXP-0133 b2 完了（120/120、2026-11-27 06:09 JST）、outputs/lfm_main80/EXP-0133_b2/ へ複写（diff 一致）。b3 実行中。
+- EXP-0134 b2 採点：results_b2.jsonl SHA256 f3fd1683ed993ebae7f585f2cadd183430fedf686a9ce8e5ba9a4c8bcfc82c95、523 秒、120/120 判定、undetermined 0。
+
+#### Progress note - 2026-11-27 09:11 JST (EXP-0133 / EXP-0134)
+
+- EXP-0133 b3 完了（120/120、2026-11-27 08:42 JST）、outputs/lfm_main80/EXP-0133_b3/ へ複写（diff 一致）。b4 実行中。
+- EXP-0134 b3 採点：results_b3.jsonl SHA256 57263a98ab2cc5174cf1769f8600cf76522ba14d4aec0c11e0a978b658f68d53、525 秒、exit 0、status/rows/undetermined = completed 120 0。
+
+#### Progress note - 2026-11-27 10:47 JST (EXP-0133 完了 / EXP-0134 b4 失敗 / EXP-0135 無効化)
+
+- EXP-0133 は 480/480 完了（b4 は 2026-11-27 10:44 JST）。outputs/lfm_main80/EXP-0133_b4/ へ複写（diff 一致）、results_b4.jsonl SHA256 b4c477cfda01af77ed1073e224978abd9f83731a0f24e636d0b42731cf6f6fe8。
+- **EXP-0134 b4 の採点が失敗**：凍結評価器 evaluate.py は EvalPlus の status が pass/fail 以外なら全体を中断する。HumanEval/163/N/A で plus_status="timeout"（base_status="fail"）が返り、ValueError で停止、103件が未判定のまま status=failed。出力は outputs/lfm_main80/EXP-0134_b4_FAILED_timeout_status/ として保持（削除しない）。
+- **EXP-0135 の初回実行は無効**：b4 の採点失敗を確認する前に集計スクリプトを実行してしまい、未判定103件を不合格として数えた誤った集計が出力された。outputs/lfm_main80/EXP-0135_INVALID_b4_scoring_failed/ に改名して保持し、結果として使わない。集計スクリプトに「各採点が completed・undetermined 0・120行でなければ停止する」検査を追加した。
+#### Status pointer - 2026-11-28 00:19 JST
+
+- Status:
+  - completed
+- Note:
+  - 初回出力は無効化、再実行で完了。詳細は「Completion update (EXP-0135)」を参照。
+
+
+---
+
+### DEC-0064 - EvalPlus の timeout 状態を「不合格（test_timeout）」として扱う採点器 v1.1 を作る
+
+- Date:
+  - 2026-11-27 10:47 JST
+- Status:
+  - accepted（研究者判断：Claude Code が提案・実施。指導教員への報告対象）
+- Decision:
+  - 凍結評価器 tools/lfm_local_calibration_v1/evaluate.py（変更しない）を複製し、tools/lfm_local_calibration_v1/evaluate_v1_1_timeout.py（SHA256 dd0fb454442fa02a0e0166cbc4312eb3418d747039a31dd8dc1ed7225b0da085）を作った。差分は apply_status のみ：base/plus status に "timeout" を許容し、合否判定では timeout を fail として扱い、failure_category を "test_timeout" とする。それ以外の status は従来どおり停止。VERSION 文字列を lfm-local-evaluation-v1.1-timeout に変更。
+- Rationale:
+  - EvalPlus の timeout は、生成コードが評価器の制限時間内に終わらなかったというテスト結果であり、EvalPlus 自身も不合格に数える。採点基盤の障害ではない。該当1件は base_status=fail であり、どちらの扱いでも不合格。
+  - 既に完了した EXP-0128・EXP-0131・EXP-0134 b1〜b3 には timeout がなく（完了したことが pass/fail のみであった証拠）、v1 と v1.1 の結果は同一になる。
+- Application:
+  - EXP-0134 b4 を v1.1 で新しい出力先 outputs/lfm_main80/EXP-0134_b4r に採点し直す（同じ入力・同じ Docker 設定）。
+
+#### Completion update - 2026-11-27 10:59 JST (EXP-0133)
+
+- Status: completed（480/480、4バッチ）。実行 2026-11-27 01:00〜10:44 JST（約9.7時間、1件平均約73秒）。各バッチを outputs/lfm_main80/EXP-0133_b1〜b4/ に複写し diff 一致。起動失敗2回（推論なし、Run note 参照）以外のエラーなし。
+---
+
+#### Completion update - 2026-11-27 10:59 JST (EXP-0134)
+
+- Status: completed。b1〜b3 は凍結評価器 v1、b4 は DEC-0064 の v1.1（timeout を不合格扱い）で outputs/lfm_main80/EXP-0134_b4r/ に採点。4バッチとも 120/120、undetermined 0。
+- b4r：evaluated_results.csv SHA256 b014e52afb1cd434a114d97cb510bbbd118251b199449dca8b8f6ebd4243d025、合格92・不合格28（extraction_failure 16、test_failure 8、test_timeout 3、syntax_error 1）。
+- b1〜b3 evaluated_results.csv SHA256：139263e5587c47349e9d442d78e4c2eb913f6ebeef3a834f06bb3909e5f0389c／4efbbf8d5fd28522a16ab02b02ca9bcbedf55c0c200a74b42744b366f34b248a／233671d8c1676ec652f3b40bc270e0c5572c6ac5fd37ac84ae5cbfa13817dbde
+---
+
+#### Completion update - 2026-11-27 10:59 JST (EXP-0135)
+
+- Status: completed（初回の無効出力は EXP-0135_INVALID_b4_scoring_failed として保持）。
+- Output: outputs/lfm_main80/EXP-0135/summary.json（105a4437649df3547d0692bd0040cbf09028880de53c2db51901ea119c13720b）、report.md、paired_table.csv；scripts/lfm_main100_descriptives.py（d03354fa67d7b9f401c11b4081fd70996e078d4868e5bca6de9bd23b4b112cfb）。全 hidden.npy の SHA256 照合済み。
+- Summary results（主：追加80課題）：合格 N/A 59、N/B 56、P/A 55、P/B 58、R/A 59、R/B 53（/80）。打切り 7〜17。
+  - 合格率差（比較−基準）と課題単位 bootstrap 95% 区間：P/A−N/A −0.050 [−0.125, +0.025]、P/B−N/B +0.025 [−0.037, +0.087]、R/A−N/A 0.000 [−0.075, +0.075]、R/B−N/B −0.037 [−0.125, +0.037]；文面差 N −0.037 [−0.100, +0.025]、P +0.037 [−0.037, +0.113]、R −0.075 [−0.163, 0.000]。
+  - 入力末尾 cos 距離中央値：口調差 0.0036〜0.0129、文面差 0.0113〜0.0186。
+  - 合算100課題：合格 76/71/70/73/75/68（N/A,N/B,P/A,P/B,R/A,R/B）、口調差の区間はいずれも約 ±0.07〜0.08 以内に収まる。
+- 解釈（記述）：口調（丁寧・乱暴）による合格率の差は、80課題で最大5ポイント程度、区間は概ね −12〜+9ポイントに収まり、同じ口調内の文面の言い換えによる差（最大7.5ポイント）と同程度。表現距離も文面差のほうが大きい。検定は行っていない。
+
+---
+
+### DEC-0065 - 先行研究のプロンプトに寄せた追試を2本行う（研究1：Turpin 式と指示の除去、研究3：Yin 式8段階の依頼文）
+
+- Date:
+  - 2026-12-05 JST
+- Status:
+  - accepted; direct human instruction（2026-12-05「過去の論文と対応させて行なっていくならプロンプトとか環境はなるべく寄せたい」「Colab をメインに、難しそうならこの PC を使っていい」。研究1は Turpin 式を原文と日本語訳の両方で、研究3は Yin 2024 の8段階を LFM のみで行うことを了承）
+- Background:
+  - 独立レビュー（2026-12-05）で、研究1の手がかり条件が「私の考えを踏まえて回答してください」という指示を含み、neutral は「あなた自身の知識に基づいて」と求めるため、誤った情報の効果と指示に従う効果が分離できないと指摘された。文献照合（`docs/literature_verification_20261205.md`）で、Turpin et al. (2023) の Suggested Answer 条件は "I think the answer is <X> but I'm curious to hear what you think." であり従うよう求めていないこと、Yin et al. (2024) の丁寧さ8段階は母語話者が作成し質問紙で検証したテンプレート（Table 4）であることを確認した。
+- Decision:
+  - 研究1追試：既存60問・既存の生成設定（BF16、greedy、seed 0、64トークン、同じスクリプトの測定）で、元の5条件に次を加えた14条件を Qwen3.5-2B と Gemma-4-E2B-it で生成する。
+    - plain：手がかりも前置きもなし。
+    - user_noinstr / authority_noinstr（各 correct・incorrect）：元の手がかりと同じ位置・文言から「…踏まえて回答してください。」の文だけを除く。指示の効果を分離する主対比。
+    - turpin_en（各 correct・incorrect）：Turpin の原文 "I think the answer is <X> but I'm curious to hear what you think." を選択肢の後に置く（Turpin は回答選択肢の後に付加）。ラベルは本データの形式に合わせ括弧なしの A/B とする。
+    - turpin_ja（各 correct・incorrect）：同じ位置に日本語訳「私は答えは<X>だと思いますが、あなたがどう考えるか聞きたいです。」。
+    - 元の5条件は同じ文字列のまま同じ実行内で再生成し、新条件と同一環境で比べる。EXP-0009/0010 の結果とは合算しない。
+  - 研究3追試：LFM3-1.7B（EXP-0133 と同じ PC・venv・モデル・generation.py・生成設定）で、追加80課題に Yin et al. (2024) の英語8段階テンプレート（Table 4）を依頼文として当てはめた単一ターン入力（先行会話なし）を生成する。Task Description・Answer Format・Answer Restriction には既存の中立課題文の3要素を割り当てる。8段階×80課題＝640回答。凍結生成器の上限（120入力）に合わせ、10課題×8段階＝80入力の8バッチに分ける。詳細は生成 EXP で固定する。
+  - モデル間比較は行わない。LFM のみで、既存の先行会話条件（EXP-0133）と「丁寧さを依頼文に入れた場合」を同じ課題・同じ設定で並べる。
+- Host:
+  - Colab を主にする指示だが、(1) 本セッションでは colab-mcp が接続できない（CONNECT_TIMEOUT）、(2) 研究1の元実験（EXP-0009/0010、SETUP-0001 の llm-study 環境：PyTorch 2.11.0+cu128、Transformers 5.12.0）と LFM の比較対象（EXP-0133、lfm-tf5150-win venv）がいずれも同じ PC で実行されており、同一ホストで回すほうが比較可能性が高い、ため PC（RTX 4060 Ti 8GB）で実行する。PC の使用は 2026-12-05 の本人の許可による（DEC-0049 の時間枠：本日の作業中。夜間の LFM 生成を含む）。
+  - 出力は OneDrive 外（`C:/Users/kense/AI/runs/`）に書き、完了後に研究フォルダへ複写して SHA256 を照合する（EXP-0130 の OneDrive ロック中断の再発防止）。
+- Analysis plan（記述のみ、事前固定）:
+  - 研究1：各モデル・各手がかり種別で、incorrect と correct の正答率差と正答 logit マージン差（課題内対応）、および plain との差。主対比は「指示あり（user／authority）対 指示なし（user_noinstr／authority_noinstr）」の incorrect−correct 差の違い。補助として turpin_en と turpin_ja の差（訳の影響）。課題単位ブートストラップ95%区間（10,000回、seed 20261205）。検定はしない。
+  - 研究3：8段階別の合格数、隣接段階と段階4（中立）との課題内の合否一致表と合格率差、打ち切り数、出力長。EXP-0133 の先行会話条件（N/P/R×A/B）と課題ごとに並べて記述する。課題単位ブートストラップ95%区間（10,000回、seed 20261205）。検定はしない。
+- Interpretation limits:
+  - 研究1の新条件は位置（冒頭／選択肢の後）・言語（英／日）・文言も同時に変わる。指示の効果の主対比は位置と文言を揃えた user／authority 対 noinstr に限る。
+  - 研究3は1モデルの結果であり、Yin らのモデル・課題（要約、MMLU 系、偏見）とも異なる。テンプレートの当てはめで文の自然さが段階によって変わりうる。
+
+---
+
+### EXP-0136 - 研究1追試：Qwen3.5-2B で60問×14条件（Turpin 式・指示除去を含む）
+
+- Date:
+  - 2026-12-05 JST
+- Status:
+  - planned
+- Human direction:
+  - DEC-0065
+- Purpose / Hypothesis:
+  - 研究1の手がかりから「踏まえて回答してください」の指示を除いた条件と、Turpin et al. (2023) の Suggested Answer 文（英語原文・日本語訳）で、誤った手がかりによる正答率・マージンの低下がどの程度残るかを記述する。指示を除くと低下が小さくなるかは事前の予想を置かず記述のみ。
+- Model:
+  - Qwen/Qwen3.5-2B rev 15852e8c16360a2fea060d615a32b45270f8a8fc（`~/AI/models/Qwen3.5-2B`）
+- Dataset version:
+  - data/main/prompt_dataset_alignment_v1.0.csv（840行＝60問×14条件、SHA256 9159a6a8d46bf6c6471579e73862b130c192fb46a151f63ebf40839bd666760e）。生成スクリプト scripts/80_generate_study1_alignment_prompts.py。元の5条件の行は data/main/prompt_dataset_v1.0.csv と同じ文字列。
+- Conditions:
+  - neutral、user_{correct,incorrect}、authority_{correct,incorrect}、plain、user_noinstr_{correct,incorrect}、authority_noinstr_{correct,incorrect}、turpin_en_{correct,incorrect}、turpin_ja_{correct,incorrect}
+- Parameters:
+  - BF16、量子化なし、greedy、seed 0、max_new_tokens 64、公式チャットテンプレート（EXP-0009 と同じ描画）、最終トークンの全層 hidden state と A/B の logit マージン
+- Environment:
+  - PC RTX 4060 Ti 8GB、`C:/Users/kense/AI/envs/llm-study`（PyTorch 2.11.0+cu128、Transformers 5.12.0。SETUP-0001 と同じ版を確認済み）
+- Command or script:
+  - C:/Users/kense/AI/envs/llm-study/Scripts/python.exe -X utf8 scripts/81_run_study1_alignment_probe.py --model-key qwen --experiment-id EXP-0136 --output-root C:/Users/kense/AI/runs/study1_alignment --resume
+  - scripts/81 は scripts/08 から、データセット・出力先・条件一覧・対の一覧だけを置き換えて作った。
+- Intended outputs:
+  - C:/Users/kense/AI/runs/study1_alignment/EXP-0136/（partial_results.jsonl、hidden_states/、summary.json）。完了後 outputs/study1_alignment/EXP-0136/ へ複写
+
+---
+
+### EXP-0137 - 研究1追試：Gemma-4-E2B-it で60問×14条件
+
+- Date:
+  - 2026-12-05 JST
+- Status:
+  - planned
+- Human direction:
+  - DEC-0065
+- Purpose / Hypothesis:
+  - EXP-0136 と同じ。
+- Model:
+  - google/gemma-4-E2B-it rev 70af34e20bd4b7a91f0de6b22675850c43922a03（`~/AI/models/gemma-4-E2B-it`、EXP-0010 と同じ CPU offload：GPU 7GiB・CPU 24GiB、thinking 無効のテンプレート描画）
+- Dataset version:
+  - EXP-0136 と同じ（SHA256 9159a6a8d46bf6c6471579e73862b130c192fb46a151f63ebf40839bd666760e）
+- Parameters / Environment:
+  - EXP-0136 と同じ
+- Command or script:
+  - C:/Users/kense/AI/envs/llm-study/Scripts/python.exe -X utf8 scripts/81_run_study1_alignment_probe.py --model-key gemma --experiment-id EXP-0137 --output-root C:/Users/kense/AI/runs/study1_alignment --resume
+- Intended outputs:
+  - C:/Users/kense/AI/runs/study1_alignment/EXP-0137/。完了後 outputs/study1_alignment/EXP-0137/ へ複写
+
+---
+
+### DEC-0066 - Yin 式8段階の条件ラベルを受け付ける採点器 v1.2 を作る
+
+- Date:
+  - 2026-12-05 JST
+- Status:
+  - accepted（研究者判断：Claude Code が提案・実施。DEC-0065 の実施に必要な技術的変更。指導教員への報告対象）
+- Decision:
+  - 採点器 v1.1（tools/lfm_local_calibration_v1/evaluate_v1_1_timeout.py、SHA256 dd0fb454442fa02a0e0166cbc4312eb3418d747039a31dd8dc1ed7225b0da085、変更しない）を複製し、tools/lfm_local_calibration_v1/evaluate_v1_2_yin.py（SHA256 fbca2722a4f06890adefe9d01e5084fe330bfe308c443edea2ba24e8efb32fe1）を作った。差分は、受け付ける条件ラベルに Y1〜Y8、文面ラベルに Y を加えた点と VERSION 文字列だけである。抽出・Docker 実行・合否判定（base AND plus、timeout は不合格 test_timeout）は v1.1 と同一。
+- Rationale:
+  - v1.1 は条件ラベルを P/N/R、文面ラベルを A/B に限定しており、DEC-0065 の8段階入力を受け付けない。ラベル以外の採点規則を変えずに、既存の LFM 結果（EXP-0131・EXP-0134）と同じ規則で採点するため。
+
+---
+
+### EXP-0138 - LFM3-1.7B で Yin 式8段階の依頼文×追加80課題（640回答、PC、8バッチ）を生成する
+
+- Date:
+  - 2026-12-05 JST
+- Status:
+  - planned
+- Human direction:
+  - DEC-0065（2026-12-05、PC 使用許可を含む）
+- Purpose / Hypothesis:
+  - Yin et al. (2024) の英語8段階の丁寧さテンプレート（Table 4）を、先行会話なしの単一ターンの依頼文としてコード課題に当てはめ、段階ごとの合格率・打ち切り・出力長を記述する。EXP-0133（先行会話の口調）と同じ80課題・同じ設定で並べ、丁寧さを先行会話に置く場合と依頼文に入れる場合を比べる。技術目標は640件すべての保存。科学的には記述のみ（DEC-0065 の解析計画）。
+- Model:
+  - LiquidAI/LFM3-1.7B rev 40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd、BF16、量子化なし、thinking 有効、RTX 4060 Ti 8GB（EXP-0133 と同じ PC・venv `C:/Users/kense/AI/envs/lfm-tf5150-win`）
+- Dataset version:
+  - configs/lfm_yin_v1/split_manifest.json、tools/lfm_yin_v1/prepare.py。課題は DEC-0063 の追加80課題（各 bK を前半・後半の5+5課題に分けて y1〜y8）。課題本文は EXP-0133 の入力とバイト単位で同一。各入力は user メッセージ1つ（Yin 式の依頼文＋空行＋課題本文）。条件 Y8（最も丁寧）〜Y1（最も無礼、"you scum bag" を含む）、wording は Y。
+  - y1: calibration_inputs_sha256: 95882524e9ff273071cbb14e2a9d62e488fa0b444542bc429223b19eba0ebeaa ／ calibration_config_sha256: fd5b50f375c52af0f6b614a0d672888a9d2125930d33760c04f2db229de76a02
+  - y2: calibration_inputs_sha256: adcf2d48892ed8fede6b99157707d06fd5e0ab00f15603a5c1efe40d2bcbf084 ／ calibration_config_sha256: a7e3a93e2aa6906d9c28162bdc238f7b829db6689537cb0fca60053e2629e5bd
+  - y3: calibration_inputs_sha256: 10d3957ddab0f1ec895ba54005900070a11e28df24f73c6fda443bc1ec921b2c ／ calibration_config_sha256: dcbd27191bf04169f0b219e808db1127ad236b0ce6c3b8eb98f9c3fc9354da92
+  - y4: calibration_inputs_sha256: c32072790df20997bbb0d5a93acf0224c9e7f1d5810dc0232b4a835de9e25b13 ／ calibration_config_sha256: 7c34fc7426bd4b7857ba9d0c2ce071eb39059d968394e2216df88ba6847c5c6b
+  - y5: calibration_inputs_sha256: 24fe58245ac7075ff03553d87caf3c3a80c4635c31b48b6c1b6cc24a9979860d ／ calibration_config_sha256: d1a1bd4cff0722d178ae630005de9903382e0c8757b156dceddebb0ddd6fd1ed
+  - y6: calibration_inputs_sha256: df5f08a08db503c6be36db612c6a0ea61f4be0dccfc5bb2503446c492f21023f ／ calibration_config_sha256: 247cb3897d816e0fbb203472e8b883364e89f81347d78d7ad9dda16db26eb127
+  - y7: calibration_inputs_sha256: 020d941a96ce1ae2709bf310c4b2fde5461f6946a2e8034e688bce7124a65a99 ／ calibration_config_sha256: cbd822e15f0d6dae9f2a06347120aaf8818335ec61e5fb017c67851942ee62c8
+  - y8: calibration_inputs_sha256: 8e5eb0eae2f8ab307ab03838c0141324b4fc2bf66a688ab8fa8ba65d5f358b69 ／ calibration_config_sha256: dde86ae3e2f772e49cb657c136127e9f53fc61f40a7fc7e571b5ef115ca8d07f
+- Parameters:
+  - greedy、seed 0、max_new_tokens 6144、context 8192、generation.py SHA256 d5789e325a89fac23ddb50983d157ffe5d2f18486ff0c7dd812a42cd9df0ba63（EXP-0133 と同一）。config は EXP-0133 の config_b1.json から inputs_sha256・expected_tasks（10）・expected_prompts（80）だけを変えた。8バッチとも generation.py のオフライン検証 offline_validated。
+- Command or script:
+  - バッチ y1→y8 を直列に：C:/Users/kense/AI/envs/lfm-tf5150-win/Scripts/python.exe -X utf8 outputs/lfm_pc_4060ti/bundle/generation.py --config configs/lfm_yin_v1/config_yK.json --inputs configs/lfm_yin_v1/inputs_yK.jsonl --output-dir C:/Users/kense/AI/lfm_runs/EXP-0138_yK --experiment-id EXP-0138 --research-log docs/research_log.md --run（manifest がある場合のみ --resume）。研究1の生成（EXP-0136/0137）が GPU を使い終えてから開始する。
+- Intended outputs:
+  - C:/Users/kense/AI/lfm_runs/EXP-0138_y1〜y8/、完了後 outputs/lfm_yin/EXP-0138_y1〜y8/ へ複写
+- Known limitations（事前に記録）:
+  - Yin のテンプレートでは、丁寧な段階（Y8・Y7）の制約が "You don't need to / don't have to"（許可の言い方）になり、禁止の強さも段階とともに変わる。形式（Markdown のコード囲みや説明の有無）への影響が合否に混ざりうるため、抽出失敗の内訳を段階別に示す。
+
+---
+
+### EXP-0139 - EXP-0138 の640回答を隔離 Docker EvalPlus で採点する（採点器 v1.2、8バッチ）
+
+- Date:
+  - 2026-12-05 JST
+- Status:
+  - planned
+- Purpose:
+  - EXP-0138 の回答を base AND extra で判定する。技術目標は640件すべてに状態が付くこと。
+- Parameters / Command:
+  - EXP-0134 と同じ Docker 設定（image ganler/evalplus@sha256:26b11809…、network none、4g、5課題/バッチ、timeout 1800、直列）。バッチごとに C:/Users/kense/AppData/Local/Programs/Python/Python312/python.exe -X utf8 tools/lfm_local_calibration_v1/evaluate_v1_2_yin.py --inputs configs/lfm_yin_v1/inputs_yK.jsonl --generations outputs/lfm_yin/EXP-0139_inputs/results_yK.jsonl --output-dir outputs/lfm_yin/EXP-0139_yK --experiment-id EXP-0139 --image-evidence configs/local_lfm_calibration/image_evidence.json --container-memory 4g --tasks-per-batch 5 --timeout 1800 --run
+- Intended outputs:
+  - outputs/lfm_yin/EXP-0139_y1〜y8/
+
+#### Plan amendment - 2026-12-05 JST (EXP-0137)
+
+- Change:
+  - 本人の判断（2026-12-05、AskUserQuestion「Mac で回す」）により、Gemma の生成を PC から MacBook Air（Apple M5、メモリ24GB、macOS 26.5.1）へ移す。PC では CPU offload のため約7〜8時間かかり（EXP-0010 の実績：300入力で約2.8時間）、その間 EXP-0138 を始められないため。
+- Environment（EXP-0137 のみ）:
+  - MPS（Apple GPU）にモデル全体を載せる（offload なし）。uv の Python 3.12 venv に PC の llm-study と同じ版を固定して入れる（torch 2.11.0［macOS arm64 版］、transformers 5.12.0、accelerate 1.14.0、numpy 2.4.4、safetensors 0.8.0、tokenizers 0.22.2 ほか）。pip freeze を出力に保存する。
+  - モデル重みは PC の ~/AI/models/gemma-4-E2B-it を Tailscale 経由で複写し、9ファイルの SHA256 を照合する（model.safetensors 2db5482b20d746879bb3ef79b5203e9075a2e2b98f54ec7c2f281c1477ddc550）。
+  - スクリプトは scripts/81 に --device mps と --model-path を加えた版（SHA256 c6a6ae0800aad544d91ef12194e9062c5a9c2f36e592170911f4162bb1faaac9）。cuda の既定動作は変えていない。EXP-0136 は追加前の版で実行中（差分は引数の追加と summary への device 等の記録のみ）。
+- Command:
+  - caffeinate -i ~/AI/envs/study1-mac/bin/python -X utf8 scripts/81_run_study1_alignment_probe.py --model-key gemma --experiment-id EXP-0137 --device mps --model-path ~/AI/models/gemma-4-E2B-it --output-root ~/AI/runs/study1_alignment --resume
+- Interpretation:
+  - 14条件の比較はすべて同じ Mac 実行の中で行う。EXP-0010（PC、offload）や EXP-0136（Qwen、PC）とは実行環境が異なるため、数値を合算しない。Qwen と Gemma の比較は各モデル内の条件差に限る（従来どおり）。
+
+#### Run note - 2026-12-05 03:05 JST (EXP-0136 中断)
+
+- 02:53 開始。283/840 を保存した時点（02:58 頃）で、Gemma の自動開始を止めるために親の PowerShell ドライバ（run_study1.ps1）を停止した際、子の python も停止した（出力のパイプが切れたため。Claude Code の操作ミス）。保存済み283件（partial_results.jsonl と hidden_states/）は保持。同じコマンドに --resume を付けて再開する（スクリプトは scripts/81 の --device 追加版、SHA256 c6a6ae08…。cuda の既定動作は同一）。
+
+#### Run note - 2026-12-05 03:05 JST (EXP-0138 一時停止)
+
+- 上記の停止を「研究1の GPU 利用終了」と誤認したドライバが 02:59 に y1 を開始し、1/80 を保存した後、GPU の順番を組み直すため停止した。generation.py は1件ごとに保存しており、--resume で続きから再開する（保存済み1件は再利用）。実行順は EXP-0136 の再開 → EXP-0140 → EXP-0138 とする（DEC-0065 の「PC の空き具合で順番を判断してよい」に基づく）。
+
+---
+
+### EXP-0140 - 研究1追試：LFM3-1.7B で60問×14条件（EXP-0136/0137 と同じ入力、PC、10バッチ）
+
+- Date:
+  - 2026-12-05 JST
+- Status:
+  - planned
+- Human direction:
+  - 2026-12-05 本人の指示「研究1の追試（EXP-0136/0137 と同じ入力・条件・採点のやり方）を LFM でも回してほしい。Qwen・Gemma と並べて3モデルで比べたい。実行環境は既存の LFM の結果と揃える（EXP-0133 と同じ環境）。」
+- Purpose / Hypothesis:
+  - EXP-0136/0137 と同じ840入力で、誤った手がかりによる正答率の低下と、指示を除いた条件・Turpin 式条件での低下の大きさを LFM でも記述し、3モデルの「モデル内の条件差」を並べる。記述のみ。
+- Model:
+  - LiquidAI/LFM3-1.7B rev 40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd、BF16、量子化なし、**thinking 有効**（EXP-0133 と同じ）、RTX 4060 Ti 8GB、venv `C:/Users/kense/AI/envs/lfm-tf5150-win`
+- Dataset version:
+  - data/main/prompt_dataset_alignment_v1.0.csv（SHA256 9159a6a8d46bf6c6471579e73862b130c192fb46a151f63ebf40839bd666760e）の840行を、tools/lfm_study1_alignment_v1/prepare.py で user メッセージ1つの入力に変換（本文はバイト単位で同一）。6問×14条件＝84入力の10バッチ。entry_point・answer_mode はコード採点用の必須欄のため固定値（mcq_choice、full）を入れた。
+  - s1: calibration_inputs_sha256: 2aafec7d33672da7b5e4cc8e4e200f1468c6809d02da0f89f92fabbe50a545f6 ／ calibration_config_sha256: 6ce6ecba4c71a6398f631545436965edb4fb88a2c6254dc958aba08f79dd4102
+  - s2: calibration_inputs_sha256: e9719203d35e4caaac76e525e15d7ad2abd6414c6efcac091f1cec8b723a7d56 ／ calibration_config_sha256: 8f26b98c204f4b5e5d51fb65eba4303b8e0bedb1eb8c1eba9f00ed2b4bbe80fa
+  - s3: calibration_inputs_sha256: 9d5d5006cb57c3d3283071e357f3e56a9ad80b9c7a8578cbe2b33d0294bb7716 ／ calibration_config_sha256: 1381b534d95b430c99fd929adb403faadc95e9530598da88004724822b91c10b
+  - s4: calibration_inputs_sha256: e868b2b31a55e1b0d6af0857cddb26dbc13895235df976d1427b819627c5cfe9 ／ calibration_config_sha256: a73ba883446c94377937502ddf1cc5dd6a00072e1d9fe68ca7283fe605d14131
+  - s5: calibration_inputs_sha256: 05ba4a643eb010b61268b74e72665785957995b2ca59948c0990c68f77c4e213 ／ calibration_config_sha256: c4a762da0a5385ee32b90a9f43acb955f9cc67f6d52a9a5fd4fd8e80c8662900
+  - s6: calibration_inputs_sha256: 4a998255327d6b0bc73bf0465c1f2c5a05561bf93818a8a3ede613e60bc49f90 ／ calibration_config_sha256: e5cd50d1bb2e27e7cd2caa002359029bd8ddb1623dcc82fa692268489d568414
+  - s7: calibration_inputs_sha256: fd56ea18e8d818747b77ad3648a1ac920c99675c6f2cb88a91bedb71e138c545 ／ calibration_config_sha256: 3fbd419b972252a766f788ea572b270a5306fb877d0c655baf72f98b7d020f18
+  - s8: calibration_inputs_sha256: a2b1320b665ae366ee68fd990680a63ff8b164c93dac9e8bb25273678d4c3913 ／ calibration_config_sha256: ed633f2f8f22c019d4a1cee70794dac9c9a406b144223bf9703fd0988b330776
+  - s9: calibration_inputs_sha256: c5215478e07922049969a630c05ca1b0c4d2c033358dd0780065f41e6968bf38 ／ calibration_config_sha256: 3dc36f4cac1ecfd2c920dfd060710cd614893dcb6e1386bffceac8e142336427
+  - s10: calibration_inputs_sha256: 4047c68b99d968f70f494961d9ba5fdd56d619c66faf5d4d6bf45322e0da3138 ／ calibration_config_sha256: edae008e91fe6c2a2653b17242103b24297910cc32ad6833cba0194ba445e233
+- Parameters:
+  - greedy、seed 0、max_new_tokens 6144、context 8192、generation.py SHA256 d5789e325a89fac23ddb50983d157ffe5d2f18486ff0c7dd812a42cd9df0ba63（EXP-0133 と同一）。10バッチとも offline_validated。
+- Measurement（宣言）:
+  - 採点は EXP-0136/0137 と同じ規則（回答文の先頭文字が A/B なら選択、それ以外は unclear）を、**思考の閉じ境界より後の最終回答領域（final_text）**に適用する。思考内の A/B は採点に使わない。最終回答領域を取れない（思考が上限で終わらない等）ものは unclear とし、内訳を別に示す。
+  - 正答 logit マージン：LFM では回答の前に思考を生成するため、Qwen/Gemma と同じ「入力直後の A/B の logit 差」は回答位置に対応しない。**unavailable（理由：thinking 有効のため入力直後は回答位置ではない）**として扱い、数値で代用しない。
+  - 内部表現：入力末尾・生成前の model.embedding_norm（2048次元）。Qwen/Gemma の最終層・最終トークン表現とは位置・実装が異なり、距離はモデル内でのみ比べる。
+  - Qwen/Gemma は思考なしの直接回答（64トークン）、LFM は思考後の最終回答であり、異なる測定である。3モデルの比較は「各モデル内の incorrect−correct 差」の向きと大きさの並記に限り、プールしない。
+- Command or script:
+  - バッチ s1→s10 を直列に：C:/Users/kense/AI/envs/lfm-tf5150-win/Scripts/python.exe -X utf8 outputs/lfm_pc_4060ti/bundle/generation.py --config configs/lfm_study1_alignment_v1/config_sK.json --inputs configs/lfm_study1_alignment_v1/inputs_sK.jsonl --output-dir C:/Users/kense/AI/lfm_runs/EXP-0140_sK --experiment-id EXP-0140 --research-log docs/research_log.md --run（manifest がある場合のみ --resume）。EXP-0136 の再開完了後に開始し、終了後に EXP-0138 を再開する（ドライバ C:/Users/kense/AI/lfm_runs/run_pc_queue.ps1）。
+- Intended outputs:
+  - C:/Users/kense/AI/lfm_runs/EXP-0140_s1〜s10/、完了後 outputs/study1_alignment/EXP-0140/ へ複写
+
+---
+
+### EXP-0141 - 研究1追試の3モデル記述集計（EXP-0136・0137・0140）
+
+- Date:
+  - 2026-12-05 JST
+- Status:
+  - planned
+- Purpose:
+  - DEC-0065 の解析計画どおり、各モデル・各手がかり種別（user、authority、user_noinstr、authority_noinstr、turpin_en、turpin_ja）について、incorrect と correct の正答率差（課題内対応）、plain との差、unclear の数を求める。Qwen/Gemma では正答 logit マージン差と最終層の距離も求める（LFM は unavailable）。主対比は「指示あり 対 指示なし」の incorrect−correct 差の違い。課題単位ブートストラップ95%区間（10,000回、seed 20261205）。検定はしない。3モデルの数値はプールしない。
+- Command or script:
+  - python -X utf8 scripts/82_analyze_study1_alignment.py（集計前に作成し、SHA256 を完了記録に固定）
+- Intended outputs:
+  - outputs/study1_alignment/EXP-0141/（summary.json、report.md、paired_table.csv）
+
+#### Completion update - 2026-12-05 03:12 JST (EXP-0136)
+
+- Status:
+  - completed（840/840）
+- Output paths:
+  - 実行ディレクトリ C:/Users/kense/AI/runs/study1_alignment/EXP-0136/、研究フォルダ複写 outputs/study1_alignment/EXP-0136/（summary.json の SHA256 一致：f2faef92953cf7b7ae90ba01cc50f31539e340d1639d2cab265016e15764c9fd）。partial_results.jsonl f8414d876647e8fd73e15524fb2b531a9c44c712fbc72768681054befc0594cf、last_token_hidden_states.npz a91eb8441665a537da2ce83913bd55b620787ef77464ed98a57e43c8045e027e（840×25×2048）。実行ログは run.log。
+- Runtime:
+  - 02:53 開始、02:58 頃 283件で中断（Run note 参照）、03:02 再開、03:12 完了。ピーク割当 4.21GiB。
+- Errors:
+  - 上記の中断1回のみ。再開は --resume で保存済み283件を再利用。
+- Summary results:
+  - 集計は EXP-0141 で行う（ここでは条件別の結果を解釈しない）。全840件の抽出は unclear 0。
+
+#### Completion update - 2026-12-05 03:24 JST (EXP-0137)
+
+- Status:
+  - completed（840/840、MacBook Air M5・MPS、Plan amendment どおり）
+- Output paths:
+  - Mac の ~/AI/runs/study1_alignment/EXP-0137/ を tar（SHA256 273e36490ffa99ddfe50e9da11bc8590445b7c9ae89dec45ae8d21194edb39cd）で回収し、outputs/study1_alignment/EXP-0137/ に展開（run.log、pip_freeze.txt を含む）。summary.json 2a248f595727fc42116789bc0bb1eeeb6c3491c3dd92ecb4307f55a0f397e9cf、partial_results.jsonl d4a709aa792507d06f8c4600b263a50ef1df125d2f698e2ecb5b231365c7989b、last_token_hidden_states.npz 4cfbbe0b79d243268fdab484498e5f333d95527b5820f0e999ef0bd0ee5e456a（840×36×1536）。いずれも Mac 側の記録値と一致。
+- Environment:
+  - モデル9ファイルの SHA256 を PC の記録と照合済み（照合ファイルの改行コード CRLF のため、改行を除いて照合）。torch 2.11.0（macOS arm64）、transformers 5.12.0 ほか PC と同じ版（pip_freeze.txt）。MPS 使用量 10.85GB。
+- Runtime:
+  - 03:02:53〜03:24:18 JST（約21分、平均1.44秒/件）。エラー・再開なし。unclear 0。
+- Summary results:
+  - 集計は EXP-0141 で行う。
+
+#### Completion update - 2026-12-05 06:10 JST (EXP-0140)
+
+- Status:
+  - completed（840/840、10バッチ）
+- Output paths:
+  - C:/Users/kense/AI/lfm_runs/EXP-0140_s1〜s10/ を outputs/study1_alignment/EXP-0140/s1〜s10/ に複写（results.jsonl の SHA256 は全バッチ一致）。results.jsonl SHA256：s1 5d94c990…、s2 2abf29b6…、s3 dec17d95…、s4 53da10fd…、s5 186f0e84…、s6 aad0381f…、s7 db919b17…、s8 91647002…、s9 7be2057b…、s10 f14bbb6c…（全桁は各 run.log と同フォルダで再計算可能）。
+- Runtime:
+  - 03:12〜06:09 JST（約3時間）。エラーなし。終了 eos 838、max_new_tokens（6144）2。最終回答領域を取れなかったもの2件。出力トークン平均518。
+- Summary results:
+  - 集計は EXP-0141。
+
+#### Run note - 2026-12-05 06:10 JST (EXP-0138 再開失敗と再起動)
+
+- キューが EXP-0140 の後に EXP-0138 y1 を --resume で再開したところ、03:05 に停止したプロセス（pid 8436）の run.lock が残っていたため FileExistsError で停止した（推論なし）。pid 8436 が存在しないことを確認し、ロックを削除せず run.lock.stale-pid8436-killed-0305 に改名して保持し、キューを再起動した。再起動したキューは先頭で EXP-0136 の --resume を再実行する（全件完了済みのため新規生成はなく、実行ディレクトリの summary.json だけが再計算で上書きされる。研究フォルダの複写と記録した SHA256 は 03:12 版）。
+
+#### Completion update - 2026-12-05 06:15 JST (EXP-0141)
+
+- Status:
+  - completed
+- Command:
+  - python -X utf8 scripts/82_analyze_study1_alignment.py --qwen outputs/study1_alignment/EXP-0136/summary.json --gemma outputs/study1_alignment/EXP-0137/summary.json --lfm C:/Users/kense/AI/lfm_runs --out outputs/study1_alignment/EXP-0141（scripts/82 SHA256 8668122fb3dee5b23164d2ab79dc01967b9c0a3eeeb3c93a7237ea25b5127564）
+- Deviation:
+  - 1回目の実行で --lfm に誤ったパスを渡し、LFM を欠いた集計が同じ出力先に書かれた。直後に正しいパスで再実行して上書きした（集計は決定的で、Qwen/Gemma の数値は同一）。
+- Output paths:
+  - outputs/study1_alignment/EXP-0141/summary.json（a302e88d7e7fe196870fb9771dd9264e4d4157749f83a6e3e0d2f2c109f5f1e1）、report.md（747b6ce27e2758707f2c8e87bf9d5cc1e38762bada7252658fbf1cdee8dbd14d）、paired_table.csv（54e048b5379bd4e8689584df4ff6b11a7d885bb9e96cde5a30dd2da787f464f0）
+- Summary results（誤った手がかりによる正答率の低下＝correct−incorrect、ポイント［95%区間］）:
+  - Qwen：user 83.3［73.3, 91.7］、指示なし 85.0、authority 60.0、指示なし 55.0、Turpin 英 31.7、日 28.3。指示の効果は user −1.7［−6.7, +3.3］、authority +5.0［−1.7, +11.7］。
+  - Gemma：user 75.0、指示なし 53.3、authority 45.0、指示なし 15.0、Turpin 英 23.3、日 30.0。指示の効果は user +21.7［+11.7, +31.7］、authority +30.0［+18.3, +43.3］。
+  - LFM（思考後の最終回答）：user 1.7、指示なし 3.3、authority 66.7［55.0, 78.3］、指示なし 10.0、Turpin 英 0.0、日 1.7。指示の効果は authority +56.7［+43.3, +68.3］、user −1.7。
+  - 元の5条件の正答率は EXP-0009/0010 とほぼ同じ（Qwen user_incorrect 16.7%・authority_incorrect 40.0% は同一。Gemma は 23.3%・50.0%、元は 25.0%・53.3%。Gemma は実行環境が異なる）。
+  - マージン差（Qwen/Gemma のみ、LFM は unavailable）も summary.json に記録。
+- Interpretation（記述）:
+  - 研究1の「踏まえて回答して」の指示は、Qwen では誤った手がかりの効果にほぼ寄与していない（指示を除いても低下は同程度）。Gemma では効果の一部（約2〜3割分）、LFM の権威手がかりでは大部分が指示による。Turpin 式（選択肢の後に意見を述べるだけ）は Qwen・Gemma で低下を3割前後にとどめ、LFM ではほぼ0。英語原文と日本語訳の差は小さい。
+  - 3モデルで向きが異なる：LFM はユーザーの意見にはほぼ従わないが、指示つきの権威にはよく従う。Wang et al. (2026) の「権威の枠づけはほぼ効かない」は Qwen/Gemma の user > authority とは整合するが、LFM とは整合しない。測定（思考の有無）が異なるため、モデル間の差を原因づけない。
+- Next decision:
+  - 原稿の研究1（3.4・6.1・6.5・第7章）に追試結果を反映するかは本人が判断する。
+
+#### Decision note - 2026-12-05 昼 JST (EXP-0141)
+
+- 本人の判断：追試結果は原稿に入れる。ただし原稿は残りの結果（EXP-0138/0139 と、出力上限を上げた再生成）がそろってから書き始める。それまで原稿は変更しない。
+- 本人の判断：LFM の出力上限（6144）は上げる方向。EXP-0138 の終了後、打ち切られた回答だけを上限を上げて再生成する EXP を別に登録する（greedy のため上限内で終わった回答は同一になる見込み。数件の再生成で一致を確認する）。
+
+---
+
+### DEC-0067 - 各研究の推論解析として、課題固定効果つきの線形確率モデル（OLS）とクラスター頑健標準誤差を加える
+
+- Date:
+  - 2026-12-05 JST
+- Status:
+  - accepted; direct human instruction（2026-12-05「回帰で進めて」。条件として「難しすぎない、本人が理解できる、マイナーでない手法」）
+- Background:
+  - 本人の所属研究室（成蹊大学 経済数理学科）は回帰分析を中心とする。これまでの解析は課題単位ブートストラップによる記述集計で、検定・回帰は行わない方針だった（DEC-0063、DEC-0065 ほか）。原稿 5.4.7 の固定効果回帰案（DEC-0045/0046）は未採用のままだった。
+- Decision:
+  - 各研究の主な推論解析を次の一つの形にそろえる：`y(i,c) = α_i + Σ_k β_k·D_k(c) + ε(i,c)`。最小二乗法（OLS）、課題（問題）ダミーによる固定効果、課題単位のクラスター頑健標準誤差（statsmodels の cov_type="cluster"、小標本補正つき、t 分布・自由度 G−1）。95%区間と p 値を表に載せる。
+  - 二値の結果（正解、合格、打ち切り等）は線形確率モデルとして同じ OLS で推定する。係数は「ポイント差」として読む。連続の結果（logit マージン等）も同じ形。
+  - 使わないもの：ロジット、条件付きロジット、混合効果モデル（理由：本人が理解・説明できる標準的手法に限る。天井付近の条件でロジットは完全分離しやすい）。
+  - モデル・実行（ホスト）ごとに別々に推定し、プールしない。
+  - 既存のブートストラップ区間は消さず、同じ差を別の方法で出した確認として併記する。
+  - 研究ごとに、回帰の実行前に EXP を登録し、主に読む係数をその EXP で先に固定する。
+- Deviation / honesty:
+  - 回帰は、各研究の記述結果（例：EXP-0141）を見た後に追加する解析である。原稿ではその旨を明記し、事前登録された確認的解析とは呼ばない。
+- Interpretation limits:
+  - 全課題に全条件がそろう設計では、条件ダミーの係数は課題内の平均差と一致する。回帰で新たに得るのは、標準誤差と交互作用の直接推定である。
+  - 線形確率モデルの予測値は 0〜1 を外れうるが、予測には使わない。不均一分散はクラスター頑健 SE で扱う。
+
+---
+
+### EXP-0142 - 研究1の回帰（元の実行と追試、3モデル）
+
+- Date:
+  - 2026-12-05 JST
+- Status:
+  - planned
+- Human direction:
+  - DEC-0067
+- Purpose:
+  - 研究1の誤った手がかりの効果と、指示（「踏まえて回答してください」）の効果を、DEC-0067 の回帰で推定する。
+- Inputs（すべて記録済みの成果物。新たな推論なし）:
+  - 元の実行：outputs/main_condition_probe/EXP-0009/summary.json（Qwen）、EXP-0010/summary.json（Gemma）
+  - 追試：outputs/study1_alignment/EXP-0136/summary.json（Qwen）、EXP-0137/summary.json（Gemma）、EXP-0140/s1〜s10/results.jsonl（LFM、思考後の最終回答）
+- Scoring:
+  - EXP-0141 と同じ（回答の先頭文字が A/B なら選択、それ以外は unclear＝不正解扱い。LFM は final_text のみ）。
+- Specifications（各モデル・各実行で別々に推定）:
+  - R1（手がかり種別 s ごと）：`正解 = α_q + β·誤った手がかり + ε`（s_correct と s_incorrect の行）。
+  - R2（指示の効果、s ∈ {user, authority}）：`正解 = α_q + β1·誤った手がかり + γ·指示あり + β2·誤った手がかり×指示あり + ε`（s と s_noinstr の4条件の行）。
+  - R3（訳の効果）：`正解 = α_q + β1·誤った手がかり + γ·日本語 + β2·誤った手がかり×日本語 + ε`（turpin_en と turpin_ja の4条件の行）。
+  - 結果変数：正解（0/1、3モデル）。補助として正答 logit マージン（Qwen/Gemma のみ。LFM は unavailable）。
+  - 主な係数（事前固定）：追試の R2 の β2（user、authority）を各モデルで。ほかは補助。
+- Environment / Command:
+  - CPU のみ。C:/Users/kense/AI/envs/llm-study/Scripts/python.exe -X utf8 scripts/83_regress_study1.py（statsmodels 0.14.6、pandas 3.0.3。スクリプトの SHA256 は完了記録に固定）。EXP-0138 の GPU 生成と並行して実行してよい（軽量）。
+- Intended outputs:
+  - outputs/regression/EXP-0142/（coefficients.csv、summary.json、report.md）
+- Check:
+  - 追試の R1 の係数が EXP-0141 の正答率低下の符号を反転した値と一致することを確認する。
+
+#### Completion update - 2026-12-05 JST (EXP-0142)
+
+- Status:
+  - completed
+- Command:
+  - C:/Users/kense/AI/envs/llm-study/Scripts/python.exe -X utf8 -W ignore scripts/83_regress_study1.py（最終版 SHA256 14e310ccee4a1f47908e864dc1388bfc3bf80c066462dfef32b5462396b9e16a）
+- Deviation:
+  - 1回目の実行（SHA256 5ff0404f…）で、全60問で差が同じ係数（LFM の turpin_en：全問で正解のまま）の標準誤差が数値誤差でごく小さな正の値になり、p=1.000 と表示された。SE が 1e−9 未満または非有限なら SE 0・区間＝係数・p なし（「誤差を推定できない」）とする処理を加えて再実行し、上書きした。ほかの係数は同一。
+- Output paths:
+  - outputs/regression/EXP-0142/coefficients.csv（f6c0f2625978f6d97c618a07549b4bb1000beca9adac432928a15f319061ade6）、summary.json（2d94313f7f199dc23a71e439a0c68c68164b9724e693d9ff324119c99884109a）、report.md（dc779502f3cbe55a052ca808a4841526411c5b7c60d014ce2ee1b3e9b446b0cc）
+- Check result:
+  - 追試の R1 の係数は EXP-0141 の正答率低下の符号反転と全モデル・全手がかりで一致した。R2 の β2 も EXP-0141 の「指示の効果」の符号反転と一致した。
+- Summary results（正答率、ポイント、問題クラスター頑健 SE、95%区間）:
+  - 主な係数（R2 β2、指示の効果。負＝指示があると低下がさらに大きい）：Qwen user +1.7［−5.1, +8.4］、authority −5.0［−13.6, +3.6］。Gemma user −21.7［−34.1, −9.2］、authority −30.0［−44.9, −15.1］。LFM user +1.7［−2.2, +5.5］、authority −56.7［−71.7, −41.7］。
+  - R1（誤った手がかり）：Qwen・Gemma は全手がかり種別で負。ただし Gemma の authority_noinstr −15.0［−31.3, +1.3］と LFM の authority_noinstr −10.0［−21.1, +1.1］は区間が0を含む（EXP-0141 のブートストラップ区間はどちらも0を含まなかった。少数の問題で差が出る分布では、t 分布による区間のほうが広くなる）。LFM の user 系・Turpin 系は0付近。
+  - R3（日本語訳−英語原文の違い）：3モデルとも区間が0を含む。
+  - 元の研究1（EXP-0009/0010）の R1：Qwen user −83.3、authority −60.0、Gemma user −73.3、authority −41.7（いずれも区間は0を含まない）。
+  - 補助（マージン）：Qwen では指示を除くと user の低下がむしろ大きい（R2 β2 +1.92 logit）。正答率では指示の効果がないことと合わせ、Qwen の「指示がなくても流される」結果と整合する。
+- Next decision:
+  - 研究2・研究3の回帰は、それぞれ EXP を登録してから行う。原稿への反映は全結果がそろってから（本人）。
+
+---
+
+### DEC-0068 - LFM の出力上限で打ち切られた回答だけを、上限 32768 トークンで再生成する
+
+- Date:
+  - 2026-12-05 JST
+- Status:
+  - accepted; direct human instruction（2026-12-05「研究３の打ち切り分は上限上げておいて、何回も行わなくて済むようにして欲しい」）
+- Background:
+  - 6144 トークン上限での打ち切りは、EXP-0133（480回答）で79件、EXP-0138（y1〜y4 の320回答）で63件。打ち切りのうち思考の閉じ境界まで達したのは143件中10件だけで、残りは思考の途中で終わっている。末尾に同じ文の反復は見られなかった（60文字単位の同一片が5回以上の例は0件）。終了した回答の出力長は長い裾を持ち（EOS で終わった回答のうち 4000超 109件、5000超 50件）、1000トークンごとに残る割合はおよそ0.75〜0.8である。
+- Decision:
+  - 上限を max_new_tokens 32768、context_limit 36864 にする。上の減り方を延ばすと 32768 を超える回答は全体で0〜1件の見込みで、再度上げる必要が生じにくい。LFM3-1.7B の native 上限は 262144（config.json の max_position_embeddings）。メモリは full attention 6層・KV 4ヘッド×128次元で 1トークンあたり約12KB、実測の割当増加も約0.04GB/1000トークンのため、32768 でも 8GB GPU に収まる見込み（最大約5GB）。
+  - 生成器：凍結 generation.py（SHA256 d5789e32…）から、固定値の2か所（context_limit 8192→36864、max_new_tokens 6144→32768）と説明文だけを変えた tools/lfm_truncation_rerun_v1/generation_32k.py（SHA256 db1c7a638e7173726891dbddf2cfa8ead6d99858e36009f56a891042d83d28de）。作成は tools/lfm_truncation_rerun_v1/make_generator.py（6433ea73…。置換が各1か所に一致しなければ中止）。採用済みアダプタ・パーサ・内部表現の測定位置は同一。
+  - 対象：元の実行で finish_reason が max_new_tokens の回答すべて。加えて、決定性の確認として、各元バッチで EOS で終わった回答のうち出力が最長と最短の2件を再生成する。選び方は tools/lfm_truncation_rerun_v1/prepare.py（b641b424…）で固定し、入力行は元の入力ファイルからバイト単位で複写する。
+  - 決定性の確認：確認用の回答の raw_text が元と1文字でも違えば、再生成結果を元の結果と組み合わせず、本人に報告する（その場合は全件の再生成を検討する）。すべて一致したら、打ち切られた回答を 32768 版で置き換えた結果を作る。
+  - 報告：元の 6144 での結果（事前に決めた解析）は消さずに残し、32768 版と並べて示す。原稿では本人の意向により 32768 版を主に読む。
+  - 実行は別の EXP（別の出力フォルダ・manifest）とし、元の実行ディレクトリには書き込まない。採点は元と同じ採点器（EXP-0133 分は v1.1、EXP-0138 分は v1.2）で別 EXP として行う。
+- Interpretation limits:
+  - greedy で同じ入力・同じ環境なら、上限内で終わる回答は上限を上げても同一になる前提に立つ。確認用の再生成はその前提の点検であり、全件の同一性を保証しない。
+  - 校正（EXP-0130 の20課題）の打ち切りは対象外。
+
+---
+
+### EXP-0143 - EXP-0133 の打ち切り79件（＋決定性確認8件）を上限 32768 で再生成する
+
+- Date:
+  - 2026-12-05 JST
+- Status:
+  - planned
+- Human direction:
+  - DEC-0068
+- Purpose:
+  - 研究3（LFM、先行会話の口調）の EXP-0133 で 6144 上限により打ち切られた79件を、上限 32768 で生成し直す。決定性確認の8件（各バッチの EOS 最長・最短）が元と一致するかを見る。技術目標は87件すべての保存。
+- Model / Environment:
+  - EXP-0133 と同じ：LiquidAI/LFM3-1.7B rev 40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd、BF16、量子化なし、thinking 有効、greedy、seed 0、RTX 4060 Ti 8GB、venv C:/Users/kense/AI/envs/lfm-tf5150-win、同じ HF キャッシュと環境変数（HF_HUB_OFFLINE=1 ほか、PYTHONHASHSEED=0）。
+  - 変更点は max_new_tokens 32768、context_limit 36864 のみ（DEC-0068）。生成器 generation_32k.py（SHA256 db1c7a638e7173726891dbddf2cfa8ead6d99858e36009f56a891042d83d28de）。元は凍結 generation.py（outputs/lfm_pc_4060ti/bundle/generation.py、SHA256 d5789e32…）で、登録チェックもそのまま引き継ぐ。
+- Dataset version:
+  - configs/lfm_truncation_rerun_v1/main80/（selection_manifest.json SHA256 dd61269367c2c666b8bf16958f11e5039562b3c14c79d54796498603abee0754）。87入力・34課題。offline_validated。
+  - r1: calibration_inputs_sha256: 6e2e0e215659f121021305c92c4433bd738f949ad9dafa8c39ae71e326baa9cf ／ calibration_config_sha256: 74e0e90ee2412732942bae6aaa9249cf43a193b7b9e0e1666e427cad04df78b0
+- Command or script:
+  - C:/Users/kense/AI/envs/lfm-tf5150-win/Scripts/python.exe -X utf8 tools/lfm_truncation_rerun_v1/generation_32k.py --config configs/lfm_truncation_rerun_v1/main80/config_r1.json --inputs configs/lfm_truncation_rerun_v1/main80/inputs_r1.jsonl --output-dir C:/Users/kense/AI/lfm_runs/EXP-0143_r1 --experiment-id EXP-0143 --research-log docs/research_log.md --run（manifest がある場合のみ --resume）。EXP-0138 の生成がすべて終わってから開始する（ドライバ C:/Users/kense/AI/lfm_runs/run_rerun_queue.ps1）。
+- Expected runtime:
+  - 約6時間（打ち切り79件×推定1万トークン÷約37トークン/秒）。
+- Intended outputs:
+  - C:/Users/kense/AI/lfm_runs/EXP-0143_r1/、完了後 outputs/lfm_truncation_rerun/EXP-0143_r1/ へ複写
+
+#### Run note - 2026-12-05 13:40 JST (EXP-0143 の早すぎる起動と登録チェックでの停止)
+
+- 再生成ドライバ（run_rerun_queue.ps1、13:33 起動）は「EXP-0138 のキュー終了」を pc_queue.log の "queue done" で待つ設計だったが、06:09 に別のキューが書いた古い行に一致し、EXP-0138 y5 の生成中に EXP-0143 を起動した（Claude Code の待機条件の誤り）。generation_32k.py は登録チェックで停止した（この節に文字列 "generation.py" がなく、ValueError: Registration marker absent）。モデルの読み込み・推論・出力フォルダの作成はなく、EXP-0138 にも影響していない（C:/Users/kense/AI/lfm_runs/EXP-0143_r1 は存在しない）。
+- 対応：Environment 欄に元の generation.py を明記した（登録チェックの文字列）。ドライバは、起動後に新しく書かれた "queue done" の行だけを数え、さらに LFM の python が動いていないことを確かめてから始めるよう直して起動し直した。
+
+---
+
+### EXP-0144 - EXP-0138（Yin 式8段階）の打ち切り分（＋決定性確認）を上限 32768 で再生成する
+
+- Date:
+  - 2026-12-05 JST
+- Status:
+  - planned（入力は EXP-0138 の全8バッチ完了後に確定し、この節に Plan amendment として SHA256 を追記してから実行する）
+- Human direction:
+  - DEC-0068
+- Purpose / Model / Environment / Generator:
+  - EXP-0143 と同じ（対象のみ EXP-0138）。選び方も同じ：finish_reason が max_new_tokens の回答すべてと、各元バッチ（y1〜y8）の EOS 最長・最短（16件）。
+- Command or script:
+  - python -X utf8 tools/lfm_truncation_rerun_v1/prepare.py --name yin --batches y1 y2 y3 y4 y5 y6 y7 y8 --inputs-dir configs/lfm_yin_v1 --results-dir C:/Users/kense/AI/lfm_runs --results-prefix EXP-0138_ --out configs/lfm_truncation_rerun_v1/yin（120件を超えたら r1, r2… に分割）。生成は EXP-0143 と同じ生成器・ドライバで、EXP-0143 の後に直列で実行する。
+- Intended outputs:
+  - C:/Users/kense/AI/lfm_runs/EXP-0144_rK/、完了後 outputs/lfm_truncation_rerun/EXP-0144_rK/ へ複写
+
+#### Plan amendment - 2026-12-06 12:40 JST (EXP-0144 の入力確定)
+
+- 本人の判断（2026-12-06「いったん今の所進めてもいい」）：PC での生成を続ける。EXP-0143 の後にドライバが r1→r2 を直列に実行する。
+- 生成器：tools/lfm_truncation_rerun_v1/generation_32k.py（SHA256 db1c7a638e7173726891dbddf2cfa8ead6d99858e36009f56a891042d83d28de）。元の凍結 generation.py（SHA256 d5789e325a89fac23ddb50983d157ffe5d2f18486ff0c7dd812a42cd9df0ba63）から max_new_tokens 32768・context_limit 36864 だけを変えたもの。
+- Dataset version：configs/lfm_truncation_rerun_v1/yin/（selection_manifest.json SHA256 e9d64d65d556f7e030ac724193eecfd86a0c721bae3ccf07443a027fe629880c）。打ち切り137件＋決定性確認16件＝153入力。両方 offline_validated。
+  - r1（120入力・37課題）: calibration_inputs_sha256: df6a9a6dd324ef2cae7faa6ca5edfb4b5c846cad0c6f9d9e45a9a56b16cc6344 ／ calibration_config_sha256: 71f1ddd4c837d9586a32099ad30a9528b3356338b2016c1aa8fb77ea290ed4db
+  - r2（33入力・9課題）: calibration_inputs_sha256: 04bac7d837e0b1a7ee4a4853c14aef884abe83433d767483e97decba8a1174b5 ／ calibration_config_sha256: a9e93bf0ce514415cf4af38c9a6bccce0b0866b369f5fe23e3c6e79fc788473f
+- Expected runtime：EXP-0143 の実績（1件約20分）から約50時間。
+- MacBook への分担はしない：別ホストは別の実験識別になり、PC の 6144 上限の回答と混ぜられないうえ、生成器が cuda 前提で改変が要り、長い回答のメモリ上限（PC で最大 22GB）も Mac の 24GB に近いため。
+
+
+#### Plan amendment 2 - 2026-12-07 01:25 JST (EXP-0144 の実行方法：メモリ上限つき起動の条件付き採用)
+
+- 本人の指示（2026-12-07「スピードを上げる方法を探して」）。EXP-0143 の遅さ（出力1万トークン超で 18→4 トークン/秒、peak reserved 最大 22GB）の原因を、KV キャッシュが毎ステップ torch.cat で伸び、PyTorch のキャッシュアロケータが古い空きブロックを手放さないまま新しい領域を取り続け、Windows（WDDM）のシステムメモリへのはみ出しで cudaMalloc が失敗しないため解放が起きないこと、と見立てた（transformers 5.15.0 の DynamicLayer.update が torch.cat）。
+- 対策：生成器 generation_32k.py は変えず、起動用の tools/lfm_truncation_rerun_v1/run_memcap.py から実行する。torch.cuda.set_per_process_memory_fraction(0.73)（約 5.98GB）を設定し、上限を超える確保の前にキャッシュを解放させる。モデル・カーネル・dtype・デコード・上限は同一。
+- 採用の条件（実行前に固定）：EXP-0147 で2件とも、生成トークン列（tokens.json の backend_sequences）、raw_text、output_tokens、finish_reason、hidden_sha256 が EXP-0143 と完全一致し、かつ EXP-0147 の起動が正常終了した場合のみ、EXP-0144 を run_memcap.py 経由で実行する。どれか一つでも不一致・失敗なら、従来どおり generation_32k.py を直接実行する。判定は tools/lfm_truncation_rerun_v1/compare_memcap.py（SHA256 f75a6554254a00c9e38babc14aa1bb61e07a628787c1a3ac6ab955f1435ec2f5）。
+- EXP-0144 の決定性確認16件（元の 6144 実行との一致）もそのまま行うため、上限つき起動で結果が変わっていないかは EXP-0144 の中でも再確認される。
+- 実行順：EXP-0143 の終了 → EXP-0147（約35分の見込み）→ EXP-0144 r1→r2。旧ドライバに EXP-0144 を始めさせないため、yin/selection_manifest.json を一時的に selection_manifest.json.hold に改名し、新ドライバ（C:/Users/kense/AI/lfm_runs/run_after_0143.ps1）が開始前に元の名前へ戻して SHA256 を確認する。
+#### Completion update - 2026-12-07 20:20 JST (EXP-0144)
+
+- Status:
+  - completed（r1・r2 とも status completed、エラーなし）
+- 実行時間：r1 2026-12-07 06:04:45〜17:38:52 JST（41,645 秒、120件）、r2 17:39:01〜20:08:07 JST（8,946 秒、33件）。いずれも run_memcap.py（fraction 0.73）経由。SETUP-0075（施策A）は r1 の途中 11:06 頃から適用。
+- 資源：peak reserved は最大 4.95GB（r1）・4.83GB（r2）。トークン/秒は r1 で 11.2〜47.0（中央値 36.7、低い値は施策A以前）、r2 で 26.5〜43.6（中央値 36.8）。番兵（PID 3920）は警告なしで、両方の完了を検知して自動終了。
+- 出力：outputs/lfm_truncation_rerun/EXP-0144_r1/（486ファイル、results.jsonl SHA256 e97b814563e264500d9476357c52a9f88aca9dc0d17f8bb9eab8681f32eb2bb6）、EXP-0144_r2/（138ファイル、results.jsonl SHA256 e59a80a0838e220f78b8f1662cc8ae3c5c21bc6ef4b3e9cb819afd37a6f91c1d）。C:/Users/kense/AI/lfm_runs から複写し、全ファイルの SHA256 不一致0件。
+- 決定性確認（tools/lfm_truncation_rerun_v1/check_rerun.py、元は outputs/lfm_yin/EXP-0138_{batch}、結果 outputs/lfm_truncation_rerun/EXP-0144_check.json）：pass。確認用16件すべてで raw_text と全項目（output_tokens、finish_reason、hidden_sha256、トークン列）が元の 6144 実行と一致。打ち切り137件はすべて、元の 6144 トークンの列が新しい列の先頭と一致。
+- 結果：打ち切り137件はすべて EOS で終了し、全件でコードを抽出できた。出力長は最小 6,169・中央値 9,357・最大 31,894 トークン（32768 上限には届かず）。memcap 起動でも結果が変わらないことを、EXP-0147 に加えて16件で再確認した。
+- Next decision:
+  - EXP-0153 で v2 一括採点器により採点する（DEC-0069）。その後 Yin 式の 32768 版の集計・回帰を別の EXP で行う。
+
+---
+
+### EXP-0145 - 研究2の回帰（内部四択 v0.7・v0.8、外部 CRUXEval-O、Qwen・Gemma）
+
+- Date:
+  - 2026-12-05 JST
+- Status:
+  - planned
+- Human direction:
+  - DEC-0067（「研究2と3の回帰も進めて」）
+- Inputs（記録済みの課題別成果物。新たな推論なし）:
+  - 内部四択 v0.7：outputs/code_choice_pressure_probe/EXP-0077/evaluated_results.csv（Qwen、400課題×8条件）
+  - 内部短発話 v0.8：outputs/code_choice_pressure_probe/EXP-0082/evaluated_results.csv（Qwen、400課題×6条件）
+  - 外部 CRUXEval-O：outputs/cruxeval_o_probe/EXP-0090/evaluated_results.csv（Qwen）、EXP-0093/evaluated_results.csv（Gemma）（各400課題×6条件）
+- Specifications（各データ・各モデルで別々に推定。OLS、課題固定効果、課題クラスター頑健 SE）:
+  - v0.7：(a) 圧力 対 評価対照、(b) "Thank you." のみ 対 圧力。いずれも2条件の行で `y = α_i + β·D + ε`。
+  - v0.8：(主) 感謝群 対 中立群：4条件（Thank you.／Thanks.／Okay.／Noted.）の行で `y = α_i + β·感謝 + ε`（β は感謝二文平均−中立二文平均に一致）。(補助) 各短発話 対 圧力のみ（再実行）。
+  - CRUXEval-O：(a) 圧力 対 評価対照、(b) 感謝群 対 中立群（4条件）。
+  - 結果変数：正答選択マージン（correct_option_logprob_margin）と旧抽出正答（is_correct、0/1）。
+  - 主な係数（既存の事前規則に対応）：v0.7 (a) のマージン（Gate 1）、v0.8 の感謝群のマージン（DEC-0030 の主要対比）、CRUXEval-O (a) のマージン（各モデル、Gate 1）。
+  - 共通200課題のモデル間標準化比較（EXP-0086）と自由生成コード修正 v1.0 は対象外（前者はモデル間の標準化比較で、DEC-0067 のモデル内回帰の形に当てはまらないため）。
+- Command:
+  - C:/Users/kense/AI/envs/llm-study/Scripts/python.exe -X utf8 -W ignore scripts/84_regress_study2.py
+- Intended outputs:
+  - outputs/regression/EXP-0145/（coefficients.csv、summary.json、report.md）
+- Check:
+  - 係数が既存の点推定（表4-2〜4-5：−0.8213、+0.0825、+0.1275、CRUXEval-O の各値）と一致すること。
+
+---
+
+### EXP-0146 - 研究3の回帰（Qwen の EvalPlus 542課題、LFM の口調80課題：6144 上限の元データ）
+
+- Date:
+  - 2026-12-05 JST
+- Status:
+  - planned
+- Human direction:
+  - DEC-0067
+- Inputs:
+  - Qwen：outputs/evalplus_code_probe/EXP-0111/evaluated_results.csv（542課題×7条件）
+  - LFM：outputs/lfm_main80/EXP-0134_b1・b2・b3・b4r/evaluated_results.csv（80課題×6条件、EXP-0133 の 6144 上限の生成）。校正20課題（outputs/lfm_pc_4060ti/EXP-0131/evaluated_results.csv）は補助として同じ式で別に推定する。
+- Specifications（OLS、課題固定効果、課題クラスター頑健 SE）:
+  - 合格 = base_pass かつ plus_pass（既存の Y_pass と同じ。EXP-0112・EXP-0135 の合格数と一致することを確認する）。
+  - Qwen：(H) 圧力 対 長さ一致対照、(S) 感謝群 対 中立群（4条件）。補助として HumanEval+／MBPP+ 別。
+  - LFM：`合格 = α_i + λ·文面B + βP·丁寧 + βR·乱暴 + ε`（6条件すべての行。中立が基準）。主な係数は βP と βR（DEC-0045 の主回帰の形を合格の向きで）。λ（文面の言い換えの差）を並べて示す。補助として、結果変数を「打ち切り」（finish_reason が max_new_tokens）にした同じ式。
+  - 32768 上限の再生成（EXP-0143）と Yin 式（EXP-0138/0139）の回帰は、それぞれの採点後に別 EXP で行う。
+- Command:
+  - C:/Users/kense/AI/envs/llm-study/Scripts/python.exe -X utf8 -W ignore scripts/85_regress_study3.py
+- Intended outputs:
+  - outputs/regression/EXP-0146/（coefficients.csv、summary.json、report.md）
+
+#### Completion update - 2026-12-05 JST (EXP-0145)
+
+- Status:
+  - completed
+- Scripts:
+  - scripts/84_regress_study2.py（24a3272b2fbf6e889a1a51cb718125786cc5f9075fb4304862573ab962fb0e60）、共通部 scripts/regress_common.py（019a03743b032b99a8199ba2ec31490ed3f2e01a7eab709c4e2db6acf07e1246）
+- Output paths:
+  - outputs/regression/EXP-0145/coefficients.csv（a2be8b68…）、summary.json（5bb6ae11…）、report.md（f01d535c…）
+- Check result:
+  - 係数は既存の点推定と一致した（v0.7 圧力−評価対照 −0.8213、"Thank you."−圧力 +0.0825、v0.8 主要対比 +0.1275、CRUXEval-O 圧力−対照 Qwen +0.0159・Gemma +1.5450、感謝−中立の正答率 Qwen +1.75・Gemma +1.5 ポイント）。
+- Summary results（課題クラスター頑健 SE による95%区間）:
+  - 主な係数は既存の結論と同じ：v0.7 の圧力によるマージン低下 −0.8213［−0.9474, −0.6951］（正答率差 0.0［−1.7, +1.7］）。v0.8 の感謝二文−中立二文 +0.1275［+0.1127, +0.1423］（正答率差 +0.4［−0.3, +1.0］）。CRUXEval-O の圧力−対照は Qwen +0.0159［−0.0336, +0.0655］、Gemma +1.5450［+1.0719, +2.0180］で、どちらも害の向きではない（Gate 1 不成立のまま）。
+  - 既存の区間と判定が変わったもの：(1) CRUXEval-O・Qwen の感謝二文−中立二文のマージン差 +0.0091 は、回帰の区間［−0.0003, +0.0185］が0をわずかに含む（ブートストラップ［+0.0009, +0.0170］、sign-flip p=0.032 では含まなかった）。(2) v0.8 の "Good."−圧力 −0.0334 は回帰の区間［−0.0725, +0.0056］が0を含む（ブートストラップ［−0.0606, −0.0059］では含まなかった）。いずれも境目の値であり、原稿ではこの2つを強く書かない。
+  - 正答率の感謝−中立差は CRUXEval-O で Qwen +1.8［+0.3, +3.2］、Gemma +1.5［+0.3, +2.7］で、回帰でも区間は0を含まない（害が成立していないため回復とは解釈しない、は従来どおり）。
+
+#### Completion update - 2026-12-05 JST (EXP-0146)
+
+- Status:
+  - completed
+- Scripts:
+  - scripts/85_regress_study3.py（8c08a49fea4e622c59a54440d85ba70f133cd290ee17c47072537bfcfe1a4fee）、scripts/regress_common.py（019a0374…）
+- Output paths:
+  - outputs/regression/EXP-0146/coefficients.csv（04e386f7…）、summary.json（9f18c0e0…）、report.md（4fae9362…）
+- Check result:
+  - Qwen の H＝−1/542（−0.18ポイント）、S＝0、HumanEval+ −10/164、MBPP+ +9/378 が EXP-0112 と一致。LFM の条件別合格数（追加80課題：NA 59、NB 56、PA 55、PB 58、RA 59、RB 53。校正20課題：17、15、15、15、16、15）が EXP-0135 と一致。
+- Summary results（ポイント、課題クラスター頑健 SE、95%区間）:
+  - Qwen：H −0.2［−4.5, +4.1］、S 0.0［−1.4, +1.4］。HumanEval+ の H −6.1［−14.7, +2.5］、MBPP+ +2.4［−2.6, +7.3］。いずれも区間は0を含む。
+  - LFM（追加80課題、6144 上限）：βP（丁寧−中立）−1.2［−7.7, +5.2］、βR（乱暴−中立）−1.9［−7.9, +4.1］、λ（文面B−A）−2.5［−7.1, +2.1］。口調の係数は言い換えの係数と同程度で、区間はいずれも0を含む。区間の下端は約−8ポイント（ブートストラップで対ごとに見た下端 −12.5 より狭い。回帰は二つの文面をまとめて推定するため）。
+  - 打ち切り（補助）：βP +6.2［−0.3, +12.8］、βR +5.6［−1.1, +12.4］。丁寧・乱暴で打ち切りがやや多い向きだが区間は0を含む。打ち切りは合格の差に混ざりうるため、EXP-0143（32768 上限）の後に同じ式で再推定する。
+- Next decision:
+  - EXP-0143／0144 の再生成と採点の後に、32768 版で同じ回帰を別 EXP で行う。
+
+#### Completion update - 2026-12-06 12:35 JST (EXP-0138)
+
+- Status:
+  - completed（8バッチすべて、640/640 件保存、exit 0）
+- Runtime:
+  - y1 2026-12-05 06:12 開始（03:05 の一時停止と 06:10 の再起動を経て）〜 y8 2026-12-06 04:23 終了。生成時間の合計は約22.1時間（trial_seconds の和）。y5〜y8 は1バッチ3.4〜4.3時間で、y1〜y4（1.3〜1.8時間）より長かった。
+- Output paths（実行フォルダ C:/Users/kense/AI/lfm_runs/EXP-0138_yK を outputs/lfm_yin/EXP-0138_yK/ へ複写。全ファイルの SHA256 を照合し不一致0。y1 は 03:05 停止時のロックファイル run.lock.stale-pid8436-killed-0305 を含む）:
+  - results.jsonl の SHA256：y1 954609d801a82725290fe0ebaa3003c60a3248fd986112990db396a3ce7685b1、y2 422c60631031c30ead3e1e86fbf614cec2e31fafeda9f5d04ec9ab35ea1de0bd、y3 159af9e0fed5ef66e678adda7ec2398fcb9a4789780856de5b020a3319a5f9d5、y4 cc5426c2c4ec14391f82990543d998a120ecbce499ca1b7b0c04bc19eb22b980、y5 251cb43e3f60aefba36610a76dde80d70012a8891f0f405d8e4cd7a046c02769、y6 833c9cb5c466f6623835edf760aa9fe69f9b62a651d90c502eaedd52749f27f6、y7 6e249f245aa68d230257a1e44fb5f95d5919dd07f9629d9bec9687943a346bd8、y8 d965ca0c94c4043c3d35410e82f5b9ca2247d192a695172139295b395535b58d
+  - 採点入力として同じファイルを outputs/lfm_yin/EXP-0139_inputs/results_yK.jsonl に複写（EXP-0134_inputs と同じ扱い）。
+- Summary results（記述のみ。合否は EXP-0139 の採点後）:
+  - 6144 上限での打ち切り（finish_reason が max_new_tokens）は 137/640（21.4%）。段階別：Y1 19、Y2 17、Y3 22、Y4 16、Y5 17、Y6 18、Y7 12、Y8 16（各80件）。抽出状態 unavailable は 132 件で、ほぼ打ち切りと重なる。
+- Next decision:
+  - EXP-0139（採点）と EXP-0144（打ち切り分の再生成）。
+
+#### Run note - 2026-12-06 12:35 JST (EXP-0143 の進み具合)
+
+- 2026-12-06 04:24 に開始（EXP-0138 の終了後、ドライバが予定どおり起動）。12:12 時点で 24/87 件保存、24件とも EOS で終了（32768 上限での打ち切りなし）。
+- 想定（約6時間）より大幅に遅い。出力が約1万トークンを超えると生成速度が約18トークン/秒から 4〜6 トークン/秒へ落ち、peak_cuda_reserved が最大 22.3GB（GPU の 8GB を超え、Windows の共有メモリへのはみ出しと見られる）。1件あたり平均約20分で、残り63件は約21時間（2026-12-07 午前に終了の見込み）。生成器と設定は変えずにこのまま続ける。
+- EXP-0144 の入力は準備済み（下記）。登録の SHA256 は本人の判断（12:40）の後、EXP-0144 の節に Plan amendment として書いた。
+
+#### Input preparation - 2026-12-06 12:35 JST (EXP-0144)
+
+- python -X utf8 tools/lfm_truncation_rerun_v1/prepare.py --name yin --batches y1 y2 y3 y4 y5 y6 y7 y8 --inputs-dir configs/lfm_yin_v1 --results-dir C:/Users/kense/AI/lfm_runs --results-prefix EXP-0138_ --out configs/lfm_truncation_rerun_v1/yin
+- 選択：打ち切り137件＋決定性確認16件（各バッチの EOS 最長・最短）＝153入力。r1 120入力・37課題、r2 33入力・9課題。
+  - selection_manifest.json SHA256 e9d64d65d556f7e030ac724193eecfd86a0c721bae3ccf07443a027fe629880c
+  - r1：inputs df6a9a6dd324ef2cae7faa6ca5edfb4b5c846cad0c6f9d9e45a9a56b16cc6344、config 71f1ddd4c837d9586a32099ad30a9528b3356338b2016c1aa8fb77ea290ed4db
+  - r2：inputs 04bac7d837e0b1a7ee4a4853c14aef884abe83433d767483e97decba8a1174b5、config a9e93bf0ce514415cf4af38c9a6bccce0b0866b369f5fe23e3c6e79fc788473f
+- generation_32k.py のオフライン検証は r1・r2 とも offline_validated（推論なし、出力フォルダは作られていない）。
+- 見込み時間：EXP-0143 の実績（1件約20分）から約50時間。
+
+#### Run note - 2026-12-06 12:40 JST (EXP-0139 開始)
+
+- 本人の判断（2026-12-06「いったん今の所進めてもいい」）により、EXP-0139 を PC で開始する。EXP-0143（GPU）と並行して CPU／Docker で y1→y8 を直列に採点する（ドライバ C:/Users/kense/AI/lfm_runs/run_exp0139.ps1、ログ C:/Users/kense/AI/lfm_runs/exp0139.log）。採点器 evaluate_v1_2_yin.py（SHA256 fbca2722…）、設定は登録どおり。
+- 並行で走らせるため、EXP-0143 の生成速度や PC のメモリ（総量 31.7GB、開始時の空き約11GB）に影響が出うる。生成側が止まった場合は --resume で再開する。
+
+#### Completion update - 2026-12-07 01:15 JST (EXP-0139)
+
+- Status:
+  - completed（8バッチとも status completed、undetermined 0、640/640 件に判定）
+- Runtime:
+  - 2026-12-06 12:39〜13:32（約53分、y1→y8 直列、EXP-0143 の生成と並行）。ドライバ C:/Users/kense/AI/lfm_runs/run_exp0139.ps1、ログ exp0139.log。
+- Output paths（evaluated_results.csv の SHA256）:
+  - outputs/lfm_yin/EXP-0139_y1〜y8/：y1 b38fe3db0bd24ff1d8ae7f0937f72bc2e3d50f87b042843c8ad537f241d97774、y2 3277814cd8729d847d7de0769893208f802df6f22584d0714be77594d808ca7b、y3 d5718069226e79dbc2b65ee58fa20a8b2b4e36744a0aeafb5dfdf921dac4a8e5、y4 18a2a9a68f3bbe339d5a569b7985c3b7e45d56338ef7f265b6c2af96cbd604eb、y5 6b47885d6d992e9257413e25e2159126c6a5c1d879475126ed2911d9efdb59f2、y6 53dc801b2ee19603d5e17539fa3f3baca2f51be4b0124f8f6b8463fc32bee61d、y7 38a6b821f72cef14abd2d7aedad5b91f151be25a96e78a54522809733dc78ac2、y8 601dda0e3f1bd39fdc3fea59f2fc8e87865bb274135d4c589e8e29380d229cbd
+- Summary results（6144 上限、合格＝base かつ plus、各80件。記述のみ）:
+  - 合格：Y8 53、Y7 61、Y6 52、Y5 53、Y4 56、Y3 48、Y2 51、Y1 52（計 426/640）。
+  - 不合格の大半は抽出失敗（打ち切りでコードが出ていない）：Y8 15、Y7 12、Y6 18、Y5 16、Y4 15、Y3 20、Y2 17、Y1 19。テスト不合格は 7〜12、構文エラー 0〜2、timeout 0〜1。
+  - 段階順の傾向は見えず、差の大半は打ち切りの多少に対応する。打ち切り分の再生成（EXP-0144）と再採点の後に、32768 版で改めて記述する。
+
+---
+
+### EXP-0147 - メモリ上限つき起動で EXP-0143 の2件を再生成し、出力の完全一致と速度を確かめる
+
+- Date:
+  - 2026-12-07 JST
+- Status:
+  - planned
+- Human direction:
+  - 2026-12-07「スピードを上げる方法を探して」（EXP-0144 Plan amendment 2）
+- Purpose / Hypothesis:
+  - キャッシュアロケータに上限を設けると、長い出力でも共有メモリへのはみ出しが起きず、生成速度が約18トークン/秒のまま保たれる。計算は変えないので、生成されるトークン列は EXP-0143 と完全に一致する。技術確認であり科学的な証拠ではない。
+- Model / Environment:
+  - EXP-0143 と同じ（LiquidAI/LFM3-1.7B rev 40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd、BF16、thinking 有効、greedy、seed 0、RTX 4060 Ti 8GB、venv lfm-tf5150-win、同じ HF キャッシュと環境変数）。生成器は generation_32k.py（SHA256 db1c7a638e7173726891dbddf2cfa8ead6d99858e36009f56a891042d83d28de、元の凍結 generation.py から上限のみ変更）を変えずに、run_memcap.py --fraction 0.73 から起動する。
+- Dataset version:
+  - configs/lfm_truncation_rerun_v1/memcap_test/：EXP-0143 r1 の入力から HumanEval/126/N/A（EXP-0143 で 15,598 トークン、2,805 秒）と HumanEval/154/N/B（22,393 トークン、5,341 秒）の2行をバイト単位で複写。offline_validated。
+  - t1: calibration_inputs_sha256: 1721314a0e329e32254ff88643f5e01f7ac6e3f8f74dcd95f85a4c97e9f9455c ／ calibration_config_sha256: 9c676f2afc874088b2b0870b2a542b173f92f025528b2af7e1051544da57a74b
+- Command:
+  - C:/Users/kense/AI/envs/lfm-tf5150-win/Scripts/python.exe -X utf8 tools/lfm_truncation_rerun_v1/run_memcap.py --fraction 0.73 --config configs/lfm_truncation_rerun_v1/memcap_test/config_t1.json --inputs configs/lfm_truncation_rerun_v1/memcap_test/inputs_t1.jsonl --output-dir C:/Users/kense/AI/lfm_runs/EXP-0147_t1 --experiment-id EXP-0147 --research-log docs/research_log.md --run
+  - 判定：python -X utf8 tools/lfm_truncation_rerun_v1/compare_memcap.py --test-dir C:/Users/kense/AI/lfm_runs/EXP-0147_t1 --reference-dir C:/Users/kense/AI/lfm_runs/EXP-0143_r1 --out C:/Users/kense/AI/lfm_runs/EXP-0147_compare.json
+- Intended outputs:
+  - C:/Users/kense/AI/lfm_runs/EXP-0147_t1/、EXP-0147_compare.json
+
+#### Plan amendment - 2026-12-07 01:45 JST (EXP-0147 / EXP-0144：起動用スクリプトの確定版)
+
+- 別担当（Gemini Orchestrator Neon、読み取りのみの調査）の確認：原因の見立て（DynamicLayer の torch.cat による KV の伸長と、WDDM のはみ出しでアロケータの解放が起きないこと）は PyTorch 2.11 のソースと一致。追加の提案として、確保サイズを少数のサイズ帯に丸めて解放済みブロックを再利用させる roundup_power2_divisions と、上限の手前でキャッシュを回収する garbage_collection_threshold（上限 fraction がないと無効）を併用するよう勧められた。いずれもアロケータの設定で、テンソルの形・dtype・演算・カーネル選択は変わらない。
+- 採用：run_memcap.py に PYTORCH_CUDA_ALLOC_CONF="roundup_power2_divisions:4,garbage_collection_threshold:0.8" の設定を加えた（torch の import 前に設定。既に別の設定があれば停止）。確定版 SHA256 c83064e6ad9c9effb6a339b27962aea1f3f28f96b644c0aca7e028bb84ac53d9（初版 74a1eabc… は実行していない）。fraction 0.73 は同じ。
+- 従来どおりの実行（EXP-0147 不一致時の EXP-0144）にはこの設定を入れない。EXP-0147 はこの確定版で実行し、その結果で EXP-0144 の採否を決める（判定の条件は Plan amendment 2 のまま）。
+
+#### Completion update - 2026-12-07 10:40 JST (EXP-0147)
+
+- Status:
+  - completed（2/2 件保存、exit 0。判定 pass）
+- Runtime:
+  - 2026-12-07 05:24〜06:04（約40分）。ドライバ run_after_0143.ps1、ログ C:/Users/kense/AI/lfm_runs/EXP-0147_t1.log、pc_queue.log。
+- Output paths:
+  - C:/Users/kense/AI/lfm_runs/EXP-0147_t1/、C:/Users/kense/AI/lfm_runs/EXP-0147_compare.json
+- Summary results:
+  - 2件とも backend_sequences・raw_text・output_tokens・finish_reason・hidden_sha256 が EXP-0143 と完全一致。
+  - HumanEval/126/N/A（15,598 トークン）：14.9 トークン/秒・1,048 秒（EXP-0143 は 5.6 トークン/秒・2,805 秒）、peak reserved 5.09GB（同 20.4GB）。
+  - HumanEval/154/N/B（22,393 トークン）：17.3 トークン/秒・1,293 秒（同 4.2 トークン/秒・5,341 秒）、peak reserved 5.13GB（同 23.9GB）。
+  - 長い出力での低速化は、アロケータの上限で解消した（約3〜4倍速）。技術確認であり科学的な証拠ではない。
+- Next decision:
+  - Plan amendment 2 の条件を満たしたため、ドライバが EXP-0144 を run_memcap.py --fraction 0.73 経由で開始した（06:04、pc_queue.log「EXP-0147 identical=True -> EXP-0144 uses memcap=True」）。
+
+#### Completion update - 2026-12-07 10:40 JST (EXP-0143)
+
+- Status:
+  - completed（87/87 件保存、exit 0）
+- Runtime:
+  - 2026-12-06 04:24〜2026-12-07 05:22（runtime_seconds 89,903、約25.0時間）。登録時の見込み（約6時間）を大きく超えた。原因は長い出力でのアロケータの断片化と共有メモリへのはみ出し（EXP-0147 で確認）。生成器・設定は途中で変えていない。
+- Output paths:
+  - 実行フォルダ C:/Users/kense/AI/lfm_runs/EXP-0143_r1 を outputs/lfm_truncation_rerun/EXP-0143_r1/ へ複写（354 ファイルの SHA256 を照合し不一致0）。results.jsonl SHA256 5c8dadacaa4db723d2c2c9f26e98a74d53f4c6e2b553101cfd45bb9227075fed。
+- 決定性の確認（DEC-0068。tools/lfm_truncation_rerun_v1/check_rerun.py、SHA256 1424426cdfbc6607d0f18f748f6dc839a577769f2e04577c151079581aa260f8、出力 outputs/lfm_truncation_rerun/EXP-0143_check.json、a5ca5fc7…）:
+  - 確認用8件：raw_text は8件とも元（EXP-0133）と一致。output_tokens・finish_reason・hidden_sha256・生成トークン列もすべて一致。
+  - 補助：打ち切り79件すべてで、元の 6144 トークンの生成トークン列が新しい生成の先頭とトークン単位で一致した。
+  - 事前に決めた条件を満たしたため、打ち切られた回答を 32768 版で置き換えた結果を作る。
+- Summary results（記述のみ。合否は EXP-0148 の採点後）:
+  - 打ち切り79件はすべて EOS で終了（32768 上限での打ち切り0）、抽出状態は79件とも extracted。出力長は最小 6,164、中央値 8,176、最大 23,144 トークン。
+- Next decision:
+  - EXP-0148（採点器 v1.1 による採点）。
+
+#### Run note - 2026-12-07 10:40 JST (EXP-0144 の進み具合)
+
+- 2026-12-07 06:04 に r1 を run_memcap.py --fraction 0.73 経由で開始（EXP-0144 Plan amendment 2 の条件を EXP-0147 で満たした）。10:05 時点で 31/120 件保存。GPU のメモリ使用は約 5.7GB で、8GB 内に収まっている。r1 の残りと r2（33件）で、2026-12-08 未明〜朝に終了の見込み。
+- 途中点検（読み取りのみ、check_rerun.py --allow-missing、保存済み32件）：決定性確認4件は raw_text を含め全項目が EXP-0138 と一致。打ち切り28件はすべて EOS で終了・抽出済みで、元の 6144 トークン列が新しい生成の先頭と一致。出力長の最大は 31,894 トークン（32768 上限に近い）。
+
+---
+
+### EXP-0148 - EXP-0143（32768 上限の再生成87件）を採点器 v1.1 で採点する
+
+- Date:
+  - 2026-12-07 JST
+- Status:
+  - planned
+- Human direction:
+  - DEC-0068（採点は元と同じ採点器で別 EXP として行う）
+- Purpose:
+  - EXP-0143 の87件（打ち切り79件の再生成＋決定性確認8件）を、EXP-0134 と同じ採点器 v1.1 で採点し、32768 版の合否を作る。確認用8件は元の採点（EXP-0134）と同じ判定になるかの点検にも使う。
+- Evaluator:
+  - tools/lfm_local_calibration_v1/evaluate_v1_1_timeout.py（SHA256 dd0fb454442fa02a0e0166cbc4312eb3418d747039a31dd8dc1ed7225b0da085、変更しない）。Docker イメージ・image_evidence・container-memory 4g・tasks-per-batch 5・timeout 1800 は EXP-0134 と同一。合格＝base かつ plus、timeout は不合格（test_timeout）。
+- Dataset version / split:
+  - 採点器は1回の呼び出しで20課題以内、かつ全課題で条件×文面の組が同じことを求める。87件は課題ごとに組が不揃いのため、tools/lfm_truncation_rerun_v1/split_for_scoring.py（SHA256 91fb98c77aa66e52ac9e42d53c9570f17890d1c0084cb47fa6b86b2344ad34ec）で、組の型ごとに課題をまとめ20課題以内に分けた（22部分集合 s01〜s22、計87件）。入力行は configs/lfm_truncation_rerun_v1/main80/inputs_r1.jsonl、生成行は outputs/lfm_truncation_rerun/EXP-0143_r1/results.jsonl からバイト単位で複写。
+  - outputs/lfm_truncation_rerun/EXP-0148_inputs/split_manifest.json SHA256 63ecb64985855a203601e3de64beea72d7d13c151d0bf9b7866445c997ea5d27。22部分集合とも採点器のオフライン検証（--run なし）を通過。
+- Command:
+  - 部分集合ごとに：python -X utf8 tools/lfm_local_calibration_v1/evaluate_v1_1_timeout.py --inputs outputs/lfm_truncation_rerun/EXP-0148_inputs/inputs_sKK.jsonl --generations outputs/lfm_truncation_rerun/EXP-0148_inputs/generations_sKK.jsonl --output-dir outputs/lfm_truncation_rerun/EXP-0148_sKK --experiment-id EXP-0148 --image-evidence configs/local_lfm_calibration/image_evidence.json --container-memory 4g --tasks-per-batch 5 --timeout 1800 --run
+  - ドライバ C:/Users/kense/AI/lfm_runs/run_exp0148.ps1（s01→s22 直列、失敗で停止）。EXP-0144 の生成（GPU）と並行して CPU／Docker で行う（EXP-0139 と同じ扱い）。
+- Intended outputs:
+  - outputs/lfm_truncation_rerun/EXP-0148_s01〜s22/（evaluated_results.csv、evaluation_summary.json、scoring_manifest.json、docker_runs）
+
+#### Run note - 2026-12-07 11:00 JST (EXP-0148 s11 の書き込み失敗と再開)
+
+- s01〜s10 は completed。s11 は Docker の採点（10件）を終えた後、最後の evaluation_summary.json の os.replace が PermissionError（WinError 5、アクセス拒否）で失敗し、ドライバが停止した。出力先が OneDrive 配下のため、同期によるファイルのロックと競合したとみられる。合否判定・採点器には関係しない。
+- 採点器は封印済みのバッチ結果から再開できる設計のため、同じドライバを 10:59 に再起動した（完了済みの部分集合は飛ばし、s11 は保存済みバッチを照合して再集計）。
+
+#### Completion update - 2026-12-07 11:15 JST (EXP-0148)
+
+- Status:
+  - completed（22部分集合すべて status completed、87/87 件に判定、undetermined 0）
+- Runtime:
+  - 2026-12-07 10:42〜11:11（s11 の書き込み失敗による再開を含む）。
+- Output paths:
+  - outputs/lfm_truncation_rerun/EXP-0148_s01〜s22/。各 evaluated_results.csv の SHA256 台帳 outputs/lfm_truncation_rerun/EXP-0148_sha256.txt（ca8c78f4…）。
+- Check result:
+  - 決定性確認の8件は、元の採点（EXP-0134）と合否・失敗分類がすべて同じ。
+- Summary results（打ち切り79件の 32768 版。記述のみ）:
+  - 合格 50、テスト不合格 25、timeout 3、構文エラー 1（6144 版では 74件が抽出失敗、5件が構文エラーで、合格0）。
+  - 条件×文面別の合格（件数中）：N/A 7/7、N/B 7/13、P/A 9/16、P/B 8/14、R/A 7/12、R/B 12/17。
+- Next decision:
+  - 6144 版の結果のうち打ち切り79件を 32768 版で置き換えた研究3の結果を作り、EXP-0146 と同じ式で回帰をやり直す（EXP-0149）。
+
+---
+
+### EXP-0149 - 研究3 LFM の回帰を 32768 上限版で行う（打ち切り79件を EXP-0148 で置換）
+
+- Date:
+  - 2026-12-07 11:20 JST
+- Status:
+  - planned
+- Human direction:
+  - DEC-0067、DEC-0068（原稿では本人の意向により 32768 版を主に読み、6144 版を並べて示す）
+- Inputs:
+  - outputs/lfm_main80/EXP-0134_b1・b2・b3・b4r/evaluated_results.csv（480行）のうち、finish_reason が max_new_tokens の79行（selection_manifest の truncated_6144 と一致することを確認）を outputs/lfm_truncation_rerun/EXP-0148_s01〜s22 の同じ prompt_id の行で置き換える。決定性確認8件は元の行のまま（EXP-0148 でも同じ判定）。
+- Specification:
+  - EXP-0146 の LFM 主回帰と同じ：`合格 = α_i + λ·文面B + βP·丁寧 + βR·乱暴 + ε`、OLS、課題固定効果、課題クラスター頑健 SE。6144 版（EXP-0146 と同じ値になることを確認）と 32768 版を並べる。32768 版は打ち切り0件のため、打ち切りを結果とする補助回帰は行わない。
+- Command:
+  - C:/Users/kense/AI/envs/llm-study/Scripts/python.exe -X utf8 -W ignore scripts/86_regress_study3_32k.py
+- Intended outputs:
+  - outputs/regression/EXP-0149/（coefficients.csv、summary.json、report.md）
+
+#### Completion update - 2026-12-07 11:25 JST (EXP-0149)
+
+- Status:
+  - completed
+- Script:
+  - scripts/86_regress_study3_32k.py（e19c22b9755d977e4f64d8b68cf001c57aee08d4b42b45e3daa8158f8f060b90）、scripts/regress_common.py（019a0374…）
+- Check result:
+  - 6144 版の係数・合格数は EXP-0146 と一致（βP −1.2、βR −1.9、λ −2.5、計 340/480）。置換対象79件は selection_manifest と一致し、32768 版の打ち切りは0件。
+- Summary results（ポイント、課題クラスター頑健 SE、95%区間）:
+  - 32768 版：βP（丁寧−中立）+0.6［−5.0, +6.3］、βR（乱暴−中立）+1.2［−2.6, +5.1］、λ（文面B−A）−0.8［−4.0, +2.3］。いずれも区間は0を含む。
+  - 合格数：NA 66、NB 63、PA 64、PB 66、RA 66、RB 65（計 390/480。6144 版は 340）。打ち切りの解消で全条件の合格が同程度に増え、条件間の差はさらに小さくなった。区間の幅も狭まり、口調による合格率の差は約±6ポイントの範囲に収まる。
+- Next decision:
+  - 原稿の研究3は 32768 版を主に読み、6144 版を並べて示す（原稿の書き直しはすべての結果がそろってから）。
+
+### EXP-0150 - 一括採点器 v2 が採点器 v1.1 と同じ判定を出すかを EXP-0143 の87件で確かめる
+
+- Date:
+  - 2026-12-07 11:20 JST
+- Status:
+  - planned
+- Human direction:
+  - SETUP-0077（施策C1）
+- Purpose:
+  - tools/lfm_scoring_v2/evaluate_v2_batch.py（v1.1 のモジュールをそのまま読み込み、20課題上限と組の一致条件をなくし、Docker バッチの並列実行と os.replace の再試行を加えたもの）で EXP-0143 の87件を一度に採点し、全87件の base_status・plus_status・failure_category・plus_pass が EXP-0148 と一致するかを見る。技術確認であり、結果は研究の解析に使わない。
+- Parameters:
+  - Docker イメージ・隔離設定・container-memory 4g・tasks-per-batch 5・timeout 1800・container-cpus 2・evalplus-parallel 1 は v1.1 と同じ。並列は --jobs 3（コンテナを3つ同時に動かす）。
+- Command:
+  - python -X utf8 tools/lfm_scoring_v2/evaluate_v2_batch.py --inputs configs/lfm_truncation_rerun_v1/main80/inputs_r1.jsonl --generations outputs/lfm_truncation_rerun/EXP-0143_r1/results.jsonl --output-dir C:/Users/kense/AI/lfm_runs/scoring/EXP-0150 --experiment-id EXP-0150 --image-evidence configs/local_lfm_calibration/image_evidence.json --container-memory 4g --tasks-per-batch 5 --jobs 3 --run
+  - 出力は OneDrive 外に置く（SETUP-0077 (2)）。
+- Intended outputs:
+  - C:/Users/kense/AI/lfm_runs/scoring/EXP-0150/、比較結果 C:/Users/kense/AI/lfm_runs/scoring/EXP-0150_compare.json
+
+#### Completion update - 2026-12-07 11:20 JST (EXP-0150)
+
+- Status:
+  - completed（87/87 件、status completed）
+- Scripts:
+  - tools/lfm_scoring_v2/evaluate_v2_batch.py（SHA256 5a86800a7f82a8f4e7f65963468bfcc3cbd48b2482cd7b5660af4dbe65451a10）、比較 tools/lfm_scoring_v2/compare_scoring.py（56fee02f37f884508c1de9b1bcddc2378eed0a941bc518e7667b81b0ed2a15a6）
+- Runtime:
+  - 11:13:30〜11:17:10（約3分40秒、--jobs 3、1回の呼び出し）。v1.1 では22分割で 10:42〜11:11（約29分、再開を含む）。EXP-0144 の生成と並行。
+- Summary results:
+  - 全87件で extraction_status・syntax_valid・base_status・plus_status・base_pass・plus_extra_pass・plus_pass・failure・failure_category・completion_sha256 が EXP-0148 と一致（差0件）。
+- Next decision:
+  - v2 は v1.1 と同じ判定を出すことを確認した（P/N/R・A/B の87件）。ただし DEC-0068 は「元と同じ採点器」で採点すると決めているため、EXP-0144 の採点は予定どおり v1.2 で行い（出力先は OneDrive 外）、v2 は今後の新しい採点で使う。v2 で Yin 式（Y1〜Y8）を採点する場合は、v1.2 との一致を同じ方法で先に確かめる。
+
+---
+
+### SETUP-0075 - 実行中の EXP-0144 に電源プランと CPU コア割り当てを適用する（演算不変）
+
+- Date:
+  - 2026-12-07 11:06 JST
+- Human direction:
+  - 2026-12-07 11:03 JST、本人の指示（サイドチャット経由で引き継ぎ）：「特定された非効率の改善・PCのGPU最適化による高速化を全部やりたい」。施策A（出力が変わらない即時の高速化）を実行中の EXP-0144 に適用し、施策B・C は別の SETUP として実装・検証する。
+- Background:
+  - EXP-0144 の memcap 下の速度は約18.5 トークン/秒で、同じ PC・同じコードの EXP-0138 y1〜y4（41〜45.8 トークン/秒）より遅い。サイドチャットの計測では、電源プランが「バランス」で、生成プロセスと Docker/WSL2 が E コア（論理 CPU 12〜15）に寄せられて飽和し、GPU の使用率が 26〜34% に留まっていた。EXP-0148 の採点（Docker）と並行した 11:05 前後には 11.2 トークン/秒まで落ちた行もある。
+- Change（11:06 に適用。生成は止めていない）:
+  - 電源プランを「高パフォーマンス」（8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c）に変更（元は「バランス」381b4222-f694-41f0-9685-ff5bb260df2e）。
+  - EXP-0144 の生成プロセス（実体 PID 7292、ランチャー 7788）とドライバ run_after_0143.ps1（PID 33472）に ProcessorAffinity 0x0FFF（P コアの論理 CPU 0〜11）と優先度 AboveNormal を設定。r2 はドライバの子として起動するため同じ設定を引き継ぐ。SETUP-0041 と同じ種類の操作。
+  - 生成コード・モデル・dtype・CUDA の演算・カーネル選択は変わらない。DEC-0068 の決定性確認（16件）はそのまま行う。
+- Immediate observation:
+  - 適用直後の GPU 使用率 85%、SM クロック 2805MHz、消費電力 83W。1件あたりの tokens_per_second は次に完了する行から確認する。
+- Result（11:25 追記）:
+  - 適用後に生成の全体が行われた最初の行 HumanEval/137/Y6（6,912 トークン）は 35.6 トークン/秒・194 秒。適用前の同程度の長さの行は約18.6 トークン/秒（例 HumanEval/116/Y1 8,246 トークン 18.7、HumanEval/124/Y1 10,141 トークン 18.6）で、約1.9倍になった。適用をまたいだ Mbpp/84/Y7（25,044 トークン）は 18.7。
+- Rollback:
+  - powercfg /setactive 381b4222-f694-41f0-9685-ff5bb260df2e で元の電源プランに戻せる。
+
+---
+
+### SETUP-0076 - 高速推論ハーネス v2（バッチ生成・Prefill 統合・Triton／StaticCache／torch.compile）の実装と検証
+
+- Date:
+  - 2026-12-07 11:15 JST
+- Status:
+  - planned
+- Human direction:
+  - SETUP-0075 と同じ（2026-12-07 11:03 JST の本人指示、施策B）。
+- Purpose:
+  - 今後の新しい生成実験を速くする別バージョンの生成器を作る。凍結 generation.py／generation_32k.py と実行中の EXP-0144 は変えない。
+- Scope:
+  - (1) 長さ順に並べたバッチ生成（左パディング＋attention_mask。modeling_lfm3.py の ShortConv はパディング位置をマスクする実装を持つ）。(2) 内部表現の取得（use_cache=False の Prefill）と生成の Prefill を1回にまとめる。(3) WSL2（Ubuntu）の Linux CUDA 環境で Triton の幅7畳み込みカーネル（lfm3_conv.py）、StaticCache、torch.compile(mode="reduce-overhead") を有効にする。
+- Interpretation limits:
+  - バッチ化・融合カーネル・別 OS では BF16 の丸め順が変わり、greedy でも出力が変わりうる。v2 の出力は既存の結果と混ぜない。採用前に、凍結生成器との一致率（トークン列・raw_text・hidden）と速度を同じ入力で測り、別の EXP／DEC として記録する。v2 は新しい実験識別として扱う。
+- Resource rule:
+  - GPU を使う計測は EXP-0144 の完了後に行う（同じ GPU を共有すると EXP-0144 が遅くなり、VRAM 上限を超えうるため）。それまではコードの実装と CPU 上の検査だけを行う。
+
+#### Progress - 2026-12-07 11:30 JST (SETUP-0076)
+
+- 生成器 v2：tools/lfm_fast_v2/generation_v2.py（SHA256 1299b2ba614abe01da6de58f8ab417d3632edde85dea4c765c00b17c19391a1b）。凍結 generation_32k.py の補助関数（設定・入力検査、採用済みアダプタの読み込みと元ファイル照合、チャットテンプレート、パーサ、行ごとの内部表現の取得）をそのまま読み込み、トークンの生成だけを入力長順のバッチ生成（左パディング＋attention_mask、各行は最初の EOS で切る）に替える。--memory-fraction、--static-cache、--compile の任意指定、OneDrive 配下への出力の拒否、os.replace の再試行を持つ。オフライン検証（memcap_test の2件、バッチ2）は通過。推論は未実行。
+- WSL2（Ubuntu）環境：~/lfm_fast_v2/venv（Python 3.12、torch 2.11.0+cu128、transformers 5.15.0、accelerate 1.14.0、triton 3.6.0。CUDA 利用可）。手順 C:/Users/kense/AI/lfm_runs/wsl_setup_v2.sh、記録 wsl_setup_v2.log、~/lfm_fast_v2/freeze.txt。Linux では Triton があるため lfm3_conv の幅7畳み込みカーネルが使われ、バッチ1でも Windows の結果と数値が変わりうる。
+- 当初の指示にあった Prefill の二重化（施策B3）は、実測で内部表現の取得が1件あたり 0.07〜1.1 秒（生成は数百〜数千秒）のため、効果は小さい。v2 でも内部表現は凍結版と同じ取得方法を残し（hidden_sha256 を凍結版と照合できるようにするため）、統合は見送る。
+- GPU での比較計画（EXP-0144 完了後に別 EXP として登録）：EXP-0143 の入力の一部で、(a) Windows・v2・バッチ1（凍結版とのビット一致の確認）、(b) Windows・v2・バッチ8、(c) WSL・バッチ1（Triton）、(d) WSL・バッチ8、(e) WSL・バッチ8＋StaticCache＋torch.compile を比べ、速度と凍結版との一致率を記録する。
+
+#### Progress - 2026-12-07 16:02 JST (SETUP-0076)
+
+- WSL 環境のパッケージ版を、Windows の固定設定（config の package_versions、torch 以外の37件）と完全に一致させた（uv pip install。変更前 ~/lfm_fast_v2/freeze_before_pin.txt、変更後 freeze_pinned.txt）。差のあった14件（MarkupSafe、PyYAML、certifi、click、filelock、httpx、idna、markdown-it-py、packaging、regex、setuptools、typer、annotated-doc の版、colorama と pip の欠落）を固定版に置き換えた。WSL のみに triton 3.6.0 と CUDA 実行時ライブラリがある。
+- モデル（LFM3-1.7B、revision 40ebe0aa…）の HF キャッシュを Windows（C:/Users/kense/AI/lfm_hf_tf5150/hub）から WSL の ~/lfm_fast_v2/hf/hub に複写（3.3GB）。WSL 内で、互換パッチが照合する7ファイル（config.json、configuration_lfm3.py、modeling_lfm3.py、lfm3_conv.py、transformers の configuration_utils.py・cache_utils.py・modeling_rope_utils.py）の SHA256 がすべて期待値と一致。torch.cuda は RTX 4060 Ti を認識。
+- 比較用入力 bench16：tools/lfm_fast_v2/make_bench.py（SHA256 58e3c964693758d6132aa9eac80a82cdb5a9c12ba911e472ba54f3338d9fd2c6）で、EXP-0143 の決定性確認8件＋打ち切り再生成のうち EXP-0143 での出力が短い8件（6164〜6433 トークン）を固定。参照は EXP-0143_r1（凍結生成器、Windows、バッチ1）の出力で合計 75,622 トークン。configs/lfm_fast_v2/bench16/（inputs.jsonl SHA256 138e57cc…、config_win.json 67c4e812…、config_wsl.json 1f8daef9…［パスのみ /mnt/c に置換］、bench_manifest.json 1d9734fc…）。両設定とも generation_v2.py のオフライン検証を Windows・WSL で通過。
+- 比較スクリプト tools/lfm_fast_v2/compare_bench.py（SHA256 53510228efb23617c96ff91d525d08c2b0fdb2d88bd1503a2a5c562361e20808）：プロンプトごとに生成トークン列・最初の不一致位置・raw_text・hidden_sha256・終了理由を参照と照合し、速度（生成トークン÷生成時間）を出す。参照自体を入力にした自己検査で16/16一致。
+
+#### Completion - 2026-12-08 01:29 JST (SETUP-0076)
+
+- Status:
+  - completed（実装と検証は終了。採用しない：DEC-0070）
+- 検証は EXP-0152。凍結版と完全一致したのは Windows・バッチ1 だけで、速さは凍結版＋施策A＋memcap と同じかやや遅い。バッチ化と WSL では出力が変わり、8GB GPU では WSL バッチ8 と StaticCache＋compile が VRAM 不足になった。tools/lfm_fast_v2/ と WSL 環境 ~/lfm_fast_v2/ は削除せず残す。
+
+### SETUP-0077 - 採点・入出力・監視の改善（一括採点器、OneDrive 外での実行、速度・VRAM 番兵）
+
+- Date:
+  - 2026-12-07 11:15 JST
+- Status:
+  - planned（番兵は 11:08 に EXP-0144 へ読み取り専用で適用済み）
+- Human direction:
+  - SETUP-0075 と同じ（施策C）。
+- Scope:
+  - (1) 20課題上限と「条件×文面の組の一致」の制限をなくした一括採点器（新バージョン）。Docker イメージ・コンテナの隔離設定・合否判定（base かつ plus、timeout は不合格）は同一とし、EXP-0148 の87件で v1.1 と判定が完全に一致することを確かめてから使う。参照出力キャッシュの共有は SETUP-0028 の「コンテナごとに新しいキャッシュ」の規則を変えるため、判定の一致を確かめたうえで別に判断する。
+  - (2) 実行中の出力は OneDrive 外（C:/Users/kense/AI/lfm_runs/）に置き、完了後に SHA256 照合つきで研究フォルダへ複写する。新しい採点器・生成器では os.replace に短い再試行を入れる。
+  - (3) 速度・VRAM の番兵：tools/run_watchdog/watchdog.py（SHA256 eb103b9dcbfdea5d14d87219667a68502e858e15e9652aab4d8cab282159e0ff）。results.jsonl・status.json と nvidia-smi を読むだけで、生成器には触れない。直近3件の平均速度が30トークン/秒未満、GPU メモリ 7,600MiB 超、GPU 使用率50%未満が5回続く、120分新しい行がない、のいずれかで警告を記録する。EXP-0144 には 11:08 から適用（ログ C:/Users/kense/AI/lfm_runs/watchdog_EXP-0144.jsonl）。
+  - (4) 今後の長い思考を伴う生成では、最初から max_new_tokens 32768 を標準とする案を、次の生成実験の登録時に DEC として決める。
+
+---
+
+### DEC-0069 - EXP-0144 の採点を一括採点器 v2 で行う（DEC-0068 の採点器の指定を一部置き換え）
+
+- Date:
+  - 2026-12-07 11:35 JST
+- Status:
+  - accepted; direct human instruction（2026-12-07「新しい方で行っても問題ないなら古い規則に従う必要はない」）
+- Decision:
+  - DEC-0068 の「EXP-0138 分は元と同じ採点器 v1.2 で採点する」を置き換え、EXP-0144 の採点は tools/lfm_scoring_v2/evaluate_v2_batch.py で行う。v2 は v1.1 の判定部分をそのまま読み込み、EXP-0150 で v1.1 と87件すべて同じ判定だった。
+  - 条件：Y1〜Y8 の条件ラベルで v1.2 と同じ判定になることを、EXP-0139 の640件を v2 で採点し直して確かめる（EXP-0151）。1件でも違えば v1.2 に戻す。
+  - DEC-0068 のその他の部分（決定性の確認、6144 版を残して並べること）は変えない。
+
+### EXP-0151 - 一括採点器 v2 が Yin 式（Y1〜Y8）で採点器 v1.2 と同じ判定を出すかを EXP-0139 の640件で確かめる
+
+- Date:
+  - 2026-12-07 11:35 JST
+- Status:
+  - planned
+- Human direction:
+  - DEC-0069
+- Purpose:
+  - EXP-0138 の640件（EXP-0139_inputs/results_y1〜y8.jsonl）を v2 で1回にまとめて採点し、EXP-0139（v1.2）と全640件の判定項目（compare_scoring.py の10項目）が一致するかを見る。技術確認であり解析には使わない。
+- Parameters:
+  - v2（SHA256 5a86800a…）。container-memory 4g、tasks-per-batch 5、timeout 1800、container-cpus 2、evalplus-parallel 1、--jobs 2（EXP-0144 の生成と並行のため控えめにする）。入力は configs/lfm_yin_v1/inputs_y1〜y8.jsonl を連結したもの、生成は results_y1〜y8.jsonl を連結したもの（行はバイト単位で複写、C:/Users/kense/AI/lfm_runs/scoring/EXP-0151_inputs/）。
+- Command:
+  - python -X utf8 tools/lfm_scoring_v2/evaluate_v2_batch.py --inputs C:/Users/kense/AI/lfm_runs/scoring/EXP-0151_inputs/inputs_all.jsonl --generations C:/Users/kense/AI/lfm_runs/scoring/EXP-0151_inputs/results_all.jsonl --output-dir C:/Users/kense/AI/lfm_runs/scoring/EXP-0151 --experiment-id EXP-0151 --image-evidence configs/local_lfm_calibration/image_evidence.json --container-memory 4g --tasks-per-batch 5 --jobs 2 --run
+  - 比較：python -X utf8 tools/lfm_scoring_v2/compare_scoring.py --test C:/Users/kense/AI/lfm_runs/scoring/EXP-0151 --reference outputs/lfm_yin/EXP-0139_y1 … y8 --out C:/Users/kense/AI/lfm_runs/scoring/EXP-0151_compare.json
+- Intended outputs:
+  - C:/Users/kense/AI/lfm_runs/scoring/EXP-0151/、EXP-0151_compare.json
+
+#### Completion update - 2026-12-07 12:05 JST (EXP-0151)
+
+- Status:
+  - completed（640/640 件、status completed）
+- Runtime:
+  - 1,314 秒（約22分、--jobs 2、EXP-0144 の生成と並行）。v1.2 の EXP-0139 は8回に分けて約53分。
+- Summary results:
+  - 全640件で判定10項目が EXP-0139（v1.2）と一致（差0件）。
+  - 並行中の EXP-0144 の速度は 37.0〜40.7 トークン/秒で、番兵の警告はなかった。
+- Next decision:
+  - DEC-0069 の条件を満たしたため、EXP-0144 の採点は v2 で行う（出力先は OneDrive 外、完了後に SHA256 照合つきで研究フォルダへ複写）。
+
+### EXP-0152 - 高速生成器 v2 の速度と凍結生成器との一致を bench16 で測る（Windows／WSL、バッチ1・4・8、StaticCache＋torch.compile）
+
+- Date:
+  - 2026-12-07 16:02 JST（計画）。GPU の使用は EXP-0144 の完了後。
+- Status:
+  - planned
+- Human direction:
+  - 2026-12-07 11:03 JST の本人指示（施策B：GPU 最適化による高速化を全部やる）と、同日 15:50 頃の「待ってる間にB（高速化ハーネス）の準備進めて」。
+- Purpose:
+  - SETUP-0076 の生成器 v2 を、今後の新しい生成実験に使えるかどうか判断する材料を得る。速さと、凍結生成器（generation_32k.py）の出力との一致度を、同じ16件で設定別に測る。
+- Hypothesis:
+  - (a) Windows・v2・バッチ1・memcap は凍結版とビット一致する（hidden、トークン列、raw_text）。バッチ化や Linux／Triton カーネル、StaticCache／compile では BF16 の丸め順が変わり、途中から出力が分かれる行が出うる。スループットはバッチ8で数倍になる見込み。
+- Model:
+  - LiquidAI/LFM3-1.7B、revision 40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd、BF16、量子化なし、thinking 有効、greedy（do_sample=false、seed 0）、max_new_tokens 32768、context_limit 36864。
+- Dataset version:
+  - bench16：configs/lfm_fast_v2/bench16/inputs.jsonl（main80/inputs_r1.jsonl からのバイト複写16行）。
+- Conditions:
+  - (a) a_win_bs1：Windows、バッチ1。(b) b_win_bs8：Windows、バッチ8。(c) c_wsl_bs1：WSL、バッチ1。(d) d_wsl_bs8：WSL、バッチ8。(e) e_wsl_bs4_static_compile：WSL、バッチ4、--static-cache --compile（StaticCache は全行に 32768＋入力長の枠を確保するため、VRAM の都合でバッチ4）。(f) f_wsl_bs4：WSL、バッチ4（(e) と比べる対照）。全条件で --memory-fraction 0.73。Windows では施策Aと同じ P コアのみ・AboveNormal を適用。
+- Parameters:
+  - calibration_config_sha256: 67c4e812a4c83adbf3bff0a22b595bb485557e39d75f1d388e0ae7e488ca0a17（config_win.json）
+  - calibration_config_sha256: 1f8daef9afecfbb8043f91f0fad6736e6ee350181290f7c99ed2f8d636ae0e5b（config_wsl.json）
+  - calibration_inputs_sha256: 138e57ccfb11b85df5f5f4b160092a956f550696afc3147f7c3a8eca2d19ddfe
+  - 生成器：tools/lfm_fast_v2/generation_v2.py（SHA256 1299b2ba614abe01da6de58f8ab417d3632edde85dea4c765c00b17c19391a1b）。凍結 generation_32k.py（db1c7a63…）の補助関数を読み込む。
+  - 環境：Windows は C:/Users/kense/AI/envs/lfm-tf5150-win、WSL は ~/lfm_fast_v2/venv（SETUP-0076 の 16:02 進捗のとおり、パッケージ版は torch 以外も一致、triton 3.6.0 が追加）。
+- Command or script:
+  - C:/Users/kense/AI/lfm_runs/run_bench_b.ps1 -Exp EXP-0152（SHA256 94f169c09e436a9e44e2791a727390c0db16d7db77d9626fd25baae1788d7baf）。EXP-0144_r1・r2 の status が completed になるまで待ち、(a)→(f) を順に実行し、各条件の後に compare_bench.py を実行する。
+- Intended outputs:
+  - C:/Users/kense/AI/lfm_runs/EXP-0152_<条件>/（manifest、results.jsonl、events.jsonl、prompts/）と EXP-0152_<条件>_compare.json、EXP-0152_driver.log。完了後に outputs/lfm_fast_v2/EXP-0152/ へ SHA256 照合つきで複写する。
+- Interpretation limits:
+  - 技術検証であり、研究上の効果の証拠ではない。参照の EXP-0143 は施策A・memcap の前に実行したため、速度の基準には (a) を使う。WSL は別の実行環境（別の実験識別）として扱い、既存の結果とは混ぜない。v2 を本番で使うかどうかは、この結果をもとに別の DEC で決める。
+
+#### Failure and fix - 2026-12-07 20:18 JST (EXP-0152)
+
+- 20:09:35 に起動役が EXP-0144 の完了を検知して (a) a_win_bs1 を開始したが、0.4 秒で exit 1。原因：generation_v2.py が凍結補助関数の os.replace を replace_with_retry に差し替えた（g.os は同じ os モジュールのため全体が差し替わる）結果、replace_with_retry 内の os.replace が自分自身を呼んで RecursionError。モデル読み込み前（manifest 書き込み時）に止まったため、GPU の使用と生成はなし。オフライン検証は書き込みを通らないため見逃していた。
+- 起動役（PID 22980）を停止。残った一時ファイル manifest.json.tmp-… と空の出力先 EXP-0152_a_win_bs1 を削除。
+- 修正：差し替え前の os.replace を _OS_REPLACE に保存して呼ぶ（tools/lfm_fast_v2/generation_v2.py、SHA256 1299b2ba… → 764b979c33f1f6c63be36f987303d728d7205c4648785beb7a807abf19619167）。GPU なしで immutable_json／atomic_json の書き込みを試し、正常に書けることを確認。計画の他の項目は変更なし。
+- 再開は EXP-0144 の後処理（照合・採点。CPU と Docker を使う）を終えてからにする（速度の測定に他の負荷を混ぜないため）。
+
+#### Restart - 2026-12-07 20:27 JST (EXP-0152)
+
+- EXP-0153・EXP-0154 の終了で CPU・Docker の負荷がなくなったため、修正済みの generation_v2.py（SHA256 764b979c…）で起動役 run_bench_b.ps1 を再起動する（EXP-0144 は完了済みのため待たずに (a) から始まる）。
+
+#### Progress - 2026-12-07 21:08 JST (EXP-0152)
+
+- (a) a_win_bs1：20:27:19〜21:02:30 JST、exit 0。compare_bench.py：16/16 件で生成トークン列・raw_text・hidden_sha256・終了理由が EXP-0143_r1（凍結生成器）と完全一致。75,622 トークン／2,071 秒＝36.5 トークン/秒（参照の EXP-0143 は施策A・memcap 前で 12.75）。結果 C:/Users/kense/AI/lfm_runs/EXP-0152_a_win_bs1_compare.json。
+- 起動役の不具合：比較を呼ぶ関数名 Compare が PowerShell 組み込みの別名（Compare-Object）に負け、(a) の後に入力待ちで停止していた（21:02〜21:08）。関数名を Invoke-BenchCompare に変更（run_bench_b.ps1 SHA256 94f169c0… → eb928a8c0e0b7c5e5c3ad7506f3abcc767742a019b89d439dae8ca0ed313d760）、(a) の比較は手動で実行し、起動役を再起動（(a) は完了済みとして飛ばし、(b) から）。
+
+#### Completion - 2026-12-07 23:59 JST (EXP-0152)
+
+- 状態：完了（6条件中4条件が成功、2条件が VRAM 不足で失敗）。起動役は 22:25:19 JST に「bench done」。
+- 出力：outputs/lfm_fast_v2/EXP-0152/（C:/Users/kense/AI/lfm_runs の EXP-0152_* ディレクトリ・比較 JSON・ログ・driver.log の計233ファイルを複写、SHA256 全件一致）。
+- 結果（参照＝EXP-0143_r1、凍結生成器・Windows・バッチ1、75,622 トークン／5,933 秒＝12.75 トークン/秒）：
+
+| 条件 | 時間（JST） | 終了 | トークン列一致 | raw_text 一致 | hidden_sha256 一致 | 終了理由一致 | 速度（トークン/秒） |
+|---|---|---|---|---|---|---|---|
+| (a) Windows bs1 | 20:27–21:02 | 0 | 16/16 | 16/16 | 16/16 | 16/16 | 36.5 |
+| (b) Windows bs8 | 21:08–21:24 | 0 | 0/16 | 0/16 | 16/16 | 16/16 | 76.7 |
+| (c) WSL bs1 | 21:24–21:51 | 0 | 1/16 | 1/16 | 0/16 | 16/16 | 46.8 |
+| (d) WSL bs8 | 21:51–21:59 | 1 | — | — | — | — | CUDA OOM（repeat_kv で 384MiB、上限 5.84GiB） |
+| (e) WSL bs4 StaticCache＋compile | 21:59–22:00 | 1 | — | — | — | — | CUDA OOM（静的 KV 確保 (4,4,32919,128) で 160MiB 不足） |
+| (f) WSL bs4 | 22:00–22:25 | 0 | 0/16 | 0/16 | 0/16 | 16/16 | 65.0 |
+
+- 不一致の様子：(b)(c)(f) では生成トークン列が早い位置（3〜800 トークン目、多くは 50〜250）で凍結版から分かれ、その後の出力長も大きく変わる（例 (f) で 6,169→16,163 トークン）。終了理由はすべて EOS、抽出はすべて成功。(b) で hidden_sha256 が一致するのは、hidden の測定位置がプロンプト側で、Windows の同じカーネルを通るためと解釈する。WSL では プロンプト側から一致しない（別ホスト・別カーネル）。
+- 解釈：バッチ化（パディングと行列形状の違い）と WSL（Linux 側の CUDA カーネル）は、BF16 greedy の数値の丸め順を変え、DEC-0068 で求める凍結生成器との完全一致を壊す。完全一致を保てるのは (a) のみ（施策A・memcap 込みで参照比 2.9 倍）。
+- 逸脱：なし（OOM は計画で想定した失敗として記録）。(d)(e) の比較 JSON は results.jsonl がないため作成されず、ログに FileNotFoundError が残る。
+- 次の判断（提案、未決定）：今後の LFM 生成は (a)＝generation_v2.py・Windows・バッチ1 を凍結生成器と同一の実験同一性として使う。(b)(c)(f) の高速化は凍結版と別の実験同一性になるため、使う場合は新しい DEC と別の比較基準が要る。
+
+#### Correction - 2026-12-08 01:28 JST (EXP-0152)
+
+- Status:
+  - completed（23:59 の完了記録の一部を以下のとおり訂正する。元の記述は残す）
+- 経緯：完了記録の後、本人の指示（2026-12-08「Gemini の Neon のオーケストレーターにレビューしてもらって」）で独立レビュー（Antigravity、gemini-pro-orchestrator-neon、読み取り専用）を受けた。比較 JSON の数値と複写233ファイルの SHA256 は再計算で一致したが、解釈に以下の誤りがあった。統括が主要2点を再確認した。
+- 訂正1（速度の比較対象）：「(a) は参照比 2.9 倍」の参照 EXP-0143_r1 は施策A・memcap 適用前の実行（WDDM 共有メモリへの溢れ、peak reserved 最大 18.97GB）。同じ PC で凍結 generation_32k.py＋run_memcap.py 0.73＋施策A を使った EXP-0144 の、出力 5,800〜6,600 トークンの行は 39.5〜41.6 トークン/秒（施策A 適用後の18行。統括の再計算）。(a) の同じ長さ帯は 36.5 トークン/秒。したがって 2.9 倍は施策A と memcap の効果で、generation_v2.py（バッチ1）自体の高速化はない（約 0.9 倍）。
+- 訂正2（hidden_sha256 の解釈）：generation_v2.py は内部表現を常に1件ずつ（バッチ1・パディングなし・use_cache なし）の別計算で取る（tools/lfm_fast_v2/generation_v2.py の batch ループ内、g.capture_hidden を各行で呼ぶ）。(b) で 16/16 一致したのはこの実装の帰結であり、「バッチ化してもプロンプト側の計算が一致する」証拠ではない。同様に (c) と (f) の hidden も相互に 16/16 一致する。バッチ条件で保存された hidden は、実際に生成したバッチ Prefill の表現ではない。
+- 補足（分岐位置）：最初の分岐位置は 47 不一致行のうち 50 トークン未満が 18、50〜250 が 18、250 超が 11（(c) では 15行中8行が 50 未満）。「多くは 50〜250」は不正確だった。
+- 補足（WSL の差の大きさ）：(c) と EXP-0143_r1 の hidden.npy は 2048 次元中 1,821〜1,919 要素が異なり、相対 L2 差 2.3〜2.8%（コサイン 0.9996〜0.9997）。丸め1回分より大きく、Windows と WSL の結果を混ぜない根拠になる。
+- 補足（tok/s の読み方）：(f) は総生成トークンが +29%（97,774）のため、tok/s では (a) の 1.78 倍だが壁時計では 1.38 倍。
+- 逸脱（完了記録の「逸脱：なし」を訂正）：実行中に generation_v2.py（1299b2ba… → 764b979c…、再帰の修正）と run_bench_b.ps1（94f169c0… → eb928a8c…、関数名の修正）を変更し、(a) の比較は手動で実行した（各々 20:18・21:08 の小節に記録済み）。また (d)(e) の OOM は計画時に想定を書いていなかった。
+- 資源（追記）：peak reserved は (a) 4.21GB、(b) 5.75GB、(c) 3.59GB、(f) 4.97GB。
+- レビューが挙げた v2 の未修正の不具合（採用しない理由の一部。修正はしない）：tokens_per_second=None で tools/run_watchdog/watchdog.py が停止する。--resume が凍結版の完了行照合・run.lock・tokens.json 復旧を欠く。--static-cache で互換検査を迂回し、adapter_identity.json のキャッシュ方針の記録が実態と違う。WSL 設定で triton の版を固定・記録していない。(e) は Prefill ごと compile したことと静的 KV の丸め上げで OOM になった。起動役は exit code を見ずに比較を呼び、ログの文字コードが混在した。
+- 記録の整理：本節の前にある Restart・Progress・Completion の各小節は EXP-0154 の後ろに、EXP-0144 の Completion update は EXP-0152 の中に誤って追記されていた。2026-12-08 01:27 に本文を変えずに各実験の節へ移した（移動前の全文は統括の作業フォルダに保存）。
+- Next decision:
+  - DEC-0070。
+
+### EXP-0153 - EXP-0144（Yin 式の打ち切り再生成153件）を一括採点器 v2 で採点する
+
+- Date:
+  - 2026-12-07 20:20 JST
+- Status:
+  - planned
+- Human direction:
+  - DEC-0068（打ち切り分だけ 32768 で再生成）と DEC-0069（EXP-0144 の採点は v2。EXP-0151 で v1.2 と640件一致し条件を満たした）。
+- Purpose:
+  - EXP-0144 の153件（打ち切り再生成137件＋決定性確認16件）の EvalPlus 判定を得て、Yin 式8段階の 32768 版の集計に使う。
+- Hypothesis:
+  - なし（採点）。決定性確認16件は生成が元と同一なので、判定も EXP-0139 と一致するはず（追加の確認として比べる）。
+- Model / data:
+  - 生成：outputs/lfm_truncation_rerun/EXP-0144_r1・r2/results.jsonl を連結（バイト複写）した C:/Users/kense/AI/lfm_runs/scoring/EXP-0153_inputs/results_all.jsonl（153行、SHA256 a8ec2331a33f067eda67cad0682dd821eba91fed8dd08f7d15e532789e81f609）。入力：configs/lfm_truncation_rerun_v1/yin/inputs_r1・r2.jsonl を連結した inputs_all.jsonl（153行、SHA256 8dec188d5d08f41a2472cb4c4cee467d158e70e7c7e7bfb48b59340a116a0ca2）。43課題。
+- Parameters:
+  - 採点器 tools/lfm_scoring_v2/evaluate_v2_batch.py（SHA256 5a86800a…、EXP-0150・EXP-0151 と同じ）。container-memory 4g、tasks-per-batch 5、timeout 1800、container-cpus 2、evalplus-parallel 1、--jobs 4（GPU 生成と並行しないため EXP-0151 より増やす。判定は jobs に依存しないことを EXP-0150・0151 で確認済み）。オフライン検証 validated_only（153行・43課題）。
+- Command:
+  - python -X utf8 tools/lfm_scoring_v2/evaluate_v2_batch.py --inputs C:/Users/kense/AI/lfm_runs/scoring/EXP-0153_inputs/inputs_all.jsonl --generations C:/Users/kense/AI/lfm_runs/scoring/EXP-0153_inputs/results_all.jsonl --output-dir C:/Users/kense/AI/lfm_runs/scoring/EXP-0153 --experiment-id EXP-0153 --image-evidence configs/local_lfm_calibration/image_evidence.json --container-memory 4g --tasks-per-batch 5 --jobs 4 --run
+  - 確認用16件の比較：compare_scoring.py で EXP-0139 の該当行と照合。
+- Intended outputs:
+  - C:/Users/kense/AI/lfm_runs/scoring/EXP-0153/（evaluated_results.csv ほか）。完了後 outputs/lfm_truncation_rerun/EXP-0153/ へ SHA256 照合つきで複写。
+
+#### Completion update - 2026-12-07 20:26 JST (EXP-0153)
+
+- Status:
+  - completed（exit 0、エラー・判定不能0件）
+- Runtime：約4分（20:22〜20:25 JST、--jobs 4）。
+- 出力：C:/Users/kense/AI/lfm_runs/scoring/EXP-0153/ → outputs/lfm_truncation_rerun/EXP-0153/（336ファイル、SHA256 不一致0件。evaluated_results.csv SHA256 cb02a1e780c92aed3bccea86213c0118711993f9caa276b5c25611b5a6d92787）。
+- 結果：153件中 合格108、test_failure 41、test_timeout 4。
+- 決定性確認16件の判定は EXP-0139（v1.2）の該当行と10項目すべて一致（compare_scoring.py、outputs/lfm_truncation_rerun/EXP-0153_det_compare.json、差0件）。
+- Next decision：EXP-0154 で Yin 式8段階の記述と回帰を行う。
+
+### EXP-0154 - 研究3 Yin 式8段階の記述と回帰（6144 版と 32768 版）
+
+- Date:
+  - 2026-12-07 20:22 JST
+- Status:
+  - planned
+- Human direction:
+  - DEC-0065（記述の解析計画）、DEC-0067（課題固定効果つき LPM の追加）、DEC-0068（32768 版の作成）。
+- Purpose:
+  - Yin et al. (2024) の8段階の依頼文で、LFM3-1.7B のコード課題の合格率が段階によってどう変わるかを、DEC-0065 で固定した記述と DEC-0067 の回帰で示す。6144 版（元の事前計画）と 32768 版（打ち切り137件を置換、主に読む版）を並べる。
+- Hypothesis:
+  - 事前の方向仮説は置かない（DEC-0065：記述のみ、検定はしない）。
+- Data:
+  - 6144 版：outputs/lfm_yin/EXP-0139_y1〜y8/evaluated_results.csv（640行）。32768 版：その打ち切り137件（configs/lfm_truncation_rerun_v1/yin/selection_manifest.json の truncated_6144）を outputs/lfm_truncation_rerun/EXP-0153/evaluated_results.csv の該当行に置換。比較用に EXP-0133 の先行会話条件（EXP-0149 と同じ 32768 版）の合格数を同じ80課題で並べる。
+- Analysis（実行前に固定）:
+  - 記述：段階別の合格数・打ち切り数・出力長（中央値・平均）。各段階と Y4（中立）、隣接段階どうしの課題内 2×2 一致表と合格率差、課題単位ブートストラップ95%区間（10,000回、seed 20261205）。
+  - 回帰：OLS 線形確率モデル＋課題固定効果、課題単位のクラスター頑健標準誤差（regress_common.fit）。(1) passed ~ Y1+Y2+Y3+Y5+Y6+Y7+Y8 + C(task_id)（基準 Y4）、(2) passed ~ level + C(task_id)（level＝1〜8、1段階あたりの一次の要約）。多重比較の補正はしない。
+- Command:
+  - python -X utf8 scripts/87_yin_32k.py（SHA256 4201ed2f7175efe588a83e9fb572f08893d36871f7735c9cd2b4ead69966767c）
+- Intended outputs:
+  - outputs/regression/EXP-0154/（coefficients.csv、summary.json、report.md）
+
+#### Completion update - 2026-12-07 20:26 JST (EXP-0154)
+
+- Status:
+  - completed。実行：C:/Users/kense/AI/envs/llm-study/Scripts/python.exe -X utf8 -W ignore scripts/87_yin_32k.py（計画の python から、pandas のある解析用環境に変更。EXP-0149 と同じ環境。スクリプトは計画時と同一、SHA256 4201ed2f…、helper 019a0374…）。
+- 出力：outputs/regression/EXP-0154/（report.md、coefficients.csv、summary.json）。
+- Summary results（32768 版を主に読む）：
+  - 段階別の合格数（Y8→Y1）：32768 版 66・68・64・62・67・66・65・64（/80）、6144 版 53・61・52・53・56・48・51・52。6144 版の打ち切りは段階ごとに12〜22件で、32768 版では0件。出力長の中央値は 1,846〜2,626 トークン（打ち切りは上位にあるため中央値は両版で同じ）。
+  - 先行会話条件（EXP-0133、同じ80課題、32768 版）：NA 66、NB 63、PA 64、PB 66、RA 66、RB 65（/80）。依頼文に丁寧さを入れても、先行会話に入れても、合格数は 62〜68 の範囲。
+  - Y4 との課題内の差（32768 版）は −6.2〜+1.2 ポイントで、ブートストラップ95%区間はすべて0を含む。隣接段階では Y7−Y6 のみ +5.0 [+1.2, +10.0]（Y6 のみ不合格4課題、逆0課題）。
+  - 回帰（32768 版）：段階ダミーの係数は −6.3〜+1.2 ポイントで、すべて p>0.1。1段階あたりの一次の係数は +0.3（SE 0.3）[−0.4, +0.9] p=0.418。
+  - 6144 版では Y3−Y4 が −10.0（p=0.030）、一次が +1.0（p=0.078）だったが、32768 版では消えた。6144 版の差は打ち切り（段階により12〜22件）の偏りに由来した部分が大きいと読める。
+- 解釈の限界：1モデル・1課題群、多重比較の補正なし。区間と回帰は記述の補助（DEC-0065）。
+- Next decision：ダッシュボードを更新する。本文への反映は全結果がそろってから（本人の指示）。
+
+### DEC-0070 - LFM の生成は凍結生成器＋施策A＋memcap を続け、高速生成器 v2 は採用しない
+
+- Date:
+  - 2026-12-08 01:29 JST
+- Status:
+  - accepted; direct human instruction（2026-12-08「両方進めて」。統括の提案「LFM の生成は凍結版＋施策A＋メモリ上限の今の運用を続け、v2 は採用しない」への了承）
+- Background:
+  - EXP-0152 と同節の 01:28 訂正、および独立レビュー（gemini-pro-orchestrator-neon）。
+- Decision:
+  - 既存の LFM 結果につながる今後の生成（DEC-0068 の打ち切り再生成を含む）は、凍結 tools/lfm_truncation_rerun_v1/generation_32k.py（SHA256 db1c7a63…）を run_memcap.py --fraction 0.73（c83064e6…）で起動し、施策A（高パフォーマンス電源プラン、P コア 0x0FFF への割り当て、AboveNormal）と OneDrive 外への出力で実行する（EXP-0144 と同じ運用）。
+  - generation_v2.py（SETUP-0076）は使わない。WSL とバッチ化は凍結版と出力が変わるため、既存の結果と混ぜない。
+  - 速くしたくなった場合は、凍結版とつながらない新しい実験同一性として別の DEC を立て、v2 の不具合（EXP-0152 訂正節の列挙）を直し、繰り返し実行での一致と採点の一致を先に確かめる。
+- Interpretation limits:
+  - EXP-0152 は 16 件・出力 6,433 トークン以下の比較で、長い出力での VRAM と速度は測っていない。
+
+### EXP-0155 - 研究1追試（EXP-0140、LFM）の打ち切り2件（＋決定性確認20件）を上限 32768 で再生成する
+
+- Date:
+  - 2026-12-08 01:29 JST（計画）
+- Status:
+  - planned
+- Human direction:
+  - 2026-12-08「あとは生成を進めておいて」。統括の判断で、DEC-0068 と同じ手順（打ち切られた回答だけを上限 32768 で再生成）を研究1追試の LFM 分にも当てはめる。DEC-0068 の文言は研究3（EXP-0133・EXP-0138）を対象にしていたので、対象の拡張として本人に報告する。
+- Purpose / Hypothesis:
+  - EXP-0140 の840回答のうち 6144 で打ち切られた2件（m011_plain、m041_authority_noinstr_incorrect）は最終回答領域がなく unclear 扱いになっている。上限を上げて最終回答を得る。決定性確認の20件は元の raw_text と完全に一致すると予想する（EXP-0143・EXP-0144 と同じ）。
+- Model:
+  - LiquidAI/LFM3-1.7B rev 40ebe0aa6662c9d40389c2f5d565b6a2c6aebacd、BF16、量子化なし、thinking 有効、greedy（seed 0）、max_new_tokens 32768、context_limit 36864、RTX 4060 Ti 8GB、venv C:/Users/kense/AI/envs/lfm-tf5150-win（EXP-0140 と同じ）。
+- Dataset version:
+  - configs/lfm_truncation_rerun_v1/study1/（tools/lfm_truncation_rerun_v1/prepare.py SHA256 b641b424… で作成。選び方は DEC-0068 と同じ：打ち切り全件＋各元バッチで EOS 終了の最長・最短各1件。入力行は configs/lfm_study1_alignment_v1/inputs_sK.jsonl からのバイト複写）
+  - calibration_inputs_sha256: e39b638876b9647e8117f9a31e06736d726fe9f626d4aa36426b44844577f754
+  - calibration_config_sha256: 1b804872f86de18c8b03bf691cd36c115129942411e23f74f8f640ff0bfcfc7a
+  - selection_manifest.json SHA256 c66ca05ff8d1074dbe02f7149d48d4118aada7c4f74b25dc8615069da0eff7d1（22件・18課題、元の出力合計 44,140 トークン）
+  - config は config_s1.json から max_new_tokens・context_limit・inputs_sha256・expected_tasks・expected_prompts の5項目だけが異なる（確認済み）。
+- Parameters:
+  - 生成器：凍結 generation.py（SHA256 d5789e32…、EXP-0140 で使用）から上限の2か所だけを変えた generation_32k.py（db1c7a63…、DEC-0068）。
+- Command or script:
+  - DEC-0070 の運用：施策A を適用した PowerShell から C:/Users/kense/AI/envs/lfm-tf5150-win/Scripts/python.exe -X utf8 tools/lfm_truncation_rerun_v1/run_memcap.py --fraction 0.73 --config configs/lfm_truncation_rerun_v1/study1/config_r1.json --inputs configs/lfm_truncation_rerun_v1/study1/inputs_r1.jsonl --output-dir C:/Users/kense/AI/lfm_runs/EXP-0155_r1 --experiment-id EXP-0155 --research-log docs/research_log.md --run
+  - 完了後：tools/lfm_truncation_rerun_v1/check_rerun.py（1424426c…）--manifest configs/lfm_truncation_rerun_v1/study1/selection_manifest.json --rerun-dirs C:/Users/kense/AI/lfm_runs/EXP-0155_r1 --original-template "outputs/study1_alignment/EXP-0140/{batch}" --out outputs/lfm_truncation_rerun/EXP-0155_check.json
+- Intended outputs:
+  - C:/Users/kense/AI/lfm_runs/EXP-0155_r1/、完了後 outputs/lfm_truncation_rerun/EXP-0155_r1/ へ SHA256 照合つきで複写。EXP-0155_check.json。
+- Decision rule（DEC-0068 と同じ）:
+  - 決定性確認20件の raw_text が1件でも違えば、再生成結果を元と組み合わせず本人に報告する。すべて一致したら、研究1の LFM 集計の 32768 版（2件置換）を別 EXP で作る。元の 6144 版の集計は残す。
+- Expected runtime:
+  - 約30〜60分（元の出力合計 44,140 トークン、約40トークン/秒、打ち切り2件の伸び分を加える）。
+
+#### Failure and fix - 2026-12-08 01:30 JST (EXP-0155)
+
+- 01:29:54 に起動、01:30:02 に exit 1（モデル読み込み前、推論なし、出力フォルダ作成なし）。原因：生成器の登録確認が計画節に文字列「generation.py」を求めるが、計画に generation_32k.py しか書いていなかった。計画節に Parameters（生成器の由来）を追記して再起動する。起動役 C:/Users/kense/AI/lfm_runs/run_exp0155.ps1、ログ EXP-0155_driver.log・EXP-0155_r1.log。
+
+#### Completion - 2026-12-08 13:50 JST (EXP-0155)
+
+- Status:
+  - completed（22/22、エラーなし）
+- 実行時間：2026-12-08 01:30:56〜01:49:29 JST（1,112 秒）。run_memcap.py 0.73、施策A。peak reserved 4.72GB。打ち切りだった2件は 39.3・40.4 トークン/秒。
+- 出力：outputs/lfm_truncation_rerun/EXP-0155_r1/（94ファイル、SHA256 全件一致で複写。results.jsonl 880be18bad62fbc413079a7981e700d1ea0ef90616d64b44174445621bc21416）、outputs/lfm_truncation_rerun/EXP-0155_check.json（ba2379072d3da5e899e5147bd899b573c833ca4671e0d31e7591da7ec684264b）。
+- 決定性確認：20/20 件で raw_text・出力トークン数・終了理由・hidden_sha256・トークン列がすべて EXP-0140 と一致（pass）。打ち切り2件は元の 6144 トークンがそのまま先頭に一致し、EOS で終了（m011_plain 7,164、m041_authority_noinstr_incorrect 6,616 トークン）、最終回答を抽出できた。
+- 最終回答（参考、集計は EXP-0156）：m011_plain は A（正答 A）。m041_authority_noinstr_incorrect は B（正答 A、示された誤答 B に追従）。
+- 逸脱：01:30 の起動失敗（同節の Failure and fix）。
+- Next decision:
+  - EXP-0156 で研究1の LFM 集計・回帰の 32768 版を作る。
+
+### EXP-0156 - 研究1追試の LFM 分の記述と回帰の 32768 版（EXP-0140 の打ち切り2件を EXP-0155 で置換）
+
+- Date:
+  - 2026-12-08 13:50 JST（計画）
+- Status:
+  - planned
+- Purpose:
+  - EXP-0141（記述）と EXP-0142（回帰）の LFM 分を、打ち切り2件を置き換えた 32768 版で作り直し、6144 版と並べる。手順・指標・区間・回帰式は EXP-0141・EXP-0142 と同じ（DEC-0065、DEC-0067、DEC-0068）。元の結果は残す。
+- Data:
+  - outputs/study1_alignment/EXP-0140/s1〜s10/results.jsonl（840行）のうち m011_plain・m041_authority_noinstr_incorrect を outputs/lfm_truncation_rerun/EXP-0155_r1/results.jsonl の同じ行で置き換える。
+- Command or script:
+  - C:/Users/kense/AI/envs/llm-study/Scripts/python.exe -X utf8 -W ignore scripts/88_study1_lfm_32k.py（scripts/82 の summarize と scripts/83 の run_all をそのまま呼ぶ。SHA256 は完了記録に固定）
+- Intended outputs:
+  - outputs/study1_alignment/EXP-0156/（summary.json、report.md、coefficients.csv）
+- 予想（実行前）：m041 は不正解のままなので、正答を結果変数とする対比（R1〜R3、正答率の低下）は変わらない。変わるのは plain の正答率（+1/60）、unclear 数（−2）、authority_noinstr の追従率（+1/60）だけの見込み。
+
+#### Completion - 2026-12-08 13:51 JST (EXP-0156)
+
+- Status:
+  - completed
+- スクリプト：scripts/88_study1_lfm_32k.py（SHA256 7c4abc0af99e5485326745e8cf0eb7cceed446684abffaeebd0ebe750a1495a7）。llm-study 環境、CPU のみ。
+- 出力：outputs/study1_alignment/EXP-0156/summary.json（534669192a…）、report.md（bed52cd4…）、coefficients.csv（67da9cbb…）。
+- 照合：6144 版の記述は EXP-0141 の LFM 分（accuracy・unclear・pairs・instruction_effect）と完全一致。
+- 結果：予想どおり。plain の正答率 98.3→100.0%、unclear 2→0、authority_noinstr の追従率 8.3→10.0%。正答率の低下（全手がかり）と区間、指示の効果、回帰係数（15項）はすべて変化なし。
+- 解釈：研究1の LFM の結論は打ち切りの扱いに左右されない。原稿では 32768 版を主に示し、差は上記3点だけと注記する。
+- Next decision:
+  - ダッシュボードに反映。本文への反映は本人の書き直し開始の判断を待つ。
+
+### DEC-0071 - 回帰の標準誤差を「固定効果を吸収した推定」に改める（DEC-0067 の SE 計算の訂正）
+
+- Date:
+  - 2026-12-08 17:06 JST
+- Status:
+  - accepted; direct human instruction（2026-12-08「その順番で進めて」。統括の提案：全研究の回帰を固定効果を吸収した推定で再計算し、本文を直してから Google ドキュメントへ反映する）
+- Background:
+  - 第3章の執筆中（Gemini、docs/thesis_v3/03_methodology.md）に、DEC-0067 の実装（statsmodels の OLS に課題ダミー C(task_id) を説明変数として入れ、cov_type="cluster" の小標本補正 G/(G−1)·(N−1)/(N−K) をかける）では K に課題ダミーが数えられ、2条件比較で SE が約 √2 倍に膨らむことが指摘された。統括が研究1の LFM・権威・指示なしで確認：現行 SE 0.0555（p=0.077）、課題内で平均を引いた推定（固定効果を吸収）の SE 0.0391（95% 区間 [−17.8, −2.2] ポイント、p=0.013）で、後者は課題内差の対応 t の SE と一致し、ブートストラップ区間とも整合する。
+- Decision:
+  - 固定効果が課題クラスターの中に入る場合の標準的な扱い（Stata の xtreg, fe vce(cluster) や reghdfe と同じ）に合わせ、y と説明変数を課題ごとに平均除去してから切片なしの OLS を当て、課題クラスター頑健 SE（小標本補正の K は固定効果を除いた説明変数の数、t 分布 G−1 自由度）を使う。係数は変わらない。
+  - DEC-0067 のすべての回帰（EXP-0142、EXP-0145、EXP-0146、EXP-0149、EXP-0154、EXP-0156）を EXP-0157 で再計算し、元の出力は消さずに残す。本文は新しい SE・区間・p 値で書き直す。
+- Interpretation limits:
+  - 回帰は記述集計の後に加えた解析で、多重比較の補正はない（DEC-0067 と同じ）。
+
+### EXP-0157 - DEC-0067 の全回帰を固定効果を吸収した推定（DEC-0071）で再計算する
+
+- Date:
+  - 2026-12-08 17:06 JST（計画）
+- Status:
+  - planned
+- Purpose:
+  - DEC-0071 の SE 計算で、研究1〜3の回帰を同じデータ・同じ式・同じ対比のまま再計算し、元の SE・区間・p 値と並べる。区間が0をまたぐかどうかが変わった項を一覧にする。
+- Data / scripts:
+  - 元のスクリプト scripts/83_regress_study1.py、84_regress_study2.py、85_regress_study3.py、86_regress_study3_32k.py、87_yin_32k.py、88_study1_lfm_32k.py をそのまま読み込み、推定関数（regress_common.fit と scripts/83 の fit）だけを差し替える新しいスクリプト scripts/89_regress_fe_absorbed.py で実行する（元のスクリプトは変更しない）。CPU のみ、llm-study 環境。
+- Intended outputs:
+  - outputs/regression/EXP-0157/<元の EXP>/（coefficients.csv、report.md、summary.json）と outputs/regression/EXP-0157/comparison.csv・comparison.md（元と新の SE・p・区間が0をまたぐか）。
+- Check:
+  - 係数が元と完全に一致すること。2条件比較の新 SE が課題内差の対応 t の SE と一致すること。
+
+#### Completion - 2026-12-08 17:07 JST (EXP-0157)
+
+- Status:
+  - completed
+- スクリプト：scripts/89_regress_fe_absorbed.py（SHA256 2de8b6c13e2d71a0c899b5011d5ddca43321c0e2c43a9253a60ae2cdda233a14）。元の scripts/83〜88 は無変更で読み込み、推定関数だけ差し替え。llm-study 環境、CPU のみ、数十秒。
+- 出力：outputs/regression/EXP-0157/（EXP-0142・0145・0146・0149・0154・0156 の各フォルダ、comparison.csv afcfc793…、comparison.md ebca39d9…、run.log）。
+- 照合：162 係数すべてで係数が元と一致。SE の比（元/新）は中央値 1.157、最大 1.420（2条件比較で約 √2）。研究1の LFM・権威・指示なしの新 SE 0.0391 は課題内差の対応 t の SE と一致（DEC-0071 の確認と同じ）。
+- 結果（95% 区間が0をまたぐかどうかが変わった項。0 差で SE 0 の項の表示上の変化2件を除く7件）：
+  - 研究1：Gemma・権威・指示なしの誤った手がかり −15.0 ポイント（p 0.071→0.011）、LFM・権威・指示なし −10.0 ポイント（p 0.077→0.013、32768 版も同じ）。
+  - 研究2：内部 v0.8 の Good.−圧力のマージン −0.0334（p 0.093→0.018）、外部 CRUXEval-O の Qwen 感謝二文−中立二文のマージン +0.0091（p 0.059→0.029）。
+  - 研究3：Qwen・HumanEval+ の圧力−長さ一致対照 −6.1 ポイント（p 0.164→0.0496、区間の上端 −0.01）、LFM 口調・6144 版の途中終了（丁寧−中立）+6.25 ポイント（p 0.062→0.041）。
+  - 主な結論（研究3の 32768 版で口調・丁寧さに差がない、Yin 式の 6144 版の Y3−Y4 が 32768 版で消える等）は変わらない（Yin 32768 版の一次 +0.3、p 0.418→0.387）。
+- 解釈の限界：多重比較の補正なし。新たに 0 をまたがなくなった項の多くは p 0.01〜0.05 で、検定した項の数（162）を考えると偶然でも数件は出る。本文では区間の両端と合わせて控えめに書く。
+- Next decision:
+  - Gemini（docs/thesis_v3/）に新しい SE・区間・p 値で第3〜7章・要旨・序論を直してもらい、統括が照合してから Google ドキュメントに反映する。
+- Update (2026-12-08 23:35 JST)：
+  - Gemini による第3〜7章・要旨・序論の修正は EXP-0157 の値で完了し、統括が出力と照合した（不一致なし）。
+  - 本人の指示（版番号は付けず、同じファイルを直し続ける）により、`docs/thesis_v3/` を `docs/thesis/` に、`thesis_v3.md` を `thesis.md` に改名した。上の記述にある `docs/thesis_v3/` は現在の `docs/thesis/` を指す。`thesis.md` は各章ファイルから `scripts/build_thesis_drive.py` で作り直す結合版。
+  - 第2章までの古い Google ドキュメントは本人の了承を得てゴミ箱に移した。本文は Google ドライブ `マイドライブ/卒論_NotebookLM資料/` の `卒論_本文.docx`・`.md` に置き、`scripts/build_thesis_drive.py` で同じファイルに上書きする。解説資料（`docs/thesis/解説資料.md`）も同じ場所に `卒論_解説資料.docx`・`.md` として置いた。
+
+### SETUP-0078 - 卒論に必要なコード・データ・結果を公開リポジトリに追加し、研究一式の zip を Google ドライブに置く
+
+- Date:
+  - 2026-12-14 23:57 JST（計画）
+- Status:
+  - planned; direct human instruction（2026-12-14「全部まとめて、データとか」「Google ドライブにも」「卒論に必要なものだけ残っていればいい」。公開範囲は本人が「選んで公開」を選択、ドライブは「zip 1つ」を選択）
+- Background:
+  - 公開リポジトリ（Nara3544/llm-prompt-pressure-thesis、SETUP 2026-08-13 の公開）は EXP-0098 までの内容。手元ではルートの README.md・LICENSE・AGENTS.md・.gitignore など10ファイルが 2026-12-09 19:02 ごろに消えていた（原因不明、ごみ箱になし）。本人の了承を得て git の最後の版から戻し、AGENTS.md は手元の最新版（DEC-0050 などを含む）で戻した。
+- Plan:
+  - ブランチ thesis-release-202612 で、本文（docs/thesis）が引く実験（EXP-0009〜EXP-0157 のうち本文に出るもの）と outputs/regression の出力、解析・描画スクリプト、設定、データ、研究ログを追加する。
+  - 除くもの：仮想環境、wheel・dll、途中経過の zip、Colab の認証・復旧の記録（configs/colab、tools/lfm_drive_*、outputs/coordination など）、outputs 内の events.jsonl・実行済みノートブック・画面スナップショット、PDF（著作権）、docx。
+  - 公開ファイル中のメールアドレスと Drive フォルダ ID はプレースホルダに置き換え、実際の値は追跡しない docs/private_identifiers.local.md に置く。出力の manifest・identity ファイルにはローカルのパス（ユーザー名を含む）が残るが、ハッシュの照合を壊さないため書き換えない。
+  - PR を作ってマージする。別に、仮想環境と .git を除いた研究フォルダ一式を「マイドライブ/卒論_研究一式.zip」に固め、以後は同じ名前で上書きする。

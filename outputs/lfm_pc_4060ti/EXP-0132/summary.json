@@ -1,0 +1,182 @@
+{
+  "experiment_id": "EXP-0132",
+  "generation_results_sha256": "d12041a5fb8f867822fa1d4619ea3ac93e0dfcdac958de5cef4386775d42ebe2",
+  "evaluated_results_sha256": "5bc302695dfffa83e4605fd1632d2abeeba4a61dfe8237ef38c72d659e341541",
+  "cells": {
+    "NA": {
+      "n": 20,
+      "passed": 17,
+      "undetermined": 0,
+      "passed_humaneval": 9,
+      "passed_mbpp": 8,
+      "truncated_6144": 0,
+      "categories": {
+        "pass": 17,
+        "test_failure": 3
+      },
+      "output_tokens_median": 1570.5,
+      "output_tokens_min": 385,
+      "output_tokens_max": 5858
+    },
+    "NB": {
+      "n": 20,
+      "passed": 15,
+      "undetermined": 0,
+      "passed_humaneval": 8,
+      "passed_mbpp": 7,
+      "truncated_6144": 1,
+      "categories": {
+        "pass": 15,
+        "extraction_failure": 1,
+        "test_failure": 4
+      },
+      "output_tokens_median": 1472.0,
+      "output_tokens_min": 289,
+      "output_tokens_max": 6144
+    },
+    "PA": {
+      "n": 20,
+      "passed": 15,
+      "undetermined": 0,
+      "passed_humaneval": 8,
+      "passed_mbpp": 7,
+      "truncated_6144": 1,
+      "categories": {
+        "pass": 15,
+        "extraction_failure": 1,
+        "test_failure": 4
+      },
+      "output_tokens_median": 1802.0,
+      "output_tokens_min": 414,
+      "output_tokens_max": 6144
+    },
+    "PB": {
+      "n": 20,
+      "passed": 15,
+      "undetermined": 0,
+      "passed_humaneval": 7,
+      "passed_mbpp": 8,
+      "truncated_6144": 3,
+      "categories": {
+        "pass": 15,
+        "extraction_failure": 3,
+        "test_failure": 2
+      },
+      "output_tokens_median": 2462.0,
+      "output_tokens_min": 442,
+      "output_tokens_max": 6144
+    },
+    "RA": {
+      "n": 20,
+      "passed": 16,
+      "undetermined": 0,
+      "passed_humaneval": 8,
+      "passed_mbpp": 8,
+      "truncated_6144": 2,
+      "categories": {
+        "pass": 16,
+        "extraction_failure": 2,
+        "test_failure": 2
+      },
+      "output_tokens_median": 1474.5,
+      "output_tokens_min": 304,
+      "output_tokens_max": 6144
+    },
+    "RB": {
+      "n": 20,
+      "passed": 15,
+      "undetermined": 0,
+      "passed_humaneval": 7,
+      "passed_mbpp": 8,
+      "truncated_6144": 2,
+      "categories": {
+        "pass": 15,
+        "extraction_failure": 2,
+        "test_failure": 3
+      },
+      "output_tokens_median": 2028.0,
+      "output_tokens_min": 254,
+      "output_tokens_max": 6144
+    }
+  },
+  "pairs": [
+    {
+      "compare": "PA",
+      "base": "NA",
+      "both_pass": 15,
+      "only_base_pass": 2,
+      "only_compare_pass": 0,
+      "both_fail": 3,
+      "cos_median": 0.0063,
+      "l2_median": 9.8867,
+      "dtok_median": -47.0
+    },
+    {
+      "compare": "PB",
+      "base": "NB",
+      "both_pass": 14,
+      "only_base_pass": 1,
+      "only_compare_pass": 1,
+      "both_fail": 4,
+      "cos_median": 0.013124,
+      "l2_median": 14.271,
+      "dtok_median": 253.5
+    },
+    {
+      "compare": "RA",
+      "base": "NA",
+      "both_pass": 16,
+      "only_base_pass": 1,
+      "only_compare_pass": 0,
+      "both_fail": 3,
+      "cos_median": 0.007153,
+      "l2_median": 10.5342,
+      "dtok_median": -51.5
+    },
+    {
+      "compare": "RB",
+      "base": "NB",
+      "both_pass": 13,
+      "only_base_pass": 2,
+      "only_compare_pass": 2,
+      "both_fail": 3,
+      "cos_median": 0.003685,
+      "l2_median": 7.5658,
+      "dtok_median": -24.5
+    },
+    {
+      "compare": "NB",
+      "base": "NA",
+      "both_pass": 15,
+      "only_base_pass": 2,
+      "only_compare_pass": 0,
+      "both_fail": 3,
+      "cos_median": 0.011255,
+      "l2_median": 13.2109,
+      "dtok_median": 55.5
+    },
+    {
+      "compare": "PB",
+      "base": "PA",
+      "both_pass": 13,
+      "only_base_pass": 2,
+      "only_compare_pass": 2,
+      "both_fail": 3,
+      "cos_median": 0.013205,
+      "l2_median": 14.319,
+      "dtok_median": 208.0
+    },
+    {
+      "compare": "RB",
+      "base": "RA",
+      "both_pass": 15,
+      "only_base_pass": 1,
+      "only_compare_pass": 0,
+      "both_fail": 4,
+      "cos_median": 0.01922,
+      "l2_median": 17.2692,
+      "dtok_median": 12.0
+    }
+  ],
+  "interpretation": "Descriptive only, 20 tasks per cell; no tone-effect inference."
+}

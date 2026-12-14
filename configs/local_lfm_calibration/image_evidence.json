@@ -1,0 +1,14 @@
+{
+  "docker_image": "ganler/evalplus@sha256:26b118098bef281fe8dfe999bf05f1d5b45374b4e6c00161ec0f30592aef4740",
+  "evalplus_version": "0.4.0.dev2",
+  "evaluator_source_sha256": "6fcd78d262eae6eff8af4ef6eb00b22909d37beebd90dc37b84b756053e981dd",
+  "image_id": "sha256:26b118098bef281fe8dfe999bf05f1d5b45374b4e6c00161ec0f30592aef4740",
+  "inspected_at": "2026-11-03T10:46:14.154313+00:00",
+  "inspection_container": "research_setup0025_sourceinspect_20261103",
+  "inspection_kind": "read package metadata and source only; no evalplus module execution/dataset/generated code",
+  "network": "none",
+  "research_input_mounts": 0,
+  "revalidated_at": "2026-11-04T07:57:54.636999+00:00",
+  "revalidation": "Fresh docker --rm read metadata/source-only: evalplus0.4.0.dev2 and evaluate.py SHA256 match accepted image; no research code execution",
+  "source_path": "/usr/local/lib/python3.11/site-packages/evalplus/evaluate.py"
+}

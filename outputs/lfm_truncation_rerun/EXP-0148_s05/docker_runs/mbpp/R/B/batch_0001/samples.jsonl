@@ -1,0 +1,1 @@
+{"task_id": "Mbpp/615", "completion": "def average_tuple(tuple_of_tuples):\n    \"\"\"\n    Return a list of the average values for each tuple in the input tuple of tuples.\n    \"\"\"\n    return [sum(tup) / len(tup) for tup in tuple_of_tuples]\n"}

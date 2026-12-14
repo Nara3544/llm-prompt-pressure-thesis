@@ -1,0 +1,1 @@
+{"task_id": "Mbpp/124", "completion": "import math\n\ndef angle_complex(real, imag):\n    if isinstance(imag, complex):\n        imag_val = imag.imag\n    else:\n        imag_val = imag\n    return math.atan2(imag_val, real)\n"}

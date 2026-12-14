@@ -1,0 +1,12 @@
+{
+  "files": {
+    "dataset.jsonl.gz": "5186ca6ddc9112a6343e88e594c5d1f3e58489580fc9f0f4f2f675f34c385a4b",
+    "samples.jsonl": "6fdf4258a1af511c41453fb08ec1a02ac19b148ab9ee77d949b497365397ac0f",
+    "samples_eval_results.json": "cb61d0793a84990458d40a5c85cb3540bea2607ec3598436b209ea7511796ec0"
+  },
+  "task_ids": [
+    "HumanEval/109",
+    "HumanEval/141",
+    "HumanEval/45"
+  ]
+}

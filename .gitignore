@@ -66,3 +66,23 @@ docs/github_setup_checklist.md
 # Office temp files
 ~$*
 *.tmp
+
+# Local-only identifiers (public files use placeholders)
+*.local.md
+
+# Local environments and redistributed third-party binaries
+.venv*/
+.yomiyasu/
+*.whl
+*.dll
+
+# Intermediate checkpoint archives, Colab recovery staging, and coordination scratch
+*.zip
+outputs/coordination/
+outputs/harness_review/
+outputs/pcA59/
+
+# Copyrighted papers and rendered office/PDF exports (kept in private Drive)
+*.pdf
+*.docx
+output/

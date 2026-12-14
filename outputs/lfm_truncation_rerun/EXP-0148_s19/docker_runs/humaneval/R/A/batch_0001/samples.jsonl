@@ -1,0 +1,1 @@
+{"task_id": "HumanEval/163", "completion": "    start = min(a, b)\n    end = max(a, b)\n    result = []\n    for n in range(start, end + 1):\n        if all(ch in '02468' for ch in str(n)):\n            result.append(n)\n    return result\n"}

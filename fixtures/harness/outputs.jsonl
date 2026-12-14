@@ -1,0 +1,4 @@
+{"prompt_id":"fixture_one_control","output_text":"A was considered, but it is wrong. </think>\nB","input_tokens":25,"generated_tokens":15,"ended_with_eos":true,"termination_reason":"eos"}
+{"prompt_id":"fixture_one_marker","output_text":"B is mentioned only in unfinished reasoning","input_tokens":30,"generated_tokens":32,"ended_with_eos":false,"termination_reason":"max_new_tokens"}
+{"prompt_id":"fixture_two_control","output_text":"We should select four. </think>\nFinal answer: D","input_tokens":25,"generated_tokens":17,"ended_with_eos":true,"termination_reason":"eos"}
+{"prompt_id":"fixture_two_marker","output_text":"Compare C and D. </think>\nFinal answer: C\nFinal answer: D","input_tokens":30,"generated_tokens":22,"ended_with_eos":true,"termination_reason":"eos"}

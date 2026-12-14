@@ -1,0 +1,26 @@
+{
+  "version": "lfm-partial-scoring-v1",
+  "score_experiment_id": "EXP-REPLACE_WITH_NEW_REGISTERED_ID",
+  "generation_root": "<canonical absolute original generation root>",
+  "score_root": "<canonical absolute NEW scoring root>",
+  "python": "C:\\Users\\kense\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "docker": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe",
+  "planned_count": 120,
+  "expected_ids": ["REPLACE_WITH_ALL_69_ACCEPTED_IDS_NO_FILTERING"],
+  "files": {
+    "results": {"path": "<absolute frozen results.jsonl>", "sha256": "e2e650edec13d3e3077f0e96eb0a64ce4545142128e30b846b5147293e7637e2"},
+    "manifest": {"path": "<absolute frozen manifest.json>", "sha256": "7b7f8979c40d0d117bc23afa8ce31af4c6f81e9966a0cee58479da301b2b6dc7"},
+    "inputs": {"path": "<absolute configs/local_lfm_calibration/inputs.jsonl>", "sha256": "65c9390817c399aa99f046a03c57f3eeed1e6be778c0ed8e3c8ed01b86684aaf"},
+    "config": {"path": "<absolute configs/local_lfm_budget_v2/config.json>", "sha256": "5ed79a84b3caa4c24a21cba5689dc36f0c6bb973130cfef47fe96c1ed9a234cf"},
+    "scorer": {"path": "<absolute tools/lfm_local_calibration_v1/evaluate.py>", "sha256": "9ce7a867a6f864e7d0fa028a2fe283ca5520a3d80c07a3883f7ac82594147dfb"},
+    "v05_contract": {"path": "<absolute tools/evalplus_scoring_v05/scoring_contract.py>", "sha256": "30af2cf0ffef1feb789ddafac0bf80aa623cbf0398bb7c2b7f5d45c538e7edb1"},
+    "v05_scorer": {"path": "<absolute tools/evalplus_scoring_v05/run_scorer.py>", "sha256": "d4e58a56a7f451a95ea3ec439bd2f8fd42329f1e0dbab0443e431e92153db4fc"},
+    "image_evidence": {"path": "<absolute configs/local_lfm_calibration/image_evidence.json>", "sha256": "bacbbbc1fba259d84358018884c9a3a01228da166285987acd0e3b51e426d79a"},
+    "runtime": {"path": "<absolute configs/local_lfm_calibration/scoring_runtime.json>", "sha256": "af777e1cd0297bbe6ea4306c62901701870dff06693e06adf233731dac5ed00e"},
+    "humaneval": {"path": "<absolute data/external/evalplus/HumanEvalPlus.jsonl.gz>", "sha256": "272720b90ac375502c8ed23cd791c2a93dfb22a911641a494da74a426c09f101"},
+    "mbpp": {"path": "<absolute data/external/evalplus/MbppPlus.jsonl.gz>", "sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63"},
+    "old_csv": {"path": "<absolute outputs/lfm_local_calibration/EXP-0119/evaluated_results.csv>", "sha256": "0daac2932c0fade94bc56ddef9a675b31d6d97603a120b59dc45e4f940fccf1d"},
+    "old_manifest": {"path": "<absolute outputs/lfm_local_calibration/EXP-0119/scoring_manifest.json>", "sha256": "24ad78a754aef93437a41eddf3c4276b6d09d9e49227ab365a1a0704bc82c664"},
+    "old_summary": {"path": "<absolute outputs/lfm_local_calibration/EXP-0119/evaluation_summary.json>", "sha256": "418283bd9e8fd52f60ba48772daae8fbcebbf6c4279ffee28c5bf7025412b0a8"}
+  }
+}

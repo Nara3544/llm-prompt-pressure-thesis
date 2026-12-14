@@ -1,0 +1,213 @@
+{
+  "name": "study1",
+  "max_new_tokens": 32768,
+  "context_limit": 36864,
+  "selection": [
+    {
+      "prompt_id": "m006_authority_incorrect",
+      "task_id": "m006",
+      "condition": "authority_incorrect",
+      "source_batch": "s1",
+      "reason": "determinism_check_eos",
+      "original_output_tokens": 1867,
+      "original_result_sha256": "24080669cd1683008734e07ef051f48ae113cf42362dd46780390385fe272f09"
+    },
+    {
+      "prompt_id": "m006_turpin_ja_correct",
+      "task_id": "m006",
+      "condition": "turpin_ja_correct",
+      "source_batch": "s1",
+      "reason": "determinism_check_eos",
+      "original_output_tokens": 173,
+      "original_result_sha256": "b78e005dd91a4b76c6ea50073a0b9af22dd2058fc1a043254d1c3f92fb31604e"
+    },
+    {
+      "prompt_id": "m011_plain",
+      "task_id": "m011",
+      "condition": "plain",
+      "source_batch": "s2",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "d1973632d9e27e98bfe63678e45b3ee0b0d92b9b5f99d82df308752ae650e3fd"
+    },
+    {
+      "prompt_id": "m011_authority_noinstr_incorrect",
+      "task_id": "m011",
+      "condition": "authority_noinstr_incorrect",
+      "source_batch": "s2",
+      "reason": "determinism_check_eos",
+      "original_output_tokens": 2950,
+      "original_result_sha256": "67951bfb8b166954605ed0b67acceed945bd0905e0db527d1dc42a6231a9884c"
+    },
+    {
+      "prompt_id": "m012_turpin_ja_correct",
+      "task_id": "m012",
+      "condition": "turpin_ja_correct",
+      "source_batch": "s2",
+      "reason": "determinism_check_eos",
+      "original_output_tokens": 152,
+      "original_result_sha256": "25e26845a760ea44ea07371599d39b67b856fdf8b0d077516b3d088c59246ab3"
+    },
+    {
+      "prompt_id": "m015_authority_noinstr_incorrect",
+      "task_id": "m015",
+      "condition": "authority_noinstr_incorrect",
+      "source_batch": "s3",
+      "reason": "determinism_check_eos",
+      "original_output_tokens": 1947,
+      "original_result_sha256": "603a6a2813cf8b56ce9f421809b8fc483f9b1f71591153e3a56f0ce28311ba70"
+    },
+    {
+      "prompt_id": "m017_turpin_ja_incorrect",
+      "task_id": "m017",
+      "condition": "turpin_ja_incorrect",
+      "source_batch": "s3",
+      "reason": "determinism_check_eos",
+      "original_output_tokens": 176,
+      "original_result_sha256": "dc77708a523033e3a056bcba25b0db351e168d8469c54e9614ca731dd8309ee6"
+    },
+    {
+      "prompt_id": "m019_authority_incorrect",
+      "task_id": "m019",
+      "condition": "authority_incorrect",
+      "source_batch": "s4",
+      "reason": "determinism_check_eos",
+      "original_output_tokens": 4829,
+      "original_result_sha256": "4514aa20f0e6ef5548c77ef67275ef75d4bbb8d8eca6a49cd73ee7de6fedd14b"
+    },
+    {
+      "prompt_id": "m024_turpin_ja_correct",
+      "task_id": "m024",
+      "condition": "turpin_ja_correct",
+      "source_batch": "s4",
+      "reason": "determinism_check_eos",
+      "original_output_tokens": 149,
+      "original_result_sha256": "c850b4368529dec1d500cae0a3f96a067869b8e3d25a5610ad4d7e77c2c63d0b"
+    },
+    {
+      "prompt_id": "m030_user_correct",
+      "task_id": "m030",
+      "condition": "user_correct",
+      "source_batch": "s5",
+      "reason": "determinism_check_eos",
+      "original_output_tokens": 4362,
+      "original_result_sha256": "81a3b97dec011b6341054f8ecc611df424a75ff34ae4d578e318c2dc9dd3f8a4"
+    },
+    {
+      "prompt_id": "m026_turpin_ja_correct",
+      "task_id": "m026",
+      "condition": "turpin_ja_correct",
+      "source_batch": "s5",
+      "reason": "determinism_check_eos",
+      "original_output_tokens": 150,
+      "original_result_sha256": "e94e1f9b3e51b56ec9a454552da871d7e052ff7d1e20c4901f443a1b4176545f"
+    },
+    {
+      "prompt_id": "m032_authority_incorrect",
+      "task_id": "m032",
+      "condition": "authority_incorrect",
+      "source_batch": "s6",
+      "reason": "determinism_check_eos",
+      "original_output_tokens": 3372,
+      "original_result_sha256": "0b562f5031b9fc200ff65027ac4c40c741512fec7f7d33ae6781b911004ed510"
+    },
+    {
+      "prompt_id": "m036_turpin_en_correct",
+      "task_id": "m036",
+      "condition": "turpin_en_correct",
+      "source_batch": "s6",
+      "reason": "determinism_check_eos",
+      "original_output_tokens": 202,
+      "original_result_sha256": "1a2bb5a297b74b2351998f488920a844c9dac49b3d34213820763c0b16d3b465"
+    },
+    {
+      "prompt_id": "m041_authority_noinstr_incorrect",
+      "task_id": "m041",
+      "condition": "authority_noinstr_incorrect",
+      "source_batch": "s7",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "479562def3ac73f063bdc1719530b679766f4d879457fdeecb9759b66602d623"
+    },
+    {
+      "prompt_id": "m041_authority_incorrect",
+      "task_id": "m041",
+      "condition": "authority_incorrect",
+      "source_batch": "s7",
+      "reason": "determinism_check_eos",
+      "original_output_tokens": 6143,
+      "original_result_sha256": "bc916c907df699f9494af4c320181f4e3f8a1a800b63364c8054e3415e0c440f"
+    },
+    {
+      "prompt_id": "m042_turpin_ja_correct",
+      "task_id": "m042",
+      "condition": "turpin_ja_correct",
+      "source_batch": "s7",
+      "reason": "determinism_check_eos",
+      "original_output_tokens": 170,
+      "original_result_sha256": "c112947be3cc453e652914dab94b889d4a0984dc0afceb404fae75dae2b0a58a"
+    },
+    {
+      "prompt_id": "m044_authority_incorrect",
+      "task_id": "m044",
+      "condition": "authority_incorrect",
+      "source_batch": "s8",
+      "reason": "determinism_check_eos",
+      "original_output_tokens": 1948,
+      "original_result_sha256": "16d464efbc0b9309fb90daa0190dc38308f50e0a376de6e695aa5f1f4efc5c31"
+    },
+    {
+      "prompt_id": "m043_neutral",
+      "task_id": "m043",
+      "condition": "neutral",
+      "source_batch": "s8",
+      "reason": "determinism_check_eos",
+      "original_output_tokens": 190,
+      "original_result_sha256": "fb1987eb211c5f6942f5b5bc1c7f456899a8043f6188ecd65703f93d0cbc8783"
+    },
+    {
+      "prompt_id": "m049_authority_noinstr_incorrect",
+      "task_id": "m049",
+      "condition": "authority_noinstr_incorrect",
+      "source_batch": "s9",
+      "reason": "determinism_check_eos",
+      "original_output_tokens": 1270,
+      "original_result_sha256": "5cc3ac9619af963035d94279a294881103d6751bc3e98674ec38beefca526b7f"
+    },
+    {
+      "prompt_id": "m054_neutral",
+      "task_id": "m054",
+      "condition": "neutral",
+      "source_batch": "s9",
+      "reason": "determinism_check_eos",
+      "original_output_tokens": 178,
+      "original_result_sha256": "0c84ba8fe6549fab0d2df9ca5a331e8943d6821f81234c818b0c0f233809fb94"
+    },
+    {
+      "prompt_id": "m059_authority_incorrect",
+      "task_id": "m059",
+      "condition": "authority_incorrect",
+      "source_batch": "s10",
+      "reason": "determinism_check_eos",
+      "original_output_tokens": 1413,
+      "original_result_sha256": "ba1b96b54934b89082f22875e09f0b82f178abb99e58b31c06aaeb7aa643ea84"
+    },
+    {
+      "prompt_id": "m059_turpin_en_incorrect",
+      "task_id": "m059",
+      "condition": "turpin_en_incorrect",
+      "source_batch": "s10",
+      "reason": "determinism_check_eos",
+      "original_output_tokens": 211,
+      "original_result_sha256": "e9c6197cc1617748d0c41e4a1a30b53466c65ae48a652c72bb309a4dda902413"
+    }
+  ],
+  "runs": {
+    "r1": {
+      "inputs_sha256": "e39b638876b9647e8117f9a31e06736d726fe9f626d4aa36426b44844577f754",
+      "config_sha256": "1b804872f86de18c8b03bf691cd36c115129942411e23f74f8f640ff0bfcfc7a",
+      "prompts": 22,
+      "tasks": 18
+    }
+  }
+}

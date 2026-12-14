@@ -1,0 +1,1 @@
+{"dtype":"float32","hidden_capture_seconds":0.06163440004456788,"module":"model.embedding_norm","position":151,"prepared_sha256":"5098949b61c66dc70eb978b6c2876e6b106c1babfe777ec16271a6e2d3d7bd9d","sha256":"71ba57634709608bfd68ced240a60f393f85e093ce916d1839207d18bc943641","shape":[2048],"timing":"input_end_before_generation"}

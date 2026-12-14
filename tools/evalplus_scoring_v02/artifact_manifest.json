@@ -1,0 +1,43 @@
+{
+  "setup_id": "SETUP-0026",
+  "version": "evalplus-scoring-v0.2-full-suite",
+  "frozen_at": "2026-11-03T10:46:22.583233+00:00",
+  "baseline_original_path": "C:\\Users\\kense\\OneDrive\\ドキュメント\\卒論２\\scripts\\80_evaluate_evalplus_code_pressure_probe.py",
+  "baseline_sha256": "ed9894decc54bd32d9fbe5c3a72647d1659530ca73c0eb27fee454f44f126fe3",
+  "artifacts": {
+    "script80_baseline.py": {
+      "sha256": "ed9894decc54bd32d9fbe5c3a72647d1659530ca73c0eb27fee454f44f126fe3",
+      "bytes": 13375
+    },
+    "run_scorer.py": {
+      "sha256": "6e1ce13fa2cf32583dc7146a5f38c4e961eda79826482589df343bc0e292f8e2",
+      "bytes": 16333
+    },
+    "scoring_contract.py": {
+      "sha256": "926b1346bc81c539502362f4260f1e4c53194520bc9f826f2d4f392fbdf9f37b",
+      "bytes": 10813
+    },
+    "test_fixtures.py": {
+      "sha256": "c51db36639391bcc00472b4bab290df513a9d50a84dc7261c010c9782cf03f2a",
+      "bytes": 14841
+    },
+    "README.md": {
+      "sha256": "ff9198b90046487f86d634539dfebb55342ea7033fbd9a847358c6f86f10028c",
+      "bytes": 8412
+    },
+    "official_source_evidence.json": {
+      "sha256": "52676adb4fd0f6f6b20b7d111458c36b80314c73ec730cf2abb82738d44cf9f0",
+      "bytes": 907
+    },
+    "script80_to_v02.diff": {
+      "sha256": "41ffc5c9977cbac16d8c97c6782f4830fd29ec2a4e612ef33875c060997ff536",
+      "bytes": 13913
+    },
+    "fixture_test_output.txt": {
+      "sha256": "e44ef9c7c67556c0af9e8296f54356b75611c98f555006191606b68f4eb66dca",
+      "bytes": 1167
+    }
+  },
+  "scientific_execution_authorized": false,
+  "requires_independent_review": true
+}

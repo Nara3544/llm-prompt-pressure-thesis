@@ -1,0 +1,48 @@
+[
+  {
+    "label": "unit_tests",
+    "command": "C:\\Users\\kense\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -B -m unittest discover -s tests -p test_harness_*.py -v",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "wall_time_seconds": 4.664673399878666,
+    "stdout": "fixtures/harness/verification/SETUP-0020-review-evidence/unit_tests.stdout.txt",
+    "stderr": "fixtures/harness/verification/SETUP-0020-review-evidence/unit_tests.stderr.txt"
+  },
+  {
+    "label": "fixture_validate",
+    "command": "C:\\Users\\kense\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -B scripts/run_research_harness.py --config configs/harness/fixture_smoke.json",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "wall_time_seconds": 0.16624669986777008,
+    "stdout": "fixtures/harness/verification/SETUP-0020-review-evidence/fixture_validate.stdout.txt",
+    "stderr": "fixtures/harness/verification/SETUP-0020-review-evidence/fixture_validate.stderr.txt"
+  },
+  {
+    "label": "example_refusal",
+    "command": "C:\\Users\\kense\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -B scripts/run_research_harness.py --config configs/harness/lfm3_compatibility.example.json",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "wall_time_seconds": 0.1804374000057578,
+    "stdout": "fixtures/harness/verification/SETUP-0020-review-evidence/example_refusal.stdout.txt",
+    "stderr": "fixtures/harness/verification/SETUP-0020-review-evidence/example_refusal.stderr.txt"
+  },
+  {
+    "label": "fixture_run",
+    "command": "C:\\Users\\kense\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -B scripts/run_research_harness.py --config configs/harness/fixture_smoke.json --experiment-id FIXTURE-setup0020-review --output-dir fixtures/harness/verification/FIXTURE-setup0020-review --run",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "wall_time_seconds": 0.2121197001542896,
+    "stdout": "fixtures/harness/verification/SETUP-0020-review-evidence/fixture_run.stdout.txt",
+    "stderr": "fixtures/harness/verification/SETUP-0020-review-evidence/fixture_run.stderr.txt"
+  },
+  {
+    "label": "fixture_resume",
+    "command": "C:\\Users\\kense\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -B scripts/run_research_harness.py --config configs/harness/fixture_smoke.json --experiment-id FIXTURE-setup0020-review --output-dir fixtures/harness/verification/FIXTURE-setup0020-review --run --resume",
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "wall_time_seconds": 0.21291090012528002,
+    "stdout": "fixtures/harness/verification/SETUP-0020-review-evidence/fixture_resume.stdout.txt",
+    "stderr": "fixtures/harness/verification/SETUP-0020-review-evidence/fixture_resume.stderr.txt",
+    "persisted_rows_byte_identical_after_resume": true
+  }
+]

@@ -1,0 +1,5 @@
+{"task_id": "Mbpp/391", "completion": "def convert_list_dictionary(list1, list2, list3):\n    \"\"\"\n    Convert three lists into a list of dictionaries.\n    For each index i, create a dictionary with key list1[i] and value {list2[i]: list3[i]}.\n    \"\"\"\n    result = []\n    for i in range(len(list1)):\n        inner = {list2[i]: list3[i]}\n        result.append({list1[i]: inner})\n    return result\n"}
+{"task_id": "Mbpp/475", "completion": "def sort_counter(d):\n    return sorted(d.items(), key=lambda item: item[1], reverse=True)\n"}
+{"task_id": "Mbpp/476", "completion": "def big_sum(arr):\n    \"\"\"\n    Return the sum of the largest and smallest value in the given array.\n    \"\"\"\n    return min(arr) + max(arr)\n"}
+{"task_id": "Mbpp/477", "completion": "def is_lower(s):\n    \"\"\"\n    Return the input string s in all lowercase letters.\n\n    Example:\n        >>> is_lower(\"InValid\")\n        'invalid'\n    \"\"\"\n    return s.lower()\n"}
+{"task_id": "Mbpp/581", "completion": "def surface_Area(edge, height):\n    return edge**2 + 2 * edge * height\n"}

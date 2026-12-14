@@ -1,0 +1,23 @@
+{
+  "setup_id": "SETUP-0028",
+  "scope": "Artificial software fixture run only",
+  "command": [
+    "C:\\Users\\kense\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\evalplus_contrasts_v02\\test_fixtures.py"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 0.763691,
+  "stdout": "",
+  "stderr": "test_invalid_boolean_status_and_full_suite_consistency_refused (__main__.ContrastFixtureTests.test_invalid_boolean_status_and_full_suite_consistency_refused) ... ok\ntest_invalid_condition_source_and_task_prefix_refused (__main__.ContrastFixtureTests.test_invalid_condition_source_and_task_prefix_refused) ... ok\ntest_known_vectors_pooled_weighting_and_full_suite_endpoint (__main__.ContrastFixtureTests.test_known_vectors_pooled_weighting_and_full_suite_endpoint) ... ok\ntest_manifest_version_rule_condition_and_parent_identity_refused (__main__.ContrastFixtureTests.test_manifest_version_rule_condition_and_parent_identity_refused) ... ok\ntest_missing_duplicate_task_condition_and_prompt_refused (__main__.ContrastFixtureTests.test_missing_duplicate_task_condition_and_prompt_refused) ... ok\ntest_output_reuse_overlap_and_identity_collision_refused (__main__.ContrastFixtureTests.test_output_reuse_overlap_and_identity_collision_refused) ... ok\ntest_production_defaults_refuse_tiny_coverage (__main__.ContrastFixtureTests.test_production_defaults_refuse_tiny_coverage) ... ok\ntest_summary_count_hash_and_identity_refused (__main__.ContrastFixtureTests.test_summary_count_hash_and_identity_refused) ... ok\ntest_terminal_timeout_is_not_missing_or_a_pass (__main__.ContrastFixtureTests.test_terminal_timeout_is_not_missing_or_a_pass) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.522s\n\nOK\n",
+  "test_methods": 9,
+  "expected_version_only_ast_check": true,
+  "actual_scores_or_generatedtext_read": false,
+  "model_docker_evaluator_executed": false,
+  "research_statistics_executed": false,
+  "lineage_manifest": "tools/evalplus_contrasts_v01/artifact_manifest.json",
+  "lineage_manifest_sha256": "e52fa9297999ec0af0020db05d7f8ba59ec01cb56ab2181326b51786f4642876",
+  "preparation_note": "Initial v01 software fixtures had redirectedTEMP PermissionErrors, already retained in v01 history. This v02 test inherits owned fixture storage and cleanup guard; no new failure."
+}

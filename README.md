@@ -4,7 +4,17 @@ LLMへの高圧的な対話履歴や誤った文脈手がかりが、出力品�
 
 This repository contains a graduation-thesis research project on prompt pressure, contextual cues, short dialogue markers, output quality, correct-option log-probability margins, and pre-answer hidden states in open-weight LLMs.
 
-## 現在の結論
+## 卒業論文（2026年12月）
+
+卒業論文の本文は [docs/thesis/](docs/thesis/) にあります（章ごとの Markdown、統合版 `thesis.md`、図 `figures/`）。3つの研究（誤答の提示と指示、圧力と短い一言、口調・丁寧さとコード生成）を、Qwen3.5-2B・Gemma-4-E2B-it・LFM3-1.7B で調べ、課題固定効果の回帰（固定効果を吸収した推定、課題単位のクラスター頑健標準誤差）で示しています。
+
+- 回帰の最終出力：[outputs/regression/EXP-0157/](outputs/regression/EXP-0157/)（全回帰の再計算版。元の出力も同じフォルダの並びに残しています）
+- 解析スクリプト：`scripts/83_regress_study1.py`〜`scripts/89_regress_fe_absorbed.py`、図は `scripts/90_thesis_figures.py`
+- 各実験の計画と結果：[研究ログ](docs/research_log.md)（EXP-0136〜EXP-0157 が卒論の追試・再生成・回帰）
+
+以下は 2026年8月時点の公開内容（EXP-0098 まで）の説明です。
+
+## 2026年8月時点の結論
 
 現時点の結果は、「ありがとうを付ければLLMが普遍的に回復する」という主張を支持しません。
 

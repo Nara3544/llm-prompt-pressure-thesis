@@ -1,0 +1,18 @@
+{
+  "experiment_id": "FIXTURE-setup0020",
+  "fixture_only": true,
+  "contains_real_model_outputs": false,
+  "status": "completed",
+  "expected_rows": 4,
+  "completed_rows": 4,
+  "termination_counts": {
+    "eos": 3,
+    "max_new_tokens": 1
+  },
+  "extraction_counts": {
+    "extracted": 2,
+    "unavailable": 1,
+    "ambiguous": 1
+  },
+  "note": "Technical accounting only; this summary does not estimate a pressure or recovery effect."
+}
