@@ -17800,3 +17800,13 @@ authhelpertrue/clear/alarmrelease、CASE一度08:59:11.637Z。guard original4177
   - 除くもの：仮想環境、wheel・dll、途中経過の zip、Colab の認証・復旧の記録（configs/colab、tools/lfm_drive_*、outputs/coordination など）、outputs 内の events.jsonl・実行済みノートブック・画面スナップショット、PDF（著作権）、docx。
   - 公開ファイル中のメールアドレスと Drive フォルダ ID はプレースホルダに置き換え、実際の値は追跡しない docs/private_identifiers.local.md に置く。出力の manifest・identity ファイルにはローカルのパス（ユーザー名を含む）が残るが、ハッシュの照合を壊さないため書き換えない。
   - PR を作ってマージする。別に、仮想環境と .git を除いた研究フォルダ一式を「マイドライブ/卒論_研究一式.zip」に固め、以後は同じ名前で上書きする。
+
+#### Completion - 2026-12-15 00:03 JST (SETUP-0078)
+
+- Status:
+  - completed
+- GitHub：PR #2（https://github.com/Nara3544/llm-prompt-pressure-thesis/pull/2）を squash マージ、main は b7ca8960。追加・更新 11,179 ファイル（約 200MB、最大 12MB）。README に卒論本文と最終結果の場所を書き足した。docs の4ファイル（research_log、colab_lfm_setup、lfm_technical_smoke_EXP-0113、research_roadmap_index）のメールアドレスと Drive フォルダ ID をプレースホルダに置き換えた。
+- 残した個人情報：本文が引く実験の manifest・identity・採点 manifest など約420ファイルに、ローカルのパス（ユーザー名 kense を含む）が残る。ハッシュの照合を壊さないため書き換えていない。氏名とメールアドレスは既存コミットの作者欄で公開済み。
+- Google ドライブ：「マイドライブ/卒論_研究一式.zip」（1,058,201,945 バイト、26,931 ファイル、元 1,666MB）。仮想環境・.git・tmp・__pycache__ を除く。Windows のパス長の制限で outputs/harness_review 配下の深い履歴コピー14ファイルが入っていない（卒論の結果には使っていない）。zip の検査（testzip）異常なし、ドライブ上のコピーはバイト単位で一致。
+- Next decision:
+  - 以後の更新は同じ zip 名で上書きし、公開リポジトリには本文が引く範囲だけを PR で追加する。
