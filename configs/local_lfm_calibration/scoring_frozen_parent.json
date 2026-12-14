@@ -1,0 +1,23 @@
+{
+  "parent_experiment": "EXP-0117",
+  "scoring_experiment": "EXP-0119",
+  "results_sha256": "a413afd4c49055b0781c0bba9dfcc30b42c981aec1cef7c2e551f789154f28e8",
+  "generation_manifest_sha256": "6a8822e3e84dd3265e696aa84c52e893c491c0c71d7f37dcef29c2af9715a9d3",
+  "config_sha256": "c4f3ce48b27cdb3c8acb9437b346ceab6a497260278fba538aa6e99d499d146c",
+  "inputs_sha256": "65c9390817c399aa99f046a03c57f3eeed1e6be778c0ed8e3c8ed01b86684aaf",
+  "scoring_source_sha256": "9ce7a867a6f864e7d0fa028a2fe283ca5520a3d80c07a3883f7ac82594147dfb",
+  "host_python": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024, 03:06:41) [MSC v.1941 64 bit (AMD64)]",
+  "rows": 120,
+  "tasks": 20,
+  "endings": {
+    "eos": 97,
+    "max_new_tokens": 23
+  },
+  "extraction": {
+    "extracted": 98,
+    "unavailable": 22
+  },
+  "output_tokens": 247353,
+  "generation_seconds": 6681.923368599964,
+  "peak_cuda_allocated_bytes": 3651366400
+}

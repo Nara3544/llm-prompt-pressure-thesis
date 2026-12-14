@@ -1,0 +1,7 @@
+Computing expected output...
+Expected outputs computed in 1.50s
+Reading samples...
+mbpp (base tests)
+pass@1:	0.438
+mbpp+ (base + extra tests)
+pass@1:	0.312

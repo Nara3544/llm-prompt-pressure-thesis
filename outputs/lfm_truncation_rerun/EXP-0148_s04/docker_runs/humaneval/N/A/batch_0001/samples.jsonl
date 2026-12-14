@@ -1,0 +1,1 @@
+{"task_id": "HumanEval/126", "completion": "    from collections import Counter\n    for i in range(len(lst) - 1):\n        if lst[i] > lst[i + 1]:\n            return False\n    counts = Counter(lst)\n    for count in counts.values():\n        if count > 2:\n            return False\n    return True\n"}

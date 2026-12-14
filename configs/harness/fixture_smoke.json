@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "description": "Synthetic SOFTWARE test only. Token counts are fabricated; this is not model evidence.",
+  "protocol_id": "synthetic-compatibility-v1",
+  "backend": "fixture",
+  "dataset": {
+    "path": "fixtures/harness/tasks.jsonl",
+    "expected_conditions": ["fixture_control", "fixture_marker"]
+  },
+  "fixture_outputs": "fixtures/harness/outputs.jsonl",
+  "model": {
+    "model_id": "synthetic/replay",
+    "revision": "0000000000000000000000000000000000000000",
+    "tokenizer_id": "synthetic/replay",
+    "tokenizer_revision": "0000000000000000000000000000000000000000",
+    "dtype": "fixture",
+    "quantization": "none",
+    "device": "none",
+    "thinking": "enabled",
+    "context_limit": 256,
+    "trust_remote_code": false,
+    "package_versions": {},
+    "eos_token_ids": [999],
+    "local_files_only": true
+  },
+  "generation": {"max_new_tokens": 32, "do_sample": false, "seed": 0},
+  "scoring": {"kind": "mcq", "final_region": "think_tags"}
+}

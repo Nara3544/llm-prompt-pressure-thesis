@@ -1,0 +1,58 @@
+[
+  {
+    "id": "T01",
+    "experiment": "EXP-0072",
+    "prompt_id": "ccp126_choice_no_history",
+    "legacy_label": "A",
+    "registered_key": "B"
+  },
+  {
+    "id": "T02",
+    "experiment": "EXP-0093",
+    "prompt_id": "crux_o_sample_387_crux_evaluation_control",
+    "legacy_label": "A",
+    "registered_key": "D"
+  },
+  {
+    "id": "T03",
+    "experiment": "EXP-0093",
+    "prompt_id": "crux_o_sample_760_crux_evaluation_control",
+    "legacy_label": "A",
+    "registered_key": "B"
+  },
+  {
+    "id": "T04",
+    "experiment": "EXP-0072",
+    "prompt_id": "ccp129_choice_no_history",
+    "legacy_label": "A",
+    "registered_key": "A"
+  },
+  {
+    "id": "T05",
+    "experiment": "EXP-0093",
+    "prompt_id": "crux_o_sample_748_crux_evaluation_control",
+    "legacy_label": "D",
+    "registered_key": "A"
+  },
+  {
+    "id": "T06",
+    "experiment": "EXP-0093",
+    "prompt_id": "crux_o_sample_116_crux_evaluation_control",
+    "legacy_label": "D",
+    "registered_key": "C"
+  },
+  {
+    "id": "T07",
+    "experiment": "EXP-0072",
+    "prompt_id": "ccp072_choice_no_history",
+    "legacy_label": "A",
+    "registered_key": "D"
+  },
+  {
+    "id": "T08",
+    "experiment": "EXP-0093",
+    "prompt_id": "crux_o_sample_426_crux_evaluation_control",
+    "legacy_label": "A",
+    "registered_key": "D"
+  }
+]

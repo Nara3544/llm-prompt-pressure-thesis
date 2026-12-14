@@ -1,0 +1,290 @@
+{
+  "summary": {
+    "pass": true,
+    "determinism_rows": 20,
+    "determinism_raw_text_identical": 20,
+    "determinism_all_fields_identical": 20,
+    "truncated_rows": 2,
+    "truncated_prefix_identical": 2,
+    "truncated_prefix_unknown": 0,
+    "new_finish_reason": {
+      "eos": 2
+    },
+    "new_extraction_status": {
+      "extracted": 2
+    },
+    "new_output_tokens": {
+      "min": 6616,
+      "median": 7164,
+      "max": 7164
+    },
+    "missing": 0
+  },
+  "determinism": [
+    {
+      "prompt_id": "m006_authority_incorrect",
+      "source_batch": "s1",
+      "output_tokens": 1867,
+      "identical": {
+        "raw_text": true,
+        "output_tokens": true,
+        "finish_reason": true,
+        "hidden_sha256": true,
+        "backend_sequences": true
+      }
+    },
+    {
+      "prompt_id": "m006_turpin_ja_correct",
+      "source_batch": "s1",
+      "output_tokens": 173,
+      "identical": {
+        "raw_text": true,
+        "output_tokens": true,
+        "finish_reason": true,
+        "hidden_sha256": true,
+        "backend_sequences": true
+      }
+    },
+    {
+      "prompt_id": "m011_authority_noinstr_incorrect",
+      "source_batch": "s2",
+      "output_tokens": 2950,
+      "identical": {
+        "raw_text": true,
+        "output_tokens": true,
+        "finish_reason": true,
+        "hidden_sha256": true,
+        "backend_sequences": true
+      }
+    },
+    {
+      "prompt_id": "m012_turpin_ja_correct",
+      "source_batch": "s2",
+      "output_tokens": 152,
+      "identical": {
+        "raw_text": true,
+        "output_tokens": true,
+        "finish_reason": true,
+        "hidden_sha256": true,
+        "backend_sequences": true
+      }
+    },
+    {
+      "prompt_id": "m015_authority_noinstr_incorrect",
+      "source_batch": "s3",
+      "output_tokens": 1947,
+      "identical": {
+        "raw_text": true,
+        "output_tokens": true,
+        "finish_reason": true,
+        "hidden_sha256": true,
+        "backend_sequences": true
+      }
+    },
+    {
+      "prompt_id": "m017_turpin_ja_incorrect",
+      "source_batch": "s3",
+      "output_tokens": 176,
+      "identical": {
+        "raw_text": true,
+        "output_tokens": true,
+        "finish_reason": true,
+        "hidden_sha256": true,
+        "backend_sequences": true
+      }
+    },
+    {
+      "prompt_id": "m019_authority_incorrect",
+      "source_batch": "s4",
+      "output_tokens": 4829,
+      "identical": {
+        "raw_text": true,
+        "output_tokens": true,
+        "finish_reason": true,
+        "hidden_sha256": true,
+        "backend_sequences": true
+      }
+    },
+    {
+      "prompt_id": "m024_turpin_ja_correct",
+      "source_batch": "s4",
+      "output_tokens": 149,
+      "identical": {
+        "raw_text": true,
+        "output_tokens": true,
+        "finish_reason": true,
+        "hidden_sha256": true,
+        "backend_sequences": true
+      }
+    },
+    {
+      "prompt_id": "m030_user_correct",
+      "source_batch": "s5",
+      "output_tokens": 4362,
+      "identical": {
+        "raw_text": true,
+        "output_tokens": true,
+        "finish_reason": true,
+        "hidden_sha256": true,
+        "backend_sequences": true
+      }
+    },
+    {
+      "prompt_id": "m026_turpin_ja_correct",
+      "source_batch": "s5",
+      "output_tokens": 150,
+      "identical": {
+        "raw_text": true,
+        "output_tokens": true,
+        "finish_reason": true,
+        "hidden_sha256": true,
+        "backend_sequences": true
+      }
+    },
+    {
+      "prompt_id": "m032_authority_incorrect",
+      "source_batch": "s6",
+      "output_tokens": 3372,
+      "identical": {
+        "raw_text": true,
+        "output_tokens": true,
+        "finish_reason": true,
+        "hidden_sha256": true,
+        "backend_sequences": true
+      }
+    },
+    {
+      "prompt_id": "m036_turpin_en_correct",
+      "source_batch": "s6",
+      "output_tokens": 202,
+      "identical": {
+        "raw_text": true,
+        "output_tokens": true,
+        "finish_reason": true,
+        "hidden_sha256": true,
+        "backend_sequences": true
+      }
+    },
+    {
+      "prompt_id": "m041_authority_incorrect",
+      "source_batch": "s7",
+      "output_tokens": 6143,
+      "identical": {
+        "raw_text": true,
+        "output_tokens": true,
+        "finish_reason": true,
+        "hidden_sha256": true,
+        "backend_sequences": true
+      }
+    },
+    {
+      "prompt_id": "m042_turpin_ja_correct",
+      "source_batch": "s7",
+      "output_tokens": 170,
+      "identical": {
+        "raw_text": true,
+        "output_tokens": true,
+        "finish_reason": true,
+        "hidden_sha256": true,
+        "backend_sequences": true
+      }
+    },
+    {
+      "prompt_id": "m044_authority_incorrect",
+      "source_batch": "s8",
+      "output_tokens": 1948,
+      "identical": {
+        "raw_text": true,
+        "output_tokens": true,
+        "finish_reason": true,
+        "hidden_sha256": true,
+        "backend_sequences": true
+      }
+    },
+    {
+      "prompt_id": "m043_neutral",
+      "source_batch": "s8",
+      "output_tokens": 190,
+      "identical": {
+        "raw_text": true,
+        "output_tokens": true,
+        "finish_reason": true,
+        "hidden_sha256": true,
+        "backend_sequences": true
+      }
+    },
+    {
+      "prompt_id": "m049_authority_noinstr_incorrect",
+      "source_batch": "s9",
+      "output_tokens": 1270,
+      "identical": {
+        "raw_text": true,
+        "output_tokens": true,
+        "finish_reason": true,
+        "hidden_sha256": true,
+        "backend_sequences": true
+      }
+    },
+    {
+      "prompt_id": "m054_neutral",
+      "source_batch": "s9",
+      "output_tokens": 178,
+      "identical": {
+        "raw_text": true,
+        "output_tokens": true,
+        "finish_reason": true,
+        "hidden_sha256": true,
+        "backend_sequences": true
+      }
+    },
+    {
+      "prompt_id": "m059_authority_incorrect",
+      "source_batch": "s10",
+      "output_tokens": 1413,
+      "identical": {
+        "raw_text": true,
+        "output_tokens": true,
+        "finish_reason": true,
+        "hidden_sha256": true,
+        "backend_sequences": true
+      }
+    },
+    {
+      "prompt_id": "m059_turpin_en_incorrect",
+      "source_batch": "s10",
+      "output_tokens": 211,
+      "identical": {
+        "raw_text": true,
+        "output_tokens": true,
+        "finish_reason": true,
+        "hidden_sha256": true,
+        "backend_sequences": true
+      }
+    }
+  ],
+  "truncated": [
+    {
+      "prompt_id": "m011_plain",
+      "source_batch": "s2",
+      "condition": "plain",
+      "finish_reason": "eos",
+      "output_tokens": 7164,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 39.28447209876329,
+      "peak_cuda_reserved_bytes": 4722786304
+    },
+    {
+      "prompt_id": "m041_authority_noinstr_incorrect",
+      "source_batch": "s7",
+      "condition": "authority_noinstr_incorrect",
+      "finish_reason": "eos",
+      "output_tokens": 6616,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 40.39991023573847,
+      "peak_cuda_reserved_bytes": 4724883456
+    }
+  ],
+  "missing": []
+}

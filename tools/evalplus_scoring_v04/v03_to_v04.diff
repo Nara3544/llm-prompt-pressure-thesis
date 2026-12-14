@@ -1,0 +1,283 @@
+--- v03/run_scorer.py
++++ v04/run_scorer.py
+@@ -59,6 +59,8 @@
+     parser.add_argument("--input-root", type=Path, default=DEFAULT_OUTPUT_ROOT)
+     parser.add_argument("--output-root", type=Path, default=DEFAULT_OUTPUT_ROOT)
+     parser.add_argument("--docker", type=Path, default=DEFAULT_DOCKER)
++    parser.add_argument("--container-memory", choices=("8g", "12g"), required=True,
++                        help="Explicit registered outer container memory; no automatic escalation")
+     parser.add_argument("--image-evidence", type=Path, required=True,
+                         help="Coordinator's inspected pinned-image identity JSON")
+     return parser.parse_args()
+@@ -124,6 +126,7 @@
+     docker: Path,
+     run_dir: Path,
+     source: str,
++    container_memory: str,
+ ) -> list[str]:
+     environment_name = "HUMANEVAL_OVERRIDE_PATH" if source == "humaneval" else "MBPP_OVERRIDE_PATH"
+     return [
+@@ -140,7 +143,7 @@
+         "--pids-limit",
+         "256",
+         "--memory",
+-        "2g",
++        container_memory,
+         "--cpus",
+         "2",
+         "-e",
+@@ -161,11 +164,11 @@
+     ]
+ 
+ 
+-def run_docker(*, docker: Path, run_dir: Path, source: str) -> Path:
++def run_docker(*, docker: Path, run_dir: Path, source: str, container_memory: str) -> Path:
+     result_path = run_dir / "samples_eval_results.json"
+     if result_path.exists():
+         raise ValueError("Refusing existing result without verified cache path")
+-    command = docker_command(docker=docker, run_dir=run_dir, source=source)
++    command = docker_command(docker=docker, run_dir=run_dir, source=source, container_memory=container_memory)
+     env = os.environ.copy()
+     docker_bin = str(docker.parent)
+     env["PATH"] = docker_bin + os.pathsep + env.get("PATH", "")
+@@ -226,6 +229,7 @@
+         input_id=args.input_experiment_id, output_id=args.output_experiment_id,
+         input_dir=input_dir, output_dir=output_dir, files=files,
+         image=DOCKER_IMAGE, image_evidence=image_evidence,
++        container_memory=args.container_memory,
+     )
+     # Bind identity before touching any cached group input/output.
+     manifest_path = bind_manifest(output_dir, identity)
+@@ -279,7 +283,7 @@
+         write_gzip_jsonl(run_dir / "dataset.jsonl.gz", selected_records)
+         write_jsonl(run_dir / "samples.jsonl", sample_rows)
+         if not cached:
+-            run_docker(docker=args.docker, run_dir=run_dir, source=source)
++            run_docker(docker=args.docker, run_dir=run_dir, source=source, container_memory=args.container_memory)
+         result_path = seal_batch(run_dir, task_ids)
+         statuses_by_task = validate_batch(read_json(result_path), task_ids)
+         for task_id, statuses in statuses_by_task.items():
+--- v03/scoring_contract.py
++++ v04/scoring_contract.py
+@@ -8,7 +8,7 @@
+ from pathlib import Path
+ from typing import Any
+ 
+-VERSION = "evalplus-scoring-v0.3-full-suite-disk-cache"
++VERSION = "evalplus-scoring-v0.4-full-suite-configured-memory"
+ BASELINE_SHA256 = "ed9894decc54bd32d9fbe5c3a72647d1659530ca73c0eb27fee454f44f126fe3"
+ PASS_RULE = {
+     "base_pass": 'base_status == "pass"',
+@@ -141,7 +141,10 @@
+ 
+ 
+ def build_identity(*, input_id: str, output_id: str, input_dir: Path, output_dir: Path,
+-                   files: dict[str, Path], image: str, image_evidence: dict[str, Any]) -> dict[str, Any]:
++                   files: dict[str, Path], image: str, image_evidence: dict[str, Any],
++                   container_memory: str) -> dict[str, Any]:
++    if container_memory not in ("8g", "12g"):
++        raise ValueError("Explicit container memory must be 8g or 12g")
+     return {
+         "scoring_version": VERSION, "input_experiment_id": input_id,
+         "output_experiment_id": output_id,
+@@ -160,7 +163,7 @@
+                                           "anonymous": True, "fresh_per_container": True,
+                                           "volume_nocopy": True, "cleanup": "--rm",
+                                           "explicit_volume_quota": None},
+-                      "pids": 256, "memory": "2g", "cpus": "2", "parallel": 1,
++                      "pids": 256, "memory": container_memory, "cpus": "2", "parallel": 1,
+                       "test_details": True, "host_timeout": None},
+         "generation_provenance": "Parent artifacts only; missing generation-time identities are not reconstructed.",
+     }
+--- v03/test_fixtures.py
++++ v04/test_fixtures.py
+@@ -82,45 +82,56 @@
+             index = expected.index("/root/.cache:rw,nosuid,size=512m")
+             self.assertEqual(expected[index - 1], "--tmpfs")
+             expected[index - 1:index + 1] = ["--mount", "type=volume,target=/root/.cache,volume-nocopy"]
+-            actual = scorer.docker_command(docker=self.root / "docker-fixture", run_dir=run_dir, source=source)
+-            self.assertEqual(actual, expected)
+-            self.assertIn("--rm", actual)
+-            self.assertNotIn("/root/.cache:rw,nosuid,size=512m", actual)
+-            cache_mount = next(value for value in actual if value.startswith("type=volume,"))
+-            self.assertEqual(cache_mount, "type=volume,target=/root/.cache,volume-nocopy")
+-            self.assertNotIn("source=", cache_mount)
+-            self.assertNotIn("src=", cache_mount)
+-
+-    def test_v02_ast_unchanged_except_declared_cache_source_order_and_metadata(self):
+-        old_source = (HERE / "v02_run_scorer_baseline.py").read_text(encoding="utf-8")
+-        expected_source = old_source.replace('"--tmpfs",\n        "/root/.cache:rw,nosuid,size=512m",',
+-                                             '"--mount",\n        "type=volume,target=/root/.cache,volume-nocopy",')
+-        expected_source = expected_source.replace(
+-            'for (source, condition), items in sorted(grouped.items()):',
+-            'for (source, condition), items in sorted(\n        grouped.items(), key=lambda pair: (0 if pair[0][0] == "mbpp" else 1, pair[0][1])\n    ):')
+-        self.assertNotEqual(old_source, expected_source)
++            for memory in ("8g", "12g"):
++                expected[expected.index("--memory") + 1] = memory
++                actual = scorer.docker_command(docker=self.root / "docker-fixture", run_dir=run_dir, source=source,
++                                               container_memory=memory)
++                self.assertEqual(actual, expected)
++                self.assertIn("--rm", actual)
++                self.assertNotIn("/root/.cache:rw,nosuid,size=512m", actual)
++                self.assertNotIn("EVALPLUS_MAX_MEMORY_BYTES", " ".join(actual))
++                cache_mount = next(value for value in actual if value.startswith("type=volume,"))
++                self.assertEqual(cache_mount, "type=volume,target=/root/.cache,volume-nocopy")
++                self.assertNotIn("source=", cache_mount)
++                self.assertNotIn("src=", cache_mount)
++
++    def test_v03_ast_unchanged_except_explicit_memory_and_version(self):
++        expected_source = (HERE / "v03_run_scorer_baseline.py").read_text(encoding="utf-8")
++        changes = [
++            ('    parser.add_argument("--docker", type=Path, default=DEFAULT_DOCKER)\n',
++             '    parser.add_argument("--docker", type=Path, default=DEFAULT_DOCKER)\n    parser.add_argument("--container-memory", choices=("8g", "12g"), required=True,\n                        help="Explicit registered outer container memory; no automatic escalation")\n'),
++            ('    source: str,\n) -> list[str]:', '    source: str,\n    container_memory: str,\n) -> list[str]:'),
++            ('        "2g",\n', '        container_memory,\n'),
++            ('def run_docker(*, docker: Path, run_dir: Path, source: str) -> Path:',
++             'def run_docker(*, docker: Path, run_dir: Path, source: str, container_memory: str) -> Path:'),
++            ('    command = docker_command(docker=docker, run_dir=run_dir, source=source)',
++             '    command = docker_command(docker=docker, run_dir=run_dir, source=source, container_memory=container_memory)'),
++            ('        image=DOCKER_IMAGE, image_evidence=image_evidence,\n',
++             '        image=DOCKER_IMAGE, image_evidence=image_evidence,\n        container_memory=args.container_memory,\n'),
++            ('            run_docker(docker=args.docker, run_dir=run_dir, source=source)',
++             '            run_docker(docker=args.docker, run_dir=run_dir, source=source, container_memory=args.container_memory)'),
++        ]
++        for old, new in changes:
++            self.assertEqual(expected_source.count(old), 1)
++            expected_source = expected_source.replace(old, new)
+         self.assertEqual(ast.dump(ast.parse(expected_source)), ast.dump(ast.parse((HERE / "run_scorer.py").read_text(encoding="utf-8"))))
+-        old_contract = ast.parse((HERE / "v02_scoring_contract_baseline.py").read_text(encoding="utf-8"))
+-        current_contract = ast.parse((HERE / "scoring_contract.py").read_text(encoding="utf-8"))
+-        # Exclude only the version assignment and immutable identity builder, inspected below.
+-        def core(tree):
+-            return ast.Module(body=[node for node in tree.body if not
+-                              (isinstance(node, ast.Assign) and any(isinstance(target, ast.Name) and target.id == "VERSION" for target in node.targets))
+-                              and not (isinstance(node, ast.FunctionDef) and node.name == "build_identity")], type_ignores=[])
+-        self.assertEqual(ast.dump(core(old_contract)), ast.dump(core(current_contract)))
+-        def without_resources(tree):
+-            fn = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "build_identity")
+-            result = fn.body[0].value
+-            pairs = [(key, value) for key, value in zip(result.keys, result.values) if not
+-                     (isinstance(key, ast.Constant) and key.value in {"resources", "execution_order"})]
+-            result.keys, result.values = [item[0] for item in pairs], [item[1] for item in pairs]
+-            return fn
+-        self.assertEqual(ast.dump(without_resources(old_contract)), ast.dump(without_resources(current_contract)))
++        expected_contract = (HERE / "v03_scoring_contract_baseline.py").read_text(encoding="utf-8")
++        changes = [
++            ('VERSION = "evalplus-scoring-v0.3-full-suite-disk-cache"', 'VERSION = "evalplus-scoring-v0.4-full-suite-configured-memory"'),
++            ('                   files: dict[str, Path], image: str, image_evidence: dict[str, Any]) -> dict[str, Any]:\n    return {',
++             '                   files: dict[str, Path], image: str, image_evidence: dict[str, Any],\n                   container_memory: str) -> dict[str, Any]:\n    if container_memory not in ("8g", "12g"):\n        raise ValueError("Explicit container memory must be 8g or 12g")\n    return {'),
++            ('"pids": 256, "memory": "2g",', '"pids": 256, "memory": container_memory,'),
++        ]
++        for old, new in changes:
++            self.assertEqual(expected_contract.count(old), 1)
++            expected_contract = expected_contract.replace(old, new)
++        self.assertEqual(ast.dump(ast.parse(expected_contract)), ast.dump(ast.parse((HERE / "scoring_contract.py").read_text(encoding="utf-8"))))
+ 
+     def test_disk_cache_resource_identity_is_explicit(self):
+         identity = contract.build_identity(input_id="EXP-0101", output_id="EXP-9999", input_dir=self.root / "input",
+-                                           output_dir=self.root / "output", files={}, image=scorer.DOCKER_IMAGE, image_evidence={})
+-        self.assertEqual(identity["scoring_version"], "evalplus-scoring-v0.3-full-suite-disk-cache")
++                                           output_dir=self.root / "output", files={}, image=scorer.DOCKER_IMAGE, image_evidence={},
++                                           container_memory="8g")
++        self.assertEqual(identity["scoring_version"], "evalplus-scoring-v0.4-full-suite-configured-memory")
+         self.assertEqual(identity["execution_order"], {"sources": ["mbpp", "humaneval"],
+                          "conditions": "lexicographic", "tasks_within_group": "lexicographic task_id"})
+         resources = identity["resources"]
+@@ -130,7 +141,41 @@
+                          "mount": "type=volume,target=/root/.cache,volume-nocopy", "anonymous": True,
+                          "fresh_per_container": True, "volume_nocopy": True, "cleanup": "--rm", "explicit_volume_quota": None})
+         self.assertEqual({key: resources[key] for key in ("network", "read_only", "pids", "memory", "cpus", "parallel", "test_details", "host_timeout")},
+-                         {"network": "none", "read_only": True, "pids": 256, "memory": "2g", "cpus": "2", "parallel": 1, "test_details": True, "host_timeout": None})
++                         {"network": "none", "read_only": True, "pids": 256, "memory": "8g", "cpus": "2", "parallel": 1, "test_details": True, "host_timeout": None})
++
++    def test_container_memory_cli_is_required_and_bounded(self):
++        base_args = ["scorer", "--input-experiment-id", "EXP-0101", "--output-experiment-id", "EXP-9999", "--image-evidence", "fake"]
++        for extra in ([], ["--container-memory", "2g"], ["--container-memory", "16g"], ["--container-memory", "auto"]):
++            with mock.patch("sys.argv", base_args + extra), contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
++                scorer.parse_args()
++        for memory in ("8g", "12g"):
++            with mock.patch("sys.argv", base_args + ["--container-memory", memory]):
++                self.assertEqual(scorer.parse_args().container_memory, memory)
++
++    def test_run_docker_forwards_both_memory_values(self):
++        for memory in ("8g", "12g"):
++            run_dir = self.root / memory; run_dir.mkdir()
++            captured = []
++            def artificial_run(command, **kwargs):
++                captured.append(command)
++                (run_dir / "samples_eval_results.json").write_text("{}", encoding="utf-8")
++                return argparse.Namespace(returncode=0, stdout="fixture", stderr="")
++            with mock.patch.object(scorer.subprocess, "run", side_effect=artificial_run):
++                scorer.run_docker(docker=self.root / "docker-fixture", run_dir=run_dir, source="mbpp", container_memory=memory)
++            self.assertEqual(captured[0][captured[0].index("--memory") + 1], memory)
++            self.assertNotIn("EVALPLUS_MAX_MEMORY_BYTES", " ".join(captured[0]))
++
++    def test_changed_memory_refuses_existing_manifest(self):
++        kwargs = dict(input_id="EXP-0101", output_id="EXP-9999", input_dir=self.root / "input", output_dir=self.root / "output",
++                      files={}, image=scorer.DOCKER_IMAGE, image_evidence={})
++        first = contract.build_identity(**kwargs, container_memory="8g")
++        second = contract.build_identity(**kwargs, container_memory="12g")
++        self.assertEqual((first["resources"]["memory"], second["resources"]["memory"]), ("8g", "12g"))
++        contract.bind_manifest(kwargs["output_dir"], first)
++        with self.assertRaises(ValueError):
++            contract.bind_manifest(kwargs["output_dir"], second)
++        with self.assertRaises(ValueError):
++            contract.build_identity(**kwargs, container_memory="2g")
+ 
+     def test_input_output_isolation(self):
+         parent = self.root / "EXP-0101"
+@@ -138,7 +183,7 @@
+             with self.assertRaises(ValueError):
+                 contract.separate_output(parent, output, "EXP-0101", output_id)
+         contract.separate_output(parent, self.root / "EXP-0107", "EXP-0101", "EXP-0107")
+-        with mock.patch("sys.argv", ["scorer", "--input-experiment-id", "EXP-0101", "--output-experiment-id", "EXP-0107", "--image-evidence", "fake", "--force"]):
++        with mock.patch("sys.argv", ["scorer", "--input-experiment-id", "EXP-0101", "--output-experiment-id", "EXP-0107", "--image-evidence", "fake", "--container-memory", "8g", "--force"]):
+             with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                 scorer.parse_args()
+ 
+@@ -167,7 +212,7 @@
+             files[label].write_text(label, encoding="utf-8")
+         kwargs = dict(input_id="EXP-0101", output_id="EXP-0107", input_dir=self.root / "EXP-0101",
+                       output_dir=self.root / "EXP-0107", files=files, image=scorer.DOCKER_IMAGE,
+-                      image_evidence={"evalplus_version": "fixture"})
++                      image_evidence={"evalplus_version": "fixture"}, container_memory="8g")
+         identity = contract.build_identity(**kwargs)
+         contract.bind_manifest(kwargs["output_dir"], identity)
+         contract.bind_manifest(kwargs["output_dir"], identity)
+@@ -258,11 +303,14 @@
+         image.write_text(json.dumps({"docker_image": scorer.DOCKER_IMAGE, "image_id": "sha256:" + "a" * 64,
+                                     "evalplus_version": "artificial", "evaluator_source_sha256": "b" * 64}), encoding="utf-8")
+         args = argparse.Namespace(input_experiment_id="EXP-0101", output_experiment_id="EXP-9999",
+-                                  input_root=self.root / "outputs", output_root=self.root / "scores", docker=docker, image_evidence=image)
++                                  input_root=self.root / "outputs", output_root=self.root / "scores", docker=docker, image_evidence=image,
++                                  container_memory="8g")
+         calls = []
+-
+-        def fake_docker(*, docker, run_dir, source):
++        memory_calls = []
++
++        def fake_docker(*, docker, run_dir, source, container_memory):
+             calls.append((source, run_dir.name))
++            memory_calls.append(container_memory)
+             payload = {"eval": {f"{source}/{i}": [{"task_id": f"{source}/{i}",
+                                                   "base_status": "pass" if i < 2 else "fail",
+                                                   "plus_status": "pass" if i % 2 == 0 else "fail"}] for i in range(4)}}
+@@ -277,6 +325,7 @@
+             self.assertEqual(len(calls), 14)
+             self.assertEqual(calls, [(kind, condition) for kind in ("mbpp", "humaneval")
+                                     for condition in sorted(contract.CONDITIONS)])
++            self.assertEqual(memory_calls, ["8g"] * 14)
+             out = args.output_root / args.output_experiment_id
+             result = contract.read_json(out / "evaluation_summary.json")
+             self.assertEqual((result["row_count"], result["task_count"], result["base_pass_count"],
+@@ -286,6 +335,10 @@
+             self.assertEqual(len(groups), 14)
+             self.assertTrue(all(float(row["plus_pass_rate"]) == 0.25 and float(row["plus_extra_pass_rate"]) == 0.5 for row in groups))
+             hashes = {p: contract.sha256_file(p) for p in out.rglob("*") if p.is_file()}
++            args.container_memory = "12g"
++            with self.assertRaisesRegex(ValueError, "Immutable scoring identity changed"):
++                scorer.main()
++            args.container_memory = "8g"
+             with self.assertRaises(ValueError):
+                 scorer.main()
+             self.assertEqual(hashes, {p: contract.sha256_file(p) for p in out.rglob("*") if p.is_file()})

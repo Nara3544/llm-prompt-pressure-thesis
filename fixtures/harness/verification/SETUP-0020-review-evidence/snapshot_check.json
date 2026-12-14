@@ -1,0 +1,7 @@
+{
+  "command": "C:\\Users\\kense\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -B -c \"import sys,unittest; from pathlib import Path; p=Path('outputs/harness_review/SETUP-0020/review_revision').resolve(); sys.path.insert(0,str(p)); import research_harness; assert Path(research_harness.__file__).resolve().is_relative_to(p); suite=unittest.defaultTestLoader.discover(str(p/'tests'),pattern='test_harness_*.py'); result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())\"",
+  "exit_code": 0,
+  "wall_time_seconds": 5.451883700210601,
+  "snapshot_manifest_sha256": "f95f66beb6b9b2ae590e9a1671c4b1587473caf272d575d2b2bd7cace45b0c20",
+  "source_hashes_unchanged": true
+}

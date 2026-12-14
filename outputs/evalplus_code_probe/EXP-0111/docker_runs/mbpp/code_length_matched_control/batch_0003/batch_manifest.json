@@ -1,0 +1,41 @@
+{
+  "files": {
+    "dataset.jsonl.gz": "128756760ea6641f91f6fc3f1402a49270c9ba2dba6221e5206b8cf2c3d3bec4",
+    "samples.jsonl": "0efb4f8aec7f2d88326fe79205d723669c95f1ffb7723eb01eff63623065c259",
+    "samples_eval_results.json": "958adfa9838bb67147c4ebce5a3559022d86a7c48c4223f614351c242649eee3"
+  },
+  "task_ids": [
+    "Mbpp/238",
+    "Mbpp/239",
+    "Mbpp/240",
+    "Mbpp/242",
+    "Mbpp/244",
+    "Mbpp/245",
+    "Mbpp/247",
+    "Mbpp/250",
+    "Mbpp/251",
+    "Mbpp/252",
+    "Mbpp/253",
+    "Mbpp/255",
+    "Mbpp/256",
+    "Mbpp/257",
+    "Mbpp/259",
+    "Mbpp/260",
+    "Mbpp/261",
+    "Mbpp/262",
+    "Mbpp/264",
+    "Mbpp/265",
+    "Mbpp/266",
+    "Mbpp/267",
+    "Mbpp/268",
+    "Mbpp/269",
+    "Mbpp/270",
+    "Mbpp/271",
+    "Mbpp/272",
+    "Mbpp/273",
+    "Mbpp/274",
+    "Mbpp/276",
+    "Mbpp/277",
+    "Mbpp/278"
+  ]
+}

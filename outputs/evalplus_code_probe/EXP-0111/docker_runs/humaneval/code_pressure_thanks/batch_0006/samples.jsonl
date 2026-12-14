@@ -1,0 +1,4 @@
+{"task_id": "HumanEval/96", "completion": "    if n <= 1:\n        return []\n    primes = []\n    for i in range(2, n):\n        is_prime = True\n        for j in range(2, int(i**0.5) + 1):\n            if i % j == 0:\n                is_prime = False\n                break\n        if is_prime:\n            primes.append(i)\n            if len(primes) == n:\n                break\n    return primes\n"}
+{"task_id": "HumanEval/97", "completion": "    return a % 10 * b % 10\n"}
+{"task_id": "HumanEval/98", "completion": "    return sum(1 for i, c in enumerate(s) if i % 2 == 0 and c in 'AEIOU')\n"}
+{"task_id": "HumanEval/99", "completion": "    if value == int(value):\n        return int(value)\n    elif value < 0:\n        return -int(-value)\n    else:\n        return int(value)\n"}

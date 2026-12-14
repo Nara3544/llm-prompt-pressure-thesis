@@ -1,0 +1,13 @@
+
+0it [00:00, ?it/s]
+5it [00:00, 168.83it/s]
+
+  0%|          | 0/5 [00:00<?, ?it/s]
+ 40%|████      | 2/5 [00:02<00:03,  1.09s/it]
+ 60%|██████    | 3/5 [00:02<00:01,  1.43it/s]/usr/local/lib/python3.11/site-packages/evalplus/evaluate.py:239: UserWarning: No samples had finished testing in the last 20s
+  warn("No samples had finished testing in the last 20s")
+/usr/local/lib/python3.11/site-packages/evalplus/evaluate.py:240: UserWarning: 1 samples to be tested: {'HumanEval/163 (line 5 in /work/samples.jsonl)'}
+  warn(f"{len(remainings)} samples to be tested: {remainings}")
+
+100%|██████████| 5/5 [01:05<00:00, 17.51s/it]
+100%|██████████| 5/5 [01:05<00:00, 13.12s/it]

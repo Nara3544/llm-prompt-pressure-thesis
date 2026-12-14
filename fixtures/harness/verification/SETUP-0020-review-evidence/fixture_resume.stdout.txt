@@ -1,0 +1,1 @@
+{"completed_rows":4,"contains_real_model_outputs":false,"expected_rows":4,"experiment_id":"FIXTURE-setup0020-review","extraction_counts":{"ambiguous":1,"extracted":2,"unavailable":1},"fixture_only":true,"note":"Technical accounting only; this summary does not estimate a pressure or recovery effect.","status":"completed","termination_counts":{"eos":3,"max_new_tokens":1}}

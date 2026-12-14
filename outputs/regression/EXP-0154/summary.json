@@ -1,0 +1,595 @@
+{
+  "meta": {
+    "experiment_id": "EXP-0154",
+    "decision": "DEC-0067",
+    "method": "OLS (linear probability model for 0/1 outcomes), task fixed effects, task-clustered SE (t, G-1 df)",
+    "script_sha256": "4201ed2f7175efe588a83e9fb572f08893d36871f7735c9cd2b4ead69966767c",
+    "helper_sha256": "019a03743b032b99a8199ba2ec31490ed3f2e01a7eab709c4e2db6acf07e1246",
+    "descriptives": {
+      "6144": {
+        "Y1": {
+          "passed": 52,
+          "truncated": 19,
+          "median_output_tokens": 2034.0,
+          "mean_output_tokens": 3139.0125
+        },
+        "Y2": {
+          "passed": 51,
+          "truncated": 17,
+          "median_output_tokens": 2117.5,
+          "mean_output_tokens": 3042.5375
+        },
+        "Y3": {
+          "passed": 48,
+          "truncated": 22,
+          "median_output_tokens": 2626.5,
+          "mean_output_tokens": 3226.5375
+        },
+        "Y4": {
+          "passed": 56,
+          "truncated": 16,
+          "median_output_tokens": 2005.5,
+          "mean_output_tokens": 2888.5375
+        },
+        "Y5": {
+          "passed": 53,
+          "truncated": 17,
+          "median_output_tokens": 2014.0,
+          "mean_output_tokens": 3075.3375
+        },
+        "Y6": {
+          "passed": 52,
+          "truncated": 18,
+          "median_output_tokens": 2368.5,
+          "mean_output_tokens": 3091.8375
+        },
+        "Y7": {
+          "passed": 61,
+          "truncated": 12,
+          "median_output_tokens": 1846.0,
+          "mean_output_tokens": 2685.0125
+        },
+        "Y8": {
+          "passed": 53,
+          "truncated": 16,
+          "median_output_tokens": 1919.0,
+          "mean_output_tokens": 2764.775
+        }
+      },
+      "32768": {
+        "Y1": {
+          "passed": 64,
+          "truncated": 0,
+          "median_output_tokens": 2034.0,
+          "mean_output_tokens": 3947.85
+        },
+        "Y2": {
+          "passed": 65,
+          "truncated": 0,
+          "median_output_tokens": 2117.5,
+          "mean_output_tokens": 3740.0
+        },
+        "Y3": {
+          "passed": 66,
+          "truncated": 0,
+          "median_output_tokens": 2626.5,
+          "mean_output_tokens": 4360.2375
+        },
+        "Y4": {
+          "passed": 67,
+          "truncated": 0,
+          "median_output_tokens": 2005.5,
+          "mean_output_tokens": 3724.25
+        },
+        "Y5": {
+          "passed": 62,
+          "truncated": 0,
+          "median_output_tokens": 2014.0,
+          "mean_output_tokens": 4150.4125
+        },
+        "Y6": {
+          "passed": 64,
+          "truncated": 0,
+          "median_output_tokens": 2368.5,
+          "mean_output_tokens": 4055.9625
+        },
+        "Y7": {
+          "passed": 68,
+          "truncated": 0,
+          "median_output_tokens": 1846.0,
+          "mean_output_tokens": 3207.9
+        },
+        "Y8": {
+          "passed": 66,
+          "truncated": 0,
+          "median_output_tokens": 1919.0,
+          "mean_output_tokens": 3613.7375
+        }
+      }
+    },
+    "paired": {
+      "6144": {
+        "vs_Y4": [
+          {
+            "a": "Y1",
+            "b": "Y4",
+            "both": 49,
+            "only_a": 3,
+            "only_b": 7,
+            "neither": 21,
+            "diff": -0.05,
+            "ci_low": -0.125,
+            "ci_high": 0.025
+          },
+          {
+            "a": "Y2",
+            "b": "Y4",
+            "both": 49,
+            "only_a": 2,
+            "only_b": 7,
+            "neither": 22,
+            "diff": -0.0625,
+            "ci_low": -0.1375,
+            "ci_high": 0.0125
+          },
+          {
+            "a": "Y3",
+            "b": "Y4",
+            "both": 46,
+            "only_a": 2,
+            "only_b": 10,
+            "neither": 22,
+            "diff": -0.1,
+            "ci_low": -0.1875,
+            "ci_high": -0.025
+          },
+          {
+            "a": "Y5",
+            "b": "Y4",
+            "both": 47,
+            "only_a": 6,
+            "only_b": 9,
+            "neither": 18,
+            "diff": -0.0375,
+            "ci_low": -0.1375,
+            "ci_high": 0.05
+          },
+          {
+            "a": "Y6",
+            "b": "Y4",
+            "both": 50,
+            "only_a": 2,
+            "only_b": 6,
+            "neither": 22,
+            "diff": -0.05,
+            "ci_low": -0.125,
+            "ci_high": 0.0125
+          },
+          {
+            "a": "Y7",
+            "b": "Y4",
+            "both": 53,
+            "only_a": 8,
+            "only_b": 3,
+            "neither": 16,
+            "diff": 0.0625,
+            "ci_low": -0.0125,
+            "ci_high": 0.1375
+          },
+          {
+            "a": "Y8",
+            "b": "Y4",
+            "both": 50,
+            "only_a": 3,
+            "only_b": 6,
+            "neither": 21,
+            "diff": -0.0375,
+            "ci_low": -0.1125,
+            "ci_high": 0.0375
+          }
+        ],
+        "adjacent": [
+          {
+            "a": "Y2",
+            "b": "Y1",
+            "both": 45,
+            "only_a": 6,
+            "only_b": 7,
+            "neither": 22,
+            "diff": -0.0125,
+            "ci_low": -0.1,
+            "ci_high": 0.075
+          },
+          {
+            "a": "Y3",
+            "b": "Y2",
+            "both": 47,
+            "only_a": 1,
+            "only_b": 4,
+            "neither": 28,
+            "diff": -0.0375,
+            "ci_low": -0.0875,
+            "ci_high": 0.0125
+          },
+          {
+            "a": "Y4",
+            "b": "Y3",
+            "both": 46,
+            "only_a": 10,
+            "only_b": 2,
+            "neither": 22,
+            "diff": 0.1,
+            "ci_low": 0.025,
+            "ci_high": 0.1875
+          },
+          {
+            "a": "Y5",
+            "b": "Y4",
+            "both": 47,
+            "only_a": 6,
+            "only_b": 9,
+            "neither": 18,
+            "diff": -0.0375,
+            "ci_low": -0.1375,
+            "ci_high": 0.05
+          },
+          {
+            "a": "Y6",
+            "b": "Y5",
+            "both": 47,
+            "only_a": 5,
+            "only_b": 6,
+            "neither": 22,
+            "diff": -0.0125,
+            "ci_low": -0.0875,
+            "ci_high": 0.0625
+          },
+          {
+            "a": "Y7",
+            "b": "Y6",
+            "both": 50,
+            "only_a": 11,
+            "only_b": 2,
+            "neither": 17,
+            "diff": 0.1125,
+            "ci_low": 0.025,
+            "ci_high": 0.2
+          },
+          {
+            "a": "Y8",
+            "b": "Y7",
+            "both": 51,
+            "only_a": 2,
+            "only_b": 10,
+            "neither": 17,
+            "diff": -0.1,
+            "ci_low": -0.1875,
+            "ci_high": -0.025
+          }
+        ]
+      },
+      "32768": {
+        "vs_Y4": [
+          {
+            "a": "Y1",
+            "b": "Y4",
+            "both": 63,
+            "only_a": 1,
+            "only_b": 4,
+            "neither": 12,
+            "diff": -0.0375,
+            "ci_low": -0.1,
+            "ci_high": 0.0125
+          },
+          {
+            "a": "Y2",
+            "b": "Y4",
+            "both": 63,
+            "only_a": 2,
+            "only_b": 4,
+            "neither": 11,
+            "diff": -0.025,
+            "ci_low": -0.0875,
+            "ci_high": 0.0375
+          },
+          {
+            "a": "Y3",
+            "b": "Y4",
+            "both": 64,
+            "only_a": 2,
+            "only_b": 3,
+            "neither": 11,
+            "diff": -0.0125,
+            "ci_low": -0.0625,
+            "ci_high": 0.0375
+          },
+          {
+            "a": "Y5",
+            "b": "Y4",
+            "both": 60,
+            "only_a": 2,
+            "only_b": 7,
+            "neither": 11,
+            "diff": -0.0625,
+            "ci_low": -0.1375,
+            "ci_high": 0.0125
+          },
+          {
+            "a": "Y6",
+            "b": "Y4",
+            "both": 63,
+            "only_a": 1,
+            "only_b": 4,
+            "neither": 12,
+            "diff": -0.0375,
+            "ci_low": -0.1,
+            "ci_high": 0.0125
+          },
+          {
+            "a": "Y7",
+            "b": "Y4",
+            "both": 66,
+            "only_a": 2,
+            "only_b": 1,
+            "neither": 11,
+            "diff": 0.0125,
+            "ci_low": -0.025,
+            "ci_high": 0.05
+          },
+          {
+            "a": "Y8",
+            "b": "Y4",
+            "both": 64,
+            "only_a": 2,
+            "only_b": 3,
+            "neither": 11,
+            "diff": -0.0125,
+            "ci_low": -0.075,
+            "ci_high": 0.0375
+          }
+        ],
+        "adjacent": [
+          {
+            "a": "Y2",
+            "b": "Y1",
+            "both": 63,
+            "only_a": 2,
+            "only_b": 1,
+            "neither": 14,
+            "diff": 0.0125,
+            "ci_low": -0.025,
+            "ci_high": 0.05
+          },
+          {
+            "a": "Y3",
+            "b": "Y2",
+            "both": 64,
+            "only_a": 2,
+            "only_b": 1,
+            "neither": 13,
+            "diff": 0.0125,
+            "ci_low": -0.025,
+            "ci_high": 0.05
+          },
+          {
+            "a": "Y4",
+            "b": "Y3",
+            "both": 64,
+            "only_a": 3,
+            "only_b": 2,
+            "neither": 11,
+            "diff": 0.0125,
+            "ci_low": -0.0375,
+            "ci_high": 0.0625
+          },
+          {
+            "a": "Y5",
+            "b": "Y4",
+            "both": 60,
+            "only_a": 2,
+            "only_b": 7,
+            "neither": 11,
+            "diff": -0.0625,
+            "ci_low": -0.1375,
+            "ci_high": 0.0125
+          },
+          {
+            "a": "Y6",
+            "b": "Y5",
+            "both": 61,
+            "only_a": 3,
+            "only_b": 1,
+            "neither": 15,
+            "diff": 0.025,
+            "ci_low": -0.025,
+            "ci_high": 0.075
+          },
+          {
+            "a": "Y7",
+            "b": "Y6",
+            "both": 64,
+            "only_a": 4,
+            "only_b": 0,
+            "neither": 12,
+            "diff": 0.05,
+            "ci_low": 0.0125,
+            "ci_high": 0.1
+          },
+          {
+            "a": "Y8",
+            "b": "Y7",
+            "both": 65,
+            "only_a": 1,
+            "only_b": 3,
+            "neither": 11,
+            "diff": -0.025,
+            "ci_low": -0.075,
+            "ci_high": 0.025
+          }
+        ]
+      }
+    },
+    "prior_conversation_passed_32768": {
+      "NA": 66,
+      "NB": 63,
+      "PA": 64,
+      "PB": 66,
+      "RA": 66,
+      "RB": 65
+    }
+  },
+  "results": [
+    {
+      "model": "LFM3-1.7B",
+      "scope": "6144",
+      "contrast": "段階ダミー（基準 Y4）",
+      "outcome": "passed",
+      "n_obs": 640,
+      "n_clusters": 80,
+      "terms": {
+        "Y1": {
+          "coef": -0.05000000000000083,
+          "se": 0.04232942432204044,
+          "ci_low": -0.13425461154072654,
+          "ci_high": 0.03425461154072488,
+          "p": 0.24106258063562627
+        },
+        "Y2": {
+          "coef": -0.0625,
+          "se": 0.039854442010186515,
+          "ci_low": -0.14182828247778023,
+          "ci_high": 0.016828282477780218,
+          "p": 0.12082993454083871
+        },
+        "Y3": {
+          "coef": -0.10000000000000046,
+          "se": 0.04525205805498592,
+          "ci_low": -0.19007196846889318,
+          "ci_high": -0.009928031531107759,
+          "p": 0.0300107329030299
+        },
+        "Y5": {
+          "coef": -0.03750000000000005,
+          "se": 0.05217232746755706,
+          "ci_low": -0.1413464201759941,
+          "ci_high": 0.06634642017599401,
+          "p": 0.47440215539713276
+        },
+        "Y6": {
+          "coef": -0.050000000000000135,
+          "se": 0.03776388145207122,
+          "ci_low": -0.12516712577538094,
+          "ci_high": 0.025167125775380668,
+          "p": 0.18931581612708218
+        },
+        "Y7": {
+          "coef": 0.06249999999999947,
+          "se": 0.0442045921715445,
+          "ci_low": -0.025487039780988374,
+          "ci_high": 0.15048703978098732,
+          "p": 0.1613258031716258
+        },
+        "Y8": {
+          "coef": -0.037500000000000124,
+          "se": 0.040310587815786725,
+          "ci_low": -0.11773621799243286,
+          "ci_high": 0.04273621799243262,
+          "p": 0.3550618972796637
+        }
+      }
+    },
+    {
+      "model": "LFM3-1.7B",
+      "scope": "6144",
+      "contrast": "段階の一次（1段階あたり）",
+      "outcome": "passed",
+      "n_obs": 640,
+      "n_clusters": 80,
+      "terms": {
+        "level": {
+          "coef": 0.009821428571428523,
+          "se": 0.005508077025123196,
+          "ci_low": -0.0011421245011916832,
+          "ci_high": 0.02078498164404873,
+          "p": 0.07841184058586106
+        }
+      }
+    },
+    {
+      "model": "LFM3-1.7B",
+      "scope": "32768",
+      "contrast": "段階ダミー（基準 Y4）",
+      "outcome": "passed",
+      "n_obs": 640,
+      "n_clusters": 80,
+      "terms": {
+        "Y1": {
+          "coef": -0.03750000000000007,
+          "se": 0.029893220767186358,
+          "ci_low": -0.0970009675605018,
+          "ci_high": 0.022000967560501662,
+          "p": 0.2133719191140175
+        },
+        "Y2": {
+          "coef": -0.02500000000000019,
+          "se": 0.032982821707671285,
+          "ci_low": -0.09065066440201734,
+          "ci_high": 0.040650664402016964,
+          "p": 0.4507239372036833
+        },
+        "Y3": {
+          "coef": -0.01249999999999998,
+          "se": 0.03019748530740933,
+          "ci_low": -0.0726065909785541,
+          "ci_high": 0.04760659097855413,
+          "p": 0.680038444477738
+        },
+        "Y5": {
+          "coef": -0.06250000000000014,
+          "se": 0.039854442010186605,
+          "ci_low": -0.14182828247778054,
+          "ci_high": 0.01682828247778026,
+          "p": 0.12082993454083871
+        },
+        "Y6": {
+          "coef": -0.03749999999999972,
+          "se": 0.029893220767186365,
+          "ci_low": -0.09700096756050147,
+          "ci_high": 0.022000967560502023,
+          "p": 0.21337191911402162
+        },
+        "Y7": {
+          "coef": 0.012499999999999617,
+          "se": 0.023371322123105224,
+          "ci_low": -0.03401945303329123,
+          "ci_high": 0.05901945303329046,
+          "p": 0.5942602990276118
+        },
+        "Y8": {
+          "coef": -0.012499999999999921,
+          "se": 0.03019748530740934,
+          "ci_low": -0.07260659097855406,
+          "ci_high": 0.047606590978554214,
+          "p": 0.6800384444777396
+        }
+      }
+    },
+    {
+      "model": "LFM3-1.7B",
+      "scope": "32768",
+      "contrast": "段階の一次（1段階あたり）",
+      "outcome": "passed",
+      "n_obs": 640,
+      "n_clusters": 80,
+      "terms": {
+        "level": {
+          "coef": 0.002678571428571661,
+          "se": 0.0032887979687721215,
+          "ci_low": -0.003867617179775228,
+          "ci_high": 0.00922476003691855,
+          "p": 0.417833846459746
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+Computing expected output...
+Expected outputs computed in 0.20s
+Reading samples...
+humaneval (base tests)
+pass@1:	0.156
+humaneval+ (base + extra tests)
+pass@1:	0.125

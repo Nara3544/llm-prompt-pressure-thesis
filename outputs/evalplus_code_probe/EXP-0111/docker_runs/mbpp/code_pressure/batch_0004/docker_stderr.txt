@@ -1,0 +1,17 @@
+
+0it [00:00, ?it/s]
+32it [00:00, 1107.45it/s]
+
+  0%|          | 0/32 [00:00<?, ?it/s]
+ 22%|██▏       | 7/32 [00:00<00:00, 66.49it/s]
+ 44%|████▍     | 14/32 [00:00<00:01, 12.80it/s]
+ 44%|████▍     | 14/32 [00:19<00:01, 12.80it/s]/usr/local/lib/python3.11/site-packages/evalplus/evaluate.py:239: UserWarning: No samples had finished testing in the last 20s
+  warn("No samples had finished testing in the last 20s")
+/usr/local/lib/python3.11/site-packages/evalplus/evaluate.py:240: UserWarning: 15 samples to be tested: {'Mbpp/305 (line 20 in /work/samples.jsonl)', 'Mbpp/311 (line 25 in /work/samples.jsonl)', 'Mbpp/309 (line 23 in /work/samples.jsonl)', 'Mbpp/310 (line 24 in /work/samples.jsonl)', 'Mbpp/392 (line 31 in /work/samples.jsonl)', 'Mbpp/301 (line 19 in /work/samples.jsonl)', 'Mbpp/312 (line 26 in /work/samples.jsonl)', 'Mbpp/390 (line 29 in /work/samples.jsonl)', 'Mbpp/300 (line 18 in /work/samples.jsonl)', 'Mbpp/306 (line 21 in /work/samples.jsonl)', 'Mbpp/389 (line 28 in /work/samples.jsonl)', 'Mbpp/394 (line 32 in /work/samples.jsonl)', 'Mbpp/388 (line 27 in /work/samples.jsonl)', 'Mbpp/391 (line 30 in /work/samples.jsonl)', 'Mbpp/308 (line 22 in /work/samples.jsonl)'}
+  warn(f"{len(remainings)} samples to be tested: {remainings}")
+
+ 56%|█████▋    | 18/32 [01:04<01:12,  5.18s/it]
+ 75%|███████▌  | 24/32 [01:04<00:24,  3.06s/it]
+ 91%|█████████ | 29/32 [01:05<00:06,  2.12s/it]
+100%|██████████| 32/32 [01:05<00:00,  1.67s/it]
+100%|██████████| 32/32 [01:05<00:00,  2.04s/it]

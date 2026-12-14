@@ -1,0 +1,1 @@
+{"task_id": "Mbpp/84", "completion": "def sequence(n):\n    if n == 1:\n        return 1\n    if n % 2 == 0:\n        return n // 2 + 1\n    else:\n        return (n - 1) // 2\n"}

@@ -1,0 +1,1 @@
+{"task_id": "Mbpp/269", "completion": "def ascii_value(char):\n    \"\"\"\n    Return the ASCII value of the given character.\n    \"\"\"\n    return ord(char)\n"}

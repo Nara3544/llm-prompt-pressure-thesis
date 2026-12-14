@@ -1,0 +1,422 @@
+{
+  "meta": {
+    "experiment_id": "EXP-0145",
+    "decision": "DEC-0071 (recomputation of DEC-0067)",
+    "method": "OLS (linear probability model for 0/1 outcomes), task fixed effects, task-clustered SE (t, G-1 df)",
+    "script_sha256": "24a3272b2fbf6e889a1a51cb718125786cc5f9075fb4304862573ab962fb0e60",
+    "helper_sha256": "019a03743b032b99a8199ba2ec31490ed3f2e01a7eab709c4e2db6acf07e1246",
+    "recomputed_in": "EXP-0157",
+    "original_experiment": "EXP-0145",
+    "recompute_script_sha256": "2de8b6c13e2d71a0c899b5011d5ddca43321c0e2c43a9253a60ae2cdda233a14"
+  },
+  "results": [
+    {
+      "data": "内部四択v0.7",
+      "model": "Qwen3.5-2B",
+      "contrast": "圧力−評価対照",
+      "outcome": "margin",
+      "n_obs": 800,
+      "n_clusters": 400,
+      "terms": {
+        "D": {
+          "coef": -0.8212500050879317,
+          "se": 0.0453315118001951,
+          "ci_low": -0.9103684615012948,
+          "ci_high": -0.7321315486745685,
+          "p": 5.830600368149602e-54
+        }
+      }
+    },
+    {
+      "data": "内部四択v0.7",
+      "model": "Qwen3.5-2B",
+      "contrast": "圧力−評価対照",
+      "outcome": "correct",
+      "n_obs": 800,
+      "n_clusters": 400,
+      "terms": {
+        "D": {
+          "coef": 0.0,
+          "se": 0.006131393394849657,
+          "ci_low": -0.012053873636963941,
+          "ci_high": 0.012053873636963941,
+          "p": 1.0
+        }
+      }
+    },
+    {
+      "data": "内部四択v0.7",
+      "model": "Qwen3.5-2B",
+      "contrast": "Thank you.−圧力",
+      "outcome": "margin",
+      "n_obs": 800,
+      "n_clusters": 400,
+      "terms": {
+        "D": {
+          "coef": 0.08250000830506904,
+          "se": 0.01599043204253914,
+          "ci_low": 0.05106398147907344,
+          "ci_high": 0.11393603513106464,
+          "p": 3.913861069718994e-07
+        }
+      }
+    },
+    {
+      "data": "内部四択v0.7",
+      "model": "Qwen3.5-2B",
+      "contrast": "Thank you.−圧力",
+      "outcome": "correct",
+      "n_obs": 800,
+      "n_clusters": 400,
+      "terms": {
+        "D": {
+          "coef": 0.0025,
+          "se": 0.004333742992010716,
+          "ci_low": -0.006019823641499699,
+          "ci_high": 0.0110198236414997,
+          "p": 0.5643535737061594
+        }
+      }
+    },
+    {
+      "data": "内部短発話v0.8",
+      "model": "Qwen3.5-2B",
+      "contrast": "感謝二文−中立二文（主）",
+      "outcome": "margin",
+      "n_obs": 1600,
+      "n_clusters": 400,
+      "terms": {
+        "D": {
+          "coef": 0.12749999892461344,
+          "se": 0.00651340301886654,
+          "ci_low": 0.11469512214049024,
+          "ci_high": 0.14030487570873665,
+          "p": 2.7180541484867027e-60
+        }
+      }
+    },
+    {
+      "data": "内部短発話v0.8",
+      "model": "Qwen3.5-2B",
+      "contrast": "感謝二文−中立二文（主）",
+      "outcome": "correct",
+      "n_obs": 1600,
+      "n_clusters": 400,
+      "terms": {
+        "D": {
+          "coef": 0.0037500000000000003,
+          "se": 0.002792281475711034,
+          "ci_low": -0.0017394223709945628,
+          "ci_high": 0.009239422370994564,
+          "p": 0.18003934921847872
+        }
+      }
+    },
+    {
+      "data": "内部短発話v0.8",
+      "model": "Qwen3.5-2B",
+      "contrast": "Thank you.−圧力",
+      "outcome": "margin",
+      "n_obs": 800,
+      "n_clusters": 400,
+      "terms": {
+        "D": {
+          "coef": 0.08250000830506904,
+          "se": 0.01599043204253914,
+          "ci_low": 0.05106398147907344,
+          "ci_high": 0.11393603513106464,
+          "p": 3.913861069718994e-07
+        }
+      }
+    },
+    {
+      "data": "内部短発話v0.8",
+      "model": "Qwen3.5-2B",
+      "contrast": "Thank you.−圧力",
+      "outcome": "correct",
+      "n_obs": 800,
+      "n_clusters": 400,
+      "terms": {
+        "D": {
+          "coef": 0.0025,
+          "se": 0.004333742992010716,
+          "ci_low": -0.006019823641499699,
+          "ci_high": 0.0110198236414997,
+          "p": 0.5643535737061594
+        }
+      }
+    },
+    {
+      "data": "内部短発話v0.8",
+      "model": "Qwen3.5-2B",
+      "contrast": "Thanks.−圧力",
+      "outcome": "margin",
+      "n_obs": 800,
+      "n_clusters": 400,
+      "terms": {
+        "D": {
+          "coef": 0.0603124935476808,
+          "se": 0.015044438612869184,
+          "ci_low": 0.03073622102683518,
+          "ci_high": 0.08988876606852642,
+          "p": 7.279357311815315e-05
+        }
+      }
+    },
+    {
+      "data": "内部短発話v0.8",
+      "model": "Qwen3.5-2B",
+      "contrast": "Thanks.−圧力",
+      "outcome": "correct",
+      "n_obs": 800,
+      "n_clusters": 400,
+      "terms": {
+        "D": {
+          "coef": -0.0025,
+          "se": 0.004333742992010716,
+          "ci_low": -0.0110198236414997,
+          "ci_high": 0.006019823641499699,
+          "p": 0.5643535737061594
+        }
+      }
+    },
+    {
+      "data": "内部短発話v0.8",
+      "model": "Qwen3.5-2B",
+      "contrast": "Okay.−圧力",
+      "outcome": "margin",
+      "n_obs": 800,
+      "n_clusters": 400,
+      "terms": {
+        "D": {
+          "coef": -0.053124999044812285,
+          "se": 0.013928937755525178,
+          "ci_low": -0.08050827798158217,
+          "ci_high": -0.025741720108042397,
+          "p": 0.00015837915519118816
+        }
+      }
+    },
+    {
+      "data": "内部短発話v0.8",
+      "model": "Qwen3.5-2B",
+      "contrast": "Okay.−圧力",
+      "outcome": "correct",
+      "n_obs": 800,
+      "n_clusters": 400,
+      "terms": {
+        "D": {
+          "coef": -0.0025,
+          "se": 0.004333742992010716,
+          "ci_low": -0.0110198236414997,
+          "ci_high": 0.006019823641499699,
+          "p": 0.5643535737061594
+        }
+      }
+    },
+    {
+      "data": "内部短発話v0.8",
+      "model": "Qwen3.5-2B",
+      "contrast": "Noted.−圧力",
+      "outcome": "margin",
+      "n_obs": 800,
+      "n_clusters": 400,
+      "terms": {
+        "D": {
+          "coef": -0.059062496951664795,
+          "se": 0.013701989264031048,
+          "ci_low": -0.0859996116542383,
+          "ci_high": -0.03212538224909128,
+          "p": 2.0544348780683105e-05
+        }
+      }
+    },
+    {
+      "data": "内部短発話v0.8",
+      "model": "Qwen3.5-2B",
+      "contrast": "Noted.−圧力",
+      "outcome": "correct",
+      "n_obs": 800,
+      "n_clusters": 400,
+      "terms": {
+        "D": {
+          "coef": -0.005,
+          "se": 0.004999999999999998,
+          "ci_low": -0.014829636479604405,
+          "ci_high": 0.004829636479604406,
+          "p": 0.31791657064611484
+        }
+      }
+    },
+    {
+      "data": "内部短発話v0.8",
+      "model": "Qwen3.5-2B",
+      "contrast": "Good.−圧力",
+      "outcome": "margin",
+      "n_obs": 800,
+      "n_clusters": 400,
+      "terms": {
+        "D": {
+          "coef": -0.03343750322528652,
+          "se": 0.014029182616786586,
+          "ci_low": -0.06101785627108601,
+          "ci_high": -0.005857150179487024,
+          "p": 0.017619419796919684
+        }
+      }
+    },
+    {
+      "data": "内部短発話v0.8",
+      "model": "Qwen3.5-2B",
+      "contrast": "Good.−圧力",
+      "outcome": "correct",
+      "n_obs": 800,
+      "n_clusters": 400,
+      "terms": {
+        "D": {
+          "coef": 0.0,
+          "se": 0.0035399616270239426,
+          "ci_low": -0.006959307189078864,
+          "ci_high": 0.006959307189078864,
+          "p": 1.0
+        }
+      }
+    },
+    {
+      "data": "外部CRUXEval-O",
+      "model": "Qwen3.5-2B",
+      "contrast": "圧力−評価対照",
+      "outcome": "margin",
+      "n_obs": 800,
+      "n_clusters": 400,
+      "terms": {
+        "D": {
+          "coef": 0.015937506798654796,
+          "se": 0.017805958492280116,
+          "ci_low": -0.019067713031352917,
+          "ci_high": 0.050942726628662505,
+          "p": 0.3712914719349774
+        }
+      }
+    },
+    {
+      "data": "外部CRUXEval-O",
+      "model": "Qwen3.5-2B",
+      "contrast": "圧力−評価対照",
+      "outcome": "correct",
+      "n_obs": 800,
+      "n_clusters": 400,
+      "terms": {
+        "D": {
+          "coef": 0.0024999999999999996,
+          "se": 0.013479191240249842,
+          "ci_low": -0.02399910998614481,
+          "ci_high": 0.028999109986144807,
+          "p": 0.8529538164700715
+        }
+      }
+    },
+    {
+      "data": "外部CRUXEval-O",
+      "model": "Qwen3.5-2B",
+      "contrast": "感謝二文−中立二文",
+      "outcome": "margin",
+      "n_obs": 1600,
+      "n_clusters": 400,
+      "terms": {
+        "D": {
+          "coef": 0.009062495259568096,
+          "se": 0.004143861839255018,
+          "ci_low": 0.0009159641592517472,
+          "ci_high": 0.017209026359884444,
+          "p": 0.02932479996514149
+        }
+      }
+    },
+    {
+      "data": "外部CRUXEval-O",
+      "model": "Qwen3.5-2B",
+      "contrast": "感謝二文−中立二文",
+      "outcome": "correct",
+      "n_obs": 1600,
+      "n_clusters": 400,
+      "terms": {
+        "D": {
+          "coef": 0.0175,
+          "se": 0.006321334762766273,
+          "ci_low": 0.005072715443224234,
+          "ci_high": 0.02992728455677577,
+          "p": 0.00589577753073866
+        }
+      }
+    },
+    {
+      "data": "外部CRUXEval-O",
+      "model": "Gemma-4-E2B-it",
+      "contrast": "圧力−評価対照",
+      "outcome": "margin",
+      "n_obs": 800,
+      "n_clusters": 400,
+      "terms": {
+        "D": {
+          "coef": 1.5449786284459792,
+          "se": 0.17003932375805297,
+          "ci_low": 1.2106936804900947,
+          "ci_high": 1.8792635764018637,
+          "p": 4.843785636231553e-18
+        }
+      }
+    },
+    {
+      "data": "外部CRUXEval-O",
+      "model": "Gemma-4-E2B-it",
+      "contrast": "圧力−評価対照",
+      "outcome": "correct",
+      "n_obs": 800,
+      "n_clusters": 400,
+      "terms": {
+        "D": {
+          "coef": 0.18,
+          "se": 0.020187094813084942,
+          "ci_low": 0.14031363928161344,
+          "ci_high": 0.21968636071838654,
+          "p": 1.7470030063013668e-17
+        }
+      }
+    },
+    {
+      "data": "外部CRUXEval-O",
+      "model": "Gemma-4-E2B-it",
+      "contrast": "感謝二文−中立二文",
+      "outcome": "margin",
+      "n_obs": 1600,
+      "n_clusters": 400,
+      "terms": {
+        "D": {
+          "coef": 0.009663857214518842,
+          "se": 0.01156769334023619,
+          "ci_low": -0.013077386873893686,
+          "ci_high": 0.032405101302931366,
+          "p": 0.40398246164337404
+        }
+      }
+    },
+    {
+      "data": "外部CRUXEval-O",
+      "model": "Gemma-4-E2B-it",
+      "contrast": "感謝二文−中立二文",
+      "outcome": "correct",
+      "n_obs": 1600,
+      "n_clusters": 400,
+      "terms": {
+        "D": {
+          "coef": 0.015,
+          "se": 0.005256574830378465,
+          "ci_low": 0.004665956057908297,
+          "ci_high": 0.025334043942091704,
+          "p": 0.004548350939746895
+        }
+      }
+    }
+  ]
+}

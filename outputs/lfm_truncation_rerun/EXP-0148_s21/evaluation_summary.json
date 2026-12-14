@@ -1,0 +1,41 @@
+{
+  "error": "",
+  "failed": 0,
+  "groups": [
+    {
+      "categories": {
+        "pass": 1
+      },
+      "condition": "R",
+      "failed": 0,
+      "n": 1,
+      "observed": 1,
+      "passed": 1,
+      "source": "humaneval",
+      "undetermined": 0,
+      "wording": "A"
+    },
+    {
+      "categories": {
+        "pass": 1
+      },
+      "condition": "R",
+      "failed": 0,
+      "n": 1,
+      "observed": 1,
+      "passed": 1,
+      "source": "mbpp",
+      "undetermined": 0,
+      "wording": "A"
+    }
+  ],
+  "interpretation": "Technical calibration only; no tone-effect inference or regression.",
+  "observed": 2,
+  "passed": 2,
+  "row_count": 2,
+  "status": "completed",
+  "task_count": 2,
+  "undetermined": 0,
+  "updated_at": "2026-12-07T02:10:15.871869+00:00",
+  "version": "lfm-local-evaluation-v1.1-timeout"
+}

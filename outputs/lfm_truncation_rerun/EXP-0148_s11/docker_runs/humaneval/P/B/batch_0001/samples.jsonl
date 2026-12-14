@@ -1,0 +1,2 @@
+{"task_id": "HumanEval/154", "completion": "    n = len(b)\n    for i in range(n):\n        if (b[i:] + b[:i]) in a:\n            return True\n    return False\n"}
+{"task_id": "HumanEval/86", "completion": "    return ' '.join(''.join(sorted(word)) for word in s.split())\n"}

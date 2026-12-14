@@ -1,0 +1,65 @@
+{
+  "selected_skill": "scientific-critical-thinking",
+  "skill_version": "1.5",
+  "reviewed_at_jst": "2026-10-28",
+  "repository": "https://github.com/K-Dense-AI/scientific-agent-skills",
+  "commit": "5f2bc0341354fd5590aef76a533ada1e1e5b4e62",
+  "source_path": "skills/scientific-critical-thinking",
+  "source_skill_blob": "2a2fc151b5b13e4e11ece7410f21a14d5b25e30d",
+  "license": "MIT",
+  "license_source": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/5f2bc0341354fd5590aef76a533ada1e1e5b4e62/LICENSE.md",
+  "installation_scope": "project-local reference copy; manually loaded for this review",
+  "installer": "C:/Users/kense/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py",
+  "applied_workflow": [
+    "fix question and experimental unit",
+    "extract evidence before judging",
+    "assess design and analysis",
+    "select domain-appropriate appraisal",
+    "synthesize while retaining scope",
+    "write traceable critique"
+  ],
+  "references_read": [
+    "references/review_sources.md",
+    "references/core_capabilities.md",
+    "references/experimental_design.md",
+    "references/statistical_pitfalls.md",
+    "references/scientific_method.md (selected relevant sections)"
+  ],
+  "excluded_as_not_applicable": [
+    "formal clinical GRADE scoring",
+    "clinical RoB2 scoring",
+    "person assessment",
+    "editorial accept/reject"
+  ],
+  "alternatives_considered": [
+    {
+      "name": "peer-review",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/tree/5f2bc0341354fd5590aef76a533ada1e1e5b4e62/skills/peer-review",
+      "fit": "Formal manuscript-review workflow; not selected as the primary author-development workflow."
+    },
+    {
+      "name": "scholar-evaluation",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills/tree/5f2bc0341354fd5590aef76a533ada1e1e5b4e62/skills/scholar-evaluation",
+      "fit": "Evidence-traceable scholarly-work rubric; governance and rating machinery unnecessary for this qualitative review."
+    },
+    {
+      "name": "Academic Research Skills",
+      "url": "https://github.com/Imbad0202/academic-research-skills",
+      "fit": "Broader pipeline, README inspected; not installed or used."
+    }
+  ],
+  "citation": {
+    "authors": [
+      "Timothy Kassis",
+      "Vinayak Agarwal",
+      "Yuhuan He",
+      "Darshil Patel",
+      "Aubrey M. Brueckner"
+    ],
+    "year": 2026,
+    "title": "Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents",
+    "url": "https://doi.org/10.48550/arXiv.2609.00065",
+    "metadata_verified": "https://arxiv.org/abs/2609.00065"
+  },
+  "boundary": "Author-authorized developmental review. No new model inference, benchmark execution, statistical reanalysis, or historical-result modifications. Prior EXP-0102 and EXP-0103 audits reused. Clinical and organizational assessment frameworks not applied."
+}

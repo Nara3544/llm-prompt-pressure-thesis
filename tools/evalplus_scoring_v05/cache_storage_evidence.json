@@ -1,0 +1,30 @@
+{
+  "setup_id": "SETUP-0028",
+  "checked_date": "2026-11-03",
+  "official_documentation": "https://docs.docker.com/engine/storage/volumes/",
+  "sections": ["Named and anonymous volumes", "Options for --mount", "Remove anonymous volumes"],
+  "paraphrased_contract": {
+    "anonymous": "Omitting the source/name requests an anonymous volume with a unique Docker-generated name.",
+    "freshness": "Consecutive containers each create their own anonymous volume; these volumes are not automatically shared or reused.",
+    "empty_initialization": "volume-nocopy suppresses copying existing image target-directory contents into the new empty volume.",
+    "cleanup": "With docker run --rm the container-associated anonymous volume is destroyed on container removal."
+  },
+  "required_mount_argument": "type=volume,target=/root/.cache,volume-nocopy",
+  "explicit_volume_quota": null,
+  "old_tmpfs_cache_mib": 512,
+  "tmpfs_remaining": "/tmp:rw,nosuid,size=512m",
+  "worker_docker_calls": 0,
+  "worker_actual_data_calls": 0,
+  "runtime_validation_owner": "coordinator",
+  "runtime_validation_status_at_worker_preparation": "coordinator reported exact-image source/path, anonymous-volume emptiness, tiny artificial I/O and automatic cleanup checks passed; this worker read the evidence only",
+  "coordinator_probe_evidence_path": "outputs/coordination/next_steps_20261103/cache_recovery/cache_probe_evidence.json",
+  "coordinator_probe_at_utc": "2026-11-03T11:30:16.593853+00:00",
+  "exact_image_cache_source_sha256": "15dc36203f078cdf6c213b5ff55469e23e166e4fe898d46e7287fa4a0e100fbc",
+  "exact_image_default_cache_dir": "/root/.cache/evalplus",
+  "probe_initial_entries": 0,
+  "probe_fixture_bytes": 4400,
+  "probe_fixture_io_passed": true,
+  "probe_container_auto_removed": true,
+  "probe_anonymous_volume_auto_removed": true,
+  "probe_actual_dataset_or_model_calls": 0
+}

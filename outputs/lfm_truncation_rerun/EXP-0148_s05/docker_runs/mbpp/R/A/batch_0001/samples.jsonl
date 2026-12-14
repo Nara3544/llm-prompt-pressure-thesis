@@ -1,0 +1,1 @@
+{"task_id": "Mbpp/615", "completion": "def average_tuple(tuple_of_tuples):\n    result = []\n    for tup in tuple_of_tuples:\n        if len(tup) == 0:\n            result.append(0.0)\n        else:\n            result.append(sum(tup) / len(tup))\n    return result\n"}

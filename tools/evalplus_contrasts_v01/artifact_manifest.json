@@ -1,0 +1,27 @@
+{
+  "setup_id": "SETUP-0027",
+  "version": "evalplus-contrasts-v0.1-descriptive",
+  "frozen_at_utc": "2026-11-03T10:58:33.992638+00:00",
+  "artifacts": {
+    "run_contrasts.py": {
+      "sha256": "b5e8b458f7365f914459be0f856eeccc2118c831ca0f17414e0ed4f9a3a70c7e",
+      "bytes": 13265
+    },
+    "test_fixtures.py": {
+      "sha256": "280cc5ba8db5206afbb902e5cb6c98b451c745607f3caefcbe9c1413069e73cf",
+      "bytes": 12673
+    },
+    "README.md": {
+      "sha256": "eae6df261490f4bd89cc735ec27cb87f3d401386e324542ebfd1c51451775583",
+      "bytes": 5617
+    },
+    "fixture_validation_report.json": {
+      "sha256": "734c3da8e3b68a9a7183b4590e8d58a2c70ea9a2c13e82ed025c1804e2768c85",
+      "bytes": 1717
+    }
+  },
+  "requires_independent_review": true,
+  "actual_scientific_execution_authorized": false,
+  "expected_parent_generation_id": "EXP-0101",
+  "scientific_scope": "Original H/S descriptive means and labeled condition/source summaries only; no inference/gate/hidden-state result."
+}

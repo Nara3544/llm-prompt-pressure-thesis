@@ -1,0 +1,1 @@
+{"task_id": "Mbpp/124", "completion": "import math\n\ndef angle_complex(real, imag):\n    \"\"\"\n    Return the angle (in radians) of the complex number real + imag*1j.\n    \"\"\"\n    if isinstance(imag, complex):\n        imag = imag.imag\n    return math.atan2(imag, real)\n"}

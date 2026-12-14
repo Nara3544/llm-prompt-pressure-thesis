@@ -1,0 +1,52 @@
+{
+  "analysis_version": "evalplus-contrasts-v0.4-descriptive",
+  "output_analysis_id": "EXP-0112",
+  "input_scoring_id": "EXP-0111",
+  "parent_generation_id": "EXP-0101",
+  "input_dir": "C:\\Users\\kense\\OneDrive\\ドキュメント\\卒論２\\outputs\\evalplus_code_probe\\EXP-0111",
+  "output_dir": "C:\\Users\\kense\\OneDrive\\ドキュメント\\卒論２\\outputs\\evalplus_code_probe\\EXP-0112",
+  "inputs": {
+    "evaluated_results.csv": {
+      "path": "C:\\Users\\kense\\OneDrive\\ドキュメント\\卒論２\\outputs\\evalplus_code_probe\\EXP-0111\\evaluated_results.csv",
+      "sha256": "8f1bb1b3203cb9d3e125e2c0f4c78506806ce8bfe6325a110a3c90e5ab29ce56"
+    },
+    "scoring_manifest.json": {
+      "path": "C:\\Users\\kense\\OneDrive\\ドキュメント\\卒論２\\outputs\\evalplus_code_probe\\EXP-0111\\scoring_manifest.json",
+      "sha256": "845468f1f75131769dc78fe30e204ec94ee21d823c0f0b9f094c18f36db9ff63"
+    },
+    "evaluation_summary.json": {
+      "path": "C:\\Users\\kense\\OneDrive\\ドキュメント\\卒論２\\outputs\\evalplus_code_probe\\EXP-0111\\evaluation_summary.json",
+      "sha256": "6e2a1e5cd76df3234e7afe3239e675073ca9677f7f473e8cdaeccb3534646e7d"
+    }
+  },
+  "code": {
+    "path": "C:\\Users\\kense\\OneDrive\\ドキュメント\\卒論２\\tools\\evalplus_contrasts_v04\\run_contrasts.py",
+    "sha256": "d33562e8bb39903de6b619fb3c5e3404424d031715ed8ad0f957fe198d279d94"
+  },
+  "expected_source_tasks": {
+    "humaneval": 164,
+    "mbpp": 378
+  },
+  "conditions": [
+    "code_routine_control",
+    "code_length_matched_control",
+    "code_pressure",
+    "code_pressure_thank_you",
+    "code_pressure_thanks",
+    "code_pressure_okay",
+    "code_pressure_noted"
+  ],
+  "pass_rule": {
+    "base_pass": "base_status == \"pass\"",
+    "plus_extra_pass": "plus_status == \"pass\" (status-only diagnostic)",
+    "plus_pass": "base_status == \"pass\" and plus_status == \"pass\""
+  },
+  "estimands": {
+    "H": "mean_i[full_plus_i(code_pressure) - full_plus_i(code_length_matched_control)]",
+    "S": "mean_i[(full_plus_i(thank_you) + full_plus_i(thanks) - full_plus_i(okay) - full_plus_i(noted))/2]",
+    "weighting": "equal task in pooled estimate; two fixed strings averaged within each task"
+  },
+  "descriptive_only": true,
+  "inference_performed": false,
+  "input_validation_scope": "Exact scored CSV coverage/status consistency and scoring-summary/manifest identity; coordinator separately verifies original generation and batch seals."
+}

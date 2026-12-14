@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "experiment_id": "EXP-0149",
+    "decision": "DEC-0071 (recomputation of DEC-0067)",
+    "method": "OLS (linear probability model for 0/1 outcomes), task fixed effects, task-clustered SE (t, G-1 df)",
+    "script_sha256": "e19c22b9755d977e4f64d8b68cf001c57aee08d4b42b45e3daa8158f8f060b90",
+    "helper_sha256": "019a03743b032b99a8199ba2ec31490ed3f2e01a7eab709c4e2db6acf07e1246",
+    "recomputed_in": "EXP-0157",
+    "original_experiment": "EXP-0149",
+    "recompute_script_sha256": "2de8b6c13e2d71a0c899b5011d5ddca43321c0e2c43a9253a60ae2cdda233a14"
+  },
+  "results": [
+    {
+      "model": "LFM3-1.7B",
+      "scope": "6144 上限（EXP-0146 と同じ）",
+      "contrast": "丁寧・乱暴（基準：中立）＋文面B",
+      "outcome": "passed",
+      "n_obs": 480,
+      "n_clusters": 80,
+      "terms": {
+        "polite": {
+          "coef": -0.012500000000000011,
+          "se": 0.029528221819477934,
+          "ci_low": -0.07127445532830173,
+          "ci_high": 0.04627445532830171,
+          "p": 0.6732092627184859
+        },
+        "rude": {
+          "coef": -0.018750000000000024,
+          "se": 0.02739096109464198,
+          "ci_low": -0.07327034426923543,
+          "ci_high": 0.03577034426923537,
+          "p": 0.4956424141611302
+        },
+        "wordingB": {
+          "coef": -0.02500000000000001,
+          "se": 0.021238518815593084,
+          "ci_low": -0.0672742142414738,
+          "ci_high": 0.01727421424147378,
+          "p": 0.24268729654751278
+        }
+      }
+    },
+    {
+      "model": "LFM3-1.7B",
+      "scope": "32768 上限（打ち切り79件を置換）",
+      "contrast": "丁寧・乱暴（基準：中立）＋文面B",
+      "outcome": "passed",
+      "n_obs": 480,
+      "n_clusters": 80,
+      "terms": {
+        "polite": {
+          "coef": 0.006249999999999994,
+          "se": 0.025976747159761036,
+          "ci_low": -0.045455421845241255,
+          "ci_high": 0.05795542184524124,
+          "p": 0.810488599516859
+        },
+        "rude": {
+          "coef": 0.01249999999999999,
+          "se": 0.017770661594383876,
+          "ci_low": -0.022871617106469865,
+          "ci_high": 0.047871617106469845,
+          "p": 0.48387038102723967
+        },
+        "wordingB": {
+          "coef": -0.008333333333333335,
+          "se": 0.014524885782467353,
+          "ci_low": -0.037244395292614085,
+          "ci_high": 0.020577728625947412,
+          "p": 0.5677817090775593
+        }
+      }
+    }
+  ]
+}

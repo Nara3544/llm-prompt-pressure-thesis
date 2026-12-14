@@ -1,0 +1,9 @@
+{
+  "recorded_at": "2026-11-04T09:25:43.019980+00:00",
+  "host_python_executable": "C:\\Users\\kense\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "host_python_version": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024, 03:06:41) [MSC v.1941 64 bit (AMD64)]",
+  "host_platform": "Windows-11-10.0.26200-SP0",
+  "syntax_precheck": "ast.parse on this host Python; actual code runs in pinned Docker",
+  "gpu_and_driver": "NVIDIA GeForce RTX 4060 Ti, 610.88, 8188 MiB",
+  "docker_image": "ganler/evalplus@sha256:26b118098bef281fe8dfe999bf05f1d5b45374b4e6c00161ec0f30592aef4740"
+}

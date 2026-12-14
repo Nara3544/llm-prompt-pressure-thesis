@@ -1,0 +1,41 @@
+{
+  "files": {
+    "dataset.jsonl.gz": "6f6e3d23de93e0b0ffca47f62a042d8c809079c3876480f28b5340139de20cf1",
+    "samples.jsonl": "4489b33e9e0e6179272ee3cbb173013257472a2c039fe70cc0a8d2f5f3e58c1a",
+    "samples_eval_results.json": "a90e996f058bd62dd1aaba15ec769bafca1d750ab07bf1f16e3e123782652b24"
+  },
+  "task_ids": [
+    "HumanEval/156",
+    "HumanEval/157",
+    "HumanEval/158",
+    "HumanEval/159",
+    "HumanEval/16",
+    "HumanEval/160",
+    "HumanEval/161",
+    "HumanEval/162",
+    "HumanEval/163",
+    "HumanEval/17",
+    "HumanEval/18",
+    "HumanEval/19",
+    "HumanEval/2",
+    "HumanEval/20",
+    "HumanEval/21",
+    "HumanEval/22",
+    "HumanEval/23",
+    "HumanEval/24",
+    "HumanEval/25",
+    "HumanEval/26",
+    "HumanEval/27",
+    "HumanEval/28",
+    "HumanEval/29",
+    "HumanEval/3",
+    "HumanEval/30",
+    "HumanEval/31",
+    "HumanEval/32",
+    "HumanEval/33",
+    "HumanEval/34",
+    "HumanEval/35",
+    "HumanEval/36",
+    "HumanEval/37"
+  ]
+}

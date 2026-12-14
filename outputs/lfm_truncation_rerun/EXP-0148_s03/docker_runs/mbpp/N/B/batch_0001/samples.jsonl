@@ -1,0 +1,1 @@
+{"task_id": "Mbpp/84", "completion": "def sequence(n):\n    if n <= 2:\n        return 1\n    dp = [0, 1, 1]\n    for i in range(3, n+1):\n        prev = dp[i-1]\n        dp.append(dp[prev] + dp[i - prev])\n    return dp[n]\n"}

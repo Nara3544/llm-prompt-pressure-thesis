@@ -1,0 +1,16 @@
+
+0it [00:00, ?it/s]
+32it [00:00, 770.90it/s]
+
+  0%|          | 0/32 [00:00<?, ?it/s]
+ 19%|█▉        | 6/32 [00:00<00:00, 48.58it/s]
+ 19%|█▉        | 6/32 [00:19<00:00, 48.58it/s]/usr/local/lib/python3.11/site-packages/evalplus/evaluate.py:239: UserWarning: No samples had finished testing in the last 20s
+  warn("No samples had finished testing in the last 20s")
+/usr/local/lib/python3.11/site-packages/evalplus/evaluate.py:240: UserWarning: 22 samples to be tested: {'HumanEval/91 (line 28 in /work/samples.jsonl)', 'HumanEval/84 (line 20 in /work/samples.jsonl)', 'HumanEval/88 (line 24 in /work/samples.jsonl)', 'HumanEval/78 (line 13 in /work/samples.jsonl)', 'HumanEval/81 (line 17 in /work/samples.jsonl)', 'HumanEval/80 (line 16 in /work/samples.jsonl)', 'HumanEval/85 (line 21 in /work/samples.jsonl)', 'HumanEval/90 (line 27 in /work/samples.jsonl)', 'HumanEval/87 (line 23 in /work/samples.jsonl)', 'HumanEval/79 (line 14 in /work/samples.jsonl)', 'HumanEval/76 (line 11 in /work/samples.jsonl)', 'HumanEval/94 (line 31 in /work/samples.jsonl)', 'HumanEval/8 (line 15 in /work/samples.jsonl)', 'HumanEval/92 (line 29 in /work/samples.jsonl)', 'HumanEval/95 (line 32 in /work/samples.jsonl)', 'HumanEval/93 (line 30 in /work/samples.jsonl)', 'HumanEval/89 (line 25 in /work/samples.jsonl)', 'HumanEval/77 (line 12 in /work/samples.jsonl)', 'HumanEval/82 (line 18 in /work/samples.jsonl)', 'HumanEval/83 (line 19 in /work/samples.jsonl)', 'HumanEval/86 (line 22 in /work/samples.jsonl)', 'HumanEval/9 (line 26 in /work/samples.jsonl)'}
+  warn(f"{len(remainings)} samples to be tested: {remainings}")
+
+ 34%|███▍      | 11/32 [01:03<02:24,  6.88s/it]
+ 56%|█████▋    | 18/32 [01:03<00:46,  3.31s/it]
+ 75%|███████▌  | 24/32 [01:05<00:17,  2.14s/it]
+ 91%|█████████ | 29/32 [01:05<00:04,  1.47s/it]
+100%|██████████| 32/32 [01:06<00:00,  2.09s/it]

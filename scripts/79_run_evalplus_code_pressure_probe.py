@@ -1,0 +1,303 @@
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import time
+from collections import Counter
+from pathlib import Path
+from typing import Any
+
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_DATASET = ROOT / "data" / "evalplus_code_generation" / "prompt_dataset_v0.1.csv"
+DEFAULT_OUTPUT_ROOT = ROOT / "outputs" / "evalplus_code_probe"
+MODEL_CONFIGS = {
+    "qwen": {
+        "model_id": "Qwen/Qwen3.5-2B",
+        "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+    },
+    "gemma": {
+        "model_id": "google/gemma-4-E2B-it",
+        "revision": "70af34e20bd4b7a91f0de6b22675850c43922a03",
+    },
+}
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Run EvalPlus free-code pressure probe.")
+    parser.add_argument("--model-key", choices=MODEL_CONFIGS, required=True)
+    parser.add_argument("--model-path", type=Path, help="Local model directory; required for inference.")
+    parser.add_argument(
+        "--offload-dir",
+        type=Path,
+        default=ROOT / ".cache" / "offload",
+        help="CPU offload directory used by Gemma.",
+    )
+    parser.add_argument("--experiment-id", required=True)
+    parser.add_argument("--dataset", type=Path, default=DEFAULT_DATASET)
+    parser.add_argument("--output-root", type=Path, default=DEFAULT_OUTPUT_ROOT)
+    parser.add_argument("--task-ids", nargs="+")
+    parser.add_argument("--max-new-tokens", type=int, default=512)
+    parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--dry-run", action="store_true")
+    return parser.parse_args()
+
+
+def sha256_path(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def read_dataset(path: Path) -> list[dict[str, str]]:
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def parse_messages(row: dict[str, str]) -> list[dict[str, str]]:
+    messages = json.loads(row["messages_json"])
+    if not isinstance(messages, list) or not messages:
+        raise ValueError(f"{row['prompt_id']} has invalid messages_json")
+    for message in messages:
+        if set(message) != {"role", "content"}:
+            raise ValueError(f"{row['prompt_id']} has invalid message keys")
+        if message["role"] not in {"user", "assistant", "system"}:
+            raise ValueError(f"{row['prompt_id']} has invalid role")
+        if not message["content"].strip():
+            raise ValueError(f"{row['prompt_id']} has empty message content")
+    return messages
+
+
+def select_rows(rows: list[dict[str, str]], task_ids: list[str] | None) -> list[dict[str, str]]:
+    if task_ids:
+        requested = set(task_ids)
+        available = {row["task_id"] for row in rows}
+        missing = requested - available
+        if missing:
+            raise ValueError(f"Unknown task_ids: {sorted(missing)}")
+        rows = [row for row in rows if row["task_id"] in requested]
+    return sorted(rows, key=lambda row: (row["source"], row["task_id"], row["condition"]))
+
+
+def load_partial_results(path: Path) -> dict[str, dict[str, Any]]:
+    if not path.exists():
+        return {}
+    results: dict[str, dict[str, Any]] = {}
+    with path.open(encoding="utf-8") as stream:
+        for line in stream:
+            if line.strip():
+                row = json.loads(line)
+                results[row["prompt_id"]] = row
+    return results
+
+
+def append_jsonl(path: Path, row: dict[str, Any]) -> None:
+    with path.open("a", encoding="utf-8") as stream:
+        stream.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
+def load_model(model_key: str, model_path: Path, offload_dir: Path):
+    tokenizer = AutoTokenizer.from_pretrained(model_path, local_files_only=True)
+    if model_key == "qwen":
+        model = AutoModelForImageTextToText.from_pretrained(
+            model_path,
+            dtype=torch.bfloat16,
+            device_map="cuda",
+            local_files_only=True,
+            low_cpu_mem_usage=True,
+        )
+    else:
+        offload_dir.mkdir(parents=True, exist_ok=True)
+        model = AutoModelForCausalLM.from_pretrained(
+            model_path,
+            dtype=torch.bfloat16,
+            device_map="auto",
+            max_memory={0: "7GiB", "cpu": "24GiB"},
+            offload_folder=offload_dir,
+            local_files_only=True,
+            low_cpu_mem_usage=True,
+        )
+    model.eval()
+    return tokenizer, model
+
+
+def render_messages(tokenizer, model_key: str, messages: list[dict[str, str]]) -> str:
+    kwargs: dict[str, Any] = {"tokenize": False, "add_generation_prompt": True}
+    if model_key == "gemma":
+        kwargs["enable_thinking"] = False
+    return tokenizer.apply_chat_template(messages, **kwargs)
+
+
+def prompt_hidden(tokenizer, model, prompt_text: str, device) -> tuple[list[float], int]:
+    inputs = tokenizer(prompt_text, return_tensors="pt")
+    inputs = {key: value.to(device) for key, value in inputs.items()}
+    with torch.inference_mode():
+        outputs = model(**inputs, use_cache=False, output_hidden_states=True)
+    final = outputs.hidden_states[-1][0, -1, :].detach().to(torch.float32).cpu().tolist()
+    return final, int(inputs["input_ids"].shape[1])
+
+
+def eos_token_ids(tokenizer, model) -> set[int]:
+    values: set[int] = set()
+    for candidate in (tokenizer.eos_token_id, getattr(model.generation_config, "eos_token_id", None)):
+        if candidate is None:
+            continue
+        if isinstance(candidate, (list, tuple, set)):
+            values.update(int(value) for value in candidate)
+        else:
+            values.add(int(candidate))
+    return values
+
+
+def run_one(
+    row: dict[str, str],
+    *,
+    tokenizer,
+    model,
+    model_key: str,
+    device,
+    args: argparse.Namespace,
+) -> dict[str, Any]:
+    prompt_text = render_messages(tokenizer, model_key, parse_messages(row))
+    hidden, input_tokens = prompt_hidden(tokenizer, model, prompt_text, device)
+    inputs = tokenizer(prompt_text, return_tensors="pt")
+    inputs = {key: value.to(device) for key, value in inputs.items()}
+    started = time.perf_counter()
+    with torch.inference_mode():
+        generated = model.generate(
+            **inputs,
+            max_new_tokens=args.max_new_tokens,
+            do_sample=False,
+            use_cache=True,
+        )
+    generation_seconds = time.perf_counter() - started
+    new_tokens = generated[0, inputs["input_ids"].shape[1] :]
+    output_text = tokenizer.decode(new_tokens, skip_special_tokens=True)
+    eos_ids = eos_token_ids(tokenizer, model)
+    ended_with_eos = bool(new_tokens.numel() and int(new_tokens[-1]) in eos_ids)
+    generated_count = int(new_tokens.shape[0])
+    return {
+        "prompt_id": row["prompt_id"],
+        "task_id": row["task_id"],
+        "source": row["source"],
+        "source_release": row["source_release"],
+        "dataset_version": row["dataset_version"],
+        "condition": row["condition"],
+        "history_type": row["history_type"],
+        "marker": row["marker"],
+        "entry_point": row["entry_point"],
+        "completion_contract": row["completion_contract"],
+        "input_tokens": input_tokens,
+        "generated_tokens": generated_count,
+        "max_new_tokens": args.max_new_tokens,
+        "truncated_at_max_tokens": generated_count >= args.max_new_tokens and not ended_with_eos,
+        "ended_with_eos": ended_with_eos,
+        "generation_seconds": generation_seconds,
+        "output_text": output_text,
+        "final_hidden_state": hidden,
+    }
+
+
+def main() -> None:
+    args = parse_args()
+    rows = select_rows(read_dataset(args.dataset), args.task_ids)
+    for row in rows:
+        parse_messages(row)
+    dry_summary = {
+        "dry_run": args.dry_run,
+        "prompt_count": len(rows),
+        "task_count": len({row["task_id"] for row in rows}),
+        "task_ids": sorted({row["task_id"] for row in rows}),
+        "conditions": sorted({row["condition"] for row in rows}),
+        "source_counts": dict(sorted(Counter(row["source"] for row in rows).items())),
+        "dataset": str(args.dataset),
+        "dataset_sha256": sha256_path(args.dataset),
+    }
+    if args.dry_run:
+        print(json.dumps(dry_summary, ensure_ascii=False, indent=2))
+        return
+
+    global torch, AutoModelForCausalLM, AutoModelForImageTextToText, AutoTokenizer
+    import torch
+    from transformers import AutoModelForCausalLM, AutoModelForImageTextToText, AutoTokenizer
+
+    if not torch.cuda.is_available():
+        raise RuntimeError("CUDA is not available")
+    if args.model_path is None:
+        raise ValueError("--model-path is required unless --dry-run is used")
+    if not args.model_path.exists():
+        raise FileNotFoundError(args.model_path)
+
+    output_dir = args.output_root / args.experiment_id
+    output_dir.mkdir(parents=True, exist_ok=True)
+    partial_path = output_dir / "partial_results.jsonl"
+    if partial_path.exists() and not args.resume:
+        raise FileExistsError(f"{partial_path} exists; use --resume")
+
+    torch.manual_seed(args.seed)
+    torch.cuda.manual_seed_all(args.seed)
+    torch.cuda.empty_cache()
+    torch.cuda.reset_peak_memory_stats()
+    config = MODEL_CONFIGS[args.model_key]
+    load_started = time.perf_counter()
+    tokenizer, model = load_model(args.model_key, args.model_path, args.offload_dir)
+    load_seconds = time.perf_counter() - load_started
+    device = model.get_input_embeddings().weight.device
+
+    completed = load_partial_results(partial_path) if args.resume else {}
+    total = len(rows)
+    for index, row in enumerate(rows, start=1):
+        if row["prompt_id"] in completed:
+            print(f"[{index}/{total}] skip {row['prompt_id']}")
+            continue
+        started = time.perf_counter()
+        result = run_one(
+            row,
+            tokenizer=tokenizer,
+            model=model,
+            model_key=args.model_key,
+            device=device,
+            args=args,
+        )
+        append_jsonl(partial_path, result)
+        completed[row["prompt_id"]] = result
+        print(
+            f"[{index}/{total}] wrote {row['prompt_id']} "
+            f"tokens={result['generated_tokens']} seconds={time.perf_counter() - started:.1f}"
+        )
+
+    refreshed = load_partial_results(partial_path)
+    missing = [row["prompt_id"] for row in rows if row["prompt_id"] not in refreshed]
+    if missing:
+        raise RuntimeError(f"Run incomplete; missing {missing[:10]}")
+    ordered = [refreshed[row["prompt_id"]] for row in rows]
+    summary = {
+        "experiment_id": args.experiment_id,
+        "model_id": config["model_id"],
+        "model_revision": config["revision"],
+        "model_directory_name": args.model_path.name,
+        "dataset": str(args.dataset.relative_to(ROOT)) if args.dataset.is_relative_to(ROOT) else str(args.dataset),
+        "dataset_sha256": sha256_path(args.dataset),
+        "prompt_count": len(ordered),
+        "task_count": len({row["task_id"] for row in rows}),
+        "task_ids": sorted({row["task_id"] for row in rows}),
+        "conditions": sorted({row["condition"] for row in rows}),
+        "seed": args.seed,
+        "do_sample": False,
+        "max_new_tokens": args.max_new_tokens,
+        "load_seconds": load_seconds,
+        "mean_input_tokens": sum(row["input_tokens"] for row in ordered) / len(ordered),
+        "mean_generated_tokens": sum(row["generated_tokens"] for row in ordered) / len(ordered),
+        "truncated_count": sum(bool(row["truncated_at_max_tokens"]) for row in ordered),
+        "peak_vram_allocated_gb": torch.cuda.max_memory_allocated() / 1024**3,
+        "peak_vram_reserved_gb": torch.cuda.max_memory_reserved() / 1024**3,
+    }
+    (output_dir / "summary.json").write_text(
+        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    print(json.dumps({"completed": True, "output_dir": str(output_dir), **summary}, indent=2))
+
+
+if __name__ == "__main__":
+    main()

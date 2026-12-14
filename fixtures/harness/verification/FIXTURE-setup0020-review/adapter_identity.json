@@ -1,0 +1,11 @@
+{
+  "adapter": "synthetic-replay-v1",
+  "fixture_only": true,
+  "token_counts": "synthetic fixture values",
+  "template_sha256": "b35d6a7cd73c6c273eabda8393576e65742b8a10ba42de6e4e03eb6d5482ae73",
+  "generation_config": {
+    "max_new_tokens": 32,
+    "do_sample": false,
+    "seed": 0
+  }
+}

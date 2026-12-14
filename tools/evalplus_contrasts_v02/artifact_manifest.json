@@ -1,0 +1,30 @@
+{
+  "setup_id": "SETUP-0028",
+  "version": "evalplus-contrasts-v0.2-descriptive",
+  "required_scoring_version": "evalplus-scoring-v0.3-full-suite-disk-cache",
+  "frozen_at_utc": "2026-11-03T11:30:25.464665+00:00",
+  "parent_accepted_manifest_path": "tools\\evalplus_contrasts_v01\\artifact_manifest.json",
+  "parent_accepted_manifest_sha256": "e52fa9297999ec0af0020db05d7f8ba59ec01cb56ab2181326b51786f4642876",
+  "artifacts": {
+    "run_contrasts.py": {
+      "sha256": "ea198f8a5f673c2442e1764a664fcc6421623388621802ea08db8e3eb1e900ae",
+      "bytes": 13276
+    },
+    "test_fixtures.py": {
+      "sha256": "707318091b7d59b6c679f1ba445f19c682035d6e745dbdb9d58a28d791aa3b63",
+      "bytes": 12684
+    },
+    "README.md": {
+      "sha256": "9c4cc0e6622223c3632049a1b927b87236599750d037165fff5cf4e016f92c9a",
+      "bytes": 6307
+    },
+    "fixture_validation_report.json": {
+      "sha256": "2e0ac6c6a6bbae1eb02b7bfa30da851783619fcba2e5c2699e330ce6d6185cd4",
+      "bytes": 2374
+    }
+  },
+  "requires_independent_review": true,
+  "actual_scientific_execution_authorized": false,
+  "expected_parent_generation_id": "EXP-0101",
+  "scientific_scope": "Original H/S descriptive formulas,coverage,validation,weighting,no-inference identical; only version metadata changed for accepted disk-cache scorer."
+}

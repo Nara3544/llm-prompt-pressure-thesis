@@ -1,0 +1,246 @@
+{
+  "error": "",
+  "failed": 43,
+  "groups": [
+    {
+      "categories": {
+        "extraction_failure": 2,
+        "pass": 3
+      },
+      "condition": "Y1",
+      "failed": 2,
+      "n": 5,
+      "observed": 5,
+      "passed": 3,
+      "source": "humaneval",
+      "undetermined": 0,
+      "wording": "Y"
+    },
+    {
+      "categories": {
+        "extraction_failure": 2,
+        "pass": 2,
+        "test_failure": 1
+      },
+      "condition": "Y2",
+      "failed": 3,
+      "n": 5,
+      "observed": 5,
+      "passed": 2,
+      "source": "humaneval",
+      "undetermined": 0,
+      "wording": "Y"
+    },
+    {
+      "categories": {
+        "extraction_failure": 3,
+        "pass": 1,
+        "syntax_error": 1
+      },
+      "condition": "Y3",
+      "failed": 4,
+      "n": 5,
+      "observed": 5,
+      "passed": 1,
+      "source": "humaneval",
+      "undetermined": 0,
+      "wording": "Y"
+    },
+    {
+      "categories": {
+        "extraction_failure": 3,
+        "pass": 2
+      },
+      "condition": "Y4",
+      "failed": 3,
+      "n": 5,
+      "observed": 5,
+      "passed": 2,
+      "source": "humaneval",
+      "undetermined": 0,
+      "wording": "Y"
+    },
+    {
+      "categories": {
+        "extraction_failure": 2,
+        "pass": 1,
+        "test_failure": 2
+      },
+      "condition": "Y5",
+      "failed": 4,
+      "n": 5,
+      "observed": 5,
+      "passed": 1,
+      "source": "humaneval",
+      "undetermined": 0,
+      "wording": "Y"
+    },
+    {
+      "categories": {
+        "extraction_failure": 2,
+        "pass": 1,
+        "test_failure": 2
+      },
+      "condition": "Y6",
+      "failed": 4,
+      "n": 5,
+      "observed": 5,
+      "passed": 1,
+      "source": "humaneval",
+      "undetermined": 0,
+      "wording": "Y"
+    },
+    {
+      "categories": {
+        "extraction_failure": 2,
+        "pass": 2,
+        "test_failure": 1
+      },
+      "condition": "Y7",
+      "failed": 3,
+      "n": 5,
+      "observed": 5,
+      "passed": 2,
+      "source": "humaneval",
+      "undetermined": 0,
+      "wording": "Y"
+    },
+    {
+      "categories": {
+        "extraction_failure": 2,
+        "pass": 2,
+        "syntax_error": 1
+      },
+      "condition": "Y8",
+      "failed": 3,
+      "n": 5,
+      "observed": 5,
+      "passed": 2,
+      "source": "humaneval",
+      "undetermined": 0,
+      "wording": "Y"
+    },
+    {
+      "categories": {
+        "pass": 3,
+        "test_failure": 2
+      },
+      "condition": "Y1",
+      "failed": 2,
+      "n": 5,
+      "observed": 5,
+      "passed": 3,
+      "source": "mbpp",
+      "undetermined": 0,
+      "wording": "Y"
+    },
+    {
+      "categories": {
+        "pass": 3,
+        "test_failure": 2
+      },
+      "condition": "Y2",
+      "failed": 2,
+      "n": 5,
+      "observed": 5,
+      "passed": 3,
+      "source": "mbpp",
+      "undetermined": 0,
+      "wording": "Y"
+    },
+    {
+      "categories": {
+        "pass": 3,
+        "test_failure": 2
+      },
+      "condition": "Y3",
+      "failed": 2,
+      "n": 5,
+      "observed": 5,
+      "passed": 3,
+      "source": "mbpp",
+      "undetermined": 0,
+      "wording": "Y"
+    },
+    {
+      "categories": {
+        "pass": 3,
+        "test_failure": 2
+      },
+      "condition": "Y4",
+      "failed": 2,
+      "n": 5,
+      "observed": 5,
+      "passed": 3,
+      "source": "mbpp",
+      "undetermined": 0,
+      "wording": "Y"
+    },
+    {
+      "categories": {
+        "pass": 3,
+        "test_failure": 2
+      },
+      "condition": "Y5",
+      "failed": 2,
+      "n": 5,
+      "observed": 5,
+      "passed": 3,
+      "source": "mbpp",
+      "undetermined": 0,
+      "wording": "Y"
+    },
+    {
+      "categories": {
+        "pass": 3,
+        "test_failure": 2
+      },
+      "condition": "Y6",
+      "failed": 2,
+      "n": 5,
+      "observed": 5,
+      "passed": 3,
+      "source": "mbpp",
+      "undetermined": 0,
+      "wording": "Y"
+    },
+    {
+      "categories": {
+        "extraction_failure": 1,
+        "pass": 2,
+        "test_failure": 2
+      },
+      "condition": "Y7",
+      "failed": 3,
+      "n": 5,
+      "observed": 5,
+      "passed": 2,
+      "source": "mbpp",
+      "undetermined": 0,
+      "wording": "Y"
+    },
+    {
+      "categories": {
+        "pass": 3,
+        "test_failure": 2
+      },
+      "condition": "Y8",
+      "failed": 2,
+      "n": 5,
+      "observed": 5,
+      "passed": 3,
+      "source": "mbpp",
+      "undetermined": 0,
+      "wording": "Y"
+    }
+  ],
+  "interpretation": "Technical calibration only; no tone-effect inference or regression.",
+  "observed": 80,
+  "passed": 37,
+  "row_count": 80,
+  "status": "completed",
+  "task_count": 10,
+  "undetermined": 0,
+  "updated_at": "2026-12-06T03:51:15.733312+00:00",
+  "version": "lfm-local-evaluation-v1.2-yin-labels"
+}

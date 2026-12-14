@@ -1,0 +1,25 @@
+
+0it [00:00, ?it/s]
+32it [00:00, 432.64it/s]
+
+  0%|          | 0/32 [00:00<?, ?it/s]
+  3%|▎         | 1/32 [00:00<00:08,  3.85it/s]
+  9%|▉         | 3/32 [00:01<00:10,  2.67it/s]
+ 16%|█▌        | 5/32 [00:12<01:21,  3.03s/it]
+ 19%|█▉        | 6/32 [00:12<00:58,  2.26s/it]/usr/local/lib/python3.11/site-packages/evalplus/evaluate.py:239: UserWarning: No samples had finished testing in the last 20s
+  warn("No samples had finished testing in the last 20s")
+/usr/local/lib/python3.11/site-packages/evalplus/evaluate.py:240: UserWarning: 26 samples to be tested: {'HumanEval/133 (line 8 in /work/samples.jsonl)', 'HumanEval/137 (line 12 in /work/samples.jsonl)', 'HumanEval/140 (line 16 in /work/samples.jsonl)', 'HumanEval/141 (line 17 in /work/samples.jsonl)', 'HumanEval/145 (line 21 in /work/samples.jsonl)', 'HumanEval/152 (line 29 in /work/samples.jsonl)', 'HumanEval/143 (line 19 in /work/samples.jsonl)', 'HumanEval/136 (line 11 in /work/samples.jsonl)', 'HumanEval/154 (line 31 in /work/samples.jsonl)', 'HumanEval/134 (line 9 in /work/samples.jsonl)', 'HumanEval/15 (line 26 in /work/samples.jsonl)', 'HumanEval/138 (line 13 in /work/samples.jsonl)', 'HumanEval/150 (line 27 in /work/samples.jsonl)', 'HumanEval/153 (line 30 in /work/samples.jsonl)', 'HumanEval/149 (line 25 in /work/samples.jsonl)', 'HumanEval/139 (line 14 in /work/samples.jsonl)', 'HumanEval/155 (line 32 in /work/samples.jsonl)', 'HumanEval/14 (line 15 in /work/samples.jsonl)', 'HumanEval/132 (line 7 in /work/samples.jsonl)', 'HumanEval/146 (line 22 in /work/samples.jsonl)', 'HumanEval/147 (line 23 in /work/samples.jsonl)', 'HumanEval/142 (line 18 in /work/samples.jsonl)', 'HumanEval/151 (line 28 in /work/samples.jsonl)', 'HumanEval/135 (line 10 in /work/samples.jsonl)', 'HumanEval/148 (line 24 in /work/samples.jsonl)', 'HumanEval/144 (line 20 in /work/samples.jsonl)'}
+  warn(f"{len(remainings)} samples to be tested: {remainings}")
+
+ 22%|██▏       | 7/32 [01:15<07:59, 19.18s/it]
+ 28%|██▊       | 9/32 [01:15<04:06, 10.74s/it]
+ 34%|███▍      | 11/32 [01:15<02:18,  6.60s/it]
+ 44%|████▍     | 14/32 [01:16<01:05,  3.63s/it]
+ 50%|█████     | 16/32 [01:16<00:40,  2.55s/it]
+ 59%|█████▉    | 19/32 [01:16<00:20,  1.57s/it]
+ 69%|██████▉   | 22/32 [01:16<00:10,  1.02s/it]
+ 75%|███████▌  | 24/32 [01:18<00:08,  1.02s/it]
+ 81%|████████▏ | 26/32 [01:20<00:06,  1.02s/it]
+ 88%|████████▊ | 28/32 [01:20<00:03,  1.30it/s]
+ 97%|█████████▋| 31/32 [01:20<00:00,  2.01it/s]
+100%|██████████| 32/32 [01:20<00:00,  2.53s/it]

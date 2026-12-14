@@ -1,0 +1,113 @@
+{
+  "batches": {
+    "b1": {
+      "inputs_sha256": "c1116c37d441c15321cc2946c3923fd6b031dd94e3dd5e1e3f906ebd09c0f933",
+      "prompts": 120,
+      "task_ids": [
+        "HumanEval/66",
+        "HumanEval/6",
+        "HumanEval/21",
+        "HumanEval/77",
+        "HumanEval/79",
+        "HumanEval/135",
+        "HumanEval/86",
+        "HumanEval/72",
+        "HumanEval/116",
+        "HumanEval/124",
+        "Mbpp/305",
+        "Mbpp/91",
+        "Mbpp/759",
+        "Mbpp/557",
+        "Mbpp/56",
+        "Mbpp/111",
+        "Mbpp/70",
+        "Mbpp/620",
+        "Mbpp/732",
+        "Mbpp/755"
+      ]
+    },
+    "b2": {
+      "inputs_sha256": "3a2d014d3796c4d9aa9197938c60b856b0181b41ae3fb0dd662b1e77582ac9dc",
+      "prompts": 120,
+      "task_ids": [
+        "HumanEval/137",
+        "HumanEval/105",
+        "HumanEval/18",
+        "HumanEval/27",
+        "HumanEval/126",
+        "HumanEval/122",
+        "HumanEval/11",
+        "HumanEval/125",
+        "HumanEval/154",
+        "HumanEval/24",
+        "Mbpp/614",
+        "Mbpp/274",
+        "Mbpp/84",
+        "Mbpp/754",
+        "Mbpp/428",
+        "Mbpp/104",
+        "Mbpp/165",
+        "Mbpp/728",
+        "Mbpp/410",
+        "Mbpp/456"
+      ]
+    },
+    "b3": {
+      "inputs_sha256": "e726df1a790742871b8950880b47b440587595b034cb12fb9833dc3e39dbbd9a",
+      "prompts": 120,
+      "task_ids": [
+        "HumanEval/36",
+        "HumanEval/157",
+        "HumanEval/151",
+        "HumanEval/57",
+        "HumanEval/98",
+        "HumanEval/75",
+        "HumanEval/141",
+        "HumanEval/39",
+        "HumanEval/109",
+        "HumanEval/45",
+        "Mbpp/429",
+        "Mbpp/124",
+        "Mbpp/103",
+        "Mbpp/453",
+        "Mbpp/406",
+        "Mbpp/615",
+        "Mbpp/171",
+        "Mbpp/269",
+        "Mbpp/794",
+        "Mbpp/390"
+      ]
+    },
+    "b4": {
+      "inputs_sha256": "270e1915570fea11aac124a71f4318dba6a8ef6e9d2a7d08ac5bba2af5a0f6ed",
+      "prompts": 120,
+      "task_ids": [
+        "HumanEval/163",
+        "HumanEval/83",
+        "HumanEval/1",
+        "HumanEval/3",
+        "HumanEval/119",
+        "HumanEval/40",
+        "HumanEval/130",
+        "HumanEval/14",
+        "HumanEval/33",
+        "HumanEval/123",
+        "Mbpp/425",
+        "Mbpp/787",
+        "Mbpp/576",
+        "Mbpp/450",
+        "Mbpp/414",
+        "Mbpp/767",
+        "Mbpp/441",
+        "Mbpp/723",
+        "Mbpp/591",
+        "Mbpp/722"
+      ]
+    }
+  },
+  "calibration_reproduced_sha256": "65c9390817c399aa99f046a03c57f3eeed1e6be778c0ed8e3c8ed01b86684aaf",
+  "decision_id": "DEC-0063",
+  "outcomes_used_for_selection": false,
+  "selection_rule": "same sha256 ranking as calibration; ranks 10-49 per source; batch k = ranks 10k..10k+9 of each source",
+  "source_sha256": "44ce87deceab429adeac35278a8b8543ed536cee954be6a22642efd3ad41fb28"
+}

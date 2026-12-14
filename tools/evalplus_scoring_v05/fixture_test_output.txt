@@ -1,0 +1,25 @@
+test_batch_seals_inputs_and_refuses_unsealed_results (__main__.Fixtures.test_batch_seals_inputs_and_refuses_unsealed_results) ... ok
+test_batch_size_cli_and_partition_boundaries (__main__.Fixtures.test_batch_size_cli_and_partition_boundaries) ... ok
+test_changed_memory_or_batch_size_refuses_existing_manifest (__main__.Fixtures.test_changed_memory_or_batch_size_refuses_existing_manifest) ... ok
+test_container_memory_cli_is_required_and_bounded (__main__.Fixtures.test_container_memory_cli_is_required_and_bounded) ... ok
+test_disk_cache_resource_identity_is_explicit (__main__.Fixtures.test_disk_cache_resource_identity_is_explicit) ... ok
+test_exact_docker_argv_inherited (__main__.Fixtures.test_exact_docker_argv_inherited) ... ok
+test_exact_extraction_and_syntax_inherited (__main__.Fixtures.test_exact_extraction_and_syntax_inherited) ... ok
+test_four_status_combinations (__main__.Fixtures.test_four_status_combinations) ... ok
+test_group_ledger_refuses_missing_duplicate_and_tampered_batches (__main__.Fixtures.test_group_ledger_refuses_missing_duplicate_and_tampered_batches) ... ok
+test_image_evidence_fail_closed (__main__.Fixtures.test_image_evidence_fail_closed) ... ok
+test_input_output_isolation (__main__.Fixtures.test_input_output_isolation) ... ok
+test_interrupted_batch_resume_keeps_seals_and_identity (__main__.Fixtures.test_interrupted_batch_resume_keeps_seals_and_identity) ... ok
+test_invalid_batch_coverage_and_duplicate_json (__main__.Fixtures.test_invalid_batch_coverage_and_duplicate_json) ... ok
+test_manifest_refuses_parent_code_image_changes (__main__.Fixtures.test_manifest_refuses_parent_code_image_changes) ... ok
+test_parent_coverage_and_metadata (__main__.Fixtures.test_parent_coverage_and_metadata) ... ok
+test_production_shaped_artificial_542_tasks_3794_rows_126_batches (__main__.Fixtures.test_production_shaped_artificial_542_tasks_3794_rows_126_batches) ... ok
+test_raw_loading_drops_only_unused_vector_and_preserves_bytes (__main__.Fixtures.test_raw_loading_drops_only_unused_vector_and_preserves_bytes) ... ok
+test_run_docker_forwards_all_memory_values (__main__.Fixtures.test_run_docker_forwards_all_memory_values) ... ok
+test_synthetic_main_aggregation_and_frozen_outputs (__main__.Fixtures.test_synthetic_main_aggregation_and_frozen_outputs) ... ok
+test_v04_extraction_metric_pairing_and_resource_core_ast_unchanged (__main__.Fixtures.test_v04_extraction_metric_pairing_and_resource_core_ast_unchanged) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 5.159s
+
+OK

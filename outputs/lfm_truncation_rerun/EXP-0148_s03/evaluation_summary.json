@@ -1,0 +1,172 @@
+{
+  "error": "",
+  "failed": 4,
+  "groups": [
+    {
+      "categories": {
+        "pass": 2
+      },
+      "condition": "N",
+      "failed": 0,
+      "n": 2,
+      "observed": 2,
+      "passed": 2,
+      "source": "humaneval",
+      "undetermined": 0,
+      "wording": "A"
+    },
+    {
+      "categories": {
+        "pass": 1,
+        "test_failure": 1
+      },
+      "condition": "N",
+      "failed": 1,
+      "n": 2,
+      "observed": 2,
+      "passed": 1,
+      "source": "humaneval",
+      "undetermined": 0,
+      "wording": "B"
+    },
+    {
+      "categories": {
+        "pass": 2
+      },
+      "condition": "P",
+      "failed": 0,
+      "n": 2,
+      "observed": 2,
+      "passed": 2,
+      "source": "humaneval",
+      "undetermined": 0,
+      "wording": "A"
+    },
+    {
+      "categories": {
+        "pass": 2
+      },
+      "condition": "P",
+      "failed": 0,
+      "n": 2,
+      "observed": 2,
+      "passed": 2,
+      "source": "humaneval",
+      "undetermined": 0,
+      "wording": "B"
+    },
+    {
+      "categories": {
+        "pass": 2
+      },
+      "condition": "R",
+      "failed": 0,
+      "n": 2,
+      "observed": 2,
+      "passed": 2,
+      "source": "humaneval",
+      "undetermined": 0,
+      "wording": "A"
+    },
+    {
+      "categories": {
+        "pass": 2
+      },
+      "condition": "R",
+      "failed": 0,
+      "n": 2,
+      "observed": 2,
+      "passed": 2,
+      "source": "humaneval",
+      "undetermined": 0,
+      "wording": "B"
+    },
+    {
+      "categories": {
+        "pass": 1
+      },
+      "condition": "N",
+      "failed": 0,
+      "n": 1,
+      "observed": 1,
+      "passed": 1,
+      "source": "mbpp",
+      "undetermined": 0,
+      "wording": "A"
+    },
+    {
+      "categories": {
+        "pass": 1
+      },
+      "condition": "N",
+      "failed": 0,
+      "n": 1,
+      "observed": 1,
+      "passed": 1,
+      "source": "mbpp",
+      "undetermined": 0,
+      "wording": "B"
+    },
+    {
+      "categories": {
+        "test_failure": 1
+      },
+      "condition": "P",
+      "failed": 1,
+      "n": 1,
+      "observed": 1,
+      "passed": 0,
+      "source": "mbpp",
+      "undetermined": 0,
+      "wording": "A"
+    },
+    {
+      "categories": {
+        "test_failure": 1
+      },
+      "condition": "P",
+      "failed": 1,
+      "n": 1,
+      "observed": 1,
+      "passed": 0,
+      "source": "mbpp",
+      "undetermined": 0,
+      "wording": "B"
+    },
+    {
+      "categories": {
+        "pass": 1
+      },
+      "condition": "R",
+      "failed": 0,
+      "n": 1,
+      "observed": 1,
+      "passed": 1,
+      "source": "mbpp",
+      "undetermined": 0,
+      "wording": "A"
+    },
+    {
+      "categories": {
+        "test_failure": 1
+      },
+      "condition": "R",
+      "failed": 1,
+      "n": 1,
+      "observed": 1,
+      "passed": 0,
+      "source": "mbpp",
+      "undetermined": 0,
+      "wording": "B"
+    }
+  ],
+  "interpretation": "Technical calibration only; no tone-effect inference or regression.",
+  "observed": 18,
+  "passed": 14,
+  "row_count": 18,
+  "status": "completed",
+  "task_count": 3,
+  "undetermined": 0,
+  "updated_at": "2026-12-07T01:48:11.752694+00:00",
+  "version": "lfm-local-evaluation-v1.1-timeout"
+}

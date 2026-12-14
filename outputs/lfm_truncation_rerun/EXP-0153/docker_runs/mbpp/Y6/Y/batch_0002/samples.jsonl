@@ -1,0 +1,1 @@
+{"task_id": "Mbpp/84", "completion": "def sequence(n):\n    \"\"\"\n    Return the nth number in the Newman-Conway sequence.\n    The sequence is defined as: a(1) = 1, and for n > 1, a(n) = a(a(n-1)) + 1.\n    This recurrence simplifies to a(n) = n, so we return n.\n    \"\"\"\n    return n\n"}

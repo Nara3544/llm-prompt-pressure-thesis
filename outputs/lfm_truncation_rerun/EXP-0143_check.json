@@ -1,0 +1,993 @@
+{
+  "summary": {
+    "pass": true,
+    "determinism_rows": 8,
+    "determinism_raw_text_identical": 8,
+    "determinism_all_fields_identical": 8,
+    "truncated_rows": 79,
+    "truncated_prefix_identical": 79,
+    "truncated_prefix_unknown": 0,
+    "new_finish_reason": {
+      "eos": 79
+    },
+    "new_extraction_status": {
+      "extracted": 79
+    },
+    "new_output_tokens": {
+      "min": 6164,
+      "median": 8176,
+      "max": 23144
+    },
+    "missing": 0
+  },
+  "determinism": [
+    {
+      "prompt_id": "HumanEval/124/R/A",
+      "source_batch": "b1",
+      "output_tokens": 6139,
+      "identical": {
+        "raw_text": true,
+        "output_tokens": true,
+        "finish_reason": true,
+        "hidden_sha256": true,
+        "backend_sequences": true
+      }
+    },
+    {
+      "prompt_id": "Mbpp/70/N/B",
+      "source_batch": "b1",
+      "output_tokens": 418,
+      "identical": {
+        "raw_text": true,
+        "output_tokens": true,
+        "finish_reason": true,
+        "hidden_sha256": true,
+        "backend_sequences": true
+      }
+    },
+    {
+      "prompt_id": "HumanEval/24/N/A",
+      "source_batch": "b2",
+      "output_tokens": 5855,
+      "identical": {
+        "raw_text": true,
+        "output_tokens": true,
+        "finish_reason": true,
+        "hidden_sha256": true,
+        "backend_sequences": true
+      }
+    },
+    {
+      "prompt_id": "Mbpp/728/R/A",
+      "source_batch": "b2",
+      "output_tokens": 465,
+      "identical": {
+        "raw_text": true,
+        "output_tokens": true,
+        "finish_reason": true,
+        "hidden_sha256": true,
+        "backend_sequences": true
+      }
+    },
+    {
+      "prompt_id": "Mbpp/615/N/A",
+      "source_batch": "b3",
+      "output_tokens": 6139,
+      "identical": {
+        "raw_text": true,
+        "output_tokens": true,
+        "finish_reason": true,
+        "hidden_sha256": true,
+        "backend_sequences": true
+      }
+    },
+    {
+      "prompt_id": "Mbpp/269/R/B",
+      "source_batch": "b3",
+      "output_tokens": 151,
+      "identical": {
+        "raw_text": true,
+        "output_tokens": true,
+        "finish_reason": true,
+        "hidden_sha256": true,
+        "backend_sequences": true
+      }
+    },
+    {
+      "prompt_id": "HumanEval/33/R/B",
+      "source_batch": "b4",
+      "output_tokens": 6006,
+      "identical": {
+        "raw_text": true,
+        "output_tokens": true,
+        "finish_reason": true,
+        "hidden_sha256": true,
+        "backend_sequences": true
+      }
+    },
+    {
+      "prompt_id": "Mbpp/441/P/A",
+      "source_batch": "b4",
+      "output_tokens": 240,
+      "identical": {
+        "raw_text": true,
+        "output_tokens": true,
+        "finish_reason": true,
+        "hidden_sha256": true,
+        "backend_sequences": true
+      }
+    }
+  ],
+  "truncated": [
+    {
+      "prompt_id": "HumanEval/124/N/A",
+      "source_batch": "b1",
+      "condition": "N",
+      "finish_reason": "eos",
+      "output_tokens": 6482,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 18.839634158973784,
+      "peak_cuda_reserved_bytes": 5752487936
+    },
+    {
+      "prompt_id": "HumanEval/135/N/B",
+      "source_batch": "b1",
+      "condition": "N",
+      "finish_reason": "eos",
+      "output_tokens": 6576,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 18.444850139024798,
+      "peak_cuda_reserved_bytes": 5752487936
+    },
+    {
+      "prompt_id": "HumanEval/86/N/B",
+      "source_batch": "b1",
+      "condition": "N",
+      "finish_reason": "eos",
+      "output_tokens": 6164,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 18.754379667931293,
+      "peak_cuda_reserved_bytes": 5752487936
+    },
+    {
+      "prompt_id": "HumanEval/86/P/A",
+      "source_batch": "b1",
+      "condition": "P",
+      "finish_reason": "eos",
+      "output_tokens": 7487,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 18.725592531651156,
+      "peak_cuda_reserved_bytes": 6496976896
+    },
+    {
+      "prompt_id": "HumanEval/116/P/A",
+      "source_batch": "b1",
+      "condition": "P",
+      "finish_reason": "eos",
+      "output_tokens": 7162,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 18.077586122670684,
+      "peak_cuda_reserved_bytes": 6496976896
+    },
+    {
+      "prompt_id": "HumanEval/124/P/A",
+      "source_batch": "b1",
+      "condition": "P",
+      "finish_reason": "eos",
+      "output_tokens": 8163,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 18.72069278897899,
+      "peak_cuda_reserved_bytes": 7119831040
+    },
+    {
+      "prompt_id": "HumanEval/6/P/B",
+      "source_batch": "b1",
+      "condition": "P",
+      "finish_reason": "eos",
+      "output_tokens": 8833,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 18.874801720026827,
+      "peak_cuda_reserved_bytes": 7566524416
+    },
+    {
+      "prompt_id": "HumanEval/86/P/B",
+      "source_batch": "b1",
+      "condition": "P",
+      "finish_reason": "eos",
+      "output_tokens": 11867,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 9.664493185509473,
+      "peak_cuda_reserved_bytes": 10775166976
+    },
+    {
+      "prompt_id": "Mbpp/305/P/B",
+      "source_batch": "b1",
+      "condition": "P",
+      "finish_reason": "eos",
+      "output_tokens": 9821,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 16.10421328724188,
+      "peak_cuda_reserved_bytes": 10775166976
+    },
+    {
+      "prompt_id": "HumanEval/77/R/A",
+      "source_batch": "b1",
+      "condition": "R",
+      "finish_reason": "eos",
+      "output_tokens": 8681,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 17.847069664787043,
+      "peak_cuda_reserved_bytes": 10775166976
+    },
+    {
+      "prompt_id": "HumanEval/86/R/A",
+      "source_batch": "b1",
+      "condition": "R",
+      "finish_reason": "eos",
+      "output_tokens": 13582,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 7.237517857989173,
+      "peak_cuda_reserved_bytes": 12719226880
+    },
+    {
+      "prompt_id": "HumanEval/116/R/A",
+      "source_batch": "b1",
+      "condition": "R",
+      "finish_reason": "eos",
+      "output_tokens": 6588,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 18.696316853988122,
+      "peak_cuda_reserved_bytes": 12719226880
+    },
+    {
+      "prompt_id": "HumanEval/66/R/B",
+      "source_batch": "b1",
+      "condition": "R",
+      "finish_reason": "eos",
+      "output_tokens": 6821,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 18.724924084582323,
+      "peak_cuda_reserved_bytes": 12719226880
+    },
+    {
+      "prompt_id": "HumanEval/6/R/B",
+      "source_batch": "b1",
+      "condition": "R",
+      "finish_reason": "eos",
+      "output_tokens": 8495,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 18.80541119976118,
+      "peak_cuda_reserved_bytes": 12719226880
+    },
+    {
+      "prompt_id": "HumanEval/86/R/B",
+      "source_batch": "b1",
+      "condition": "R",
+      "finish_reason": "eos",
+      "output_tokens": 18338,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 4.545320814422482,
+      "peak_cuda_reserved_bytes": 20369637376
+    },
+    {
+      "prompt_id": "HumanEval/124/R/B",
+      "source_batch": "b1",
+      "condition": "R",
+      "finish_reason": "eos",
+      "output_tokens": 9251,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 17.49613754181946,
+      "peak_cuda_reserved_bytes": 20369637376
+    },
+    {
+      "prompt_id": "HumanEval/126/N/A",
+      "source_batch": "b2",
+      "condition": "N",
+      "finish_reason": "eos",
+      "output_tokens": 15598,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 5.561559730969071,
+      "peak_cuda_reserved_bytes": 20369637376
+    },
+    {
+      "prompt_id": "Mbpp/84/N/A",
+      "source_batch": "b2",
+      "condition": "N",
+      "finish_reason": "eos",
+      "output_tokens": 10784,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 11.963398504565152,
+      "peak_cuda_reserved_bytes": 20369637376
+    },
+    {
+      "prompt_id": "HumanEval/126/N/B",
+      "source_batch": "b2",
+      "condition": "N",
+      "finish_reason": "eos",
+      "output_tokens": 15483,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 5.699282523131845,
+      "peak_cuda_reserved_bytes": 20369637376
+    },
+    {
+      "prompt_id": "HumanEval/125/N/B",
+      "source_batch": "b2",
+      "condition": "N",
+      "finish_reason": "eos",
+      "output_tokens": 8476,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 18.86634294107189,
+      "peak_cuda_reserved_bytes": 20369637376
+    },
+    {
+      "prompt_id": "HumanEval/154/N/B",
+      "source_batch": "b2",
+      "condition": "N",
+      "finish_reason": "eos",
+      "output_tokens": 22393,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 4.193034317898949,
+      "peak_cuda_reserved_bytes": 23930601472
+    },
+    {
+      "prompt_id": "Mbpp/84/N/B",
+      "source_batch": "b2",
+      "condition": "N",
+      "finish_reason": "eos",
+      "output_tokens": 15528,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 5.599380695484759,
+      "peak_cuda_reserved_bytes": 8929673216
+    },
+    {
+      "prompt_id": "HumanEval/105/P/A",
+      "source_batch": "b2",
+      "condition": "P",
+      "finish_reason": "eos",
+      "output_tokens": 13266,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 6.373760369244796,
+      "peak_cuda_reserved_bytes": 8929673216
+    },
+    {
+      "prompt_id": "HumanEval/126/P/A",
+      "source_batch": "b2",
+      "condition": "P",
+      "finish_reason": "eos",
+      "output_tokens": 6200,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 11.45411048241645,
+      "peak_cuda_reserved_bytes": 8929673216
+    },
+    {
+      "prompt_id": "HumanEval/125/P/A",
+      "source_batch": "b2",
+      "condition": "P",
+      "finish_reason": "eos",
+      "output_tokens": 8176,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 9.60225809106543,
+      "peak_cuda_reserved_bytes": 8931770368
+    },
+    {
+      "prompt_id": "HumanEval/154/P/A",
+      "source_batch": "b2",
+      "condition": "P",
+      "finish_reason": "eos",
+      "output_tokens": 9829,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 8.739749251892182,
+      "peak_cuda_reserved_bytes": 8931770368
+    },
+    {
+      "prompt_id": "Mbpp/84/P/A",
+      "source_batch": "b2",
+      "condition": "P",
+      "finish_reason": "eos",
+      "output_tokens": 23144,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 4.231485415631988,
+      "peak_cuda_reserved_bytes": 10070523904
+    },
+    {
+      "prompt_id": "Mbpp/428/P/A",
+      "source_batch": "b2",
+      "condition": "P",
+      "finish_reason": "eos",
+      "output_tokens": 11532,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 7.2367745486738295,
+      "peak_cuda_reserved_bytes": 10070523904
+    },
+    {
+      "prompt_id": "HumanEval/126/P/B",
+      "source_batch": "b2",
+      "condition": "P",
+      "finish_reason": "eos",
+      "output_tokens": 14111,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 6.124548715827701,
+      "peak_cuda_reserved_bytes": 10070523904
+    },
+    {
+      "prompt_id": "HumanEval/125/P/B",
+      "source_batch": "b2",
+      "condition": "P",
+      "finish_reason": "eos",
+      "output_tokens": 7266,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 11.177729847704946,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "HumanEval/154/P/B",
+      "source_batch": "b2",
+      "condition": "P",
+      "finish_reason": "eos",
+      "output_tokens": 9384,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 9.24118490791946,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "Mbpp/84/P/B",
+      "source_batch": "b2",
+      "condition": "P",
+      "finish_reason": "eos",
+      "output_tokens": 8516,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 10.023036685761417,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "HumanEval/125/R/A",
+      "source_batch": "b2",
+      "condition": "R",
+      "finish_reason": "eos",
+      "output_tokens": 7163,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 11.285271528305204,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "HumanEval/154/R/A",
+      "source_batch": "b2",
+      "condition": "R",
+      "finish_reason": "eos",
+      "output_tokens": 8706,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 9.757968238167292,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "Mbpp/84/R/A",
+      "source_batch": "b2",
+      "condition": "R",
+      "finish_reason": "eos",
+      "output_tokens": 10382,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 8.630533054484369,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "HumanEval/137/R/B",
+      "source_batch": "b2",
+      "condition": "R",
+      "finish_reason": "eos",
+      "output_tokens": 6828,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 9.732790548813515,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "HumanEval/105/R/B",
+      "source_batch": "b2",
+      "condition": "R",
+      "finish_reason": "eos",
+      "output_tokens": 6291,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 11.771336147121641,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "HumanEval/126/R/B",
+      "source_batch": "b2",
+      "condition": "R",
+      "finish_reason": "eos",
+      "output_tokens": 6531,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 11.393362050585502,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "HumanEval/154/R/B",
+      "source_batch": "b2",
+      "condition": "R",
+      "finish_reason": "eos",
+      "output_tokens": 6807,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 11.594006798957693,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "Mbpp/84/R/B",
+      "source_batch": "b2",
+      "condition": "R",
+      "finish_reason": "eos",
+      "output_tokens": 7812,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 9.132209566058437,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "HumanEval/75/N/A",
+      "source_batch": "b3",
+      "condition": "N",
+      "finish_reason": "eos",
+      "output_tokens": 11134,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 7.926850170013137,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "HumanEval/109/N/A",
+      "source_batch": "b3",
+      "condition": "N",
+      "finish_reason": "eos",
+      "output_tokens": 8774,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 9.501590316767286,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "Mbpp/124/N/A",
+      "source_batch": "b3",
+      "condition": "N",
+      "finish_reason": "eos",
+      "output_tokens": 7205,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 11.37331285477242,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "HumanEval/75/N/B",
+      "source_batch": "b3",
+      "condition": "N",
+      "finish_reason": "eos",
+      "output_tokens": 6837,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 11.818572123355422,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "HumanEval/109/N/B",
+      "source_batch": "b3",
+      "condition": "N",
+      "finish_reason": "eos",
+      "output_tokens": 7955,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 10.152800722955053,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "Mbpp/429/N/B",
+      "source_batch": "b3",
+      "condition": "N",
+      "finish_reason": "eos",
+      "output_tokens": 11533,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 7.79930565015489,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "Mbpp/103/N/B",
+      "source_batch": "b3",
+      "condition": "N",
+      "finish_reason": "eos",
+      "output_tokens": 8160,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 10.38423024112163,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "Mbpp/615/N/B",
+      "source_batch": "b3",
+      "condition": "N",
+      "finish_reason": "eos",
+      "output_tokens": 7673,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 10.736676360090575,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "HumanEval/75/P/A",
+      "source_batch": "b3",
+      "condition": "P",
+      "finish_reason": "eos",
+      "output_tokens": 6374,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 12.643803219288175,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "HumanEval/141/P/A",
+      "source_batch": "b3",
+      "condition": "P",
+      "finish_reason": "eos",
+      "output_tokens": 7643,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 10.54261927424731,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "HumanEval/39/P/A",
+      "source_batch": "b3",
+      "condition": "P",
+      "finish_reason": "eos",
+      "output_tokens": 10361,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 8.479139689769086,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "Mbpp/103/P/A",
+      "source_batch": "b3",
+      "condition": "P",
+      "finish_reason": "eos",
+      "output_tokens": 9295,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 9.146629695234495,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "HumanEval/75/P/B",
+      "source_batch": "b3",
+      "condition": "P",
+      "finish_reason": "eos",
+      "output_tokens": 6169,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 12.707393404547574,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "Mbpp/124/P/B",
+      "source_batch": "b3",
+      "condition": "P",
+      "finish_reason": "eos",
+      "output_tokens": 7685,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 10.609853821980693,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "HumanEval/75/R/A",
+      "source_batch": "b3",
+      "condition": "R",
+      "finish_reason": "eos",
+      "output_tokens": 19673,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 4.51865981713038,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "HumanEval/141/R/A",
+      "source_batch": "b3",
+      "condition": "R",
+      "finish_reason": "eos",
+      "output_tokens": 7265,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 11.019194971086952,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "Mbpp/615/R/A",
+      "source_batch": "b3",
+      "condition": "R",
+      "finish_reason": "eos",
+      "output_tokens": 12977,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 6.894736575949745,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "HumanEval/75/R/B",
+      "source_batch": "b3",
+      "condition": "R",
+      "finish_reason": "eos",
+      "output_tokens": 6938,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 11.639183709279893,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "HumanEval/141/R/B",
+      "source_batch": "b3",
+      "condition": "R",
+      "finish_reason": "eos",
+      "output_tokens": 7177,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 11.037643136333127,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "Mbpp/429/R/B",
+      "source_batch": "b3",
+      "condition": "R",
+      "finish_reason": "eos",
+      "output_tokens": 13882,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 6.392406126397492,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "Mbpp/124/R/B",
+      "source_batch": "b3",
+      "condition": "R",
+      "finish_reason": "eos",
+      "output_tokens": 6567,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 11.900223472750794,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "Mbpp/615/R/B",
+      "source_batch": "b3",
+      "condition": "R",
+      "finish_reason": "eos",
+      "output_tokens": 7080,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 6.349940191823854,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "HumanEval/130/N/A",
+      "source_batch": "b4",
+      "condition": "N",
+      "finish_reason": "eos",
+      "output_tokens": 6313,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 11.557379723047347,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "HumanEval/1/N/B",
+      "source_batch": "b4",
+      "condition": "N",
+      "finish_reason": "eos",
+      "output_tokens": 9487,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 7.829206632556689,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "HumanEval/130/N/B",
+      "source_batch": "b4",
+      "condition": "N",
+      "finish_reason": "eos",
+      "output_tokens": 7650,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 10.265350737964026,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "HumanEval/1/P/A",
+      "source_batch": "b4",
+      "condition": "P",
+      "finish_reason": "eos",
+      "output_tokens": 7681,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 10.5955428404896,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "HumanEval/130/P/A",
+      "source_batch": "b4",
+      "condition": "P",
+      "finish_reason": "eos",
+      "output_tokens": 10605,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 8.293322746460378,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "Mbpp/450/P/A",
+      "source_batch": "b4",
+      "condition": "P",
+      "finish_reason": "eos",
+      "output_tokens": 9195,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 9.502935284478665,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "HumanEval/163/P/B",
+      "source_batch": "b4",
+      "condition": "P",
+      "finish_reason": "eos",
+      "output_tokens": 6433,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 12.448918396973097,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "HumanEval/1/P/B",
+      "source_batch": "b4",
+      "condition": "P",
+      "finish_reason": "eos",
+      "output_tokens": 7758,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 10.660829692287662,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "HumanEval/130/P/B",
+      "source_batch": "b4",
+      "condition": "P",
+      "finish_reason": "eos",
+      "output_tokens": 8298,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 9.964057620850497,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "HumanEval/33/P/B",
+      "source_batch": "b4",
+      "condition": "P",
+      "finish_reason": "eos",
+      "output_tokens": 8276,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 10.109646441363108,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "Mbpp/450/P/B",
+      "source_batch": "b4",
+      "condition": "P",
+      "finish_reason": "eos",
+      "output_tokens": 9209,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 9.295739928762826,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "HumanEval/163/R/A",
+      "source_batch": "b4",
+      "condition": "R",
+      "finish_reason": "eos",
+      "output_tokens": 6265,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 12.333374299624294,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "HumanEval/1/R/A",
+      "source_batch": "b4",
+      "condition": "R",
+      "finish_reason": "eos",
+      "output_tokens": 7786,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 10.36429594674808,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "HumanEval/130/R/A",
+      "source_batch": "b4",
+      "condition": "R",
+      "finish_reason": "eos",
+      "output_tokens": 8368,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 9.620485406537123,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "HumanEval/163/R/B",
+      "source_batch": "b4",
+      "condition": "R",
+      "finish_reason": "eos",
+      "output_tokens": 6611,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 12.424031711438685,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "HumanEval/130/R/B",
+      "source_batch": "b4",
+      "condition": "R",
+      "finish_reason": "eos",
+      "output_tokens": 9909,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 8.857328104131964,
+      "peak_cuda_reserved_bytes": 10072621056
+    },
+    {
+      "prompt_id": "HumanEval/123/R/B",
+      "source_batch": "b4",
+      "condition": "R",
+      "finish_reason": "eos",
+      "output_tokens": 7201,
+      "extraction_status": "extracted",
+      "original_prefix_identical": true,
+      "tokens_per_second": 11.140144192936566,
+      "peak_cuda_reserved_bytes": 10072621056
+    }
+  ],
+  "missing": []
+}

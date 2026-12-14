@@ -1,0 +1,4 @@
+{"task_id": "HumanEval/21", "completion": "    min_val = min(numbers)\n    max_val = max(numbers)\n    if max_val == min_val:\n        return [0.0] * len(numbers)\n    return [(x - min_val) / (max_val - min_val) for x in numbers]\n"}
+{"task_id": "HumanEval/66", "completion": "    total = 0\n    for ch in s:\n        if ch.isupper():\n            total += ord(ch)\n    return total\n"}
+{"task_id": "HumanEval/77", "completion": "    if a >= 0:\n        n = round(a ** (1/3))\n    else:\n        n = -round((-a) ** (1/3))\n    return n**3 == a\n"}
+{"task_id": "HumanEval/79", "completion": "    binary_str = bin(decimal)[2:]\n    return f\"db{binary_str}db\"\n"}

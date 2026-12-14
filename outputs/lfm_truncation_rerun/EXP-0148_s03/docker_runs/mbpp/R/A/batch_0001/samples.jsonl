@@ -1,0 +1,1 @@
+{"task_id": "Mbpp/84", "completion": "def sequence(n):\n    if n <= 0:\n        return None\n    a = [0] * (n + 1)\n    a[1] = 1\n    if n >= 2:\n        a[2] = 1\n    for i in range(3, n + 1):\n        a[i] = a[a[i-1]] + a[i - a[i-1]]\n    return a[n]\n"}

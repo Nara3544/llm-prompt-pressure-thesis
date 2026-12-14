@@ -1,0 +1,5 @@
+{"task_id": "HumanEval/23", "completion": "    return len(string)\n"}
+{"task_id": "HumanEval/26", "completion": "    from collections import Counter\n    freq = Counter(numbers)\n    return [num for num in numbers if freq[num] == 1]\n"}
+{"task_id": "HumanEval/51", "completion": "def remove_vowels(text):\n    \"\"\"\n    remove_vowels is a function that takes string and returns string without vowels.\n    >>> remove_vowels('')\n    ''\n    >>> remove_vowels(\"abcdef\\nghijklm\")\n    'bcdf\\nghjklm'\n    >>> remove_vowels('abcdef')\n    'bcdf'\n    >>> remove_vowels('aaaaa')\n    ''\n    >>> remove_vowels('aaBAA')\n    'B'\n    >>> remove_vowels('zbcd')\n    'zbcd'\n    \"\"\"\n    return ''.join(ch for ch in text if ch.lower() not in 'aeiou')\n"}
+{"task_id": "HumanEval/62", "completion": "    return [(i + 1) * xs[i + 1] for i in range(len(xs) - 1)]\n"}
+{"task_id": "HumanEval/76", "completion": "def is_simple_power(x, n):\n    if x == 1:\n        return True\n    if n == 1:\n        return False\n    power = 1\n    while power < x:\n        power *= n\n        if power == x:\n            return True\n    return False\n"}

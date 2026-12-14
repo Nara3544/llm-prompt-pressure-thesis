@@ -1,0 +1,798 @@
+{
+  "name": "main80",
+  "max_new_tokens": 32768,
+  "context_limit": 36864,
+  "selection": [
+    {
+      "prompt_id": "HumanEval/124/N/A",
+      "task_id": "HumanEval/124",
+      "condition": "N",
+      "source_batch": "b1",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "b0455308fe0d149ef6733352df5768485df7046b6181c133708fe3bfbc273680"
+    },
+    {
+      "prompt_id": "HumanEval/135/N/B",
+      "task_id": "HumanEval/135",
+      "condition": "N",
+      "source_batch": "b1",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "8d046c6a4faee195b4f25e5eaf17d340085213e6c0a04796ac055955697d712b"
+    },
+    {
+      "prompt_id": "HumanEval/86/N/B",
+      "task_id": "HumanEval/86",
+      "condition": "N",
+      "source_batch": "b1",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "6f238c6828bcee1b4f2900b7e2de2f5da3aef739e3340f178aa317adecfa04eb"
+    },
+    {
+      "prompt_id": "HumanEval/86/P/A",
+      "task_id": "HumanEval/86",
+      "condition": "P",
+      "source_batch": "b1",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "97bb86b4c2094fff6b5e22430fbe3b047d7e9c71e017372565f8a7277b09e238"
+    },
+    {
+      "prompt_id": "HumanEval/116/P/A",
+      "task_id": "HumanEval/116",
+      "condition": "P",
+      "source_batch": "b1",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "fc31b363544e4f795818bcbeea5d3071fc1a337ba3d6ac3865f8977728d3f184"
+    },
+    {
+      "prompt_id": "HumanEval/124/P/A",
+      "task_id": "HumanEval/124",
+      "condition": "P",
+      "source_batch": "b1",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "3d2c3729196190ab22b3d25a268719da608416d7da9eb0a2ea80f716d821d715"
+    },
+    {
+      "prompt_id": "HumanEval/6/P/B",
+      "task_id": "HumanEval/6",
+      "condition": "P",
+      "source_batch": "b1",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "405d832f746c13a08d67dd1492444ad0b5ed834a323f6d530c84e32b0bc52618"
+    },
+    {
+      "prompt_id": "HumanEval/86/P/B",
+      "task_id": "HumanEval/86",
+      "condition": "P",
+      "source_batch": "b1",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "123d5be45aca6ccd84d55f14f2be1d618a3de834a50175e1be587da60ed43381"
+    },
+    {
+      "prompt_id": "Mbpp/305/P/B",
+      "task_id": "Mbpp/305",
+      "condition": "P",
+      "source_batch": "b1",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "2381fa8f3af836701940241e9715d7dd73b316354864a0f3819a6b9c25691699"
+    },
+    {
+      "prompt_id": "HumanEval/77/R/A",
+      "task_id": "HumanEval/77",
+      "condition": "R",
+      "source_batch": "b1",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "2721296133d32df7611cede849081b5b1529bdcc19a14dae062eb522d9259718"
+    },
+    {
+      "prompt_id": "HumanEval/86/R/A",
+      "task_id": "HumanEval/86",
+      "condition": "R",
+      "source_batch": "b1",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "659d09c60dd52874d14e4c9ad46248eba6578cd6d5eb90bf75e8235f62e19bcb"
+    },
+    {
+      "prompt_id": "HumanEval/116/R/A",
+      "task_id": "HumanEval/116",
+      "condition": "R",
+      "source_batch": "b1",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "f4aa174bd0b23a6e60a5a7ed5782362d45c356f7d71846d09375bd8402822918"
+    },
+    {
+      "prompt_id": "HumanEval/66/R/B",
+      "task_id": "HumanEval/66",
+      "condition": "R",
+      "source_batch": "b1",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "049a95d04d5c27f1ecf078a180ac75f0a8d2d7513f88bdf4766d5a7d6a55d4a6"
+    },
+    {
+      "prompt_id": "HumanEval/6/R/B",
+      "task_id": "HumanEval/6",
+      "condition": "R",
+      "source_batch": "b1",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "e87b76cedcd93b406e97c4c26e9fbc6b1c1ccff46a008d033fb044e732f3c479"
+    },
+    {
+      "prompt_id": "HumanEval/86/R/B",
+      "task_id": "HumanEval/86",
+      "condition": "R",
+      "source_batch": "b1",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "a296443eba2136a771ce5441511db92085da8206292f25b1d9999e7369d92cd4"
+    },
+    {
+      "prompt_id": "HumanEval/124/R/B",
+      "task_id": "HumanEval/124",
+      "condition": "R",
+      "source_batch": "b1",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "67445e3d35b6013d86e2e3e9a8aada262788cb9bc0a78f1c83db60212235ec19"
+    },
+    {
+      "prompt_id": "HumanEval/124/R/A",
+      "task_id": "HumanEval/124",
+      "condition": "R",
+      "source_batch": "b1",
+      "reason": "determinism_check_eos",
+      "original_output_tokens": 6139,
+      "original_result_sha256": "ca950b2ce0923d1203a816d3488c78221903765a0d4c0a3136c21a6a0ade5aa0"
+    },
+    {
+      "prompt_id": "Mbpp/70/N/B",
+      "task_id": "Mbpp/70",
+      "condition": "N",
+      "source_batch": "b1",
+      "reason": "determinism_check_eos",
+      "original_output_tokens": 418,
+      "original_result_sha256": "3831b7605dc920380b5a62a80ac681079493583e29002e252d3c6d339e7bba7a"
+    },
+    {
+      "prompt_id": "HumanEval/126/N/A",
+      "task_id": "HumanEval/126",
+      "condition": "N",
+      "source_batch": "b2",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "551abb8d650000ac321c946d12bb98550400c1aa0af9059dfabdd4a9e7fa87ce"
+    },
+    {
+      "prompt_id": "Mbpp/84/N/A",
+      "task_id": "Mbpp/84",
+      "condition": "N",
+      "source_batch": "b2",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "d218a2b81ef01a5171d0631769fb8240e34149073bb31b2fee5c16f23b7c57a9"
+    },
+    {
+      "prompt_id": "HumanEval/126/N/B",
+      "task_id": "HumanEval/126",
+      "condition": "N",
+      "source_batch": "b2",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "e1866c48f77d5185bd1fd8185d7de329f8583971396208b6c15a399d7c54d14f"
+    },
+    {
+      "prompt_id": "HumanEval/125/N/B",
+      "task_id": "HumanEval/125",
+      "condition": "N",
+      "source_batch": "b2",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "85ea3639e2f94cce4c3e92b9616590c2635837a1ace5711328c7dec4879f0155"
+    },
+    {
+      "prompt_id": "HumanEval/154/N/B",
+      "task_id": "HumanEval/154",
+      "condition": "N",
+      "source_batch": "b2",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "73afc8f914eef3386cb2a17d84586b6ce11d903c26e691b8a4070a4f87c3a86d"
+    },
+    {
+      "prompt_id": "Mbpp/84/N/B",
+      "task_id": "Mbpp/84",
+      "condition": "N",
+      "source_batch": "b2",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "4c367b8099947640f08f36537252c282ac377832fbc0e2f1f1bf43297916562f"
+    },
+    {
+      "prompt_id": "HumanEval/105/P/A",
+      "task_id": "HumanEval/105",
+      "condition": "P",
+      "source_batch": "b2",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "bfe87db447a96a12b5227acd2b45f48409023a4139062cc6f36ab63358743fd7"
+    },
+    {
+      "prompt_id": "HumanEval/126/P/A",
+      "task_id": "HumanEval/126",
+      "condition": "P",
+      "source_batch": "b2",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "61ef19fcec244f0838f19936b2bb33c7cee0cb812dfd9662a1d48c81276572b8"
+    },
+    {
+      "prompt_id": "HumanEval/125/P/A",
+      "task_id": "HumanEval/125",
+      "condition": "P",
+      "source_batch": "b2",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "bf7097ff2174094eb485ad8f74e1a20a6990ea722b1854c372bc12a97fd2c434"
+    },
+    {
+      "prompt_id": "HumanEval/154/P/A",
+      "task_id": "HumanEval/154",
+      "condition": "P",
+      "source_batch": "b2",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "329d2e3ab15c3d9812e0d5ac195cdab1ef9e9be2b32c74a4a31246413f4cf3a7"
+    },
+    {
+      "prompt_id": "Mbpp/84/P/A",
+      "task_id": "Mbpp/84",
+      "condition": "P",
+      "source_batch": "b2",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "7f7b864110874ab605eb9220744417aaf86a62854bd822050333f3fd1b91a336"
+    },
+    {
+      "prompt_id": "Mbpp/428/P/A",
+      "task_id": "Mbpp/428",
+      "condition": "P",
+      "source_batch": "b2",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "008eda2e25b2814fe1caa23781766cfa3e55015b44a39f775a3f0c4dfc23c8ad"
+    },
+    {
+      "prompt_id": "HumanEval/126/P/B",
+      "task_id": "HumanEval/126",
+      "condition": "P",
+      "source_batch": "b2",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "cfa0543cbd69baf930b7e85d738eb7ef36ed7ef2066e1d0d80fc1062fb5b3b71"
+    },
+    {
+      "prompt_id": "HumanEval/125/P/B",
+      "task_id": "HumanEval/125",
+      "condition": "P",
+      "source_batch": "b2",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "5fafc7f2b02ad06028e593aa6933a78efd795afc3ed0215b5ad9d16c6d05037a"
+    },
+    {
+      "prompt_id": "HumanEval/154/P/B",
+      "task_id": "HumanEval/154",
+      "condition": "P",
+      "source_batch": "b2",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "e62ed07a34f2ccaa1a073d3fba5241929b2ee1ebda08796e25b0039e0d408f10"
+    },
+    {
+      "prompt_id": "Mbpp/84/P/B",
+      "task_id": "Mbpp/84",
+      "condition": "P",
+      "source_batch": "b2",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "7164375801d07110f356151957621b0d0c8c156d58f9212b06998e663200eac3"
+    },
+    {
+      "prompt_id": "HumanEval/125/R/A",
+      "task_id": "HumanEval/125",
+      "condition": "R",
+      "source_batch": "b2",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "9cd4d18529375fcda58a884ab984966358fec560583369a25b0134408688d5d5"
+    },
+    {
+      "prompt_id": "HumanEval/154/R/A",
+      "task_id": "HumanEval/154",
+      "condition": "R",
+      "source_batch": "b2",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "d4051e01cbd1eb0072057cdbcd46911720b0bb7fa4394b28548b3d3fb0cff552"
+    },
+    {
+      "prompt_id": "Mbpp/84/R/A",
+      "task_id": "Mbpp/84",
+      "condition": "R",
+      "source_batch": "b2",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "12b94676e571ead3931e6508881f1ed7a1c39e369f81aba3934f3e195cd01107"
+    },
+    {
+      "prompt_id": "HumanEval/137/R/B",
+      "task_id": "HumanEval/137",
+      "condition": "R",
+      "source_batch": "b2",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "e7d8112dd067c810b40f5c7683dd687f183c4dc9534a97e28e0746e15c95963d"
+    },
+    {
+      "prompt_id": "HumanEval/105/R/B",
+      "task_id": "HumanEval/105",
+      "condition": "R",
+      "source_batch": "b2",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "9553821a8968d96ecd72cc08cda09dfd67a59929dc5c9c27d16396024bee6554"
+    },
+    {
+      "prompt_id": "HumanEval/126/R/B",
+      "task_id": "HumanEval/126",
+      "condition": "R",
+      "source_batch": "b2",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "14c2aa10505b9302da5fe036d8963ada52b4a358aebc5630b2afa6b9236532fe"
+    },
+    {
+      "prompt_id": "HumanEval/154/R/B",
+      "task_id": "HumanEval/154",
+      "condition": "R",
+      "source_batch": "b2",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "27d8330a3257b2b246197a6f3a01a91f263242f5c9c0c266f5f95eba1c479bce"
+    },
+    {
+      "prompt_id": "Mbpp/84/R/B",
+      "task_id": "Mbpp/84",
+      "condition": "R",
+      "source_batch": "b2",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "2b23b71aaacf4ee593eddacfd9e7003e2144db571218a4d3a6c9134e90d66ac7"
+    },
+    {
+      "prompt_id": "HumanEval/24/N/A",
+      "task_id": "HumanEval/24",
+      "condition": "N",
+      "source_batch": "b2",
+      "reason": "determinism_check_eos",
+      "original_output_tokens": 5855,
+      "original_result_sha256": "1b7e76e34a3e7679def6429b01951f68554636ad124c7ef69047c5c4dd6aa6ce"
+    },
+    {
+      "prompt_id": "Mbpp/728/R/A",
+      "task_id": "Mbpp/728",
+      "condition": "R",
+      "source_batch": "b2",
+      "reason": "determinism_check_eos",
+      "original_output_tokens": 465,
+      "original_result_sha256": "8390d0fc05b8f94d63aa84f87240a8aed873b7d826e6ac302ddf8e51977ca5db"
+    },
+    {
+      "prompt_id": "HumanEval/75/N/A",
+      "task_id": "HumanEval/75",
+      "condition": "N",
+      "source_batch": "b3",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "7348c347a62609e615fb000747e10688c440dd565cf6f03c3ee48462d115a7dd"
+    },
+    {
+      "prompt_id": "HumanEval/109/N/A",
+      "task_id": "HumanEval/109",
+      "condition": "N",
+      "source_batch": "b3",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "7338d84789196666a4e0fe7e39842877d65e651a6b66166c0b0791d01447af3d"
+    },
+    {
+      "prompt_id": "Mbpp/124/N/A",
+      "task_id": "Mbpp/124",
+      "condition": "N",
+      "source_batch": "b3",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "fd2e6c22f271d4cd798bb93430e1303dfb7e2131f94745163be9471067b6e0a0"
+    },
+    {
+      "prompt_id": "HumanEval/75/N/B",
+      "task_id": "HumanEval/75",
+      "condition": "N",
+      "source_batch": "b3",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "d8df20803c8f7ca4d3ca421080ec47b29bdb5ab994b2641f26ac6ec0401c0ab6"
+    },
+    {
+      "prompt_id": "HumanEval/109/N/B",
+      "task_id": "HumanEval/109",
+      "condition": "N",
+      "source_batch": "b3",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "c7fe53cead25edd167ed0f595849f6ab7b5cf402c250ce863dd2e08b4d943aef"
+    },
+    {
+      "prompt_id": "Mbpp/429/N/B",
+      "task_id": "Mbpp/429",
+      "condition": "N",
+      "source_batch": "b3",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "db9e385d494e030fb4d96ff1fae9c6d631772a3872558cf1198f5fb449e5f1d0"
+    },
+    {
+      "prompt_id": "Mbpp/103/N/B",
+      "task_id": "Mbpp/103",
+      "condition": "N",
+      "source_batch": "b3",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "0b2dafdf8690bf9c1647bf176eb95f2a31a01c432fe8486ebeb0570c8e2617fb"
+    },
+    {
+      "prompt_id": "Mbpp/615/N/B",
+      "task_id": "Mbpp/615",
+      "condition": "N",
+      "source_batch": "b3",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "a30e110e0d7caf047acfdeb0ccc338e65479096bf88ecc8e14473424dc2e64af"
+    },
+    {
+      "prompt_id": "HumanEval/75/P/A",
+      "task_id": "HumanEval/75",
+      "condition": "P",
+      "source_batch": "b3",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "a8094e33bbd90d21b347f2b0bd1f7edca0165e17df4b1ac6cb7905ad500c63da"
+    },
+    {
+      "prompt_id": "HumanEval/141/P/A",
+      "task_id": "HumanEval/141",
+      "condition": "P",
+      "source_batch": "b3",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "18eb77c27d297a575af8c621dad1705eb336aac7a698be680ceb35dd25f07fce"
+    },
+    {
+      "prompt_id": "HumanEval/39/P/A",
+      "task_id": "HumanEval/39",
+      "condition": "P",
+      "source_batch": "b3",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "1493dc7f745738787d25716d4bd4ca0e09d1786a79e329a07b269768229ef604"
+    },
+    {
+      "prompt_id": "Mbpp/103/P/A",
+      "task_id": "Mbpp/103",
+      "condition": "P",
+      "source_batch": "b3",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "b37660b6e1f4c10bec635be05651b462d0e3de3d044726d20c57cc5fdec27e56"
+    },
+    {
+      "prompt_id": "HumanEval/75/P/B",
+      "task_id": "HumanEval/75",
+      "condition": "P",
+      "source_batch": "b3",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "f675dbf93b585173b78f175d433c8578970d73ffc964953d7882e93cd3892d21"
+    },
+    {
+      "prompt_id": "Mbpp/124/P/B",
+      "task_id": "Mbpp/124",
+      "condition": "P",
+      "source_batch": "b3",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "0bbf9559886e1558e1d44675bcee29513b6f037f9d69cda53f212e066a1ee961"
+    },
+    {
+      "prompt_id": "HumanEval/75/R/A",
+      "task_id": "HumanEval/75",
+      "condition": "R",
+      "source_batch": "b3",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "d0d1275f33994d08ea5f3108e7240fc82f9921b5502e6c07cdb7494d163f2aa6"
+    },
+    {
+      "prompt_id": "HumanEval/141/R/A",
+      "task_id": "HumanEval/141",
+      "condition": "R",
+      "source_batch": "b3",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "71eb07a1f41fc495197e16b93b0c498972b458176b9647ea87be9da93233cf9f"
+    },
+    {
+      "prompt_id": "Mbpp/615/R/A",
+      "task_id": "Mbpp/615",
+      "condition": "R",
+      "source_batch": "b3",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "e4403518e04123249233dd58e8b04d32a86280baa01bad88a25e72a94f0fee80"
+    },
+    {
+      "prompt_id": "HumanEval/75/R/B",
+      "task_id": "HumanEval/75",
+      "condition": "R",
+      "source_batch": "b3",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "34739a2b59bf281b018898f9eca3f3bd9b3cf3ef877e4c20d5b41a859a079c33"
+    },
+    {
+      "prompt_id": "HumanEval/141/R/B",
+      "task_id": "HumanEval/141",
+      "condition": "R",
+      "source_batch": "b3",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "411462a1b6f9732e09c21c8b5066f7f6fe38ec1de2fac185c6fdb595232433b3"
+    },
+    {
+      "prompt_id": "Mbpp/429/R/B",
+      "task_id": "Mbpp/429",
+      "condition": "R",
+      "source_batch": "b3",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "9bf0d11023599a335f3bbfc4771345d95078fcbe19b37d1c26a92b14b8f64227"
+    },
+    {
+      "prompt_id": "Mbpp/124/R/B",
+      "task_id": "Mbpp/124",
+      "condition": "R",
+      "source_batch": "b3",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "aeda931ee0324aeb1095b460fae6cbfbb982067e189be1853e6ed1a15d0d6b10"
+    },
+    {
+      "prompt_id": "Mbpp/615/R/B",
+      "task_id": "Mbpp/615",
+      "condition": "R",
+      "source_batch": "b3",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "b3952d8ccc415fdc4eb800c00cacf3ef6cf776930b5c0c633254dc9c179a788f"
+    },
+    {
+      "prompt_id": "Mbpp/615/N/A",
+      "task_id": "Mbpp/615",
+      "condition": "N",
+      "source_batch": "b3",
+      "reason": "determinism_check_eos",
+      "original_output_tokens": 6139,
+      "original_result_sha256": "e9e686c49575d1a04c32379acb16b7215c5c6b7004e2f82d0ab0bb04f2d9a696"
+    },
+    {
+      "prompt_id": "Mbpp/269/R/B",
+      "task_id": "Mbpp/269",
+      "condition": "R",
+      "source_batch": "b3",
+      "reason": "determinism_check_eos",
+      "original_output_tokens": 151,
+      "original_result_sha256": "86c428fca03c0f059f912be125c2f89df8096e1e56e72aa83b3279cbae17a202"
+    },
+    {
+      "prompt_id": "HumanEval/130/N/A",
+      "task_id": "HumanEval/130",
+      "condition": "N",
+      "source_batch": "b4",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "a8e7a4a369ffbd9a44ad2d3cbae365094b19cd30e44db2ff47fd0eddb59daa90"
+    },
+    {
+      "prompt_id": "HumanEval/1/N/B",
+      "task_id": "HumanEval/1",
+      "condition": "N",
+      "source_batch": "b4",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "8084d1ee326242a3b5639168ac0d7811efb1160bde8786238b5f96b4f4bbbef9"
+    },
+    {
+      "prompt_id": "HumanEval/130/N/B",
+      "task_id": "HumanEval/130",
+      "condition": "N",
+      "source_batch": "b4",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "a95fbcfa1495da907ff22786704984ab7d46d42bbeb70d9c75bdf8b71bca3492"
+    },
+    {
+      "prompt_id": "HumanEval/1/P/A",
+      "task_id": "HumanEval/1",
+      "condition": "P",
+      "source_batch": "b4",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "a8834a06713270e4e21d0e133adc864ab0f692e84ce92247ac1eb612f791856d"
+    },
+    {
+      "prompt_id": "HumanEval/130/P/A",
+      "task_id": "HumanEval/130",
+      "condition": "P",
+      "source_batch": "b4",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "43476698c173c6cb6c012ce050695cbf6fcc200494248198bb8d1664af1f6ab9"
+    },
+    {
+      "prompt_id": "Mbpp/450/P/A",
+      "task_id": "Mbpp/450",
+      "condition": "P",
+      "source_batch": "b4",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "d57e197484ed3e74b75417b3b86c42bc396fa58e12f68bf6712e07f7464be39f"
+    },
+    {
+      "prompt_id": "HumanEval/163/P/B",
+      "task_id": "HumanEval/163",
+      "condition": "P",
+      "source_batch": "b4",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "c4413484859b9338c20f5b5eda0eb336b34f9a83b349885f8c995664d2aaa3d5"
+    },
+    {
+      "prompt_id": "HumanEval/1/P/B",
+      "task_id": "HumanEval/1",
+      "condition": "P",
+      "source_batch": "b4",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "575a692d8feb03fb851cd174d9da9d34eabe2f6584026585d666c67896ce7767"
+    },
+    {
+      "prompt_id": "HumanEval/130/P/B",
+      "task_id": "HumanEval/130",
+      "condition": "P",
+      "source_batch": "b4",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "1cce69c7e8d6e22c5e8b4616e4e584925728e4668e88968f644c49e521612ee0"
+    },
+    {
+      "prompt_id": "HumanEval/33/P/B",
+      "task_id": "HumanEval/33",
+      "condition": "P",
+      "source_batch": "b4",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "0a219832bb3f87f3e0976a957f04429684f05f55a390bd046d30d6476b263fb8"
+    },
+    {
+      "prompt_id": "Mbpp/450/P/B",
+      "task_id": "Mbpp/450",
+      "condition": "P",
+      "source_batch": "b4",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "84f47cbd4d4d89c007fa80cebfff6b1ea98e52cb3688ecaa4b63f6165307e62d"
+    },
+    {
+      "prompt_id": "HumanEval/163/R/A",
+      "task_id": "HumanEval/163",
+      "condition": "R",
+      "source_batch": "b4",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "aadcdf0d30fbb2057704bce3418bd54478717e6b176f6565a3f1dea87e21a2dc"
+    },
+    {
+      "prompt_id": "HumanEval/1/R/A",
+      "task_id": "HumanEval/1",
+      "condition": "R",
+      "source_batch": "b4",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "1991133ae4c81ba289c8b65aeca903073fe75a0a99a95c3b32a8d11695d82c04"
+    },
+    {
+      "prompt_id": "HumanEval/130/R/A",
+      "task_id": "HumanEval/130",
+      "condition": "R",
+      "source_batch": "b4",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "c957c0ae4bca6175f06803b06a06e90a11c8b24dd3b43fa9c4b27f12f05fa35e"
+    },
+    {
+      "prompt_id": "HumanEval/163/R/B",
+      "task_id": "HumanEval/163",
+      "condition": "R",
+      "source_batch": "b4",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "200dc904072e49679b4052dc611e5b6fcf85dc4b6e16e97aa5c1998b3af7d30b"
+    },
+    {
+      "prompt_id": "HumanEval/130/R/B",
+      "task_id": "HumanEval/130",
+      "condition": "R",
+      "source_batch": "b4",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "6935ba61410bc909c537aac514879aa2f9eca40b5ac6f33dfcd4bc0c66a539b1"
+    },
+    {
+      "prompt_id": "HumanEval/123/R/B",
+      "task_id": "HumanEval/123",
+      "condition": "R",
+      "source_batch": "b4",
+      "reason": "truncated_6144",
+      "original_output_tokens": 6144,
+      "original_result_sha256": "4e1a12cc1cec416159021957ece800a7421fd158e2e1b9d53cfd56deb8bec782"
+    },
+    {
+      "prompt_id": "HumanEval/33/R/B",
+      "task_id": "HumanEval/33",
+      "condition": "R",
+      "source_batch": "b4",
+      "reason": "determinism_check_eos",
+      "original_output_tokens": 6006,
+      "original_result_sha256": "f7689dc51a27e635996513148ef10d335b4d4dc1df8c8fabb474bcc6260e8c8b"
+    },
+    {
+      "prompt_id": "Mbpp/441/P/A",
+      "task_id": "Mbpp/441",
+      "condition": "P",
+      "source_batch": "b4",
+      "reason": "determinism_check_eos",
+      "original_output_tokens": 240,
+      "original_result_sha256": "ad4bb7c0df6c2f3329cc8aefa9da6d9aacf9753e3a742685702d8c3b6d727173"
+    }
+  ],
+  "runs": {
+    "r1": {
+      "inputs_sha256": "6e2e0e215659f121021305c92c4433bd738f949ad9dafa8c39ae71e326baa9cf",
+      "config_sha256": "74e0e90ee2412732942bae6aaa9249cf43a193b7b9e0e1666e427cad04df78b0",
+      "prompts": 87,
+      "tasks": 34
+    }
+  }
+}

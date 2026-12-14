@@ -1,0 +1,14 @@
+{
+  "checked_date": "2026-11-03",
+  "host_evalplus_version": "0.3.1",
+  "host_source_path": ".venv-evalplus/Lib/site-packages/evalplus/evaluate.py",
+  "host_source_sha256": "6fcd78d262eae6eff8af4ef6eb00b22909d37beebd90dc37b84b756053e981dd",
+  "host_base_extra_check_lines": [98, 122],
+  "host_full_plus_formula_line": 310,
+  "short_formula": "res[i][\"base_status\"] == res[i][\"plus_status\"] == PASS",
+  "upstream_url": "https://github.com/evalplus/evalplus/blob/master/evalplus/evaluate.py",
+  "upstream_observation": "The viewed official master source separately checks base/plus input and uses the same conjunction for full plus pass; displayed label is base + extra tests.",
+  "pinned_image_source_inspected_by_worker": false,
+  "pinned_image_version_reported_elsewhere": "0.4.0.dev2",
+  "scope": "Static supporting evidence only; neither host nor upstream master is the exact pinned-image source."
+}

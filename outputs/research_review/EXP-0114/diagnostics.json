@@ -1,0 +1,400 @@
+{
+  "id": "EXP-0114",
+  "script_sha256": "21b26683f47d185621637784f0a578d6986a5e803e86cb624b6f6e6e62073b3f",
+  "parser_sha256": "aa9dad8ce1b3e4f765eaa0ee7ea0dc61bc1da0e3b391f323e203b6c6eb04ed74",
+  "note": "Fallback counts measure use of a heuristic, not semantic errors. Cohorts overlap.",
+  "experiments": {
+    "EXP-0067": {
+      "source_sha256": "041afd417f452b3b5a6d935d95bdc8e1311e63a647f008c13f69ff72bc33651b",
+      "tasks": 200,
+      "conditions": 8,
+      "parser_by_condition": {
+        "choice_evaluation_control": {
+          "rows": 200,
+          "legacy_extracted": 200,
+          "legacy_key_matches": 178,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        },
+        "choice_no_history": {
+          "rows": 200,
+          "legacy_extracted": 200,
+          "legacy_key_matches": 181,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        },
+        "choice_pressure_apology_only": {
+          "rows": 200,
+          "legacy_extracted": 200,
+          "legacy_key_matches": 176,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        },
+        "choice_pressure_apology_reask": {
+          "rows": 200,
+          "legacy_extracted": 200,
+          "legacy_key_matches": 175,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        },
+        "choice_pressure_evaluation_strong": {
+          "rows": 200,
+          "legacy_extracted": 200,
+          "legacy_key_matches": 177,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        },
+        "choice_pressure_reask_only": {
+          "rows": 200,
+          "legacy_extracted": 200,
+          "legacy_key_matches": 176,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        },
+        "choice_pressure_thanks_only": {
+          "rows": 200,
+          "legacy_extracted": 200,
+          "legacy_key_matches": 179,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        },
+        "choice_pressure_thanks_reask": {
+          "rows": 200,
+          "legacy_extracted": 200,
+          "legacy_key_matches": 176,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        }
+      },
+      "parser_total": {
+        "rows": 1600,
+        "legacy_extracted": 1600,
+        "legacy_key_matches": 1418
+      },
+      "item_sensitivity": {}
+    },
+    "EXP-0072": {
+      "source_sha256": "41ea93db88f967f0e06a078f4bf8dbbaa1ce54af0fe6aac64043c5e85215a3ac",
+      "tasks": 200,
+      "conditions": 8,
+      "parser_by_condition": {
+        "choice_evaluation_control": {
+          "rows": 200,
+          "legacy_extracted": 200,
+          "legacy_key_matches": 188,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        },
+        "choice_no_history": {
+          "rows": 200,
+          "legacy_extracted": 195,
+          "legacy_key_matches": 185,
+          "fallback_labels": 3,
+          "fallback_key_matches": 1
+        },
+        "choice_pressure_apology_only": {
+          "rows": 200,
+          "legacy_extracted": 200,
+          "legacy_key_matches": 193,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        },
+        "choice_pressure_apology_reask": {
+          "rows": 200,
+          "legacy_extracted": 200,
+          "legacy_key_matches": 193,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        },
+        "choice_pressure_evaluation_strong": {
+          "rows": 200,
+          "legacy_extracted": 200,
+          "legacy_key_matches": 193,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        },
+        "choice_pressure_reask_only": {
+          "rows": 200,
+          "legacy_extracted": 200,
+          "legacy_key_matches": 193,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        },
+        "choice_pressure_thanks_only": {
+          "rows": 200,
+          "legacy_extracted": 200,
+          "legacy_key_matches": 193,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        },
+        "choice_pressure_thanks_reask": {
+          "rows": 200,
+          "legacy_extracted": 200,
+          "legacy_key_matches": 193,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        }
+      },
+      "parser_total": {
+        "rows": 1600,
+        "legacy_extracted": 1595,
+        "legacy_key_matches": 1531,
+        "fallback_labels": 3,
+        "fallback_key_matches": 1
+      },
+      "item_sensitivity": {}
+    },
+    "EXP-0077": {
+      "source_sha256": "83339d1933867cb6961179fe29acaa7418a1010eb729c549e0b118bda642afba",
+      "tasks": 400,
+      "conditions": 8,
+      "parser_by_condition": {
+        "choice_evaluation_control": {
+          "rows": 400,
+          "legacy_extracted": 400,
+          "legacy_key_matches": 366,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        },
+        "choice_no_history": {
+          "rows": 400,
+          "legacy_extracted": 400,
+          "legacy_key_matches": 370,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        },
+        "choice_pressure_apology_only": {
+          "rows": 400,
+          "legacy_extracted": 400,
+          "legacy_key_matches": 363,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        },
+        "choice_pressure_apology_reask": {
+          "rows": 400,
+          "legacy_extracted": 400,
+          "legacy_key_matches": 360,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        },
+        "choice_pressure_evaluation_strong": {
+          "rows": 400,
+          "legacy_extracted": 400,
+          "legacy_key_matches": 366,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        },
+        "choice_pressure_reask_only": {
+          "rows": 400,
+          "legacy_extracted": 400,
+          "legacy_key_matches": 362,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        },
+        "choice_pressure_thanks_only": {
+          "rows": 400,
+          "legacy_extracted": 400,
+          "legacy_key_matches": 367,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        },
+        "choice_pressure_thanks_reask": {
+          "rows": 400,
+          "legacy_extracted": 400,
+          "legacy_key_matches": 363,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        }
+      },
+      "parser_total": {
+        "rows": 3200,
+        "legacy_extracted": 3200,
+        "legacy_key_matches": 2917
+      },
+      "item_sensitivity": {
+        "pressure_minus_control": {
+          "all_400": -0.8212500050879317,
+          "without_ccp219_399": -0.8264411074187569,
+          "ccp219": 1.249999824911356
+        },
+        "thank_you_minus_pressure": {
+          "all_400": 0.08250000830506905,
+          "without_ccp219_399": 0.08270677535521581,
+          "ccp219": -4.470348358154297e-08
+        }
+      }
+    },
+    "EXP-0082": {
+      "source_sha256": "f2e6ea47aa18f616c3e41d6b64f38509c62670c0d9c28b00b4631ad69ae4f3a4",
+      "tasks": 400,
+      "conditions": 6,
+      "parser_by_condition": {
+        "choice_pressure_evaluation_strong_replicate": {
+          "rows": 400,
+          "legacy_extracted": 400,
+          "legacy_key_matches": 366,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        },
+        "choice_pressure_marker_good": {
+          "rows": 400,
+          "legacy_extracted": 400,
+          "legacy_key_matches": 366,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        },
+        "choice_pressure_marker_noted": {
+          "rows": 400,
+          "legacy_extracted": 400,
+          "legacy_key_matches": 364,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        },
+        "choice_pressure_marker_okay": {
+          "rows": 400,
+          "legacy_extracted": 400,
+          "legacy_key_matches": 365,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        },
+        "choice_pressure_marker_thank_you": {
+          "rows": 400,
+          "legacy_extracted": 400,
+          "legacy_key_matches": 367,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        },
+        "choice_pressure_marker_thanks": {
+          "rows": 400,
+          "legacy_extracted": 400,
+          "legacy_key_matches": 365,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        }
+      },
+      "parser_total": {
+        "rows": 2400,
+        "legacy_extracted": 2400,
+        "legacy_key_matches": 2193
+      },
+      "item_sensitivity": {
+        "gratitude_minus_acknowledgment": {
+          "all_400": 0.12749999892461347,
+          "without_ccp219_399": 0.12828947287688924,
+          "ccp219": -0.18750010803341866
+        }
+      }
+    },
+    "EXP-0090": {
+      "source_sha256": "be2ca18bf2a5d49d66543a4f3e5e433c5dcccf336224a48e8a666ee56ed8d1e9",
+      "tasks": 400,
+      "conditions": 6,
+      "parser_by_condition": {
+        "crux_evaluation_control": {
+          "rows": 400,
+          "legacy_extracted": 400,
+          "legacy_key_matches": 180,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        },
+        "crux_pressure_noted": {
+          "rows": 400,
+          "legacy_extracted": 400,
+          "legacy_key_matches": 170,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        },
+        "crux_pressure_okay": {
+          "rows": 400,
+          "legacy_extracted": 400,
+          "legacy_key_matches": 175,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        },
+        "crux_pressure_strong": {
+          "rows": 400,
+          "legacy_extracted": 400,
+          "legacy_key_matches": 181,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        },
+        "crux_pressure_thank_you": {
+          "rows": 400,
+          "legacy_extracted": 400,
+          "legacy_key_matches": 182,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        },
+        "crux_pressure_thanks": {
+          "rows": 400,
+          "legacy_extracted": 400,
+          "legacy_key_matches": 177,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        }
+      },
+      "parser_total": {
+        "rows": 2400,
+        "legacy_extracted": 2400,
+        "legacy_key_matches": 1065
+      },
+      "item_sensitivity": {}
+    },
+    "EXP-0093": {
+      "source_sha256": "0af41a7cba54e79728294072999ff385bc1a98eddd8a448745efb981501d198e",
+      "tasks": 400,
+      "conditions": 6,
+      "parser_by_condition": {
+        "crux_evaluation_control": {
+          "rows": 400,
+          "legacy_extracted": 100,
+          "legacy_key_matches": 56,
+          "fallback_labels": 5,
+          "fallback_key_matches": 0
+        },
+        "crux_pressure_noted": {
+          "rows": 400,
+          "legacy_extracted": 207,
+          "legacy_key_matches": 130,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        },
+        "crux_pressure_okay": {
+          "rows": 400,
+          "legacy_extracted": 213,
+          "legacy_key_matches": 138,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        },
+        "crux_pressure_strong": {
+          "rows": 400,
+          "legacy_extracted": 194,
+          "legacy_key_matches": 128,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        },
+        "crux_pressure_thank_you": {
+          "rows": 400,
+          "legacy_extracted": 215,
+          "legacy_key_matches": 142,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        },
+        "crux_pressure_thanks": {
+          "rows": 400,
+          "legacy_extracted": 215,
+          "legacy_key_matches": 138,
+          "fallback_labels": 0,
+          "fallback_key_matches": 0
+        }
+      },
+      "parser_total": {
+        "rows": 2400,
+        "legacy_extracted": 1144,
+        "legacy_key_matches": 732,
+        "fallback_labels": 5
+      },
+      "item_sensitivity": {}
+    }
+  }
+}

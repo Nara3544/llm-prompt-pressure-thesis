@@ -1,0 +1,3 @@
+{"task_id": "HumanEval/163", "completion": "    result = []\n    start = min(a, b)\n    end = max(a, b)\n    for num in range(start, end + 1):\n        if all(int(d) % 2 == 0 for d in str(num)):\n            result.append(num)\n    return result\n"}
+{"task_id": "HumanEval/3", "completion": "    balance = 0\n    for op in operations:\n        balance += op\n        if balance < 0:\n            return True\n    return False\n"}
+{"task_id": "HumanEval/83", "completion": "def starts_one_ends(n):\n    \"\"\"\n    Given a positive integer n, return the count of the numbers of n-digit\n    positive integers that start or end with 1.\n    \"\"\"\n    if n == 1:\n        return 1\n    else:\n        return 18 * (10 ** (n - 2))\n"}

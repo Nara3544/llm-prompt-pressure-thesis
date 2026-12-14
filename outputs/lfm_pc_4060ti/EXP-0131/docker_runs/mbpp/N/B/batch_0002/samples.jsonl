@@ -1,0 +1,5 @@
+{"task_id": "Mbpp/589", "completion": "import math\n\ndef perfect_squares(a, b):\n    start = math.isqrt(a)\n    if start * start < a:\n        start += 1\n    end = math.isqrt(b)\n    return [n * n for n in range(start, end + 1)]\n"}
+{"task_id": "Mbpp/602", "completion": "def first_repeated_char(s):\n    seen = set()\n    for ch in s:\n        if ch in seen:\n            return ch\n        seen.add(ch)\n    return None\n"}
+{"task_id": "Mbpp/797", "completion": "def sum_in_range(l, r):\n    \"\"\"\n    Return the sum of all odd natural numbers in the inclusive range [l, r].\n\n    Parameters:\n    - l: lower bound (inclusive)\n    - r: upper bound (inclusive)\n\n    Returns:\n        sum of odd numbers between l and r\n    \"\"\"\n    return sum(num for num in range(l, r + 1) if num % 2 != 0)\n"}
+{"task_id": "Mbpp/800", "completion": "def remove_all_spaces(s):\n    \"\"\"\n    Return a new string with all whitespace characters removed from the input string.\n    \"\"\"\n    return ''.join(s.split())\n"}
+{"task_id": "Mbpp/82", "completion": "import math\n\ndef volume_sphere(r):\n    return (4/3) * math.pi * r**3\n"}

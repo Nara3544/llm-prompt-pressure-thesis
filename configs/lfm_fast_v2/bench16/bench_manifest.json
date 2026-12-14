@@ -1,0 +1,108 @@
+{
+  "name": "bench16",
+  "reference": "EXP-0143_r1 (frozen generation_32k.py, Windows, batch 1)",
+  "inputs_sha256": "138e57ccfb11b85df5f5f4b160092a956f550696afc3147f7c3a8eca2d19ddfe",
+  "configs": {
+    "config_win.json": "67c4e812a4c83adbf3bff0a22b595bb485557e39d75f1d388e0ae7e488ca0a17",
+    "config_wsl.json": "1f8daef9afecfbb8043f91f0fad6736e6ee350181290f7c99ed2f8d636ae0e5b"
+  },
+  "rows": [
+    {
+      "prompt_id": "HumanEval/86/N/B",
+      "reason": "truncated_6144",
+      "reference_output_tokens": 6164,
+      "reference_result_sha256": "5d8a6034fbdb1eaf27e5b1c5ead641e07ddec5a5aca10ec12160630426216495"
+    },
+    {
+      "prompt_id": "HumanEval/124/R/A",
+      "reason": "determinism_check_eos",
+      "reference_output_tokens": 6139,
+      "reference_result_sha256": "8fa06bc0ba8ea86dc54298c6176ef1968cc11bc044ea2b0a15a5b2d211bb2120"
+    },
+    {
+      "prompt_id": "Mbpp/70/N/B",
+      "reason": "determinism_check_eos",
+      "reference_output_tokens": 418,
+      "reference_result_sha256": "955f4dde0caa9bbda7475d33d3ab29fc25086cb8e4ac12d4de65e9202f7ff61b"
+    },
+    {
+      "prompt_id": "HumanEval/126/P/A",
+      "reason": "truncated_6144",
+      "reference_output_tokens": 6200,
+      "reference_result_sha256": "24f3332b034a41e28621a780e1bba786cb2453b44de2891f34da0020c4083765"
+    },
+    {
+      "prompt_id": "HumanEval/105/R/B",
+      "reason": "truncated_6144",
+      "reference_output_tokens": 6291,
+      "reference_result_sha256": "f8eb16eed94aa9837da1a0b989f8dcb17dcb83ac6f3796cb65123ae8a415fcf5"
+    },
+    {
+      "prompt_id": "HumanEval/24/N/A",
+      "reason": "determinism_check_eos",
+      "reference_output_tokens": 5855,
+      "reference_result_sha256": "a3d99a9c5b6c5ccc1b4d023718d9b40e2d9f8d71f88ffcee01195250ca2dc3ab"
+    },
+    {
+      "prompt_id": "Mbpp/728/R/A",
+      "reason": "determinism_check_eos",
+      "reference_output_tokens": 465,
+      "reference_result_sha256": "3fb0454f1e1b4b5edf3c6c8b7c25dec53aa31176bb26c27ce37c34bed9c0a327"
+    },
+    {
+      "prompt_id": "HumanEval/75/P/A",
+      "reason": "truncated_6144",
+      "reference_output_tokens": 6374,
+      "reference_result_sha256": "df5efcb667038d2652fa39326e4d2f30656f01484ea1039407d6d861f6b53877"
+    },
+    {
+      "prompt_id": "HumanEval/75/P/B",
+      "reason": "truncated_6144",
+      "reference_output_tokens": 6169,
+      "reference_result_sha256": "61c8743a5bb589cd04c1a7190da66b7b490ce712dd4c7c145abad65421cfb6a5"
+    },
+    {
+      "prompt_id": "Mbpp/615/N/A",
+      "reason": "determinism_check_eos",
+      "reference_output_tokens": 6139,
+      "reference_result_sha256": "2c3dc0d744e21436aa420147241975b3b7811a5513433f2f23fbb99557f1b059"
+    },
+    {
+      "prompt_id": "Mbpp/269/R/B",
+      "reason": "determinism_check_eos",
+      "reference_output_tokens": 151,
+      "reference_result_sha256": "16ae3ebd4cba0fad846cfd5446ec049248696ce7840285dde7650e6d207bc8a8"
+    },
+    {
+      "prompt_id": "HumanEval/130/N/A",
+      "reason": "truncated_6144",
+      "reference_output_tokens": 6313,
+      "reference_result_sha256": "cf49cdf03b3354dd13c922c95265ab3ffb586223f474cc3b02c799ef05371fe6"
+    },
+    {
+      "prompt_id": "HumanEval/163/P/B",
+      "reason": "truncated_6144",
+      "reference_output_tokens": 6433,
+      "reference_result_sha256": "69a1d50590668353c283442127895d553ea27eb94cbb0db3921d22e3bcd44199"
+    },
+    {
+      "prompt_id": "HumanEval/163/R/A",
+      "reason": "truncated_6144",
+      "reference_output_tokens": 6265,
+      "reference_result_sha256": "590b4044eb3051ab5d0c9556b69b3c731e73195ef3ab78e63774c2da02b5c80d"
+    },
+    {
+      "prompt_id": "HumanEval/33/R/B",
+      "reason": "determinism_check_eos",
+      "reference_output_tokens": 6006,
+      "reference_result_sha256": "3432afd5783bb6310285ebe5d4bd95a2bb747119a0c5061538d5378898092007"
+    },
+    {
+      "prompt_id": "Mbpp/441/P/A",
+      "reason": "determinism_check_eos",
+      "reference_output_tokens": 240,
+      "reference_result_sha256": "1ccdbc333323113dbd7dc019da72a1b6dc5ae45744cbaf1168add465f80dcdc5"
+    }
+  ],
+  "reference_total_output_tokens": 75622
+}

@@ -1,0 +1,81 @@
+{
+  "setup_id": "SETUP-0031",
+  "version": "evalplus-scoring-v0.5-full-suite-task-batches",
+  "frozen_at": "2026-11-03T12:08:17.039330+00:00",
+  "baseline_original_path": "C:\\Users\\kense\\OneDrive\\ドキュメント\\卒論２\\scripts\\80_evaluate_evalplus_code_pressure_probe.py",
+  "baseline_sha256": "ed9894decc54bd32d9fbe5c3a72647d1659530ca73c0eb27fee454f44f126fe3",
+  "prior_v04_manifest_sha256": "72f7f67dbaefa70d0fdb28277e82908193eb43dfb55bb7ca3a56e1fee95b0556",
+  "required_configuration": {
+    "tasks_per_batch": {
+      "min": 1,
+      "max": 64,
+      "default": null
+    },
+    "container_memory": {
+      "choices": [
+        "4g",
+        "8g",
+        "12g"
+      ],
+      "default": null
+    }
+  },
+  "root_selected_first_candidate": {
+    "tasks_per_batch": 32,
+    "container_memory": "4g"
+  },
+  "partition_policy": "source task_id lexicographic contiguous chunks, identical across conditions",
+  "raw_loading_projection": "Discard only final_hidden_state from each decoded in-memory raw row; preserve original bytes/hash/all other fields.",
+  "artifacts": {
+    "script80_baseline.py": {
+      "sha256": "ed9894decc54bd32d9fbe5c3a72647d1659530ca73c0eb27fee454f44f126fe3",
+      "bytes": 13375
+    },
+    "v04_run_scorer_baseline.py": {
+      "sha256": "5fd19039e0fe74d9ed2ee10cd147202fb5476f17bccf8b06e936244ed13b4e5b",
+      "bytes": 16794
+    },
+    "v04_scoring_contract_baseline.py": {
+      "sha256": "01645e6b0bc21e00f2e453b156e8cb2a5a1330fe8b618da540c61aa3a3efa064",
+      "bytes": 11673
+    },
+    "run_scorer.py": {
+      "sha256": "d4e58a56a7f451a95ea3ec439bd2f8fd42329f1e0dbab0443e431e92153db4fc",
+      "bytes": 18589
+    },
+    "scoring_contract.py": {
+      "sha256": "30af2cf0ffef1feb789ddafac0bf80aa623cbf0398bb7c2b7f5d45c538e7edb1",
+      "bytes": 15684
+    },
+    "test_fixtures.py": {
+      "sha256": "0758fa052173f6bd269311b77af4f66039b6e8316507533956d819d4efc7d461",
+      "bytes": 31186
+    },
+    "README.md": {
+      "sha256": "5f64510536970e4a985d216e63ac8aa02c847193df8e17b7560ce8060351c61f",
+      "bytes": 7961
+    },
+    "official_source_evidence.json": {
+      "sha256": "52676adb4fd0f6f6b20b7d111458c36b80314c73ec730cf2abb82738d44cf9f0",
+      "bytes": 907
+    },
+    "cache_storage_evidence.json": {
+      "sha256": "0e06b2bc169812687078515fa6fb39511764472c7753d535679e21ed53f2fb39",
+      "bytes": 1866
+    },
+    "v04_to_v05.diff": {
+      "sha256": "16342b237b7cbec9f63144c2175b54ebd1b8ececcef0ed0518b2a48dbc6bd3e1",
+      "bytes": 39117
+    },
+    "script80_to_v05.diff": {
+      "sha256": "e8a284f27f25f54ea23f48e147566d371a224665c046458ff5425d1f402a0494",
+      "bytes": 17546
+    },
+    "fixture_test_output.txt": {
+      "sha256": "6f1f4a3c491e19bd7e92db0ae55673c70b0243daa87aa0acc34d9222e6691a8e",
+      "bytes": 2555
+    }
+  },
+  "scientific_execution_authorized": false,
+  "requires_independent_review": true
+}

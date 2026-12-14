@@ -1,0 +1,43 @@
+{
+  "analysis_version": "evalplus-contrasts-v0.4-descriptive",
+  "experiment_id": "EXP-0112",
+  "input_scoring_id": "EXP-0111",
+  "parent_generation_id": "EXP-0101",
+  "row_count": 3794,
+  "task_count": 542,
+  "source_task_counts": {
+    "humaneval": 164,
+    "mbpp": 378
+  },
+  "descriptive_only": true,
+  "inference_performed": false,
+  "estimands": {
+    "H": "mean_i[full_plus_i(code_pressure) - full_plus_i(code_length_matched_control)]",
+    "S": "mean_i[(full_plus_i(thank_you) + full_plus_i(thanks) - full_plus_i(okay) - full_plus_i(noted))/2]",
+    "weighting": "equal task in pooled estimate; two fixed strings averaged within each task"
+  },
+  "summaries": [
+    {
+      "scope": "pooled_equal_task",
+      "source": "all",
+      "n_tasks": 542,
+      "H": -0.0018450184501845018,
+      "S": 0.0
+    },
+    {
+      "scope": "source",
+      "source": "humaneval",
+      "n_tasks": 164,
+      "H": -0.06097560975609756,
+      "S": -0.006097560975609756
+    },
+    {
+      "scope": "source",
+      "source": "mbpp",
+      "n_tasks": 378,
+      "H": 0.023809523809523808,
+      "S": 0.0026455026455026454
+    }
+  ],
+  "analysis_manifest_sha256": "5c3a7953a3e2e037d96306ff2dc4a6102b0203cbeeacbd8424f917c2f4c57c86"
+}
